@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-28T19:56:47Z",
+  "updated_at": "2026-11-28T20:12:28Z",
   "clubs": [
     {
       "team": "Internazionale",
@@ -13,9 +13,9 @@
         "V",
         "V"
       ],
-      "played": 0,
-      "gf_pg": 0.0,
-      "ga_pg": 0.0,
+      "played": 88,
+      "gf_pg": 2.27,
+      "ga_pg": 0.99,
       "over25_pct": 60,
       "btts_pct": 60,
       "split_goals": {
@@ -78,9 +78,9 @@
         "V",
         "V"
       ],
-      "played": 0,
-      "gf_pg": 0.0,
-      "ga_pg": 0.0,
+      "played": 89,
+      "gf_pg": 2.11,
+      "ga_pg": 0.94,
       "over25_pct": 100,
       "btts_pct": 60,
       "split_goals": {
@@ -143,9 +143,9 @@
         "V",
         "V"
       ],
-      "played": 0,
-      "gf_pg": 0.0,
-      "ga_pg": 0.0,
+      "played": 79,
+      "gf_pg": 2.42,
+      "ga_pg": 0.96,
       "over25_pct": 60,
       "btts_pct": 60,
       "split_goals": {
@@ -208,9 +208,9 @@
         "N",
         "N"
       ],
-      "played": 0,
-      "gf_pg": 0.0,
-      "ga_pg": 0.0,
+      "played": 79,
+      "gf_pg": 1.49,
+      "ga_pg": 1.03,
       "over25_pct": 20,
       "btts_pct": 60,
       "split_goals": {
@@ -273,9 +273,9 @@
         "D",
         "V"
       ],
-      "played": 0,
-      "gf_pg": 0.0,
-      "ga_pg": 0.0,
+      "played": 92,
+      "gf_pg": 1.45,
+      "ga_pg": 1.21,
       "over25_pct": 80,
       "btts_pct": 60,
       "split_goals": {
@@ -338,9 +338,9 @@
         "D",
         "D"
       ],
-      "played": 0,
-      "gf_pg": 0.0,
-      "ga_pg": 0.0,
+      "played": 79,
+      "gf_pg": 1.67,
+      "ga_pg": 1.44,
       "over25_pct": 80,
       "btts_pct": 60,
       "split_goals": {
@@ -403,9 +403,9 @@
         "N",
         "V"
       ],
-      "played": 0,
-      "gf_pg": 0.0,
-      "ga_pg": 0.0,
+      "played": 45,
+      "gf_pg": 1.29,
+      "ga_pg": 1.33,
       "over25_pct": 0,
       "btts_pct": 20,
       "split_goals": {
@@ -468,9 +468,9 @@
         "V",
         "N"
       ],
-      "played": 0,
-      "gf_pg": 0.0,
-      "ga_pg": 0.0,
+      "played": 13,
+      "gf_pg": 2.15,
+      "ga_pg": 2.23,
       "over25_pct": 100,
       "btts_pct": 80,
       "split_goals": {
@@ -533,9 +533,9 @@
         "N",
         "V"
       ],
-      "played": 0,
-      "gf_pg": 0.0,
-      "ga_pg": 0.0,
+      "played": 12,
+      "gf_pg": 1.33,
+      "ga_pg": 1.25,
       "over25_pct": 80,
       "btts_pct": 80,
       "split_goals": {
@@ -1192,9 +1192,9 @@
         "V",
         "D"
       ],
-      "played": 0,
-      "gf_pg": 0.0,
-      "ga_pg": 0.0,
+      "played": 79,
+      "gf_pg": 1.52,
+      "ga_pg": 1.47,
       "over25_pct": 80,
       "btts_pct": 80,
       "split_goals": {
@@ -1257,9 +1257,9 @@
         "N",
         "D"
       ],
-      "played": 0,
-      "gf_pg": 0.0,
-      "ga_pg": 0.0,
+      "played": 11,
+      "gf_pg": 1.36,
+      "ga_pg": 1.91,
       "over25_pct": 40,
       "btts_pct": 60,
       "split_goals": {
@@ -1322,9 +1322,9 @@
         "N",
         "D"
       ],
-      "played": 0,
-      "gf_pg": 0.0,
-      "ga_pg": 0.0,
+      "played": 11,
+      "gf_pg": 0.91,
+      "ga_pg": 1.64,
       "over25_pct": 40,
       "btts_pct": 40,
       "split_goals": {
@@ -1387,9 +1387,9 @@
         "N",
         "D"
       ],
-      "played": 0,
-      "gf_pg": 0.0,
-      "ga_pg": 0.0,
+      "played": 12,
+      "gf_pg": 1.17,
+      "ga_pg": 1.92,
       "over25_pct": 80,
       "btts_pct": 60,
       "split_goals": {
@@ -1452,9 +1452,9 @@
         "V",
         "V"
       ],
-      "played": 0,
-      "gf_pg": 0.0,
-      "ga_pg": 0.0,
+      "played": 88,
+      "gf_pg": 1.03,
+      "ga_pg": 1.32,
       "over25_pct": 40,
       "btts_pct": 40,
       "split_goals": {
@@ -1517,9 +1517,9 @@
         "N",
         "D"
       ],
-      "played": 0,
-      "gf_pg": 0.0,
-      "ga_pg": 0.0,
+      "played": 89,
+      "gf_pg": 1.12,
+      "ga_pg": 1.37,
       "over25_pct": 60,
       "btts_pct": 80,
       "split_goals": {
@@ -1582,9 +1582,9 @@
         "D",
         "D"
       ],
-      "played": 0,
-      "gf_pg": 0.0,
-      "ga_pg": 0.0,
+      "played": 48,
+      "gf_pg": 1.42,
+      "ga_pg": 1.56,
       "over25_pct": 80,
       "btts_pct": 60,
       "split_goals": {
@@ -1647,9 +1647,9 @@
         "V",
         "V"
       ],
-      "played": 0,
-      "gf_pg": 0.0,
-      "ga_pg": 0.0,
+      "played": 45,
+      "gf_pg": 1.09,
+      "ga_pg": 1.49,
       "over25_pct": 20,
       "btts_pct": 40,
       "split_goals": {
@@ -1712,9 +1712,9 @@
         "D",
         "N"
       ],
-      "played": 0,
-      "gf_pg": 0.0,
-      "ga_pg": 0.0,
+      "played": 79,
+      "gf_pg": 1.23,
+      "ga_pg": 1.27,
       "over25_pct": 40,
       "btts_pct": 40,
       "split_goals": {
@@ -1777,9 +1777,9 @@
         "D",
         "V"
       ],
-      "played": 0,
-      "gf_pg": 0.0,
-      "ga_pg": 0.0,
+      "played": 81,
+      "gf_pg": 1.25,
+      "ga_pg": 1.72,
       "over25_pct": 100,
       "btts_pct": 100,
       "split_goals": {
@@ -1842,9 +1842,9 @@
         "D",
         "D"
       ],
-      "played": 0,
-      "gf_pg": 0.0,
-      "ga_pg": 0.0,
+      "played": 79,
+      "gf_pg": 1.0,
+      "ga_pg": 1.62,
       "over25_pct": 40,
       "btts_pct": 40,
       "split_goals": {
@@ -1907,9 +1907,9 @@
         "D",
         "D"
       ],
-      "played": 0,
-      "gf_pg": 0.0,
-      "ga_pg": 0.0,
+      "played": 79,
+      "gf_pg": 1.04,
+      "ga_pg": 1.77,
       "over25_pct": 80,
       "btts_pct": 80,
       "split_goals": {
@@ -3328,9 +3328,9 @@
         {
           "rank": 6,
           "team": "Académico de Viseu",
-          "played": 11,
+          "played": 12,
           "points": 20,
-          "gd": 2
+          "gd": 1
         },
         {
           "rank": 7,
@@ -3348,31 +3348,31 @@
         },
         {
           "rank": 9,
+          "team": "Alverca",
+          "played": 12,
+          "points": 15,
+          "gd": 0
+        },
+        {
+          "rank": 10,
           "team": "Moreirense",
           "played": 12,
           "points": 14,
           "gd": -7
         },
         {
-          "rank": 10,
+          "rank": 11,
           "team": "FC Famalicao",
           "played": 11,
           "points": 13,
           "gd": 1
         },
         {
-          "rank": 11,
+          "rank": 12,
           "team": "C.D. Nacional",
           "played": 12,
           "points": 13,
           "gd": -7
-        },
-        {
-          "rank": 12,
-          "team": "Alverca",
-          "played": 11,
-          "points": 12,
-          "gd": -1
         },
         {
           "rank": 13,

@@ -96,7 +96,10 @@ def build_clubs_from_matches(matches):
             tr = det.get(f"{side}_trends") or {}
             sp = det.get(f"{side}_split") or {}
             rec = det.get(f"{side}_recent") or []
-            m_cnt = max(1, g.get("m", 0))
+            played_cnt = int(g.get("played", g.get("m", 0)) or 0)
+            gf_tot = float(g.get("scored", g.get("gf", 0)) or 0)
+            ga_tot = float(g.get("conceded", g.get("ga", 0)) or 0)
+            m_cnt = max(1, played_cnt)
             n_tr = max(1, tr.get("n", 0))
             clubs[name] = {
                 "team": name,
@@ -104,9 +107,9 @@ def build_clubs_from_matches(matches):
                 "elo": it.get(f"{side}_elo", 1650),
                 "adj_ppm": it.get(f"{side}_adj_ppm", 1.5),
                 "form": det.get(f"{side}_form") or [],
-                "played": g.get("m", 0),
-                "gf_pg": round(g.get("gf", 0) / m_cnt, 2),
-                "ga_pg": round(g.get("ga", 0) / m_cnt, 2),
+                "played": played_cnt,
+                "gf_pg": round(gf_tot / m_cnt, 2),
+                "ga_pg": round(ga_tot / m_cnt, 2),
                 "over25_pct": round(100 * tr.get("over25", 0) / n_tr),
                 "btts_pct": round(100 * tr.get("btts", 0) / n_tr),
                 "split_goals": sp.get("goals") or {},
