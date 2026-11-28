@@ -71,20 +71,29 @@ function computeMatchModel(p) {
     matrix.push(row);
   }
   let p1 = 0, px = 0, p2 = 0, o15 = 0, o25 = 0, bttsYes = 0;
+  const totalGoalDistribution = Array((maxGoals * 2) + 1).fill(0);
   const exactScores = [];
   for (let h = 0; h <= maxGoals; h++) {
     for (let a = 0; a <= maxGoals; a++) {
       matrix[h][a] /= sumProb;
       const prob = matrix[h][a];
+      const totalGoals = h + a;
+      totalGoalDistribution[totalGoals] += prob;
       if (h > a) p1 += prob; else if (h === a) px += prob; else p2 += prob;
-      if (h + a > 1) o15 += prob;
+      if (totalGoals > 1) o15 += prob;
       if (h + a > 2) o25 += prob;
       if (h > 0 && a > 0) bttsYes += prob;
       exactScores.push({ score: String(h) + "-" + a, prob });
     }
   }
   exactScores.sort((a, b) => b.prob - a.prob);
-  return { lambdaH, lambdaA, rho: safeRho, p1, px, p2, dc1X: p1 + px, dcX2: px + p2, o15, o25, u25: 1 - o25, bttsYes, bttsNo: 1 - bttsYes, matrix, topScores: exactScores.slice(0, 6) };
+  const totalMarkets = [];
+  for (let halfLine = 0.5; halfLine <= 6.5; halfLine += 1) {
+    const firstOverTotal = Math.floor(halfLine) + 1;
+    const over = totalGoalDistribution.slice(firstOverTotal).reduce((sum, prob) => sum + prob, 0);
+    totalMarkets.push({ line: halfLine, over, under: Math.max(0, 1 - over) });
+  }
+  return { lambdaH, lambdaA, rho: safeRho, p1, px, p2, dc1X: p1 + px, dcX2: px + p2, o15, o25, u25: 1 - o25, totalMarkets, totalGoalDistribution, bttsYes, bttsNo: 1 - bttsYes, matrix, topScores: exactScores.slice(0, 6) };
 }
 window.QPModel = { computeMatchModel };
 
@@ -238,12 +247,14 @@ function runAnalysis() {
   document.getElementById('bar-px').style.width = `${pxs}%`;
   document.getElementById('bar-p2').style.width = `${p2s}%`;
 
+  const totalRows = (lastModel.totalMarkets || []).flatMap(m => [
+    { name: 'Over ' + m.line.toFixed(1) + ' buts', prob: m.over },
+    { name: 'Under ' + m.line.toFixed(1) + ' buts', prob: m.under }
+  ]);
   const rows = [
-    { name: `Double Chance 1X`, prob: lastModel.dc1X },
-    { name: `Double Chance X2`, prob: lastModel.dcX2 },
-    { name: 'Over 1.5 Buts', prob: lastModel.o15 },
-    { name: 'Over 2.5 Buts', prob: lastModel.o25 },
-    { name: 'Under 2.5 Buts', prob: lastModel.u25 },
+    { name: 'Double Chance 1X', prob: lastModel.dc1X },
+    { name: 'Double Chance X2', prob: lastModel.dcX2 },
+    ...totalRows,
     { name: 'BTTS Oui (GG)', prob: lastModel.bttsYes },
     { name: 'BTTS Non (NG)', prob: lastModel.bttsNo }
   ];
@@ -336,6 +347,11 @@ function qpPersistCurrentOdds() {
 
 function scanValueBets(force = false) {
   if (!lastModel) runAnalysis();
+  if (!lastModel) {
+    const empty = document.getElementById('value-results-container');
+    if (empty) empty.innerHTML = '<div class="card"><div class="helper-text">Choisis un match pour calculer les probabilités du modèle.</div></div>';
+    return;
+  }
   qpPersistCurrentOdds();
 
   const o1 = parseFloat(document.getElementById('odd-1').value) || 0, ox = parseFloat(document.getElementById('odd-x').value) || 0, o2 = parseFloat(document.getElementById('odd-2').value) || 0;
@@ -358,8 +374,30 @@ function scanValueBets(force = false) {
     { label: 'BTTS Oui (GG)', prob: lastModel.bttsYes, odd: bttsY },
     { label: 'BTTS Non (NG)', prob: lastModel.bttsNo, odd: bttsN }
   ];
+  const container = document.getElementById('value-results-container');
+  const marketOddsEntered = list.some(c => Number.isFinite(c.odd) && c.odd > 1.01);
+  if (!marketOddsEntered) {
+    const displayedMarkets = [
+      { label: 'Victoire domicile (1)', probability: lastModel.p1 },
+      { label: 'Match nul (X)', probability: lastModel.px },
+      { label: 'Victoire extérieur (2)', probability: lastModel.p2 },
+      ...(lastModel.totalMarkets || []).flatMap(m => [
+        { label: 'Over ' + m.line.toFixed(1), probability: m.over },
+        { label: 'Under ' + m.line.toFixed(1), probability: m.under }
+      ]),
+      { label: 'BTTS oui', probability: lastModel.bttsYes },
+      { label: 'BTTS non', probability: lastModel.bttsNo }
+    ];
+    container.innerHTML = '<div class="card"><div class="section-title">Probabilités calculées pour ' +
+      lastModel.homeName + ' – ' + lastModel.awayName +
+      '</div><div class="helper-text" style="margin-bottom:8px;">Aucune cote saisie. Voici les probabilités produites par le modèle.</div>' +
+      displayedMarkets.map(m => '<div class="market-row"><span>' + m.label + '</span><strong>' +
+        fmtPct(m.probability) + '</strong></div>').join('') +
+      '<div class="helper-text" style="margin-top:8px;">Les valeurs affichées sont des estimations du modèle.</div></div>';
+    return;
+  }
   const br = getCurrentBankroll();
-  document.getElementById('value-results-container').innerHTML = list.filter(c => c.odd > 1.01).map(c => {
+  container.innerHTML = list.filter(c => c.odd > 1.01).map(c => {
     const ev = c.prob * c.odd - 1, evPct = ev * 100;
     const fk = ev > 0 ? ev / (c.odd - 1) : 0;
     const pct = Math.min(fk * Number(settings.kellyFraction) * 100, Number(settings.maxStakePct));
