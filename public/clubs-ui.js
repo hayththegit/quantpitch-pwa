@@ -106,8 +106,13 @@
         host.innerHTML = '<div class="helper-text">Aucun club actif sur les matchs du jour pour cette ligue.</div>';
         return;
       }
-      host.innerHTML = clubs.map(c => {
+      const intro = '<div class="helper-text" style="margin-bottom:8px;">Classement par force <strong>Elo</strong> décroissante (niveau relatif des clubs).</div>';
+      host.innerHTML = intro + clubs.map(c => {
         const st = roleStyle(matchSideRole(c.team));
+        const hasPlayed = Number(c.played) > 0;
+        const goalsLabel = (hasPlayed || Number(c.gf_pg) > 0 || Number(c.ga_pg) > 0) ? `BP ${c.gf_pg} · BC ${c.ga_pg}` : 'Stats n/d';
+        const o25Label = hasPlayed ? `${c.over25_pct}%` : 'n/d';
+        const bttsLabel = hasPlayed ? `${c.btts_pct}%` : 'n/d';
         return `
         <div style="background:${st.bg};border:${st.border};border-radius:10px;padding:10px;margin-bottom:8px;">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
@@ -117,11 +122,11 @@
           <div style="font-size:11px;color:#94a3b8;margin-bottom:6px;">${c.league} · ${c.played} matchs · Dyn. ${c.adj_ppm} pts/m</div>
           <div style="display:flex;justify-content:space-between;align-items:center;font-size:11px;margin-bottom:6px;">
             <div style="display:flex;gap:3px;">${(c.form || []).map(badgeHtml).join('')}</div>
-            <span style="color:#94a3b8;font-family:var(--mono);">${(Number(c.played) > 0 || Number(c.gf_pg) > 0 || Number(c.ga_pg) > 0) ? `BP ${c.gf_pg} · BC ${c.ga_pg}` : "Stats n/d"}</span>
+            <span style="color:#94a3b8;font-family:var(--mono);">${goalsLabel}</span>
           </div>
           <div style="display:flex;gap:10px;font-size:10.5px;color:#38bdf8;font-family:var(--mono);">
-            <span>Over 2.5 : ${c.over25_pct}%</span>
-            <span>BTTS : ${c.btts_pct}%</span>
+            <span>Over 2.5 : ${o25Label}</span>
+            <span>BTTS : ${bttsLabel}</span>
           </div>
         </div>`;
       }).join('');
