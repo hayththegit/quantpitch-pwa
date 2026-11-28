@@ -439,13 +439,38 @@ def main() -> None:
         "Liga Portugal": "P1", "Jupiler Pro League": "B1",
     }
     hist_cache = {lg: load_history(c, ["2627", "2526", "2425"]) for lg, c in div_codes.items()}
+    _elo_map, _rho_map, _csv_elo = fetch_club_elo(), {}, {}
+    q_counts = {"full": 0, "partial": 0, "missing": 0}
     for m in all_matches:
         recs, goals = hist_cache.get(m.get("league"), ([], {}))
-        if "_elo_map" not in locals():
-            _elo_map, _rho_map, _csv_elo = fetch_club_elo(), {}, {}
         lg = m.get("league")
         elo_src = _elo_map if _elo_map else _csv_elo.setdefault(lg, compute_csv_elo(recs))
-        m["details"] = build_details(m.get("home", ""), m.get("away", ""), recs, goals, elo_src, _rho_map.setdefault(lg, estimate_league_rho(recs)))
+        try:
+            det = build_details(
+                m.get("home", ""),
+                m.get("away", ""),
+                recs,
+                goals,
+                elo_src,
+                _rho_map.setdefault(lg, estimate_league_rho(recs)),
+            )
+            m["details"] = det
+            h_cnt = len((det or {}).get("home_recent") or [])
+            a_cnt = len((det or {}).get("away_recent") or [])
+            if h_cnt > 0 and a_cnt > 0:
+                q = "full"
+            elif h_cnt > 0 or a_cnt > 0:
+                q = "partial"
+            else:
+                q = "missing"
+            m["data_quality"] = q
+            q_counts[q] += 1
+        except Exception as exc:
+            m["details"] = {}
+            m["data_quality"] = "missing"
+            q_counts["missing"] += 1
+            print(f"[WARN] build_details fail sur {m.get('id')} ({m.get('home')} vs {m.get('away')}): {exc}")
+    print(f"[QUALITY] full={q_counts['full']} | partial={q_counts['partial']} | missing={q_counts['missing']}")
     with open(OUT_PATH, "w", encoding="utf-8") as f:
         json.dump(output_payload, f, indent=2, ensure_ascii=False)
 
