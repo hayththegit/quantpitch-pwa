@@ -451,13 +451,15 @@ document.getElementById('btn-run-model').addEventListener('click', () => {
 });
 document.getElementById('btn-scan-value').addEventListener('click', () => { hasUserSelectedMatch = true; scanValueBets(true); });
 document.getElementById('btn-save-settings').addEventListener('click', () => {
-  settings.bankroll = finiteInput(document.getElementById('set-bankroll').value, 1000, 0, 1e9);
+  const bankrollLocked = bets.length > 0;
+  if (!bankrollLocked) settings.bankroll = finiteInput(document.getElementById('set-bankroll').value, 1000, 0, 1e9);
   settings.currency = document.getElementById('set-currency').value || 'MAD';
   settings.kellyFraction = finiteInput(document.getElementById('set-kelly').value, 0.25, 0, 1);
   settings.maxStakePct = finiteInput(document.getElementById('set-max-stake').value, 5, 0, 20);
   settings.rho = finiteInput(document.getElementById('set-rho').value, -0.08, -0.2, 0);
   settings.workerUrl = document.getElementById('set-worker-url').value.trim();
-  saveSettings(); updateHeaderBankroll(); runAnalysis(); renderJournal(); alert('Enregistré.');
+  saveSettings(); hydrateSettingsForm(); updateHeaderBankroll(); runAnalysis(); renderJournal();
+  alert(bankrollLocked ? 'Paramètres enregistrés. Le capital initial reste fixe après le premier pari.' : 'Paramètres enregistrés.');
 });
 document.getElementById('btn-export-json').addEventListener('click', () => {
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify({ settings, bets }, null, 2)], { type: 'application/json' }));
