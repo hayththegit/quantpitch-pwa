@@ -8,8 +8,22 @@ let lastModel = null;
 let loadedMatches = [];
 
 function loadSettings() {
-  try { const r = localStorage.getItem(STORAGE_SETTINGS); return r ? { ...DEFAULT_SETTINGS, ...JSON.parse(r) } : { ...DEFAULT_SETTINGS }; }
-  catch { return { ...DEFAULT_SETTINGS }; }
+  try {
+    const r = localStorage.getItem(STORAGE_SETTINGS);
+    return sanitizeSettings(r ? JSON.parse(r) : DEFAULT_SETTINGS);
+  } catch { return sanitizeSettings(DEFAULT_SETTINGS); }
+}
+function sanitizeSettings(value) {
+  const source = value && typeof value === 'object' ? value : {};
+  const merged = { ...DEFAULT_SETTINGS, ...source };
+  return {
+    ...merged,
+    bankroll: finiteInput(merged.bankroll, DEFAULT_SETTINGS.bankroll, 0, 1e9),
+    kellyFraction: finiteInput(merged.kellyFraction, DEFAULT_SETTINGS.kellyFraction, 0, 1),
+    maxStakePct: finiteInput(merged.maxStakePct, DEFAULT_SETTINGS.maxStakePct, 0, 20),
+    rho: finiteInput(merged.rho, DEFAULT_SETTINGS.rho, -0.2, 0),
+    currency: ['MAD', '€', '$'].includes(merged.currency) ? merged.currency : DEFAULT_SETTINGS.currency
+  };
 }
 function saveSettings() { localStorage.setItem(STORAGE_SETTINGS, JSON.stringify(settings)); }
 function loadBets() {
@@ -28,35 +42,51 @@ function dixonColesTau(x, y, lH, lA, rho) {
   return 1;
 }
 
+function finiteInput(value, fallback, min, max) {
+  const n = Number(value);
+  return Number.isFinite(n) ? Math.max(min, Math.min(max, n)) : fallback;
+}
+
 function computeMatchModel(p) {
-  const lambdaH = Math.max(0.05, (p.homeXg / Math.max(p.leagueHome, 0.2)) * (p.awayXga / Math.max(p.leagueHome, 0.2)) * p.leagueHome);
-  const lambdaA = Math.max(0.05, (p.awayXg / Math.max(p.leagueAway, 0.2)) * (p.homeXga / Math.max(p.leagueAway, 0.2)) * p.leagueAway);
+  const homeXg = finiteInput(p.homeXg, 1.4, 0, 10);
+  const homeXga = finiteInput(p.homeXga, 1.1, 0, 10);
+  const awayXg = finiteInput(p.awayXg, 1.2, 0, 10);
+  const awayXga = finiteInput(p.awayXga, 1.3, 0, 10);
+  const leagueHome = finiteInput(p.leagueHome, 1.52, 0.2, 5);
+  const leagueAway = finiteInput(p.leagueAway, 1.21, 0.2, 5);
+  const lambdaH = Math.max(0.05, homeXg * awayXga / leagueHome);
+  const lambdaA = Math.max(0.05, awayXg * homeXga / leagueAway);
+  const maxLambda = Math.max(lambdaH, lambdaA);
+  const maxGoals = Math.min(30, Math.max(12, Math.ceil(maxLambda + 8 * Math.sqrt(maxLambda))));
+  const rho = finiteInput(p.rho, -0.08, -0.2, 0.2);
+  const safeRho = Math.min(Math.max(rho, -1 / Math.max(1, maxLambda)), 0.99, 1 / (lambdaH * lambdaA));
   const matrix = [];
   let sumProb = 0;
-  for (let h = 0; h <= 8; h++) {
+  for (let h = 0; h <= maxGoals; h++) {
     const row = [], pH = poissonPmf(h, lambdaH);
-    for (let a = 0; a <= 8; a++) {
-      const val = pH * poissonPmf(a, lambdaA) * Math.max(0.01, dixonColesTau(h, a, lambdaH, lambdaA, p.rho));
+    for (let a = 0; a <= maxGoals; a++) {
+      const val = pH * poissonPmf(a, lambdaA) * dixonColesTau(h, a, lambdaH, lambdaA, safeRho);
       row.push(val); sumProb += val;
     }
     matrix.push(row);
   }
   let p1 = 0, px = 0, p2 = 0, o15 = 0, o25 = 0, bttsYes = 0;
   const exactScores = [];
-  for (let h = 0; h <= 8; h++) {
-    for (let a = 0; a <= 8; a++) {
+  for (let h = 0; h <= maxGoals; h++) {
+    for (let a = 0; a <= maxGoals; a++) {
       matrix[h][a] /= sumProb;
       const prob = matrix[h][a];
       if (h > a) p1 += prob; else if (h === a) px += prob; else p2 += prob;
-      if (h + a > 1.5) o15 += prob;
-      if (h + a > 2.5) o25 += prob;
+      if (h + a > 1) o15 += prob;
+      if (h + a > 2) o25 += prob;
       if (h > 0 && a > 0) bttsYes += prob;
-      exactScores.push({ score: `${h}-${a}`, prob });
+      exactScores.push({ score: String(h) + "-" + a, prob });
     }
   }
   exactScores.sort((a, b) => b.prob - a.prob);
-  return { lambdaH, lambdaA, p1, px, p2, dc1X: p1 + px, dcX2: px + p2, o15, o25, u25: 1 - o25, bttsYes, bttsNo: 1 - bttsYes, matrix, topScores: exactScores.slice(0, 6) };
+  return { lambdaH, lambdaA, rho: safeRho, p1, px, p2, dc1X: p1 + px, dcX2: px + p2, o15, o25, u25: 1 - o25, bttsYes, bttsNo: 1 - bttsYes, matrix, topScores: exactScores.slice(0, 6) };
 }
+window.QPModel = { computeMatchModel };
 
 function fmtPct(p) { return (p * 100).toFixed(1) + '%'; }
 function fmtOdd(p) { return p > 0.001 ? (1 / p).toFixed(2) : '999'; }
@@ -198,7 +228,7 @@ function runAnalysis() {
   document.getElementById('res-lambda-a').textContent = lastModel.lambdaA.toFixed(2);
   document.getElementById('lbl-lambda-h').textContent = `λ ${homeName}`;
   document.getElementById('lbl-lambda-a').textContent = `λ ${awayName}`;
-  document.getElementById('dc-indicator').textContent = `Dixon-Coles ρ = ${settings.rho}`;
+  document.getElementById('dc-indicator').textContent = `Dixon-Coles ρ = ${lastModel.rho.toFixed(3)}`;
 
   const p1s = (lastModel.p1 * 100).toFixed(1), pxs = (lastModel.px * 100).toFixed(1), p2s = (lastModel.p2 * 100).toFixed(1);
   document.getElementById('txt-p1').textContent = `1: ${p1s}% (${fmtOdd(lastModel.p1)})`;
@@ -244,11 +274,15 @@ function runAnalysis() {
 const QP_ODDS_STORAGE_KEY = 'qp_saved_odds_v1';
 window.QPStore = window.QPStore || {
   getMatchKey() {
-    const mSel = document.getElementById('match-select');
-    const lSel = document.getElementById('league-select');
-    const mVal = mSel ? mSel.value : '';
-    const lVal = lSel ? lSel.value : '';
-    return `${lVal}::${mVal}`;
+    const mSel = document.getElementById('auto-match-select');
+    const lSel = document.getElementById('league-filter-select');
+    const idx = mSel && mSel.value !== '' ? Number(mSel.value) : -1;
+    const match = Number.isInteger(idx) && idx >= 0 ? loadedMatches[idx] : null;
+    if (match && match.id) return 'match::' + match.id;
+    const home = (document.getElementById('home-name')?.value || '').trim().toLocaleLowerCase();
+    const away = (document.getElementById('away-name')?.value || '').trim().toLocaleLowerCase();
+    const league = lSel?.value || 'manual';
+    return home && away ? 'manual::' + league + '::' + home + '::' + away : '';
   },
   loadOdds() {
     try {
@@ -302,6 +336,7 @@ function qpPersistCurrentOdds() {
 
 function scanValueBets(force = false) {
   if (!lastModel) runAnalysis();
+  qpPersistCurrentOdds();
 
   const o1 = parseFloat(document.getElementById('odd-1').value) || 0, ox = parseFloat(document.getElementById('odd-x').value) || 0, o2 = parseFloat(document.getElementById('odd-2').value) || 0;
   const o25 = parseFloat(document.getElementById('odd-o25').value) || 0, u25 = parseFloat(document.getElementById('odd-u25').value) || 0;
@@ -356,7 +391,7 @@ window.deleteBet = (id) => { bets = bets.filter(x => x.id !== id); saveBets(); r
 
 function renderBankrollChart(chrono) {
   const wrap = document.getElementById('bankroll-chart-wrap'), badge = document.getElementById('chart-delta-badge');
-  const start = Number(settings.bankroll) || 1000; let run = start; const pts = [run];
+  const start = Math.max(0, Number(settings.bankroll) || 0); let run = start; const pts = [run];
   chrono.forEach(b => { run = Math.max(0, run + (Number(b.pnl) || 0)); pts.push(run); });
   const delta = start > 0 ? ((run - start) / start) * 100 : 0;
   badge.textContent = `${delta >= 0 ? '+' : ''}${delta.toFixed(1)}%`;
@@ -416,13 +451,15 @@ document.getElementById('btn-run-model').addEventListener('click', () => {
 });
 document.getElementById('btn-scan-value').addEventListener('click', () => { hasUserSelectedMatch = true; scanValueBets(true); });
 document.getElementById('btn-save-settings').addEventListener('click', () => {
-  settings.bankroll = parseFloat(document.getElementById('set-bankroll').value) || 1000;
+  const bankrollLocked = bets.length > 0;
+  if (!bankrollLocked) settings.bankroll = finiteInput(document.getElementById('set-bankroll').value, 1000, 0, 1e9);
   settings.currency = document.getElementById('set-currency').value || 'MAD';
-  settings.kellyFraction = parseFloat(document.getElementById('set-kelly').value) || 0.25;
-  settings.maxStakePct = parseFloat(document.getElementById('set-max-stake').value) || 5;
-  const r = parseFloat(document.getElementById('set-rho').value); settings.rho = isNaN(r) ? -0.08 : r;
+  settings.kellyFraction = finiteInput(document.getElementById('set-kelly').value, 0.25, 0, 1);
+  settings.maxStakePct = finiteInput(document.getElementById('set-max-stake').value, 5, 0, 20);
+  settings.rho = finiteInput(document.getElementById('set-rho').value, -0.08, -0.2, 0);
   settings.workerUrl = document.getElementById('set-worker-url').value.trim();
-  saveSettings(); updateHeaderBankroll(); runAnalysis(); renderJournal(); alert('Enregistré.');
+  saveSettings(); hydrateSettingsForm(); updateHeaderBankroll(); runAnalysis(); renderJournal();
+  alert(bankrollLocked ? 'Paramètres enregistrés. Le capital initial reste fixe après le premier pari.' : 'Paramètres enregistrés.');
 });
 document.getElementById('btn-export-json').addEventListener('click', () => {
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify({ settings, bets }, null, 2)], { type: 'application/json' }));
@@ -430,7 +467,7 @@ document.getElementById('btn-export-json').addEventListener('click', () => {
 });
 document.getElementById('input-import-json').addEventListener('change', (e) => {
   const f = e.target.files[0]; if (!f) return; const r = new FileReader();
-  r.onload = () => { try { const d = JSON.parse(r.result); if (d.settings) settings = { ...DEFAULT_SETTINGS, ...d.settings }; if (Array.isArray(d.bets)) bets = d.bets; saveSettings(); saveBets(); hydrateSettingsForm(); updateHeaderBankroll(); renderJournal(); runAnalysis(); alert('Importé.'); } catch { alert('JSON invalide'); } };
+  r.onload = () => { try { const d = JSON.parse(r.result); if (d.settings) settings = sanitizeSettings(d.settings); if (Array.isArray(d.bets)) bets = d.bets; saveSettings(); saveBets(); hydrateSettingsForm(); updateHeaderBankroll(); renderJournal(); runAnalysis(); alert('Importé.'); } catch { alert('JSON invalide'); } };
   r.readAsText(f);
 });
 document.getElementById('btn-reset-bets').addEventListener('click', () => { if (confirm('Vider tout le journal ?')) { bets = []; saveBets(); renderJournal(); updateHeaderBankroll(); } });
@@ -440,4 +477,8 @@ function hydrateSettingsForm() {
   document.getElementById('set-rho').value = settings.rho; document.getElementById('set-worker-url').value = settings.workerUrl || '';
 }
 if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+document.querySelectorAll('#odd-1, #odd-x, #odd-2, #odd-o25, #odd-u25, #odd-btts-y, #odd-btts-n').forEach(el => {
+  el.addEventListener('input', qpPersistCurrentOdds);
+  el.addEventListener('change', qpPersistCurrentOdds);
+});
 hydrateSettingsForm(); updateHeaderBankroll(); loadDailyMatches(); renderJournal();

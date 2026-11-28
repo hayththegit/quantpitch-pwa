@@ -428,13 +428,13 @@ def main() -> None:
         try:
             pool, lh, la = load_fd_csv_stats(lg["fd_csv"], codes)
             us_pool = fetch_understat_pool(lg['name'], lh, la)
-            league_stats[lg["name"]] = (pool, lh, la)
+            league_stats[lg["name"]] = (pool, lh, la, us_pool)
             global_pool.update(pool)
             if lg["fd_csv"]:
                 print(f"[CSV] {lg['name']} ({lg['fd_csv']}): {len(pool)} equipes (lh={lh}, la={la})")
             time.sleep(0.15)
         except Exception as exc:
-            league_stats[lg["name"]] = ({}, 1.50, 1.22)
+            league_stats[lg["name"]] = ({}, 1.50, 1.22, {})
             print(f"[WARN] CSV {lg['name']}: {exc}")
 
     seen_keys: set[tuple] = set()
@@ -444,7 +444,7 @@ def main() -> None:
 
     for lg in LEAGUES:
         name = lg["name"]
-        pool, lh, la = league_stats.get(name, (global_pool, 1.50, 1.22))
+        pool, lh, la, us_pool = league_stats.get(name, (global_pool, 1.50, 1.22, {}))
         merged_pool = dict(global_pool)
         merged_pool.update(pool)
 
@@ -452,7 +452,7 @@ def main() -> None:
 
         if FD_API_KEY and lg["fd_v4"]:
             try:
-                fd_fx = fetch_fd_v4_fixtures(lg["fd_v4"], name, merged_pool, lh, la)
+                fd_fx = fetch_fd_v4_fixtures(lg["fd_v4"], name, merged_pool, lh, la, us_pool)
                 for m in fd_fx:
                     k = dedupe_key(m)
                     if k not in seen_keys:
@@ -469,7 +469,7 @@ def main() -> None:
 
         if lg["espn_slug"]:
             try:
-                espn_fx = fetch_espn_fixtures(lg["espn_slug"], name, merged_pool, lh, la)
+                espn_fx = fetch_espn_fixtures(lg["espn_slug"], name, merged_pool, lh, la, us_pool)
                 espn_added = 0
                 for m in espn_fx:
                     k = dedupe_key(m)
@@ -592,11 +592,6 @@ def main() -> None:
                 _rho_map.setdefault(lg, estimate_league_rho(recs)),
             )
             m["details"] = det
-            ediff = ((det or {}).get("intel") or {}).get("elo_diff")
-            if isinstance(ediff, (int, float)) and ediff != 0:
-                elo_factor = max(0.78, min(1.28, 10.0 ** (ediff / 800.0)))
-                m["home_xg"] = round(max(0.25, float(m["home_xg"]) * (0.75 + 0.25 * elo_factor)), 2)
-                m["away_xg"] = round(max(0.25, float(m["away_xg"]) * (0.75 + 0.25 / elo_factor)), 2)
             ediff = ((det or {}).get("intel") or {}).get("elo_diff")
             if isinstance(ediff, (int, float)) and ediff != 0:
                 elo_factor = max(0.78, min(1.28, 10.0 ** (ediff / 800.0)))
