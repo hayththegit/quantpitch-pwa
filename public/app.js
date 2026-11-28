@@ -152,10 +152,18 @@ function renderEmptyAnalysisState() {
   setText('txt-p1', '1: --');
   setText('txt-px', 'X: --');
   setText('txt-p2', '2: --');
+  setText('lambda-home', '--');
+  setText('lambda-away', '--');
+  setText('xg-home-out', '--');
+  setText('xg-away-out', '--');
   const setW = (id, w) => { const el = document.getElementById(id); if (el) el.style.width = w; };
   setW('bar-p1', '0%');
   setW('bar-px', '0%');
   setW('bar-p2', '0%');
+  ['xg-results', 'expected-goals-box', 'lambda-summary'].forEach(id => {
+    const box = document.getElementById(id);
+    if (box) box.innerHTML = '<div class="qp-empty-state">Aucun match sélectionné.</div>';
+  });
   const derived = document.getElementById('derived-markets-list');
   if (derived) derived.innerHTML = '<div class="qp-empty-state">Aucun match sélectionné. Choisis un match pour afficher l\'espérance de buts et les probabilités.</div>';
   const topScores = document.getElementById('top-scores-list');

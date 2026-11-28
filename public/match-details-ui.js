@@ -239,7 +239,16 @@
 
   let qpHelpOpen = false;
 
-    window.addEventListener('quantpitch:match-cleared', () => {
+    const origRender = window.qpRenderMatchDetails || null;
+  window.addEventListener('quantpitch:match-cleared', () => {
+    qpCurrentMatch = null;
+    const host = document.getElementById('qp-match-details-card');
+    if (host) {
+      host.innerHTML = '<div class="card-header"><span class="card-title">FORME, BUTS & HISTORIQUE</span></div><div class="qp-empty-state">Aucun match sélectionné. Choisis un match pour afficher la lecture, la forme et l\'historique.</div>';
+    }
+  });
+
+  window.addEventListener('quantpitch:match-cleared', () => {
     qpCurrentMatch = null;
     const host = document.getElementById('qp-match-details-card');
     if (host) host.innerHTML = '<div class="card-header"><span class="card-title">FORME, BUTS & HISTORIQUE</span></div><div class="qp-empty-state">Aucun match sélectionné. Choisis un match pour afficher la lecture, la forme et l\'historique.</div>';
