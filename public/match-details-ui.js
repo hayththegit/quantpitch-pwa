@@ -44,7 +44,7 @@
     const gf = g.gf ?? g.scored ?? g.f ?? 0;
     const ga = g.ga ?? g.conceded ?? g.a ?? 0;
     if (!m) return 'Buts : N/D';
-    return `Buts : ${gf} / ${ga} (hist. ${m} m. · ${(gf / m).toFixed(2)} / ${(ga / m).toFixed(2)})`;
+    return `Moy. ${(gf / m).toFixed(2)} / ${(ga / m).toFixed(2)} (${gf}:${ga} · ${m}m hist.)`;
   }
 
   function decorateMarkets() {

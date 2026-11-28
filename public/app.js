@@ -305,7 +305,7 @@ function switchTab(id) {
   document.querySelector(`.nav-btn[data-target="${id}"]`).classList.add('active');
 }
 document.querySelectorAll('.nav-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.target)));
-document.getElementById('btn-run-model').addEventListener('click', runAnalysis);
+document.getElementById('btn-run-model').addEventListener('click', () => { hasUserSelectedMatch = true; runAnalysis(); });
 document.getElementById('btn-scan-value').addEventListener('click', () => { hasUserSelectedMatch = true; scanValueBets(true); });
 document.getElementById('btn-save-settings').addEventListener('click', () => {
   settings.bankroll = parseFloat(document.getElementById('set-bankroll').value) || 1000;
@@ -332,4 +332,4 @@ function hydrateSettingsForm() {
   document.getElementById('set-rho').value = settings.rho; document.getElementById('set-worker-url').value = settings.workerUrl || '';
 }
 if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
-hydrateSettingsForm(); updateHeaderBankroll(); loadDailyMatches(); runAnalysis(); renderJournal();
+hydrateSettingsForm(); updateHeaderBankroll(); loadDailyMatches(); renderJournal();
