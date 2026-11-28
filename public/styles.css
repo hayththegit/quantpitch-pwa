@@ -155,3 +155,17 @@ nav, .bottom-nav, .nav-bar {
   font-size: 0.85rem;
   line-height: 1.45;
 }
+
+/* Lisibilite mobile & anti-troncature etape 2 */
+#league-filter-select,
+#auto-match-select {
+  min-width: 0;
+  font-size: 0.85rem;
+  padding-right: 24px;
+}
+.match-title,
+.signal-match-title {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  line-height: 1.3;
+}

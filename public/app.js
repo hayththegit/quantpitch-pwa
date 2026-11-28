@@ -114,7 +114,7 @@ window.selectMatchById = function(matchId) {
       const m = loadedMatches[idx];
       const opt = document.createElement('option');
       opt.value = String(idx);
-      opt.textContent = `${m.kickoff ? m.kickoff.slice(5, 16) + ' · ' : ''}${m.home} vs ${m.away}`;
+      opt.textContent = `${m.kickoff && m.kickoff.length >= 16 ? m.kickoff.slice(11, 16) + ' · ' : ''}${m.home} — ${m.away}`;
       select.appendChild(opt);
     }
     select.value = String(idx);
