@@ -427,7 +427,7 @@ def main() -> None:
     for lg in LEAGUES:
         try:
             pool, lh, la = load_fd_csv_stats(lg["fd_csv"], codes)
-        us_pool = fetch_understat_pool(lg['name'], lh, la)
+            us_pool = fetch_understat_pool(lg['name'], lh, la)
             league_stats[lg["name"]] = (pool, lh, la)
             global_pool.update(pool)
             if lg["fd_csv"]:
