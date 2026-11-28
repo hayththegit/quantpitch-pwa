@@ -155,6 +155,7 @@
     const picks = [];
     loadedMatches.forEach((m, idx) => {
       if ((m.kickoff_utc || m.kickoff || '').slice(0, 10) !== day) return;
+      if (m.details && m.details.pick && m.details.pick.pick_status === 'BLOCKED_PICK') return;
       const st = qpDcScan(m);
       const d = m.details || {}, it = d.intel || {};
       const conf = it.confidence || 50, ed = it.elo_diff || 0;

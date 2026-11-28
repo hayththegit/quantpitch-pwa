@@ -57,7 +57,7 @@ html, body {
 .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 10px; }
-.field label { font-size: 11px; font-weight: 600; color: var(--muted); }
+.field label { font-size: 10px; font-weight: 600; color: var(--muted); }
 input, select {
   width: 100%; background: var(--bg); border: 1px solid var(--border); border-radius: 10px;
   color: var(--text); padding: 10px 11px; font-size: 14px; font-family: var(--mono); min-height: 42px;
@@ -113,11 +113,11 @@ input:focus, select:focus { outline: none; border-color: var(--accent); }
 .bottom-nav {
   position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 540px;
   background: rgba(10, 15, 26, 0.96); backdrop-filter: blur(14px); border-top: 1px solid var(--border);
-  display: grid; grid-template-columns: repeat(4, 1fr); padding: 6px 4px calc(6px + env(safe-area-inset-bottom)); z-index: 40;
+  display: grid; grid-template-columns: repeat(5, 1fr); padding: 6px 4px calc(6px + env(safe-area-inset-bottom)); z-index: 40;
 }
 .nav-btn {
   background: none; border: none; color: var(--muted); display: flex; flex-direction: column;
-  align-items: center; justify-content: center; gap: 3px; min-height: 48px; font-size: 11px; font-weight: 600; cursor: pointer;
+  align-items: center; justify-content: center; gap: 3px; min-height: 48px; font-size: 10px; font-weight: 600; cursor: pointer;
 }
 .nav-btn.active { color: var(--accent); }
 .nav-icon { font-size: 18px; line-height: 1; }
