@@ -122,7 +122,7 @@
         const matchWord = playedNum === 1 ? 'match' : 'matchs';
         const eloLabel = hasPlayed ? `Elo ${c.elo}` : `Base Elo ${c.elo}`;
         const dynLabel = hasPlayed ? `Dyn. ${c.adj_ppm} pts/m` : 'Dyn. n/d';
-        const goalsLabel = (hasPlayed || Number(c.gf_pg) > 0 || Number(c.ga_pg) > 0) ? `BP ${c.gf_pg} · BC ${c.ga_pg}` : 'Stats n/d';
+        const goalsLabel = (hasPlayed || Number(c.gf_pg) > 0 || Number(c.ga_pg) > 0) ? `BP/m ${c.gf_pg} · BC/m ${c.ga_pg}` : 'Stats n/d';
         const o25Label = hasPlayed ? `${c.over25_pct}%` : 'n/d';
         const bttsLabel = hasPlayed ? `${c.btts_pct}%` : 'n/d';
         return `

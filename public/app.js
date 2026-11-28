@@ -150,6 +150,7 @@ function renderEmptyAnalysisState() {
   lastModel = null;
   const setText = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
   setText('dc-indicator', 'Dixon-Coles : --');
+  setText('dc-indicator', 'Dixon-Coles : --');
   setText('txt-p1', '1: --');
   setText('txt-px', 'X: --');
   setText('txt-p2', '2: --');
