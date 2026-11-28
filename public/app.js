@@ -63,17 +63,27 @@ function fmtOdd(p) { return p > 0.001 ? (1 / p).toFixed(2) : '999'; }
 function getCurrentBankroll() { return Math.max(0, Number(settings.bankroll) + bets.reduce((acc, b) => acc + (Number(b.pnl) || 0), 0)); }
 function updateHeaderBankroll() { document.getElementById('header-bankroll').textContent = `${getCurrentBankroll().toFixed(2)} ${settings.currency}`; }
 
+function renderMatchOptions(leagueFilter = 'ALL') {
+  const select = document.getElementById('auto-match-select');
+  const list = loadedMatches.map((m, idx) => ({ ...m, idx })).filter(m => leagueFilter === 'ALL' || m.league === leagueFilter);
+  select.innerHTML = `<option value="">-- Match (${list.length}) --</option>` +
+    list.map(m => `<option value="${m.idx}">${m.kickoff ? m.kickoff.slice(5, 16) + ' · ' : ''}${m.home} vs ${m.away}</option>`).join('');
+}
+
 async function loadDailyMatches() {
   const select = document.getElementById('auto-match-select');
+  const lSel = document.getElementById('league-filter-select');
   const label = document.getElementById('feed-status-label');
   try {
     const res = await fetch('./data/matches.json', { cache: 'no-cache' });
     if (!res.ok) throw new Error();
     const payload = await res.json();
     loadedMatches = payload.matches || [];
-    if (payload.updated_at) label.textContent = `Matchs du jour (MAJ : ${payload.updated_at.slice(0, 10)})`;
-    select.innerHTML = `<option value="">-- Choisir un match préchargé (${loadedMatches.length}) --</option>` +
-      loadedMatches.map((m, i) => `<option value="${i}">[${m.league}] ${m.home} vs ${m.away}</option>`).join('');
+    if (payload.updated_at) label.textContent = `Matchs (${loadedMatches.length}) · MAJ ${payload.updated_at.slice(0, 10)}`;
+    const leagues = [...new Set(loadedMatches.map(m => m.league))];
+    lSel.innerHTML = `<option value="ALL">Toutes ligues (${loadedMatches.length})</option>` + leagues.map(l => `<option value="${l}">${l}</option>`).join('');
+    lSel.addEventListener('change', () => renderMatchOptions(lSel.value));
+    renderMatchOptions('ALL');
   } catch {
     select.innerHTML = `<option value="">Mode manuel hors-ligne actif</option>`;
   }
@@ -156,7 +166,12 @@ function scanValueBets() {
   const o1 = parseFloat(document.getElementById('odd-1').value) || 0, ox = parseFloat(document.getElementById('odd-x').value) || 0, o2 = parseFloat(document.getElementById('odd-2').value) || 0;
   const o25 = parseFloat(document.getElementById('odd-o25').value) || 0, u25 = parseFloat(document.getElementById('odd-u25').value) || 0;
   const bttsY = parseFloat(document.getElementById('odd-btts-y').value) || 0, bttsN = parseFloat(document.getElementById('odd-btts-n').value) || 0;
-  if (o1 > 1 && ox > 1 && o2 > 1) document.getElementById('vig-badge').textContent = `Vig 1X2: ${((1/o1 + 1/ox + 1/o2 - 1)*100).toFixed(1)}%`;
+  if (o1 > 1 && ox > 1 && o2 > 1) {
+    const s = 1/o1 + 1/ox + 1/o2;
+    document.getElementById('vig-badge').textContent = `Vig 1X2: ${((s - 1)*100).toFixed(1)}%`;
+    const dv = document.getElementById('devig-summary');
+    if (dv) dv.textContent = `Proba marché sans marge : 1=${((1/o1)/s*100).toFixed(1)}% | X=${((1/ox)/s*100).toFixed(1)}% | 2=${((1/o2)/s*100).toFixed(1)}%`;
+  }
   document.getElementById('kelly-mode-badge').textContent = `Kelly ${settings.kellyFraction}x · Cap ${settings.maxStakePct}%`;
 
   const list = [

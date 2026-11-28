@@ -24,7 +24,7 @@
         <div class="card" style="padding:10px 14px;">
           <div class="field" style="margin-bottom:0;">
             <label id="feed-status-label">Matchs du jour (Flux Auto GitHub)</label>
-            <select id="auto-match-select"><option value="">Chargement des matchs...</option></select>
+            <div class="grid-2" style="margin-top:4px;"><select id="league-filter-select"><option value="ALL">Toutes ligues</option></select><select id="auto-match-select"><option value="">Chargement...</option></select></div>
           </div>
         </div>
         <div class="card">
@@ -82,6 +82,7 @@
             <div class="field"><label>BTTS Oui (GG)</label><input type="number" step="0.01" id="odd-btts-y" value="1.68" /></div>
             <div class="field"><label>BTTS Non (NG)</label><input type="number" step="0.01" id="odd-btts-n" value="2.15" /></div>
           </div>
+          <div id="devig-summary" class="helper-text" style="margin-bottom:10px;font-family:var(--mono);"></div>
           <button class="btn btn-primary" id="btn-scan-value">Scanner la Value & Calculer Kelly</button>
         </div>
         <div id="value-results-container"></div>
