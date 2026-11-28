@@ -109,7 +109,11 @@
       const intro = '<div class="helper-text" style="margin-bottom:8px;">Classement par force <strong>Elo</strong> décroissante (niveau relatif des clubs).</div>';
       host.innerHTML = intro + clubs.map(c => {
         const st = roleStyle(matchSideRole(c.team));
-        const hasPlayed = Number(c.played) > 0;
+        const playedNum = Number(c.played) || 0;
+        const hasPlayed = playedNum > 0;
+        const matchWord = playedNum === 1 ? 'match' : 'matchs';
+        const eloLabel = hasPlayed ? `Elo ${c.elo}` : `Base Elo ${c.elo}`;
+        const dynLabel = hasPlayed ? `Dyn. ${c.adj_ppm} pts/m` : 'Dyn. n/d';
         const goalsLabel = (hasPlayed || Number(c.gf_pg) > 0 || Number(c.ga_pg) > 0) ? `BP ${c.gf_pg} · BC ${c.ga_pg}` : 'Stats n/d';
         const o25Label = hasPlayed ? `${c.over25_pct}%` : 'n/d';
         const bttsLabel = hasPlayed ? `${c.btts_pct}%` : 'n/d';
@@ -117,9 +121,9 @@
         <div style="background:${st.bg};border:${st.border};border-radius:10px;padding:10px;margin-bottom:8px;">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
             <strong style="color:${st.accent};font-size:13px;">${c.team}${st.tag}</strong>
-            <span style="font-size:11px;font-weight:800;color:#34d399;font-family:var(--mono);">Elo ${c.elo}</span>
+            <span style="font-size:11px;font-weight:800;color:${hasPlayed ? '#34d399' : '#94a3b8'};font-family:var(--mono);">${eloLabel}</span>
           </div>
-          <div style="font-size:11px;color:#94a3b8;margin-bottom:6px;">${c.league} · ${c.played} matchs · Dyn. ${c.adj_ppm} pts/m</div>
+          <div style="font-size:11px;color:#94a3b8;margin-bottom:6px;">${c.league} · ${playedNum} ${matchWord} · ${dynLabel}</div>
           <div style="display:flex;justify-content:space-between;align-items:center;font-size:11px;margin-bottom:6px;">
             <div style="display:flex;gap:3px;">${(c.form || []).map(badgeHtml).join('')}</div>
             <span style="color:#94a3b8;font-family:var(--mono);">${goalsLabel}</span>

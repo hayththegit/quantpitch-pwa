@@ -495,7 +495,8 @@
       header.insertAdjacentElement('afterend', wrap);
     }
 
-    const pills = [{ day: '', label: `Toutes (${allOptions.length})` }].concat(
+    const realMatchesCount = Math.max(0, allOptions.length - 1);
+    const pills = [{ day: '', label: `Toutes (${realMatchesCount})` }].concat(
       days.slice(0, 10).map(d => ({ day: d, label: `${d.slice(8, 10)}/${d.slice(5, 7)} (${counts[d]})` }))
     );
 
