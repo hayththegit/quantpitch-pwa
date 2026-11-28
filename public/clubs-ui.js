@@ -2,6 +2,77 @@
   let intelData = null;
   let settleData = null;
   let activeView = 'clubs';
+  let selectedHome = '';
+  let selectedAway = '';
+  let selectedLeague = '';
+
+  function normKey(s) {
+    return String(s || '')
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase()
+      .replace(/[^a-z0-9]/g, '');
+  }
+
+  function syncActiveMatchContext(matchObj) {
+    if (matchObj) {
+      selectedHome = matchObj.home || '';
+      selectedAway = matchObj.away || '';
+      selectedLeague = matchObj.league || '';
+    } else {
+      const hEl = document.getElementById('home-name');
+      const aEl = document.getElementById('away-name');
+      if (hEl && hEl.value) selectedHome = hEl.value.trim();
+      if (aEl && aEl.value) selectedAway = aEl.value.trim();
+      if (Array.isArray(window.loadedMatches) && selectedHome && selectedAway) {
+        const found = window.loadedMatches.find(
+          m => normKey(m.home) === normKey(selectedHome) && normKey(m.away) === normKey(selectedAway)
+        );
+        if (found && found.league) selectedLeague = found.league;
+      }
+    }
+    const lSel = document.getElementById('clubs-league-select');
+    if (lSel && selectedLeague && [...lSel.options].some(o => o.value === selectedLeague)) {
+      lSel.value = selectedLeague;
+    }
+    renderClubsView();
+  }
+
+  function matchSideRole(teamName) {
+    const k = normKey(teamName);
+    if (!k) return null;
+    const hk = normKey(selectedHome);
+    const ak = normKey(selectedAway);
+    if (hk && (k === hk || k.includes(hk) || hk.includes(k))) return 'home';
+    if (ak && (k === ak || k.includes(ak) || ak.includes(k))) return 'away';
+    return null;
+  }
+
+  function roleStyle(role) {
+    if (role === 'home') {
+      return {
+        border: '1px solid rgba(52, 211, 153, 0.75)',
+        bg: 'rgba(16, 185, 129, 0.14)',
+        accent: '#34d399',
+        tag: '<span style="margin-left:6px;padding:1px 5px;border-radius:4px;background:rgba(16,185,129,0.25);color:#34d399;font-size:9.5px;font-weight:800;">DOM · 1</span>'
+      };
+    }
+    if (role === 'away') {
+      return {
+        border: '1px solid rgba(56, 189, 248, 0.75)',
+        bg: 'rgba(56, 189, 248, 0.14)',
+        accent: '#38bdf8',
+        tag: '<span style="margin-left:6px;padding:1px 5px;border-radius:4px;background:rgba(56,189,248,0.25);color:#38bdf8;font-size:9.5px;font-weight:800;">EXT · 2</span>'
+      };
+    }
+    return {
+      border: '1px solid #1e293b',
+      bg: '#0b1220',
+      accent: '#f8fafc',
+      tag: ''
+    };
+  }
+
 
   function badgeHtml(res) {
     const bg = res === 'V' ? '#16a34a' : (res === 'N' ? '#d97706' : '#dc2626');
@@ -22,10 +93,12 @@
         host.innerHTML = '<div class="helper-text">Aucun club actif sur les matchs du jour pour cette ligue.</div>';
         return;
       }
-      host.innerHTML = clubs.map(c => `
-        <div style="background:#0b1220;border:1px solid #1e293b;border-radius:10px;padding:10px;margin-bottom:8px;">
+      host.innerHTML = clubs.map(c => {
+        const st = roleStyle(matchSideRole(c.team));
+        return `
+        <div style="background:${st.bg};border:${st.border};border-radius:10px;padding:10px;margin-bottom:8px;">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
-            <strong style="color:#f8fafc;font-size:13px;">${c.team}</strong>
+            <strong style="color:${st.accent};font-size:13px;">${c.team}${st.tag}</strong>
             <span style="font-size:11px;font-weight:800;color:#34d399;font-family:var(--mono);">Elo ${c.elo}</span>
           </div>
           <div style="font-size:11px;color:#94a3b8;margin-bottom:6px;">${c.league} · ${c.played} matchs · Dyn. ${c.adj_ppm} pts/m</div>
@@ -37,8 +110,8 @@
             <span>Over 2.5 : ${c.over25_pct}%</span>
             <span>BTTS : ${c.btts_pct}%</span>
           </div>
-        </div>
-      `).join('');
+        </div>`;
+      }).join('');
     } else if (activeView === 'standings') {
       const rows = lgObj.standings || [];
       if (!rows.length) {
@@ -49,15 +122,18 @@
         <div style="font-size:11px;color:#94a3b8;margin-bottom:6px;display:grid;grid-template-columns:28px 1fr 34px 38px 38px;font-weight:700;">
           <span>#</span><span>Club</span><span style="text-align:right;">MJ</span><span style="text-align:right;">Diff</span><span style="text-align:right;">Pts</span>
         </div>
-        ${rows.map(r => `
-          <div style="font-size:12px;padding:6px 0;border-bottom:1px solid rgba(30,41,59,0.6);display:grid;grid-template-columns:28px 1fr 34px 38px 38px;align-items:center;">
-            <span style="color:#64748b;font-family:var(--mono);">${r.rank}</span>
-            <span style="color:#f8fafc;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${r.team}</span>
+        ${rows.map(r => {
+          const st = roleStyle(matchSideRole(r.team));
+          const rowBg = st.tag ? `background:${st.bg};border-left:3px solid ${st.accent};border-radius:6px;padding:6px 6px;` : 'padding:6px 0;';
+          return `
+          <div style="font-size:12px;${rowBg}border-bottom:1px solid rgba(30,41,59,0.6);display:grid;grid-template-columns:28px 1fr 34px 38px 38px;align-items:center;">
+            <span style="color:${st.tag ? st.accent : '#64748b'};font-weight:${st.tag ? '800' : '400'};font-family:var(--mono);">${r.rank}</span>
+            <span style="color:${st.accent};font-weight:${st.tag ? '800' : '600'};white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${r.team}${st.tag}</span>
             <span style="text-align:right;color:#94a3b8;font-family:var(--mono);">${r.played}</span>
             <span style="text-align:right;color:${r.gd >= 0 ? '#34d399' : '#f87171'};font-family:var(--mono);">${r.gd >= 0 ? '+' : ''}${r.gd}</span>
             <span style="text-align:right;color:#f8fafc;font-weight:800;font-family:var(--mono);">${r.points}</span>
-          </div>
-        `).join('')}
+          </div>`;
+        }).join('')}
       `;
     } else if (activeView === 'leaders') {
       const sc = lgObj.top_scorers || [];
@@ -132,7 +208,7 @@
             renderClubsView();
           };
         });
-        renderClubsView();
+        syncActiveMatchContext(null);
       }
     } catch (e) {}
 
@@ -162,5 +238,15 @@
     });
   }
 
-  window.addEventListener('DOMContentLoaded', () => { bindTabSwitch(); initClubsAndSettle(); });
+  window.addEventListener('quantpitch:match-selected', (e) => {
+    syncActiveMatchContext(e && e.detail ? e.detail : null);
+  });
+  window.addEventListener('DOMContentLoaded', () => {
+    bindTabSwitch();
+    initClubsAndSettle();
+    const hEl = document.getElementById('home-name');
+    const aEl = document.getElementById('away-name');
+    if (hEl) hEl.addEventListener('change', () => syncActiveMatchContext(null));
+    if (aEl) aEl.addEventListener('change', () => syncActiveMatchContext(null));
+  });
 })();
