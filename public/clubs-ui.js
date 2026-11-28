@@ -117,7 +117,7 @@
           <div style="font-size:11px;color:#94a3b8;margin-bottom:6px;">${c.league} · ${c.played} matchs · Dyn. ${c.adj_ppm} pts/m</div>
           <div style="display:flex;justify-content:space-between;align-items:center;font-size:11px;margin-bottom:6px;">
             <div style="display:flex;gap:3px;">${(c.form || []).map(badgeHtml).join('')}</div>
-            <span style="color:#e2e8f0;font-family:var(--mono);">BP ${c.gf_pg} · BC ${c.ga_pg}</span>
+            <span style="color:#94a3b8;font-family:var(--mono);">${(Number(c.played) > 0 || Number(c.gf_pg) > 0 || Number(c.ga_pg) > 0) ? `BP ${c.gf_pg} · BC ${c.ga_pg}` : "Stats n/d"}</span>
           </div>
           <div style="display:flex;gap:10px;font-size:10.5px;color:#38bdf8;font-family:var(--mono);">
             <span>Over 2.5 : ${c.over25_pct}%</span>
