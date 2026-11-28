@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-28T20:51:13Z",
+  "updated_at": "2026-11-28T20:53:50Z",
   "source": "ESPN Scoreboard + Football-Data.co.uk CSV",
   "stats_disclaimer": "Indicateurs estimes (buts/tirs), pas des donnees xG officielles.",
   "competitions_summary": {
@@ -234,9 +234,9 @@
           }
         ],
         "intel": {
-          "home_elo": 1646,
-          "away_elo": 1650,
-          "elo_diff": -4,
+          "home_elo": 1645,
+          "away_elo": 1648,
+          "elo_diff": -3,
           "league_rho": -0.039,
           "home_ppm": 0.8,
           "home_adj_ppm": 1.2,
@@ -249,7 +249,7 @@
           "pick_status": "WATCH_PICK",
           "recommended_market": "Under 2.5",
           "pick_reasons": [
-            "Signal modéré (conf. 53/100, écart Elo 4)"
+            "Signal modéré (conf. 53/100, écart Elo 3)"
           ]
         }
       },
@@ -1476,7 +1476,7 @@
       "league": "Serie A",
       "kickoff_utc": "2026-11-28T19:45:00Z",
       "kickoff": "2026-11-28 19:45",
-      "status": "STATUS_HALFTIME",
+      "status": "STATUS_SECOND_HALF",
       "home": "Internazionale",
       "away": "Genoa",
       "home_xg": 2.67,
@@ -2551,14 +2551,14 @@
           }
         ],
         "intel": {
-          "home_elo": 1706,
-          "away_elo": 1672,
-          "elo_diff": 34,
+          "home_elo": 1705,
+          "away_elo": 1669,
+          "elo_diff": 36,
           "league_rho": -0.039,
           "home_ppm": 0.8,
-          "home_adj_ppm": 1.14,
+          "home_adj_ppm": 1.13,
           "away_ppm": 1.8,
-          "away_adj_ppm": 1.67,
+          "away_adj_ppm": 1.68,
           "confidence": 40,
           "conf_label": "Volatile"
         },
@@ -2566,7 +2566,7 @@
           "pick_status": "WATCH_PICK",
           "recommended_market": "Under 2.5",
           "pick_reasons": [
-            "Signal modéré (conf. 40/100, écart Elo 34)"
+            "Signal modéré (conf. 40/100, écart Elo 36)"
           ]
         }
       },
@@ -2783,14 +2783,14 @@
           }
         ],
         "intel": {
-          "home_elo": 1747,
-          "away_elo": 1728,
+          "home_elo": 1745,
+          "away_elo": 1726,
           "elo_diff": 19,
           "league_rho": -0.057,
           "home_ppm": 2.0,
-          "home_adj_ppm": 1.54,
+          "home_adj_ppm": 1.57,
           "away_ppm": 1.6,
-          "away_adj_ppm": 1.54,
+          "away_adj_ppm": 1.55,
           "confidence": 44,
           "conf_label": "Volatile"
         },
@@ -3015,14 +3015,14 @@
           }
         ],
         "intel": {
-          "home_elo": 1720,
-          "away_elo": 1771,
-          "elo_diff": -51,
+          "home_elo": 1719,
+          "away_elo": 1768,
+          "elo_diff": -49,
           "league_rho": -0.039,
           "home_ppm": 2.0,
           "home_adj_ppm": 1.8,
           "away_ppm": 2.0,
-          "away_adj_ppm": 1.5,
+          "away_adj_ppm": 1.51,
           "confidence": 49,
           "conf_label": "Volatile"
         },
@@ -3030,7 +3030,7 @@
           "pick_status": "WATCH_PICK",
           "recommended_market": "Under 2.5",
           "pick_reasons": [
-            "Signal modéré (conf. 49/100, écart Elo 51)"
+            "Signal modéré (conf. 49/100, écart Elo 49)"
           ]
         }
       },
@@ -3247,12 +3247,12 @@
           }
         ],
         "intel": {
-          "home_elo": 1700,
-          "away_elo": 1721,
-          "elo_diff": -21,
+          "home_elo": 1697,
+          "away_elo": 1719,
+          "elo_diff": -22,
           "league_rho": -0.049,
           "home_ppm": 0.8,
-          "home_adj_ppm": 1.1,
+          "home_adj_ppm": 1.09,
           "away_ppm": 1.0,
           "away_adj_ppm": 1.23,
           "confidence": 39,
@@ -3479,12 +3479,12 @@
           }
         ],
         "intel": {
-          "home_elo": 1726,
-          "away_elo": 1760,
-          "elo_diff": -34,
+          "home_elo": 1725,
+          "away_elo": 1763,
+          "elo_diff": -38,
           "league_rho": -0.057,
           "home_ppm": 2.2,
-          "home_adj_ppm": 1.7,
+          "home_adj_ppm": 1.66,
           "away_ppm": 2.4,
           "away_adj_ppm": 1.83,
           "confidence": 39,
@@ -3711,14 +3711,14 @@
           }
         ],
         "intel": {
-          "home_elo": 1675,
-          "away_elo": 1668,
-          "elo_diff": 7,
+          "home_elo": 1639,
+          "away_elo": 1665,
+          "elo_diff": -26,
           "league_rho": -0.039,
           "home_ppm": 0.4,
-          "home_adj_ppm": 0.95,
+          "home_adj_ppm": 1.0,
           "away_ppm": 1.2,
-          "away_adj_ppm": 1.29,
+          "away_adj_ppm": 1.27,
           "confidence": 50,
           "conf_label": "Volatile"
         },
@@ -3726,7 +3726,7 @@
           "pick_status": "WATCH_PICK",
           "recommended_market": "Under 2.5",
           "pick_reasons": [
-            "Signal modéré (conf. 50/100, écart Elo 7)"
+            "Signal modéré (conf. 50/100, écart Elo 26)"
           ]
         }
       },
@@ -3943,9 +3943,9 @@
           }
         ],
         "intel": {
-          "home_elo": 1646,
-          "away_elo": 1711,
-          "elo_diff": -65,
+          "home_elo": 1644,
+          "away_elo": 1710,
+          "elo_diff": -66,
           "league_rho": -0.039,
           "home_ppm": 2.4,
           "home_adj_ppm": 2.01,
