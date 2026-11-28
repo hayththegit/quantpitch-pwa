@@ -1,19 +1,19 @@
 import csv, datetime, io, json, os, re, time, urllib.request
 
 OUT_PATH = "public/data/matches.json"
-HEADERS = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) Chrome/128.0.0.0 Safari/537.36"}
+HEADERS = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/128.0.0.0 Safari/537.36"}
 
 LEAGUES = [
-    {"fd": "E0", "espn": "eng.1", "name": "Premier League"},
-    {"fd": "SP1", "espn": "esp.1", "name": "La Liga"},
-    {"fd": "D1", "espn": "ger.1", "name": "Bundesliga"},
-    {"fd": "I1", "espn": "ita.1", "name": "Serie A"},
-    {"fd": "F1", "espn": "fra.1", "name": "Ligue 1"},
-    {"fd": "N1", "espn": "ned.1", "name": "Eredivisie"},
-    {"fd": "P1", "espn": "por.1", "name": "Liga Portugal"},
-    {"fd": "B1", "espn": "bel.1", "name": "Jupiler Pro League"},
-    {"fd": None, "espn": "uefa.champions", "name": "Champions League"},
-    {"fd": None, "espn": "uefa.europa", "name": "Europa League"},
+    {"fd": "E0",  "tsdb": "4328", "name": "Premier League"},
+    {"fd": "SP1", "tsdb": "4335", "name": "La Liga"},
+    {"fd": "D1",  "tsdb": "4331", "name": "Bundesliga"},
+    {"fd": "I1",  "tsdb": "4332", "name": "Serie A"},
+    {"fd": "F1",  "tsdb": "4334", "name": "Ligue 1"},
+    {"fd": "N1",  "tsdb": "4337", "name": "Eredivisie"},
+    {"fd": "P1",  "tsdb": "4344", "name": "Liga Portugal"},
+    {"fd": "B1",  "tsdb": "4338", "name": "Jupiler Pro League"},
+    {"fd": None,  "tsdb": "4480", "name": "Champions League"},
+    {"fd": None,  "tsdb": "4481", "name": "Europa League"},
 ]
 
 ALIASES = {
@@ -38,18 +38,22 @@ def http_get(url, timeout=15):
 def season_codes():
     now = datetime.datetime.now(datetime.timezone.utc)
     y = now.year if now.month >= 8 else now.year - 1
-    return f"{str(y)[-2:]}{str(y+1)[-2:]}", f"{str(y-1)[-2:]}{str(y)[-2:]}"
+    return [f"{str(y)[-2:]}{str(y+1)[-2:]}", f"{str(y-1)[-2:]}{str(y)[-2:]}"]
+
 def load_fd_stats(div_code, codes):
     if not div_code:
         return {}, 1.50, 1.22
     raw = ""
     for sc in codes:
         try:
-            raw = http_get(f"https://www.football-data.co.uk/mmz4281/{sc}/{div_code}.csv")
-            if "HomeTeam" in raw:
+            txt = http_get(f"https://www.football-data.co.uk/mmz4281/{sc}/{div_code}.csv")
+            if "HomeTeam" in txt:
+                raw = txt
                 break
         except Exception:
             continue
+    if not raw:
+        return {}, 1.50, 1.22
     rows = list(csv.DictReader(io.StringIO(raw)))
     teams, th, ta, ng = {}, 0.0, 0.0, 0
     for r in rows:
@@ -81,26 +85,31 @@ def find_team(name, pool):
         return pool[key]
     return next((v for k, v in pool.items() if len(key) >= 5 and (key in k or k in key)), None)
 
-def fetch_espn(espn_code, league_name, pool, lh, la):
-    now = datetime.datetime.now(datetime.timezone.utc)
-    d1, d2 = now.strftime("%Y%m%d"), (now + datetime.timedelta(days=7)).strftime("%Y%m%d")
-    data = json.loads(http_get(f"https://site.api.espn.com/apis/site/v2/sports/soccer/{espn_code}/scoreboard?dates={d1}-{d2}"))
+def fetch_tsdb(league_id, league_name, pool, lh, la):
+    url = f"https://www.thesportsdb.com/api/v1/json/3/eventsnextleague.php?id={league_id}"
+    data = json.loads(http_get(url))
+    events = data.get("events") or []
     out = []
-    for ev in data.get("events", []):
-        if ((ev.get("status") or {}).get("type") or {}).get("state") == "post":
+    for ev in events:
+        hn = (ev.get("strHomeTeam") or "").strip()
+        an = (ev.get("strAwayTeam") or "").strip()
+        if not hn or not an:
             continue
-        comps = ((ev.get("competitions") or [{}])[0]).get("competitors", [])
-        if len(comps) != 2:
-            continue
-        ho = next((c for c in comps if c.get("homeAway") == "home"), comps[0])
-        ao = next((c for c in comps if c.get("homeAway") == "away"), comps[1])
-        hn, an = (ho.get("team") or {}).get("displayName", ""), (ao.get("team") or {}).get("displayName", "")
         hs = find_team(hn, pool) or {"home_xg": lh, "home_xga": la}
         as_ = find_team(an, pool) or {"away_xg": la, "away_xga": lh}
+        d = ev.get("dateEvent") or ""
+        t = (ev.get("strTime") or "15:00")[:5]
         out.append({
-            "league": league_name, "kickoff": ev.get("date", "")[:16].replace("T", " "),
-            "home": hn, "away": an, "home_xg": hs["home_xg"], "home_xga": hs["home_xga"],
-            "away_xg": as_["away_xg"], "away_xga": as_["away_xga"], "league_home": lh, "league_away": la,
+            "league": league_name,
+            "kickoff": f"{d} {t}".strip(),
+            "home": hn,
+            "away": an,
+            "home_xg": hs["home_xg"],
+            "home_xga": hs["home_xga"],
+            "away_xg": as_["away_xg"],
+            "away_xga": as_["away_xga"],
+            "league_home": lh,
+            "league_away": la,
         })
     return out
 
@@ -111,23 +120,35 @@ def main():
         if lg["fd"]:
             try:
                 p, lh, la = load_fd_stats(lg["fd"], codes)
-                gpool.update(p); meta[lg["name"]] = (p, lh, la); time.sleep(0.2)
+                gpool.update(p)
+                meta[lg["name"]] = (p, lh, la)
+                print(f"[CSV] {lg['name']}: {len(p)} equipes")
+                time.sleep(0.2)
             except Exception as e:
                 print(f"[WARN] CSV {lg['name']}: {e}")
+
     for lg in LEAGUES:
         p, lh, la = meta.get(lg["name"], (gpool, 1.50, 1.22))
         try:
-            fx = fetch_espn(lg["espn"], lg["name"], p, lh, la)
-            print(f"[OK] {lg['name']}: {len(fx)} matchs")
-            matches.extend(fx); time.sleep(0.2)
+            fx = fetch_tsdb(lg["tsdb"], lg["name"], p, lh, la)
+            print(f"[FIXTURES] {lg['name']}: {len(fx)} matchs")
+            matches.extend(fx)
+            time.sleep(0.3)
         except Exception as e:
-            print(f"[WARN] ESPN {lg['name']}: {e}")
+            print(f"[WARN] TSDB {lg['name']}: {e}")
+
     if not matches:
+        print("[ERR] Aucun match recupere")
         return
+
     matches.sort(key=lambda m: (m["kickoff"], m["league"]))
     os.makedirs(os.path.dirname(OUT_PATH), exist_ok=True)
     with open(OUT_PATH, "w", encoding="utf-8") as f:
-        json.dump({"updated_at": datetime.datetime.now(datetime.timezone.utc).isoformat(), "source": "Football-Data + ESPN", "matches": matches}, f, indent=2, ensure_ascii=False)
+        json.dump({
+            "updated_at": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+            "source": "Football-Data + TheSportsDB",
+            "matches": matches
+        }, f, indent=2, ensure_ascii=False)
     print(f"[DONE] {len(matches)} matchs ecrits.")
 
 if __name__ == "__main__":
