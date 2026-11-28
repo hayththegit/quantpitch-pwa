@@ -296,6 +296,19 @@
       "settled": false,
       "won": null,
       "score": null
+    },
+    "2026-11-29|lafc|st. louis city sc": {
+      "day": "2026-11-29",
+      "league": "MLS",
+      "home": "LAFC",
+      "away": "St. Louis CITY SC",
+      "status": "WATCH_PICK",
+      "market": "Under 2.5",
+      "confidence": 50,
+      "data_quality": "full",
+      "settled": false,
+      "won": null,
+      "score": null
     }
   }
 }

@@ -59,8 +59,13 @@ def load_history(div_code, seasons):
     return recs, goals
 
 
+KEY_ALIASES = {
+    "lafc": "losangelesfc",
+}
+
 def match_key(name, pool):
     k = norm(name)
+    k = KEY_ALIASES.get(k, k)
     if k in pool: return k
     for cand in pool:
         if len(cand) >= 4 and (cand in k or k in cand):

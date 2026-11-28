@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-28T20:35:22Z",
+  "updated_at": "2026-11-28T20:38:28Z",
   "source": "ESPN Scoreboard + Football-Data.co.uk CSV",
   "stats_disclaimer": "Indicateurs estimes (buts/tirs), pas des donnees xG officielles.",
   "competitions_summary": {
@@ -1476,7 +1476,7 @@
       "league": "Serie A",
       "kickoff_utc": "2026-11-28T19:45:00Z",
       "kickoff": "2026-11-28 19:45",
-      "status": "STATUS_FIRST_HALF",
+      "status": "STATUS_HALFTIME",
       "home": "Internazionale",
       "away": "Genoa",
       "home_xg": 2.67,
@@ -1895,7 +1895,7 @@
       "league": "La Liga",
       "kickoff_utc": "2026-11-28T20:00:00Z",
       "kickoff": "2026-11-28 20:00",
-      "status": "STATUS_IN_PROGRESS",
+      "status": "STATUS_FIRST_HALF",
       "home": "Real Madrid",
       "away": "Alavés",
       "home_xg": 2.62,
@@ -3517,7 +3517,13 @@
       "fixture_source": "ESPN Scoreboard",
       "stats_mode": "estimated_from_fd_csv",
       "details": {
-        "home_form": [],
+        "home_form": [
+          "D",
+          "D",
+          "D",
+          "N",
+          "N"
+        ],
         "away_form": [
           "V",
           "V",
@@ -3526,9 +3532,9 @@
           "D"
         ],
         "home_goals": {
-          "gf": 0,
-          "ga": 0,
-          "m": 0
+          "played": 316,
+          "scored": 600,
+          "conceded": 414
         },
         "away_goals": {
           "played": 139,
@@ -3536,9 +3542,9 @@
           "conceded": 222
         },
         "home_trends": {
-          "n": 0,
-          "over25": 0,
-          "btts": 0
+          "n": 5,
+          "over25": 4,
+          "btts": 5
         },
         "away_trends": {
           "n": 5,
@@ -3546,16 +3552,22 @@
           "btts": 2
         },
         "home_split": {
-          "form": [],
+          "form": [
+            "D",
+            "N",
+            "V",
+            "N",
+            "V"
+          ],
           "goals": {
-            "gf": 0,
-            "ga": 0,
-            "m": 0
+            "gf": 357,
+            "ga": 178,
+            "m": 162
           },
           "trends": {
-            "n": 0,
-            "over25": 0,
-            "btts": 0
+            "n": 5,
+            "over25": 3,
+            "btts": 4
           }
         },
         "away_split": {
@@ -3577,7 +3589,48 @@
             "btts": 2
           }
         },
-        "home_recent": [],
+        "home_recent": [
+          {
+            "d": "2026-11-24",
+            "opp": "St. Louis City",
+            "v": "E",
+            "gf": 2,
+            "ga": 3,
+            "r": "D"
+          },
+          {
+            "d": "2026-11-08",
+            "opp": "Seattle Sounders",
+            "v": "E",
+            "gf": 1,
+            "ga": 2,
+            "r": "D"
+          },
+          {
+            "d": "2026-11-02",
+            "opp": "Minnesota United",
+            "v": "D",
+            "gf": 1,
+            "ga": 3,
+            "r": "D"
+          },
+          {
+            "d": "2026-10-26",
+            "opp": "Los Angeles Galaxy",
+            "v": "D",
+            "gf": 2,
+            "ga": 2,
+            "r": "N"
+          },
+          {
+            "d": "2026-10-18",
+            "opp": "New York City",
+            "v": "E",
+            "gf": 1,
+            "ga": 1,
+            "r": "N"
+          }
+        ],
         "away_recent": [
           {
             "d": "2026-11-24",
@@ -3620,29 +3673,64 @@
             "r": "D"
           }
         ],
-        "h2h": [],
+        "h2h": [
+          {
+            "d": "2026-11-24",
+            "h": "St. Louis City",
+            "a": "Los Angeles FC",
+            "hg": 3,
+            "ag": 2
+          },
+          {
+            "d": "2026-05-14",
+            "h": "St. Louis City",
+            "a": "Los Angeles FC",
+            "hg": 2,
+            "ag": 1
+          },
+          {
+            "d": "2026-03-15",
+            "h": "Los Angeles FC",
+            "a": "St. Louis City",
+            "hg": 2,
+            "ag": 0
+          },
+          {
+            "d": "2025-09-28",
+            "h": "St. Louis City",
+            "a": "Los Angeles FC",
+            "hg": 0,
+            "ag": 3
+          },
+          {
+            "d": "2025-04-28",
+            "h": "Los Angeles FC",
+            "a": "St. Louis City",
+            "hg": 2,
+            "ag": 2
+          }
+        ],
         "intel": {
-          "home_elo": 1650,
+          "home_elo": 1675,
           "away_elo": 1668,
-          "elo_diff": -18,
+          "elo_diff": 7,
           "league_rho": -0.039,
-          "home_ppm": 1.5,
-          "home_adj_ppm": 1.5,
+          "home_ppm": 0.4,
+          "home_adj_ppm": 0.95,
           "away_ppm": 1.2,
           "away_adj_ppm": 1.29,
-          "confidence": 35,
+          "confidence": 50,
           "conf_label": "Volatile"
         },
         "pick": {
-          "pick_status": "BLOCKED_PICK",
+          "pick_status": "WATCH_PICK",
           "recommended_market": "Under 2.5",
           "pick_reasons": [
-            "Historique incomplet (0/5, 5/5)",
-            "Fiabilité faible (35/100)"
+            "Signal modéré (conf. 50/100, écart Elo 7)"
           ]
         }
       },
-      "data_quality": "partial"
+      "data_quality": "full"
     },
     {
       "id": "espn-401933721",
