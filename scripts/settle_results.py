@@ -161,6 +161,24 @@ def main():
         "winrate_live": round(100 * sum(1 for x in settled_live if x["won"]) / len(settled_live), 1) if settled_live else 0.0,
         "settled_full": sum(1 for x in settled_all if x.get("data_quality") == "full"),
         "wins_full": sum(1 for x in settled_all if x.get("data_quality") == "full" and x["won"]),
+        "winrate_full": round(
+            100 * sum(1 for x in settled_all if x.get("data_quality") == "full" and x["won"])
+            / sum(1 for x in settled_all if x.get("data_quality") == "full"),
+            1,
+        ) if any(x.get("data_quality") == "full" for x in settled_all) else 0.0,
+        "by_quality": {
+            q: {
+                "tracked": sum(1 for x in items_list if (x.get("data_quality") or "missing") == q),
+                "settled": sum(1 for x in settled_all if (x.get("data_quality") or "missing") == q),
+                "wins": sum(1 for x in settled_all if (x.get("data_quality") or "missing") == q and x["won"]),
+                "winrate": round(
+                    100 * sum(1 for x in settled_all if (x.get("data_quality") or "missing") == q and x["won"])
+                    / sum(1 for x in settled_all if (x.get("data_quality") or "missing") == q),
+                    1,
+                ) if any((x.get("data_quality") or "missing") == q for x in settled_all) else 0.0,
+            }
+            for q in ("full", "partial", "missing")
+        },
         "recent_settled": settled_all[:20],
     }
 

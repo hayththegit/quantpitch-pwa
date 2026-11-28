@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-28T20:51:48Z",
+  "updated_at": "2026-11-28T20:53:04Z",
   "total_tracked": 24,
   "total_settled": 2,
   "wins_all": 0,
@@ -9,6 +9,27 @@
   "winrate_live": 0.0,
   "settled_full": 0,
   "wins_full": 0,
+  "winrate_full": 0.0,
+  "by_quality": {
+    "full": {
+      "tracked": 22,
+      "settled": 0,
+      "wins": 0,
+      "winrate": 0.0
+    },
+    "partial": {
+      "tracked": 0,
+      "settled": 0,
+      "wins": 0,
+      "winrate": 0.0
+    },
+    "missing": {
+      "tracked": 2,
+      "settled": 2,
+      "wins": 0,
+      "winrate": 0.0
+    }
+  },
   "recent_settled": [
     {
       "day": "2026-11-28",
