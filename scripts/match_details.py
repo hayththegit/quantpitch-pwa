@@ -49,10 +49,10 @@ def match_key(name, pool):
     return k
 
 
-def recent_trends(team_key, recs, limit=5):
+def recent_trends(team_key, recs, pool, limit=5):
     n = o25 = btts = 0
     for x in recs:
-        if x.get("hk") == team_key or x.get("ak") == team_key:
+        if match_key(x.get("h", ""), pool) == team_key or match_key(x.get("a", ""), pool) == team_key:
             try:
                 hg, ag = map(int, x["score"].split("-"))
             except Exception:
@@ -77,4 +77,4 @@ def build_details(home, away, recs, goals):
             h2h.append({"date": x["date"], "home": x["h"], "away": x["a"], "score": x["score"]})
         if len(hf) >= 5 and len(af) >= 5 and len(h2h) >= 5: break
     empty = {"played": 0, "scored": 0, "conceded": 0}
-    return {"home_form": hf, "away_form": af, "home_goals": goals.get(hk, empty), "away_goals": goals.get(ak, empty), "home_trends": recent_trends(hk, recs), "away_trends": recent_trends(ak, recs), "h2h": h2h}
+    return {"home_form": hf, "away_form": af, "home_goals": goals.get(hk, empty), "away_goals": goals.get(ak, empty), "home_trends": recent_trends(hk, recs, goals.keys()), "away_trends": recent_trends(ak, recs, goals.keys()), "h2h": h2h}
