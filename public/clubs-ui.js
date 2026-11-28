@@ -101,12 +101,20 @@
     const lgObj = (intelData.leagues || {})[league] || {};
 
     if (activeView === 'clubs') {
-      const clubs = (intelData.clubs || []).filter(c => league === 'ALL' || c.league === league);
-      if (!clubs.length) {
+      const allLeagueClubs = (intelData.clubs || []).filter(c => league === 'ALL' || c.league === league);
+      const activeClubs = allLeagueClubs.filter(c => (Number(c.played) || 0) > 0);
+      const zeroCount = allLeagueClubs.length - activeClubs.length;
+      const showZero = Boolean(window.__qpShowZeroClubs);
+      const clubs = showZero ? allLeagueClubs : activeClubs;
+      if (!clubs.length && !zeroCount) {
         host.innerHTML = '<div class="helper-text">Aucun club actif sur les matchs du jour pour cette ligue.</div>';
         return;
       }
-      const intro = '<div class="helper-text" style="margin-bottom:8px;">Classement par force <strong>Elo</strong> décroissante (niveau relatif des clubs).</div>';
+      const toggleBtn = zeroCount > 0
+        ? `<button type="button" id="qp-toggle-zero-clubs" style="padding:3px 8px;border-radius:6px;border:1px solid #334155;background:#0f172a;color:#cbd5e1;font-size:10.5px;font-weight:600;cursor:pointer;">${showZero ? 'Masquer 0 match (' + zeroCount + ')' : 'Voir 0 match (' + zeroCount + ')'}</button>`
+        : '';
+      const intro = `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;"><div class="helper-text" style="margin:0;">Classement par force <strong>Elo</strong> (clubs avec historique).</div>${toggleBtn}</div>` +
+        (!clubs.length ? `<div class="helper-text" style="margin-bottom:8px;">Aucun club avec match joué sur ce filtre. ${zeroCount} club(s) sans historique (Base Elo 1650).</div>` : '');
       host.innerHTML = intro + clubs.map(c => {
         const st = roleStyle(matchSideRole(c.team));
         const playedNum = Number(c.played) || 0;
