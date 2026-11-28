@@ -32,6 +32,14 @@ LEAGUES = [
     {"name": "Jupiler Pro League",  "fd_v4": None,  "fd_csv": "B1",  "espn_slug": "bel.1"},
     {"name": "Champions League",    "fd_v4": "CL",  "fd_csv": None,  "espn_slug": "uefa.champions"},
     {"name": "Europa League",       "fd_v4": "EL",  "fd_csv": None,  "espn_slug": "uefa.europa"},
+    {"name": "Championship",         "fd_v4": "ELC", "fd_csv": "E1",  "espn_slug": "eng.2"},
+    {"name": "Scottish Premiership", "fd_v4": None,  "fd_csv": "SC0", "espn_slug": "sco.1"},
+    {"name": "Super Lig",            "fd_v4": None,  "fd_csv": "T1",  "espn_slug": "tur.1"},
+    {"name": "Brasileirao Serie A",  "fd_v4": "BSA", "fd_csv": None,  "espn_slug": "bra.1"},
+    {"name": "Liga Profesional",     "fd_v4": None,  "fd_csv": None,  "espn_slug": "arg.1"},
+    {"name": "MLS",                  "fd_v4": None,  "fd_csv": None,  "espn_slug": "usa.1"},
+    {"name": "Eliteserien",          "fd_v4": None,  "fd_csv": None,  "espn_slug": "nor.1"},
+    {"name": "Allsvenskan",          "fd_v4": None,  "fd_csv": None,  "espn_slug": "swe.1"},
 ]
 
 ALIASES = {

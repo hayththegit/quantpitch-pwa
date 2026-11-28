@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-28T19:20:33Z",
+  "updated_at": "2026-11-28T19:21:58Z",
   "source": "ESPN Scoreboard + Football-Data.co.uk CSV",
   "stats_disclaimer": "Indicateurs estimes (buts/tirs), pas des donnees xG officielles.",
   "competitions_summary": {
@@ -12,7 +12,15 @@
     "Liga Portugal": 2,
     "Jupiler Pro League": 2,
     "Champions League": 0,
-    "Europa League": 0
+    "Europa League": 0,
+    "Championship": 0,
+    "Scottish Premiership": 1,
+    "Super Lig": 0,
+    "Brasileirao Serie A": 1,
+    "Liga Profesional": 2,
+    "MLS": 6,
+    "Eliteserien": 0,
+    "Allsvenskan": 8
   },
   "matches": [
     {
@@ -377,6 +385,96 @@
           "recommended_market": "Under 2.5",
           "pick_reasons": [
             "Historique incomplet (5/5, 0/5)"
+          ]
+        }
+      }
+    },
+    {
+      "id": "espn-401933737",
+      "league": "MLS",
+      "kickoff_utc": "2026-11-28T17:30:00Z",
+      "kickoff": "2026-11-28 17:30",
+      "status": "STATUS_SECOND_HALF",
+      "home": "Charlotte FC",
+      "away": "Chicago Fire FC",
+      "home_xg": 1.5,
+      "home_xga": 1.22,
+      "away_xg": 1.22,
+      "away_xga": 1.5,
+      "league_home": 1.5,
+      "league_away": 1.22,
+      "fixture_source": "ESPN Scoreboard",
+      "stats_mode": "estimated_from_fd_csv",
+      "details": {
+        "home_form": [],
+        "away_form": [],
+        "home_goals": {
+          "gf": 0,
+          "ga": 0,
+          "m": 0
+        },
+        "away_goals": {
+          "gf": 0,
+          "ga": 0,
+          "m": 0
+        },
+        "home_trends": {
+          "n": 0,
+          "over25": 0,
+          "btts": 0
+        },
+        "away_trends": {
+          "n": 0,
+          "over25": 0,
+          "btts": 0
+        },
+        "home_split": {
+          "form": [],
+          "goals": {
+            "gf": 0,
+            "ga": 0,
+            "m": 0
+          },
+          "trends": {
+            "n": 0,
+            "over25": 0,
+            "btts": 0
+          }
+        },
+        "away_split": {
+          "form": [],
+          "goals": {
+            "gf": 0,
+            "ga": 0,
+            "m": 0
+          },
+          "trends": {
+            "n": 0,
+            "over25": 0,
+            "btts": 0
+          }
+        },
+        "home_recent": [],
+        "away_recent": [],
+        "h2h": [],
+        "intel": {
+          "home_elo": 1650,
+          "away_elo": 1650,
+          "elo_diff": 0,
+          "league_rho": -0.08,
+          "home_ppm": 1.5,
+          "home_adj_ppm": 1.5,
+          "away_ppm": 1.5,
+          "away_adj_ppm": 1.5,
+          "confidence": 35,
+          "conf_label": "Volatile"
+        },
+        "pick": {
+          "pick_status": "BLOCKED_PICK",
+          "recommended_market": "Under 2.5",
+          "pick_reasons": [
+            "Historique incomplet (0/5, 0/5)",
+            "Fiabilité faible (35/100)"
           ]
         }
       }
@@ -816,6 +914,96 @@
       }
     },
     {
+      "id": "espn-401878329",
+      "league": "Scottish Premiership",
+      "kickoff_utc": "2026-11-28T17:45:00Z",
+      "kickoff": "2026-11-28 17:45",
+      "status": "STATUS_SECOND_HALF",
+      "home": "Motherwell",
+      "away": "Hibernian",
+      "home_xg": 1.32,
+      "home_xga": 1.74,
+      "away_xg": 1.66,
+      "away_xga": 1.55,
+      "league_home": 1.51,
+      "league_away": 1.52,
+      "fixture_source": "ESPN Scoreboard",
+      "stats_mode": "estimated_from_fd_csv",
+      "details": {
+        "home_form": [],
+        "away_form": [],
+        "home_goals": {
+          "gf": 0,
+          "ga": 0,
+          "m": 0
+        },
+        "away_goals": {
+          "gf": 0,
+          "ga": 0,
+          "m": 0
+        },
+        "home_trends": {
+          "n": 0,
+          "over25": 0,
+          "btts": 0
+        },
+        "away_trends": {
+          "n": 0,
+          "over25": 0,
+          "btts": 0
+        },
+        "home_split": {
+          "form": [],
+          "goals": {
+            "gf": 0,
+            "ga": 0,
+            "m": 0
+          },
+          "trends": {
+            "n": 0,
+            "over25": 0,
+            "btts": 0
+          }
+        },
+        "away_split": {
+          "form": [],
+          "goals": {
+            "gf": 0,
+            "ga": 0,
+            "m": 0
+          },
+          "trends": {
+            "n": 0,
+            "over25": 0,
+            "btts": 0
+          }
+        },
+        "home_recent": [],
+        "away_recent": [],
+        "h2h": [],
+        "intel": {
+          "home_elo": 1650,
+          "away_elo": 1650,
+          "elo_diff": 0,
+          "league_rho": -0.08,
+          "home_ppm": 1.5,
+          "home_adj_ppm": 1.5,
+          "away_ppm": 1.5,
+          "away_adj_ppm": 1.5,
+          "confidence": 35,
+          "conf_label": "Volatile"
+        },
+        "pick": {
+          "pick_status": "BLOCKED_PICK",
+          "recommended_market": "Under 2.5",
+          "pick_reasons": [
+            "Historique incomplet (0/5, 0/5)",
+            "Fiabilité faible (35/100)"
+          ]
+        }
+      }
+    },
+    {
       "id": "espn-401885393",
       "league": "Liga Portugal",
       "kickoff_utc": "2026-11-28T18:00:00Z",
@@ -953,6 +1141,96 @@
           "recommended_market": "Under 2.5",
           "pick_reasons": [
             "Historique incomplet (0/5, 5/5)"
+          ]
+        }
+      }
+    },
+    {
+      "id": "espn-401933724",
+      "league": "MLS",
+      "kickoff_utc": "2026-11-28T19:30:00Z",
+      "kickoff": "2026-11-28 19:30",
+      "status": "STATUS_SCHEDULED",
+      "home": "Houston Dynamo FC",
+      "away": "San Jose Earthquakes",
+      "home_xg": 1.5,
+      "home_xga": 1.22,
+      "away_xg": 1.22,
+      "away_xga": 1.5,
+      "league_home": 1.5,
+      "league_away": 1.22,
+      "fixture_source": "ESPN Scoreboard",
+      "stats_mode": "estimated_from_fd_csv",
+      "details": {
+        "home_form": [],
+        "away_form": [],
+        "home_goals": {
+          "gf": 0,
+          "ga": 0,
+          "m": 0
+        },
+        "away_goals": {
+          "gf": 0,
+          "ga": 0,
+          "m": 0
+        },
+        "home_trends": {
+          "n": 0,
+          "over25": 0,
+          "btts": 0
+        },
+        "away_trends": {
+          "n": 0,
+          "over25": 0,
+          "btts": 0
+        },
+        "home_split": {
+          "form": [],
+          "goals": {
+            "gf": 0,
+            "ga": 0,
+            "m": 0
+          },
+          "trends": {
+            "n": 0,
+            "over25": 0,
+            "btts": 0
+          }
+        },
+        "away_split": {
+          "form": [],
+          "goals": {
+            "gf": 0,
+            "ga": 0,
+            "m": 0
+          },
+          "trends": {
+            "n": 0,
+            "over25": 0,
+            "btts": 0
+          }
+        },
+        "home_recent": [],
+        "away_recent": [],
+        "h2h": [],
+        "intel": {
+          "home_elo": 1650,
+          "away_elo": 1650,
+          "elo_diff": 0,
+          "league_rho": -0.08,
+          "home_ppm": 1.5,
+          "home_adj_ppm": 1.5,
+          "away_ppm": 1.5,
+          "away_adj_ppm": 1.5,
+          "confidence": 35,
+          "conf_label": "Volatile"
+        },
+        "pick": {
+          "pick_status": "BLOCKED_PICK",
+          "recommended_market": "Under 2.5",
+          "pick_reasons": [
+            "Historique incomplet (0/5, 0/5)",
+            "Fiabilité faible (35/100)"
           ]
         }
       }
@@ -2946,6 +3224,1356 @@
           "recommended_market": "Under 2.5",
           "pick_reasons": [
             "Signal modéré (conf. 42/100, écart Elo 63)"
+          ]
+        }
+      }
+    },
+    {
+      "id": "espn-401933723",
+      "league": "MLS",
+      "kickoff_utc": "2026-11-28T21:30:00Z",
+      "kickoff": "2026-11-28 21:30",
+      "status": "STATUS_SCHEDULED",
+      "home": "Philadelphia Union",
+      "away": "New England Revolution",
+      "home_xg": 1.5,
+      "home_xga": 1.22,
+      "away_xg": 1.22,
+      "away_xga": 1.5,
+      "league_home": 1.5,
+      "league_away": 1.22,
+      "fixture_source": "ESPN Scoreboard",
+      "stats_mode": "estimated_from_fd_csv",
+      "details": {
+        "home_form": [],
+        "away_form": [],
+        "home_goals": {
+          "gf": 0,
+          "ga": 0,
+          "m": 0
+        },
+        "away_goals": {
+          "gf": 0,
+          "ga": 0,
+          "m": 0
+        },
+        "home_trends": {
+          "n": 0,
+          "over25": 0,
+          "btts": 0
+        },
+        "away_trends": {
+          "n": 0,
+          "over25": 0,
+          "btts": 0
+        },
+        "home_split": {
+          "form": [],
+          "goals": {
+            "gf": 0,
+            "ga": 0,
+            "m": 0
+          },
+          "trends": {
+            "n": 0,
+            "over25": 0,
+            "btts": 0
+          }
+        },
+        "away_split": {
+          "form": [],
+          "goals": {
+            "gf": 0,
+            "ga": 0,
+            "m": 0
+          },
+          "trends": {
+            "n": 0,
+            "over25": 0,
+            "btts": 0
+          }
+        },
+        "home_recent": [],
+        "away_recent": [],
+        "h2h": [],
+        "intel": {
+          "home_elo": 1650,
+          "away_elo": 1650,
+          "elo_diff": 0,
+          "league_rho": -0.08,
+          "home_ppm": 1.5,
+          "home_adj_ppm": 1.5,
+          "away_ppm": 1.5,
+          "away_adj_ppm": 1.5,
+          "confidence": 35,
+          "conf_label": "Volatile"
+        },
+        "pick": {
+          "pick_status": "BLOCKED_PICK",
+          "recommended_market": "Under 2.5",
+          "pick_reasons": [
+            "Historique incomplet (0/5, 0/5)",
+            "Fiabilité faible (35/100)"
+          ]
+        }
+      }
+    },
+    {
+      "id": "espn-401936353",
+      "league": "Liga Profesional",
+      "kickoff_utc": "2026-11-28T23:00:00Z",
+      "kickoff": "2026-11-28 23:00",
+      "status": "STATUS_SCHEDULED",
+      "home": "Vélez Sarsfield",
+      "away": "Independiente",
+      "home_xg": 1.5,
+      "home_xga": 1.22,
+      "away_xg": 1.22,
+      "away_xga": 1.5,
+      "league_home": 1.5,
+      "league_away": 1.22,
+      "fixture_source": "ESPN Scoreboard",
+      "stats_mode": "estimated_from_fd_csv",
+      "details": {
+        "home_form": [],
+        "away_form": [],
+        "home_goals": {
+          "gf": 0,
+          "ga": 0,
+          "m": 0
+        },
+        "away_goals": {
+          "gf": 0,
+          "ga": 0,
+          "m": 0
+        },
+        "home_trends": {
+          "n": 0,
+          "over25": 0,
+          "btts": 0
+        },
+        "away_trends": {
+          "n": 0,
+          "over25": 0,
+          "btts": 0
+        },
+        "home_split": {
+          "form": [],
+          "goals": {
+            "gf": 0,
+            "ga": 0,
+            "m": 0
+          },
+          "trends": {
+            "n": 0,
+            "over25": 0,
+            "btts": 0
+          }
+        },
+        "away_split": {
+          "form": [],
+          "goals": {
+            "gf": 0,
+            "ga": 0,
+            "m": 0
+          },
+          "trends": {
+            "n": 0,
+            "over25": 0,
+            "btts": 0
+          }
+        },
+        "home_recent": [],
+        "away_recent": [],
+        "h2h": [],
+        "intel": {
+          "home_elo": 1650,
+          "away_elo": 1650,
+          "elo_diff": 0,
+          "league_rho": -0.08,
+          "home_ppm": 1.5,
+          "home_adj_ppm": 1.5,
+          "away_ppm": 1.5,
+          "away_adj_ppm": 1.5,
+          "confidence": 35,
+          "conf_label": "Volatile"
+        },
+        "pick": {
+          "pick_status": "BLOCKED_PICK",
+          "recommended_market": "Under 2.5",
+          "pick_reasons": [
+            "Historique incomplet (0/5, 0/5)",
+            "Fiabilité faible (35/100)"
+          ]
+        }
+      }
+    },
+    {
+      "id": "espn-401933722",
+      "league": "MLS",
+      "kickoff_utc": "2026-11-28T23:30:00Z",
+      "kickoff": "2026-11-28 23:30",
+      "status": "STATUS_SCHEDULED",
+      "home": "FC Cincinnati",
+      "away": "Nashville SC",
+      "home_xg": 1.5,
+      "home_xga": 1.22,
+      "away_xg": 1.22,
+      "away_xga": 1.5,
+      "league_home": 1.5,
+      "league_away": 1.22,
+      "fixture_source": "ESPN Scoreboard",
+      "stats_mode": "estimated_from_fd_csv",
+      "details": {
+        "home_form": [],
+        "away_form": [],
+        "home_goals": {
+          "gf": 0,
+          "ga": 0,
+          "m": 0
+        },
+        "away_goals": {
+          "gf": 0,
+          "ga": 0,
+          "m": 0
+        },
+        "home_trends": {
+          "n": 0,
+          "over25": 0,
+          "btts": 0
+        },
+        "away_trends": {
+          "n": 0,
+          "over25": 0,
+          "btts": 0
+        },
+        "home_split": {
+          "form": [],
+          "goals": {
+            "gf": 0,
+            "ga": 0,
+            "m": 0
+          },
+          "trends": {
+            "n": 0,
+            "over25": 0,
+            "btts": 0
+          }
+        },
+        "away_split": {
+          "form": [],
+          "goals": {
+            "gf": 0,
+            "ga": 0,
+            "m": 0
+          },
+          "trends": {
+            "n": 0,
+            "over25": 0,
+            "btts": 0
+          }
+        },
+        "home_recent": [],
+        "away_recent": [],
+        "h2h": [],
+        "intel": {
+          "home_elo": 1650,
+          "away_elo": 1650,
+          "elo_diff": 0,
+          "league_rho": -0.08,
+          "home_ppm": 1.5,
+          "home_adj_ppm": 1.5,
+          "away_ppm": 1.5,
+          "away_adj_ppm": 1.5,
+          "confidence": 35,
+          "conf_label": "Volatile"
+        },
+        "pick": {
+          "pick_status": "BLOCKED_PICK",
+          "recommended_market": "Under 2.5",
+          "pick_reasons": [
+            "Historique incomplet (0/5, 0/5)",
+            "Fiabilité faible (35/100)"
+          ]
+        }
+      }
+    },
+    {
+      "id": "espn-401841336",
+      "league": "Brasileirao Serie A",
+      "kickoff_utc": "2026-11-29T00:00:00Z",
+      "kickoff": "2026-11-29 00:00",
+      "status": "STATUS_SCHEDULED",
+      "home": "Botafogo",
+      "away": "Bahia",
+      "home_xg": 1.5,
+      "home_xga": 1.22,
+      "away_xg": 1.22,
+      "away_xga": 1.5,
+      "league_home": 1.5,
+      "league_away": 1.22,
+      "fixture_source": "ESPN Scoreboard",
+      "stats_mode": "estimated_from_fd_csv",
+      "details": {
+        "home_form": [],
+        "away_form": [],
+        "home_goals": {
+          "gf": 0,
+          "ga": 0,
+          "m": 0
+        },
+        "away_goals": {
+          "gf": 0,
+          "ga": 0,
+          "m": 0
+        },
+        "home_trends": {
+          "n": 0,
+          "over25": 0,
+          "btts": 0
+        },
+        "away_trends": {
+          "n": 0,
+          "over25": 0,
+          "btts": 0
+        },
+        "home_split": {
+          "form": [],
+          "goals": {
+            "gf": 0,
+            "ga": 0,
+            "m": 0
+          },
+          "trends": {
+            "n": 0,
+            "over25": 0,
+            "btts": 0
+          }
+        },
+        "away_split": {
+          "form": [],
+          "goals": {
+            "gf": 0,
+            "ga": 0,
+            "m": 0
+          },
+          "trends": {
+            "n": 0,
+            "over25": 0,
+            "btts": 0
+          }
+        },
+        "home_recent": [],
+        "away_recent": [],
+        "h2h": [],
+        "intel": {
+          "home_elo": 1650,
+          "away_elo": 1650,
+          "elo_diff": 0,
+          "league_rho": -0.08,
+          "home_ppm": 1.5,
+          "home_adj_ppm": 1.5,
+          "away_ppm": 1.5,
+          "away_adj_ppm": 1.5,
+          "confidence": 35,
+          "conf_label": "Volatile"
+        },
+        "pick": {
+          "pick_status": "BLOCKED_PICK",
+          "recommended_market": "Under 2.5",
+          "pick_reasons": [
+            "Historique incomplet (0/5, 0/5)",
+            "Fiabilité faible (35/100)"
+          ]
+        }
+      }
+    },
+    {
+      "id": "espn-401936413",
+      "league": "Liga Profesional",
+      "kickoff_utc": "2026-11-29T01:00:00Z",
+      "kickoff": "2026-11-29 01:00",
+      "status": "STATUS_SCHEDULED",
+      "home": "Instituto (Córdoba)",
+      "away": "River Plate",
+      "home_xg": 1.5,
+      "home_xga": 1.22,
+      "away_xg": 1.22,
+      "away_xga": 1.5,
+      "league_home": 1.5,
+      "league_away": 1.22,
+      "fixture_source": "ESPN Scoreboard",
+      "stats_mode": "estimated_from_fd_csv",
+      "details": {
+        "home_form": [],
+        "away_form": [],
+        "home_goals": {
+          "gf": 0,
+          "ga": 0,
+          "m": 0
+        },
+        "away_goals": {
+          "gf": 0,
+          "ga": 0,
+          "m": 0
+        },
+        "home_trends": {
+          "n": 0,
+          "over25": 0,
+          "btts": 0
+        },
+        "away_trends": {
+          "n": 0,
+          "over25": 0,
+          "btts": 0
+        },
+        "home_split": {
+          "form": [],
+          "goals": {
+            "gf": 0,
+            "ga": 0,
+            "m": 0
+          },
+          "trends": {
+            "n": 0,
+            "over25": 0,
+            "btts": 0
+          }
+        },
+        "away_split": {
+          "form": [],
+          "goals": {
+            "gf": 0,
+            "ga": 0,
+            "m": 0
+          },
+          "trends": {
+            "n": 0,
+            "over25": 0,
+            "btts": 0
+          }
+        },
+        "home_recent": [],
+        "away_recent": [],
+        "h2h": [],
+        "intel": {
+          "home_elo": 1650,
+          "away_elo": 1650,
+          "elo_diff": 0,
+          "league_rho": -0.08,
+          "home_ppm": 1.5,
+          "home_adj_ppm": 1.5,
+          "away_ppm": 1.5,
+          "away_adj_ppm": 1.5,
+          "confidence": 35,
+          "conf_label": "Volatile"
+        },
+        "pick": {
+          "pick_status": "BLOCKED_PICK",
+          "recommended_market": "Under 2.5",
+          "pick_reasons": [
+            "Historique incomplet (0/5, 0/5)",
+            "Fiabilité faible (35/100)"
+          ]
+        }
+      }
+    },
+    {
+      "id": "espn-401933726",
+      "league": "MLS",
+      "kickoff_utc": "2026-11-29T01:30:00Z",
+      "kickoff": "2026-11-29 01:30",
+      "status": "STATUS_SCHEDULED",
+      "home": "LAFC",
+      "away": "St. Louis CITY SC",
+      "home_xg": 1.5,
+      "home_xga": 1.22,
+      "away_xg": 1.22,
+      "away_xga": 1.5,
+      "league_home": 1.5,
+      "league_away": 1.22,
+      "fixture_source": "ESPN Scoreboard",
+      "stats_mode": "estimated_from_fd_csv",
+      "details": {
+        "home_form": [],
+        "away_form": [],
+        "home_goals": {
+          "gf": 0,
+          "ga": 0,
+          "m": 0
+        },
+        "away_goals": {
+          "gf": 0,
+          "ga": 0,
+          "m": 0
+        },
+        "home_trends": {
+          "n": 0,
+          "over25": 0,
+          "btts": 0
+        },
+        "away_trends": {
+          "n": 0,
+          "over25": 0,
+          "btts": 0
+        },
+        "home_split": {
+          "form": [],
+          "goals": {
+            "gf": 0,
+            "ga": 0,
+            "m": 0
+          },
+          "trends": {
+            "n": 0,
+            "over25": 0,
+            "btts": 0
+          }
+        },
+        "away_split": {
+          "form": [],
+          "goals": {
+            "gf": 0,
+            "ga": 0,
+            "m": 0
+          },
+          "trends": {
+            "n": 0,
+            "over25": 0,
+            "btts": 0
+          }
+        },
+        "home_recent": [],
+        "away_recent": [],
+        "h2h": [],
+        "intel": {
+          "home_elo": 1650,
+          "away_elo": 1650,
+          "elo_diff": 0,
+          "league_rho": -0.08,
+          "home_ppm": 1.5,
+          "home_adj_ppm": 1.5,
+          "away_ppm": 1.5,
+          "away_adj_ppm": 1.5,
+          "confidence": 35,
+          "conf_label": "Volatile"
+        },
+        "pick": {
+          "pick_status": "BLOCKED_PICK",
+          "recommended_market": "Under 2.5",
+          "pick_reasons": [
+            "Historique incomplet (0/5, 0/5)",
+            "Fiabilité faible (35/100)"
+          ]
+        }
+      }
+    },
+    {
+      "id": "espn-401933721",
+      "league": "MLS",
+      "kickoff_utc": "2026-11-29T03:30:00Z",
+      "kickoff": "2026-11-29 03:30",
+      "status": "STATUS_SCHEDULED",
+      "home": "Portland Timbers",
+      "away": "FC Dallas",
+      "home_xg": 1.5,
+      "home_xga": 1.22,
+      "away_xg": 1.22,
+      "away_xga": 1.5,
+      "league_home": 1.5,
+      "league_away": 1.22,
+      "fixture_source": "ESPN Scoreboard",
+      "stats_mode": "estimated_from_fd_csv",
+      "details": {
+        "home_form": [],
+        "away_form": [],
+        "home_goals": {
+          "gf": 0,
+          "ga": 0,
+          "m": 0
+        },
+        "away_goals": {
+          "gf": 0,
+          "ga": 0,
+          "m": 0
+        },
+        "home_trends": {
+          "n": 0,
+          "over25": 0,
+          "btts": 0
+        },
+        "away_trends": {
+          "n": 0,
+          "over25": 0,
+          "btts": 0
+        },
+        "home_split": {
+          "form": [],
+          "goals": {
+            "gf": 0,
+            "ga": 0,
+            "m": 0
+          },
+          "trends": {
+            "n": 0,
+            "over25": 0,
+            "btts": 0
+          }
+        },
+        "away_split": {
+          "form": [],
+          "goals": {
+            "gf": 0,
+            "ga": 0,
+            "m": 0
+          },
+          "trends": {
+            "n": 0,
+            "over25": 0,
+            "btts": 0
+          }
+        },
+        "home_recent": [],
+        "away_recent": [],
+        "h2h": [],
+        "intel": {
+          "home_elo": 1650,
+          "away_elo": 1650,
+          "elo_diff": 0,
+          "league_rho": -0.08,
+          "home_ppm": 1.5,
+          "home_adj_ppm": 1.5,
+          "away_ppm": 1.5,
+          "away_adj_ppm": 1.5,
+          "confidence": 35,
+          "conf_label": "Volatile"
+        },
+        "pick": {
+          "pick_status": "BLOCKED_PICK",
+          "recommended_market": "Under 2.5",
+          "pick_reasons": [
+            "Historique incomplet (0/5, 0/5)",
+            "Fiabilité faible (35/100)"
+          ]
+        }
+      }
+    },
+    {
+      "id": "espn-401842890",
+      "league": "Allsvenskan",
+      "kickoff_utc": "2026-11-29T14:00:00Z",
+      "kickoff": "2026-11-29 14:00",
+      "status": "STATUS_SCHEDULED",
+      "home": "Degerfors IF",
+      "away": "Örgryte IS",
+      "home_xg": 1.5,
+      "home_xga": 1.22,
+      "away_xg": 1.22,
+      "away_xga": 1.5,
+      "league_home": 1.5,
+      "league_away": 1.22,
+      "fixture_source": "ESPN Scoreboard",
+      "stats_mode": "estimated_from_fd_csv",
+      "details": {
+        "home_form": [],
+        "away_form": [],
+        "home_goals": {
+          "gf": 0,
+          "ga": 0,
+          "m": 0
+        },
+        "away_goals": {
+          "gf": 0,
+          "ga": 0,
+          "m": 0
+        },
+        "home_trends": {
+          "n": 0,
+          "over25": 0,
+          "btts": 0
+        },
+        "away_trends": {
+          "n": 0,
+          "over25": 0,
+          "btts": 0
+        },
+        "home_split": {
+          "form": [],
+          "goals": {
+            "gf": 0,
+            "ga": 0,
+            "m": 0
+          },
+          "trends": {
+            "n": 0,
+            "over25": 0,
+            "btts": 0
+          }
+        },
+        "away_split": {
+          "form": [],
+          "goals": {
+            "gf": 0,
+            "ga": 0,
+            "m": 0
+          },
+          "trends": {
+            "n": 0,
+            "over25": 0,
+            "btts": 0
+          }
+        },
+        "home_recent": [],
+        "away_recent": [],
+        "h2h": [],
+        "intel": {
+          "home_elo": 1650,
+          "away_elo": 1650,
+          "elo_diff": 0,
+          "league_rho": -0.08,
+          "home_ppm": 1.5,
+          "home_adj_ppm": 1.5,
+          "away_ppm": 1.5,
+          "away_adj_ppm": 1.5,
+          "confidence": 35,
+          "conf_label": "Volatile"
+        },
+        "pick": {
+          "pick_status": "BLOCKED_PICK",
+          "recommended_market": "Under 2.5",
+          "pick_reasons": [
+            "Historique incomplet (0/5, 0/5)",
+            "Fiabilité faible (35/100)"
+          ]
+        }
+      }
+    },
+    {
+      "id": "espn-401842896",
+      "league": "Allsvenskan",
+      "kickoff_utc": "2026-11-29T14:00:00Z",
+      "kickoff": "2026-11-29 14:00",
+      "status": "STATUS_SCHEDULED",
+      "home": "Djurgården",
+      "away": "BK Häcken",
+      "home_xg": 1.5,
+      "home_xga": 1.22,
+      "away_xg": 1.22,
+      "away_xga": 1.5,
+      "league_home": 1.5,
+      "league_away": 1.22,
+      "fixture_source": "ESPN Scoreboard",
+      "stats_mode": "estimated_from_fd_csv",
+      "details": {
+        "home_form": [],
+        "away_form": [],
+        "home_goals": {
+          "gf": 0,
+          "ga": 0,
+          "m": 0
+        },
+        "away_goals": {
+          "gf": 0,
+          "ga": 0,
+          "m": 0
+        },
+        "home_trends": {
+          "n": 0,
+          "over25": 0,
+          "btts": 0
+        },
+        "away_trends": {
+          "n": 0,
+          "over25": 0,
+          "btts": 0
+        },
+        "home_split": {
+          "form": [],
+          "goals": {
+            "gf": 0,
+            "ga": 0,
+            "m": 0
+          },
+          "trends": {
+            "n": 0,
+            "over25": 0,
+            "btts": 0
+          }
+        },
+        "away_split": {
+          "form": [],
+          "goals": {
+            "gf": 0,
+            "ga": 0,
+            "m": 0
+          },
+          "trends": {
+            "n": 0,
+            "over25": 0,
+            "btts": 0
+          }
+        },
+        "home_recent": [],
+        "away_recent": [],
+        "h2h": [],
+        "intel": {
+          "home_elo": 1650,
+          "away_elo": 1650,
+          "elo_diff": 0,
+          "league_rho": -0.08,
+          "home_ppm": 1.5,
+          "home_adj_ppm": 1.5,
+          "away_ppm": 1.5,
+          "away_adj_ppm": 1.5,
+          "confidence": 35,
+          "conf_label": "Volatile"
+        },
+        "pick": {
+          "pick_status": "BLOCKED_PICK",
+          "recommended_market": "Under 2.5",
+          "pick_reasons": [
+            "Historique incomplet (0/5, 0/5)",
+            "Fiabilité faible (35/100)"
+          ]
+        }
+      }
+    },
+    {
+      "id": "espn-401842894",
+      "league": "Allsvenskan",
+      "kickoff_utc": "2026-11-29T14:00:00Z",
+      "kickoff": "2026-11-29 14:00",
+      "status": "STATUS_SCHEDULED",
+      "home": "Halmstads BK",
+      "away": "Mjällby AIF",
+      "home_xg": 1.5,
+      "home_xga": 1.22,
+      "away_xg": 1.22,
+      "away_xga": 1.5,
+      "league_home": 1.5,
+      "league_away": 1.22,
+      "fixture_source": "ESPN Scoreboard",
+      "stats_mode": "estimated_from_fd_csv",
+      "details": {
+        "home_form": [],
+        "away_form": [],
+        "home_goals": {
+          "gf": 0,
+          "ga": 0,
+          "m": 0
+        },
+        "away_goals": {
+          "gf": 0,
+          "ga": 0,
+          "m": 0
+        },
+        "home_trends": {
+          "n": 0,
+          "over25": 0,
+          "btts": 0
+        },
+        "away_trends": {
+          "n": 0,
+          "over25": 0,
+          "btts": 0
+        },
+        "home_split": {
+          "form": [],
+          "goals": {
+            "gf": 0,
+            "ga": 0,
+            "m": 0
+          },
+          "trends": {
+            "n": 0,
+            "over25": 0,
+            "btts": 0
+          }
+        },
+        "away_split": {
+          "form": [],
+          "goals": {
+            "gf": 0,
+            "ga": 0,
+            "m": 0
+          },
+          "trends": {
+            "n": 0,
+            "over25": 0,
+            "btts": 0
+          }
+        },
+        "home_recent": [],
+        "away_recent": [],
+        "h2h": [],
+        "intel": {
+          "home_elo": 1650,
+          "away_elo": 1650,
+          "elo_diff": 0,
+          "league_rho": -0.08,
+          "home_ppm": 1.5,
+          "home_adj_ppm": 1.5,
+          "away_ppm": 1.5,
+          "away_adj_ppm": 1.5,
+          "confidence": 35,
+          "conf_label": "Volatile"
+        },
+        "pick": {
+          "pick_status": "BLOCKED_PICK",
+          "recommended_market": "Under 2.5",
+          "pick_reasons": [
+            "Historique incomplet (0/5, 0/5)",
+            "Fiabilité faible (35/100)"
+          ]
+        }
+      }
+    },
+    {
+      "id": "espn-401842895",
+      "league": "Allsvenskan",
+      "kickoff_utc": "2026-11-29T14:00:00Z",
+      "kickoff": "2026-11-29 14:00",
+      "status": "STATUS_SCHEDULED",
+      "home": "IF Elfsborg",
+      "away": "GAIS",
+      "home_xg": 1.5,
+      "home_xga": 1.22,
+      "away_xg": 1.22,
+      "away_xga": 1.5,
+      "league_home": 1.5,
+      "league_away": 1.22,
+      "fixture_source": "ESPN Scoreboard",
+      "stats_mode": "estimated_from_fd_csv",
+      "details": {
+        "home_form": [],
+        "away_form": [],
+        "home_goals": {
+          "gf": 0,
+          "ga": 0,
+          "m": 0
+        },
+        "away_goals": {
+          "gf": 0,
+          "ga": 0,
+          "m": 0
+        },
+        "home_trends": {
+          "n": 0,
+          "over25": 0,
+          "btts": 0
+        },
+        "away_trends": {
+          "n": 0,
+          "over25": 0,
+          "btts": 0
+        },
+        "home_split": {
+          "form": [],
+          "goals": {
+            "gf": 0,
+            "ga": 0,
+            "m": 0
+          },
+          "trends": {
+            "n": 0,
+            "over25": 0,
+            "btts": 0
+          }
+        },
+        "away_split": {
+          "form": [],
+          "goals": {
+            "gf": 0,
+            "ga": 0,
+            "m": 0
+          },
+          "trends": {
+            "n": 0,
+            "over25": 0,
+            "btts": 0
+          }
+        },
+        "home_recent": [],
+        "away_recent": [],
+        "h2h": [],
+        "intel": {
+          "home_elo": 1650,
+          "away_elo": 1650,
+          "elo_diff": 0,
+          "league_rho": -0.08,
+          "home_ppm": 1.5,
+          "home_adj_ppm": 1.5,
+          "away_ppm": 1.5,
+          "away_adj_ppm": 1.5,
+          "confidence": 35,
+          "conf_label": "Volatile"
+        },
+        "pick": {
+          "pick_status": "BLOCKED_PICK",
+          "recommended_market": "Under 2.5",
+          "pick_reasons": [
+            "Historique incomplet (0/5, 0/5)",
+            "Fiabilité faible (35/100)"
+          ]
+        }
+      }
+    },
+    {
+      "id": "espn-401842893",
+      "league": "Allsvenskan",
+      "kickoff_utc": "2026-11-29T14:00:00Z",
+      "kickoff": "2026-11-29 14:00",
+      "status": "STATUS_SCHEDULED",
+      "home": "IFK Göteborg",
+      "away": "IK Sirius",
+      "home_xg": 1.5,
+      "home_xga": 1.22,
+      "away_xg": 1.22,
+      "away_xga": 1.5,
+      "league_home": 1.5,
+      "league_away": 1.22,
+      "fixture_source": "ESPN Scoreboard",
+      "stats_mode": "estimated_from_fd_csv",
+      "details": {
+        "home_form": [],
+        "away_form": [],
+        "home_goals": {
+          "gf": 0,
+          "ga": 0,
+          "m": 0
+        },
+        "away_goals": {
+          "gf": 0,
+          "ga": 0,
+          "m": 0
+        },
+        "home_trends": {
+          "n": 0,
+          "over25": 0,
+          "btts": 0
+        },
+        "away_trends": {
+          "n": 0,
+          "over25": 0,
+          "btts": 0
+        },
+        "home_split": {
+          "form": [],
+          "goals": {
+            "gf": 0,
+            "ga": 0,
+            "m": 0
+          },
+          "trends": {
+            "n": 0,
+            "over25": 0,
+            "btts": 0
+          }
+        },
+        "away_split": {
+          "form": [],
+          "goals": {
+            "gf": 0,
+            "ga": 0,
+            "m": 0
+          },
+          "trends": {
+            "n": 0,
+            "over25": 0,
+            "btts": 0
+          }
+        },
+        "home_recent": [],
+        "away_recent": [],
+        "h2h": [],
+        "intel": {
+          "home_elo": 1650,
+          "away_elo": 1650,
+          "elo_diff": 0,
+          "league_rho": -0.08,
+          "home_ppm": 1.5,
+          "home_adj_ppm": 1.5,
+          "away_ppm": 1.5,
+          "away_adj_ppm": 1.5,
+          "confidence": 35,
+          "conf_label": "Volatile"
+        },
+        "pick": {
+          "pick_status": "BLOCKED_PICK",
+          "recommended_market": "Under 2.5",
+          "pick_reasons": [
+            "Historique incomplet (0/5, 0/5)",
+            "Fiabilité faible (35/100)"
+          ]
+        }
+      }
+    },
+    {
+      "id": "espn-401842892",
+      "league": "Allsvenskan",
+      "kickoff_utc": "2026-11-29T14:00:00Z",
+      "kickoff": "2026-11-29 14:00",
+      "status": "STATUS_SCHEDULED",
+      "home": "Kalmar FF",
+      "away": "AIK",
+      "home_xg": 1.5,
+      "home_xga": 1.22,
+      "away_xg": 1.22,
+      "away_xga": 1.5,
+      "league_home": 1.5,
+      "league_away": 1.22,
+      "fixture_source": "ESPN Scoreboard",
+      "stats_mode": "estimated_from_fd_csv",
+      "details": {
+        "home_form": [],
+        "away_form": [],
+        "home_goals": {
+          "gf": 0,
+          "ga": 0,
+          "m": 0
+        },
+        "away_goals": {
+          "gf": 0,
+          "ga": 0,
+          "m": 0
+        },
+        "home_trends": {
+          "n": 0,
+          "over25": 0,
+          "btts": 0
+        },
+        "away_trends": {
+          "n": 0,
+          "over25": 0,
+          "btts": 0
+        },
+        "home_split": {
+          "form": [],
+          "goals": {
+            "gf": 0,
+            "ga": 0,
+            "m": 0
+          },
+          "trends": {
+            "n": 0,
+            "over25": 0,
+            "btts": 0
+          }
+        },
+        "away_split": {
+          "form": [],
+          "goals": {
+            "gf": 0,
+            "ga": 0,
+            "m": 0
+          },
+          "trends": {
+            "n": 0,
+            "over25": 0,
+            "btts": 0
+          }
+        },
+        "home_recent": [],
+        "away_recent": [],
+        "h2h": [],
+        "intel": {
+          "home_elo": 1650,
+          "away_elo": 1650,
+          "elo_diff": 0,
+          "league_rho": -0.08,
+          "home_ppm": 1.5,
+          "home_adj_ppm": 1.5,
+          "away_ppm": 1.5,
+          "away_adj_ppm": 1.5,
+          "confidence": 35,
+          "conf_label": "Volatile"
+        },
+        "pick": {
+          "pick_status": "BLOCKED_PICK",
+          "recommended_market": "Under 2.5",
+          "pick_reasons": [
+            "Historique incomplet (0/5, 0/5)",
+            "Fiabilité faible (35/100)"
+          ]
+        }
+      }
+    },
+    {
+      "id": "espn-401842891",
+      "league": "Allsvenskan",
+      "kickoff_utc": "2026-11-29T14:00:00Z",
+      "kickoff": "2026-11-29 14:00",
+      "status": "STATUS_SCHEDULED",
+      "home": "Malmö FF",
+      "away": "IF Brommapojkarna",
+      "home_xg": 1.5,
+      "home_xga": 1.22,
+      "away_xg": 1.22,
+      "away_xga": 1.5,
+      "league_home": 1.5,
+      "league_away": 1.22,
+      "fixture_source": "ESPN Scoreboard",
+      "stats_mode": "estimated_from_fd_csv",
+      "details": {
+        "home_form": [],
+        "away_form": [],
+        "home_goals": {
+          "gf": 0,
+          "ga": 0,
+          "m": 0
+        },
+        "away_goals": {
+          "gf": 0,
+          "ga": 0,
+          "m": 0
+        },
+        "home_trends": {
+          "n": 0,
+          "over25": 0,
+          "btts": 0
+        },
+        "away_trends": {
+          "n": 0,
+          "over25": 0,
+          "btts": 0
+        },
+        "home_split": {
+          "form": [],
+          "goals": {
+            "gf": 0,
+            "ga": 0,
+            "m": 0
+          },
+          "trends": {
+            "n": 0,
+            "over25": 0,
+            "btts": 0
+          }
+        },
+        "away_split": {
+          "form": [],
+          "goals": {
+            "gf": 0,
+            "ga": 0,
+            "m": 0
+          },
+          "trends": {
+            "n": 0,
+            "over25": 0,
+            "btts": 0
+          }
+        },
+        "home_recent": [],
+        "away_recent": [],
+        "h2h": [],
+        "intel": {
+          "home_elo": 1650,
+          "away_elo": 1650,
+          "elo_diff": 0,
+          "league_rho": -0.08,
+          "home_ppm": 1.5,
+          "home_adj_ppm": 1.5,
+          "away_ppm": 1.5,
+          "away_adj_ppm": 1.5,
+          "confidence": 35,
+          "conf_label": "Volatile"
+        },
+        "pick": {
+          "pick_status": "BLOCKED_PICK",
+          "recommended_market": "Under 2.5",
+          "pick_reasons": [
+            "Historique incomplet (0/5, 0/5)",
+            "Fiabilité faible (35/100)"
+          ]
+        }
+      }
+    },
+    {
+      "id": "espn-401842897",
+      "league": "Allsvenskan",
+      "kickoff_utc": "2026-11-29T14:00:00Z",
+      "kickoff": "2026-11-29 14:00",
+      "status": "STATUS_SCHEDULED",
+      "home": "Västerås SK",
+      "away": "Hammarby IF",
+      "home_xg": 1.5,
+      "home_xga": 1.22,
+      "away_xg": 1.22,
+      "away_xga": 1.5,
+      "league_home": 1.5,
+      "league_away": 1.22,
+      "fixture_source": "ESPN Scoreboard",
+      "stats_mode": "estimated_from_fd_csv",
+      "details": {
+        "home_form": [],
+        "away_form": [],
+        "home_goals": {
+          "gf": 0,
+          "ga": 0,
+          "m": 0
+        },
+        "away_goals": {
+          "gf": 0,
+          "ga": 0,
+          "m": 0
+        },
+        "home_trends": {
+          "n": 0,
+          "over25": 0,
+          "btts": 0
+        },
+        "away_trends": {
+          "n": 0,
+          "over25": 0,
+          "btts": 0
+        },
+        "home_split": {
+          "form": [],
+          "goals": {
+            "gf": 0,
+            "ga": 0,
+            "m": 0
+          },
+          "trends": {
+            "n": 0,
+            "over25": 0,
+            "btts": 0
+          }
+        },
+        "away_split": {
+          "form": [],
+          "goals": {
+            "gf": 0,
+            "ga": 0,
+            "m": 0
+          },
+          "trends": {
+            "n": 0,
+            "over25": 0,
+            "btts": 0
+          }
+        },
+        "home_recent": [],
+        "away_recent": [],
+        "h2h": [],
+        "intel": {
+          "home_elo": 1650,
+          "away_elo": 1650,
+          "elo_diff": 0,
+          "league_rho": -0.08,
+          "home_ppm": 1.5,
+          "home_adj_ppm": 1.5,
+          "away_ppm": 1.5,
+          "away_adj_ppm": 1.5,
+          "confidence": 35,
+          "conf_label": "Volatile"
+        },
+        "pick": {
+          "pick_status": "BLOCKED_PICK",
+          "recommended_market": "Under 2.5",
+          "pick_reasons": [
+            "Historique incomplet (0/5, 0/5)",
+            "Fiabilité faible (35/100)"
           ]
         }
       }

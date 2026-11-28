@@ -107,7 +107,7 @@
           <span>${r.home} vs ${r.away} <strong style="color:#38bdf8;">[${r.market}]</strong></span>
           <span style="font-family:var(--mono);font-weight:800;color:${r.won ? '#34d399' : '#f87171'};">${r.score} ${r.won ? '✓' : '✗'}</span>
         </div>
-      `).join('') : '<div class="helper-text">${settleData.total_tracked || 0} signaux en cours de suivi — règlement automatique dès la fin des matchs.</div>'}
+      `).join('') : `<div class="helper-text">${settleData.total_tracked || 0} signaux en cours de suivi — règlement automatique dès la fin des matchs.</div>`}
     `;
   }
 

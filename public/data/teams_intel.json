@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-28T19:20:57Z",
+  "updated_at": "2026-11-28T19:22:25Z",
   "clubs": [
     {
       "team": "PSV Eindhoven",
@@ -847,6 +847,24 @@
       ]
     },
     {
+      "team": "AIK",
+      "league": "Allsvenskan",
+      "elo": 1650,
+      "adj_ppm": 1.5,
+      "form": [],
+      "played": 0,
+      "gf_pg": 0.0,
+      "ga_pg": 0.0,
+      "over25_pct": 0,
+      "btts_pct": 0,
+      "split_goals": {
+        "gf": 0,
+        "ga": 0,
+        "m": 0
+      },
+      "recent": []
+    },
+    {
       "team": "Académico de Viseu",
       "league": "Liga Portugal",
       "elo": 1650,
@@ -885,6 +903,636 @@
     {
       "team": "Atlético Madrid",
       "league": "La Liga",
+      "elo": 1650,
+      "adj_ppm": 1.5,
+      "form": [],
+      "played": 0,
+      "gf_pg": 0.0,
+      "ga_pg": 0.0,
+      "over25_pct": 0,
+      "btts_pct": 0,
+      "split_goals": {
+        "gf": 0,
+        "ga": 0,
+        "m": 0
+      },
+      "recent": []
+    },
+    {
+      "team": "BK Häcken",
+      "league": "Allsvenskan",
+      "elo": 1650,
+      "adj_ppm": 1.5,
+      "form": [],
+      "played": 0,
+      "gf_pg": 0.0,
+      "ga_pg": 0.0,
+      "over25_pct": 0,
+      "btts_pct": 0,
+      "split_goals": {
+        "gf": 0,
+        "ga": 0,
+        "m": 0
+      },
+      "recent": []
+    },
+    {
+      "team": "Bahia",
+      "league": "Brasileirao Serie A",
+      "elo": 1650,
+      "adj_ppm": 1.5,
+      "form": [],
+      "played": 0,
+      "gf_pg": 0.0,
+      "ga_pg": 0.0,
+      "over25_pct": 0,
+      "btts_pct": 0,
+      "split_goals": {
+        "gf": 0,
+        "ga": 0,
+        "m": 0
+      },
+      "recent": []
+    },
+    {
+      "team": "Botafogo",
+      "league": "Brasileirao Serie A",
+      "elo": 1650,
+      "adj_ppm": 1.5,
+      "form": [],
+      "played": 0,
+      "gf_pg": 0.0,
+      "ga_pg": 0.0,
+      "over25_pct": 0,
+      "btts_pct": 0,
+      "split_goals": {
+        "gf": 0,
+        "ga": 0,
+        "m": 0
+      },
+      "recent": []
+    },
+    {
+      "team": "Charlotte FC",
+      "league": "MLS",
+      "elo": 1650,
+      "adj_ppm": 1.5,
+      "form": [],
+      "played": 0,
+      "gf_pg": 0.0,
+      "ga_pg": 0.0,
+      "over25_pct": 0,
+      "btts_pct": 0,
+      "split_goals": {
+        "gf": 0,
+        "ga": 0,
+        "m": 0
+      },
+      "recent": []
+    },
+    {
+      "team": "Chicago Fire FC",
+      "league": "MLS",
+      "elo": 1650,
+      "adj_ppm": 1.5,
+      "form": [],
+      "played": 0,
+      "gf_pg": 0.0,
+      "ga_pg": 0.0,
+      "over25_pct": 0,
+      "btts_pct": 0,
+      "split_goals": {
+        "gf": 0,
+        "ga": 0,
+        "m": 0
+      },
+      "recent": []
+    },
+    {
+      "team": "Degerfors IF",
+      "league": "Allsvenskan",
+      "elo": 1650,
+      "adj_ppm": 1.5,
+      "form": [],
+      "played": 0,
+      "gf_pg": 0.0,
+      "ga_pg": 0.0,
+      "over25_pct": 0,
+      "btts_pct": 0,
+      "split_goals": {
+        "gf": 0,
+        "ga": 0,
+        "m": 0
+      },
+      "recent": []
+    },
+    {
+      "team": "Djurgården",
+      "league": "Allsvenskan",
+      "elo": 1650,
+      "adj_ppm": 1.5,
+      "form": [],
+      "played": 0,
+      "gf_pg": 0.0,
+      "ga_pg": 0.0,
+      "over25_pct": 0,
+      "btts_pct": 0,
+      "split_goals": {
+        "gf": 0,
+        "ga": 0,
+        "m": 0
+      },
+      "recent": []
+    },
+    {
+      "team": "FC Cincinnati",
+      "league": "MLS",
+      "elo": 1650,
+      "adj_ppm": 1.5,
+      "form": [],
+      "played": 0,
+      "gf_pg": 0.0,
+      "ga_pg": 0.0,
+      "over25_pct": 0,
+      "btts_pct": 0,
+      "split_goals": {
+        "gf": 0,
+        "ga": 0,
+        "m": 0
+      },
+      "recent": []
+    },
+    {
+      "team": "FC Dallas",
+      "league": "MLS",
+      "elo": 1650,
+      "adj_ppm": 1.5,
+      "form": [],
+      "played": 0,
+      "gf_pg": 0.0,
+      "ga_pg": 0.0,
+      "over25_pct": 0,
+      "btts_pct": 0,
+      "split_goals": {
+        "gf": 0,
+        "ga": 0,
+        "m": 0
+      },
+      "recent": []
+    },
+    {
+      "team": "GAIS",
+      "league": "Allsvenskan",
+      "elo": 1650,
+      "adj_ppm": 1.5,
+      "form": [],
+      "played": 0,
+      "gf_pg": 0.0,
+      "ga_pg": 0.0,
+      "over25_pct": 0,
+      "btts_pct": 0,
+      "split_goals": {
+        "gf": 0,
+        "ga": 0,
+        "m": 0
+      },
+      "recent": []
+    },
+    {
+      "team": "Halmstads BK",
+      "league": "Allsvenskan",
+      "elo": 1650,
+      "adj_ppm": 1.5,
+      "form": [],
+      "played": 0,
+      "gf_pg": 0.0,
+      "ga_pg": 0.0,
+      "over25_pct": 0,
+      "btts_pct": 0,
+      "split_goals": {
+        "gf": 0,
+        "ga": 0,
+        "m": 0
+      },
+      "recent": []
+    },
+    {
+      "team": "Hammarby IF",
+      "league": "Allsvenskan",
+      "elo": 1650,
+      "adj_ppm": 1.5,
+      "form": [],
+      "played": 0,
+      "gf_pg": 0.0,
+      "ga_pg": 0.0,
+      "over25_pct": 0,
+      "btts_pct": 0,
+      "split_goals": {
+        "gf": 0,
+        "ga": 0,
+        "m": 0
+      },
+      "recent": []
+    },
+    {
+      "team": "Hibernian",
+      "league": "Scottish Premiership",
+      "elo": 1650,
+      "adj_ppm": 1.5,
+      "form": [],
+      "played": 0,
+      "gf_pg": 0.0,
+      "ga_pg": 0.0,
+      "over25_pct": 0,
+      "btts_pct": 0,
+      "split_goals": {
+        "gf": 0,
+        "ga": 0,
+        "m": 0
+      },
+      "recent": []
+    },
+    {
+      "team": "Houston Dynamo FC",
+      "league": "MLS",
+      "elo": 1650,
+      "adj_ppm": 1.5,
+      "form": [],
+      "played": 0,
+      "gf_pg": 0.0,
+      "ga_pg": 0.0,
+      "over25_pct": 0,
+      "btts_pct": 0,
+      "split_goals": {
+        "gf": 0,
+        "ga": 0,
+        "m": 0
+      },
+      "recent": []
+    },
+    {
+      "team": "IF Brommapojkarna",
+      "league": "Allsvenskan",
+      "elo": 1650,
+      "adj_ppm": 1.5,
+      "form": [],
+      "played": 0,
+      "gf_pg": 0.0,
+      "ga_pg": 0.0,
+      "over25_pct": 0,
+      "btts_pct": 0,
+      "split_goals": {
+        "gf": 0,
+        "ga": 0,
+        "m": 0
+      },
+      "recent": []
+    },
+    {
+      "team": "IF Elfsborg",
+      "league": "Allsvenskan",
+      "elo": 1650,
+      "adj_ppm": 1.5,
+      "form": [],
+      "played": 0,
+      "gf_pg": 0.0,
+      "ga_pg": 0.0,
+      "over25_pct": 0,
+      "btts_pct": 0,
+      "split_goals": {
+        "gf": 0,
+        "ga": 0,
+        "m": 0
+      },
+      "recent": []
+    },
+    {
+      "team": "IFK Göteborg",
+      "league": "Allsvenskan",
+      "elo": 1650,
+      "adj_ppm": 1.5,
+      "form": [],
+      "played": 0,
+      "gf_pg": 0.0,
+      "ga_pg": 0.0,
+      "over25_pct": 0,
+      "btts_pct": 0,
+      "split_goals": {
+        "gf": 0,
+        "ga": 0,
+        "m": 0
+      },
+      "recent": []
+    },
+    {
+      "team": "IK Sirius",
+      "league": "Allsvenskan",
+      "elo": 1650,
+      "adj_ppm": 1.5,
+      "form": [],
+      "played": 0,
+      "gf_pg": 0.0,
+      "ga_pg": 0.0,
+      "over25_pct": 0,
+      "btts_pct": 0,
+      "split_goals": {
+        "gf": 0,
+        "ga": 0,
+        "m": 0
+      },
+      "recent": []
+    },
+    {
+      "team": "Independiente",
+      "league": "Liga Profesional",
+      "elo": 1650,
+      "adj_ppm": 1.5,
+      "form": [],
+      "played": 0,
+      "gf_pg": 0.0,
+      "ga_pg": 0.0,
+      "over25_pct": 0,
+      "btts_pct": 0,
+      "split_goals": {
+        "gf": 0,
+        "ga": 0,
+        "m": 0
+      },
+      "recent": []
+    },
+    {
+      "team": "Instituto (Córdoba)",
+      "league": "Liga Profesional",
+      "elo": 1650,
+      "adj_ppm": 1.5,
+      "form": [],
+      "played": 0,
+      "gf_pg": 0.0,
+      "ga_pg": 0.0,
+      "over25_pct": 0,
+      "btts_pct": 0,
+      "split_goals": {
+        "gf": 0,
+        "ga": 0,
+        "m": 0
+      },
+      "recent": []
+    },
+    {
+      "team": "Kalmar FF",
+      "league": "Allsvenskan",
+      "elo": 1650,
+      "adj_ppm": 1.5,
+      "form": [],
+      "played": 0,
+      "gf_pg": 0.0,
+      "ga_pg": 0.0,
+      "over25_pct": 0,
+      "btts_pct": 0,
+      "split_goals": {
+        "gf": 0,
+        "ga": 0,
+        "m": 0
+      },
+      "recent": []
+    },
+    {
+      "team": "LAFC",
+      "league": "MLS",
+      "elo": 1650,
+      "adj_ppm": 1.5,
+      "form": [],
+      "played": 0,
+      "gf_pg": 0.0,
+      "ga_pg": 0.0,
+      "over25_pct": 0,
+      "btts_pct": 0,
+      "split_goals": {
+        "gf": 0,
+        "ga": 0,
+        "m": 0
+      },
+      "recent": []
+    },
+    {
+      "team": "Malmö FF",
+      "league": "Allsvenskan",
+      "elo": 1650,
+      "adj_ppm": 1.5,
+      "form": [],
+      "played": 0,
+      "gf_pg": 0.0,
+      "ga_pg": 0.0,
+      "over25_pct": 0,
+      "btts_pct": 0,
+      "split_goals": {
+        "gf": 0,
+        "ga": 0,
+        "m": 0
+      },
+      "recent": []
+    },
+    {
+      "team": "Mjällby AIF",
+      "league": "Allsvenskan",
+      "elo": 1650,
+      "adj_ppm": 1.5,
+      "form": [],
+      "played": 0,
+      "gf_pg": 0.0,
+      "ga_pg": 0.0,
+      "over25_pct": 0,
+      "btts_pct": 0,
+      "split_goals": {
+        "gf": 0,
+        "ga": 0,
+        "m": 0
+      },
+      "recent": []
+    },
+    {
+      "team": "Motherwell",
+      "league": "Scottish Premiership",
+      "elo": 1650,
+      "adj_ppm": 1.5,
+      "form": [],
+      "played": 0,
+      "gf_pg": 0.0,
+      "ga_pg": 0.0,
+      "over25_pct": 0,
+      "btts_pct": 0,
+      "split_goals": {
+        "gf": 0,
+        "ga": 0,
+        "m": 0
+      },
+      "recent": []
+    },
+    {
+      "team": "Nashville SC",
+      "league": "MLS",
+      "elo": 1650,
+      "adj_ppm": 1.5,
+      "form": [],
+      "played": 0,
+      "gf_pg": 0.0,
+      "ga_pg": 0.0,
+      "over25_pct": 0,
+      "btts_pct": 0,
+      "split_goals": {
+        "gf": 0,
+        "ga": 0,
+        "m": 0
+      },
+      "recent": []
+    },
+    {
+      "team": "New England Revolution",
+      "league": "MLS",
+      "elo": 1650,
+      "adj_ppm": 1.5,
+      "form": [],
+      "played": 0,
+      "gf_pg": 0.0,
+      "ga_pg": 0.0,
+      "over25_pct": 0,
+      "btts_pct": 0,
+      "split_goals": {
+        "gf": 0,
+        "ga": 0,
+        "m": 0
+      },
+      "recent": []
+    },
+    {
+      "team": "Philadelphia Union",
+      "league": "MLS",
+      "elo": 1650,
+      "adj_ppm": 1.5,
+      "form": [],
+      "played": 0,
+      "gf_pg": 0.0,
+      "ga_pg": 0.0,
+      "over25_pct": 0,
+      "btts_pct": 0,
+      "split_goals": {
+        "gf": 0,
+        "ga": 0,
+        "m": 0
+      },
+      "recent": []
+    },
+    {
+      "team": "Portland Timbers",
+      "league": "MLS",
+      "elo": 1650,
+      "adj_ppm": 1.5,
+      "form": [],
+      "played": 0,
+      "gf_pg": 0.0,
+      "ga_pg": 0.0,
+      "over25_pct": 0,
+      "btts_pct": 0,
+      "split_goals": {
+        "gf": 0,
+        "ga": 0,
+        "m": 0
+      },
+      "recent": []
+    },
+    {
+      "team": "River Plate",
+      "league": "Liga Profesional",
+      "elo": 1650,
+      "adj_ppm": 1.5,
+      "form": [],
+      "played": 0,
+      "gf_pg": 0.0,
+      "ga_pg": 0.0,
+      "over25_pct": 0,
+      "btts_pct": 0,
+      "split_goals": {
+        "gf": 0,
+        "ga": 0,
+        "m": 0
+      },
+      "recent": []
+    },
+    {
+      "team": "San Jose Earthquakes",
+      "league": "MLS",
+      "elo": 1650,
+      "adj_ppm": 1.5,
+      "form": [],
+      "played": 0,
+      "gf_pg": 0.0,
+      "ga_pg": 0.0,
+      "over25_pct": 0,
+      "btts_pct": 0,
+      "split_goals": {
+        "gf": 0,
+        "ga": 0,
+        "m": 0
+      },
+      "recent": []
+    },
+    {
+      "team": "St. Louis CITY SC",
+      "league": "MLS",
+      "elo": 1650,
+      "adj_ppm": 1.5,
+      "form": [],
+      "played": 0,
+      "gf_pg": 0.0,
+      "ga_pg": 0.0,
+      "over25_pct": 0,
+      "btts_pct": 0,
+      "split_goals": {
+        "gf": 0,
+        "ga": 0,
+        "m": 0
+      },
+      "recent": []
+    },
+    {
+      "team": "Västerås SK",
+      "league": "Allsvenskan",
+      "elo": 1650,
+      "adj_ppm": 1.5,
+      "form": [],
+      "played": 0,
+      "gf_pg": 0.0,
+      "ga_pg": 0.0,
+      "over25_pct": 0,
+      "btts_pct": 0,
+      "split_goals": {
+        "gf": 0,
+        "ga": 0,
+        "m": 0
+      },
+      "recent": []
+    },
+    {
+      "team": "Vélez Sarsfield",
+      "league": "Liga Profesional",
+      "elo": 1650,
+      "adj_ppm": 1.5,
+      "form": [],
+      "played": 0,
+      "gf_pg": 0.0,
+      "ga_pg": 0.0,
+      "over25_pct": 0,
+      "btts_pct": 0,
+      "split_goals": {
+        "gf": 0,
+        "ga": 0,
+        "m": 0
+      },
+      "recent": []
+    },
+    {
+      "team": "Örgryte IS",
+      "league": "Allsvenskan",
       "elo": 1650,
       "adj_ppm": 1.5,
       "form": [],
@@ -3563,6 +4211,1662 @@
           "player": "Issai Sakamoto",
           "team": "KVC Westerlo",
           "value": "Matches: 12, Assists: 4"
+        }
+      ]
+    },
+    "Championship": {
+      "standings": [
+        {
+          "rank": 1,
+          "team": "Middlesbrough",
+          "played": 18,
+          "points": 35,
+          "gd": 12
+        },
+        {
+          "rank": 2,
+          "team": "Wolverhampton Wanderers",
+          "played": 18,
+          "points": 35,
+          "gd": 12
+        },
+        {
+          "rank": 3,
+          "team": "West Bromwich Albion",
+          "played": 18,
+          "points": 35,
+          "gd": 11
+        },
+        {
+          "rank": 4,
+          "team": "Stoke City",
+          "played": 18,
+          "points": 35,
+          "gd": 7
+        },
+        {
+          "rank": 5,
+          "team": "Birmingham City",
+          "played": 18,
+          "points": 32,
+          "gd": 13
+        },
+        {
+          "rank": 6,
+          "team": "Southampton",
+          "played": 18,
+          "points": 31,
+          "gd": 18
+        },
+        {
+          "rank": 7,
+          "team": "Queens Park Rangers",
+          "played": 18,
+          "points": 29,
+          "gd": 7
+        },
+        {
+          "rank": 8,
+          "team": "Blackburn Rovers",
+          "played": 18,
+          "points": 28,
+          "gd": 1
+        },
+        {
+          "rank": 9,
+          "team": "West Ham United",
+          "played": 18,
+          "points": 27,
+          "gd": 14
+        },
+        {
+          "rank": 10,
+          "team": "Sheffield United",
+          "played": 18,
+          "points": 27,
+          "gd": 6
+        },
+        {
+          "rank": 11,
+          "team": "Swansea City",
+          "played": 17,
+          "points": 27,
+          "gd": 3
+        },
+        {
+          "rank": 12,
+          "team": "Norwich City",
+          "played": 18,
+          "points": 26,
+          "gd": 9
+        },
+        {
+          "rank": 13,
+          "team": "Portsmouth",
+          "played": 18,
+          "points": 26,
+          "gd": 2
+        },
+        {
+          "rank": 14,
+          "team": "Wrexham",
+          "played": 18,
+          "points": 25,
+          "gd": 0
+        },
+        {
+          "rank": 15,
+          "team": "Bolton Wanderers",
+          "played": 18,
+          "points": 21,
+          "gd": -9
+        },
+        {
+          "rank": 16,
+          "team": "Charlton Athletic",
+          "played": 18,
+          "points": 20,
+          "gd": -8
+        },
+        {
+          "rank": 17,
+          "team": "Bristol City",
+          "played": 18,
+          "points": 19,
+          "gd": -11
+        },
+        {
+          "rank": 18,
+          "team": "Cardiff City",
+          "played": 17,
+          "points": 18,
+          "gd": -5
+        },
+        {
+          "rank": 19,
+          "team": "Millwall",
+          "played": 18,
+          "points": 18,
+          "gd": -7
+        },
+        {
+          "rank": 20,
+          "team": "Watford",
+          "played": 18,
+          "points": 16,
+          "gd": -15
+        },
+        {
+          "rank": 21,
+          "team": "Lincoln City",
+          "played": 18,
+          "points": 16,
+          "gd": -16
+        },
+        {
+          "rank": 22,
+          "team": "Burnley",
+          "played": 18,
+          "points": 14,
+          "gd": -10
+        },
+        {
+          "rank": 23,
+          "team": "Preston North End",
+          "played": 18,
+          "points": 13,
+          "gd": -13
+        },
+        {
+          "rank": 24,
+          "team": "Derby County",
+          "played": 18,
+          "points": 11,
+          "gd": -21
+        }
+      ],
+      "top_scorers": [
+        {
+          "player": "Will Lankshear",
+          "team": "Middlesbrough",
+          "value": "Matches: 16, Goals: 14"
+        },
+        {
+          "player": "Andri Gudjohnsen",
+          "team": "Blackburn Rovers",
+          "value": "Matches: 16, Goals: 11"
+        },
+        {
+          "player": "Jack Moylan",
+          "team": "Cardiff City",
+          "value": "Matches: 17, Goals: 10"
+        },
+        {
+          "player": "Cyle Larin",
+          "team": "Southampton",
+          "value": "Matches: 14, Goals: 8"
+        },
+        {
+          "player": "Jarrod Bowen",
+          "team": "West Ham United",
+          "value": "Matches: 17, Goals: 7"
+        },
+        {
+          "player": "Sam Dalby",
+          "team": "Bolton Wanderers",
+          "value": "Matches: 17, Goals: 7"
+        },
+        {
+          "player": "Isaac Price",
+          "team": "West Bromwich Albion",
+          "value": "Matches: 16, Goals: 7"
+        },
+        {
+          "player": "Adam Armstrong",
+          "team": "Wolverhampton Wanderers",
+          "value": "Matches: 15, Goals: 7"
+        }
+      ],
+      "top_assists": [
+        {
+          "player": "Jarrod Bowen",
+          "team": "West Ham United",
+          "value": "Matches: 17, Assists: 7"
+        },
+        {
+          "player": "Finn Azaz",
+          "team": "Southampton",
+          "value": "Matches: 18, Assists: 6"
+        },
+        {
+          "player": "Rio Cardines",
+          "team": "Bristol City",
+          "value": "Matches: 16, Assists: 6"
+        },
+        {
+          "player": "Amario Cozier-Duberry",
+          "team": "Middlesbrough",
+          "value": "Matches: 13, Assists: 6"
+        },
+        {
+          "player": "Mathias Kvistgaarden",
+          "team": "Norwich City",
+          "value": "Matches: 14, Assists: 5"
+        },
+        {
+          "player": "Lucas Pires",
+          "team": "Burnley",
+          "value": "Matches: 13, Assists: 5"
+        },
+        {
+          "player": "Ollie Tanner",
+          "team": "Cardiff City",
+          "value": "Matches: 17, Assists: 4"
+        },
+        {
+          "player": "Jimmy Morgan",
+          "team": "West Bromwich Albion",
+          "value": "Matches: 17, Assists: 4"
+        }
+      ]
+    },
+    "Scottish Premiership": {
+      "standings": [
+        {
+          "rank": 1,
+          "team": "Rangers",
+          "played": 15,
+          "points": 36,
+          "gd": 15
+        },
+        {
+          "rank": 2,
+          "team": "Celtic",
+          "played": 14,
+          "points": 34,
+          "gd": 21
+        },
+        {
+          "rank": 3,
+          "team": "Falkirk",
+          "played": 15,
+          "points": 24,
+          "gd": 6
+        },
+        {
+          "rank": 4,
+          "team": "Heart of Midlothian",
+          "played": 13,
+          "points": 23,
+          "gd": 12
+        },
+        {
+          "rank": 5,
+          "team": "St Johnstone",
+          "played": 15,
+          "points": 20,
+          "gd": 1
+        },
+        {
+          "rank": 6,
+          "team": "Dundee United",
+          "played": 14,
+          "points": 20,
+          "gd": -1
+        },
+        {
+          "rank": 7,
+          "team": "Aberdeen",
+          "played": 15,
+          "points": 17,
+          "gd": -3
+        },
+        {
+          "rank": 8,
+          "team": "Dundee",
+          "played": 15,
+          "points": 17,
+          "gd": -8
+        },
+        {
+          "rank": 9,
+          "team": "Hibernian",
+          "played": 14,
+          "points": 14,
+          "gd": -5
+        },
+        {
+          "rank": 10,
+          "team": "St Mirren",
+          "played": 15,
+          "points": 14,
+          "gd": -16
+        },
+        {
+          "rank": 11,
+          "team": "Motherwell",
+          "played": 14,
+          "points": 13,
+          "gd": -7
+        },
+        {
+          "rank": 12,
+          "team": "Kilmarnock",
+          "played": 15,
+          "points": 12,
+          "gd": -15
+        }
+      ],
+      "top_scorers": [
+        {
+          "player": "Camilo Durán",
+          "team": "Celtic",
+          "value": "Matches: 14, Goals: 8"
+        },
+        {
+          "player": "Ryan Naderi",
+          "team": "Rangers",
+          "value": "Matches: 13, Goals: 8"
+        },
+        {
+          "player": "Jacob Murrell",
+          "team": "Falkirk",
+          "value": "Matches: 12, Goals: 8"
+        },
+        {
+          "player": "Cláudio Braga",
+          "team": "Heart of Midlothian",
+          "value": "Matches: 13, Goals: 7"
+        },
+        {
+          "player": "Kevin Nisbet",
+          "team": "Aberdeen",
+          "value": "Matches: 14, Goals: 6"
+        },
+        {
+          "player": "Josh Fowler",
+          "team": "St Johnstone",
+          "value": "Matches: 14, Goals: 6"
+        },
+        {
+          "player": "Benjamin Nygren",
+          "team": "Celtic",
+          "value": "Matches: 13, Goals: 6"
+        },
+        {
+          "player": "Zachary Sapsford",
+          "team": "Dundee United",
+          "value": "Matches: 12, Goals: 5"
+        }
+      ],
+      "top_assists": [
+        {
+          "player": "Joshua McPake",
+          "team": "Heart of Midlothian",
+          "value": "Matches: 12, Assists: 7"
+        },
+        {
+          "player": "Camilo Durán",
+          "team": "Celtic",
+          "value": "Matches: 14, Assists: 6"
+        },
+        {
+          "player": "Ryan Strain",
+          "team": "Falkirk",
+          "value": "Matches: 12, Assists: 5"
+        },
+        {
+          "player": "Kieran Tierney",
+          "team": "Celtic",
+          "value": "Matches: 12, Assists: 5"
+        },
+        {
+          "player": "Djeidi Gassama",
+          "team": "Rangers",
+          "value": "Matches: 14, Assists: 4"
+        },
+        {
+          "player": "Ryan Naderi",
+          "team": "Rangers",
+          "value": "Matches: 13, Assists: 4"
+        },
+        {
+          "player": "Tom Sparrow",
+          "team": "Motherwell",
+          "value": "Matches: 14, Assists: 3"
+        },
+        {
+          "player": "Kevin Nisbet",
+          "team": "Aberdeen",
+          "value": "Matches: 14, Assists: 3"
+        }
+      ]
+    },
+    "Super Lig": {
+      "standings": [
+        {
+          "rank": 1,
+          "team": "Galatasaray",
+          "played": 12,
+          "points": 31,
+          "gd": 13
+        },
+        {
+          "rank": 2,
+          "team": "Trabzonspor",
+          "played": 12,
+          "points": 28,
+          "gd": 19
+        },
+        {
+          "rank": 3,
+          "team": "Amed SFK",
+          "played": 13,
+          "points": 26,
+          "gd": 12
+        },
+        {
+          "rank": 4,
+          "team": "Besiktas",
+          "played": 12,
+          "points": 25,
+          "gd": 13
+        },
+        {
+          "rank": 5,
+          "team": "Kasimpasa",
+          "played": 13,
+          "points": 23,
+          "gd": 6
+        },
+        {
+          "rank": 6,
+          "team": "Fenerbahce",
+          "played": 12,
+          "points": 20,
+          "gd": 19
+        },
+        {
+          "rank": 7,
+          "team": "Istanbul Basaksehir",
+          "played": 12,
+          "points": 20,
+          "gd": 4
+        },
+        {
+          "rank": 8,
+          "team": "Kocaelispor",
+          "played": 12,
+          "points": 20,
+          "gd": 4
+        },
+        {
+          "rank": 9,
+          "team": "Caykur Rizespor",
+          "played": 13,
+          "points": 20,
+          "gd": 0
+        },
+        {
+          "rank": 10,
+          "team": "Goztepe",
+          "played": 12,
+          "points": 18,
+          "gd": 4
+        },
+        {
+          "rank": 11,
+          "team": "Çorum FK",
+          "played": 12,
+          "points": 16,
+          "gd": -2
+        },
+        {
+          "rank": 12,
+          "team": "Erzurum BB",
+          "played": 12,
+          "points": 14,
+          "gd": -8
+        },
+        {
+          "rank": 13,
+          "team": "Genclerbirligi",
+          "played": 13,
+          "points": 14,
+          "gd": -10
+        },
+        {
+          "rank": 14,
+          "team": "Alanyaspor",
+          "played": 13,
+          "points": 12,
+          "gd": -11
+        },
+        {
+          "rank": 15,
+          "team": "Konyaspor",
+          "played": 13,
+          "points": 11,
+          "gd": -9
+        },
+        {
+          "rank": 16,
+          "team": "Samsunspor",
+          "played": 13,
+          "points": 10,
+          "gd": -14
+        },
+        {
+          "rank": 17,
+          "team": "Gaziantep FK",
+          "played": 13,
+          "points": 8,
+          "gd": -12
+        },
+        {
+          "rank": 18,
+          "team": "Eyupspor",
+          "played": 12,
+          "points": 3,
+          "gd": -28
+        }
+      ],
+      "top_scorers": [
+        {
+          "player": "Dusan Vlahovic",
+          "team": "Besiktas",
+          "value": "Matches: 10, Goals: 11"
+        },
+        {
+          "player": "Gift Orban",
+          "team": "Amed SFK",
+          "value": "Matches: 12, Goals: 10"
+        },
+        {
+          "player": "Adrian Benedyczak",
+          "team": "Kasimpasa",
+          "value": "Matches: 13, Goals: 9"
+        },
+        {
+          "player": "Eldor Shomurodov",
+          "team": "Istanbul Basaksehir",
+          "value": "Matches: 12, Goals: 9"
+        },
+        {
+          "player": "Mohamed Salah",
+          "team": "Trabzonspor",
+          "value": "Matches: 12, Goals: 9"
+        },
+        {
+          "player": "Victor Osimhen",
+          "team": "Galatasaray",
+          "value": "Matches: 8, Goals: 9"
+        },
+        {
+          "player": "Jesús Ramírez",
+          "team": "Çorum FK",
+          "value": "Matches: 12, Goals: 7"
+        },
+        {
+          "player": "Juan",
+          "team": "Goztepe",
+          "value": "Matches: 12, Goals: 7"
+        }
+      ],
+      "top_assists": [
+        {
+          "player": "Gabriel Sara",
+          "team": "Galatasaray",
+          "value": "Matches: 12, Assists: 6"
+        },
+        {
+          "player": "Ernest Muçi",
+          "team": "Trabzonspor",
+          "value": "Matches: 11, Assists: 6"
+        },
+        {
+          "player": "Oguz Aydin",
+          "team": "Fenerbahce",
+          "value": "Matches: 12, Assists: 5"
+        },
+        {
+          "player": "Kerem Aktürkoglu",
+          "team": "Fenerbahce",
+          "value": "Matches: 11, Assists: 5"
+        },
+        {
+          "player": "Ivan Brnic",
+          "team": "Istanbul Basaksehir",
+          "value": "Matches: 10, Assists: 5"
+        },
+        {
+          "player": "Gift Orban",
+          "team": "Amed SFK",
+          "value": "Matches: 12, Assists: 4"
+        },
+        {
+          "player": "Leandro Trossard",
+          "team": "Besiktas",
+          "value": "Matches: 11, Assists: 4"
+        },
+        {
+          "player": "Alexandros Kyziridis",
+          "team": "Çorum FK",
+          "value": "Matches: 10, Assists: 4"
+        }
+      ]
+    },
+    "Brasileirao Serie A": {
+      "standings": [
+        {
+          "rank": 1,
+          "team": "Flamengo",
+          "played": 36,
+          "points": 80,
+          "gd": 43
+        },
+        {
+          "rank": 2,
+          "team": "Palmeiras",
+          "played": 37,
+          "points": 74,
+          "gd": 35
+        },
+        {
+          "rank": 3,
+          "team": "Cruzeiro",
+          "played": 37,
+          "points": 69,
+          "gd": 10
+        },
+        {
+          "rank": 4,
+          "team": "Fluminense",
+          "played": 37,
+          "points": 63,
+          "gd": 14
+        },
+        {
+          "rank": 5,
+          "team": "Athletico Paranaense",
+          "played": 36,
+          "points": 57,
+          "gd": 9
+        },
+        {
+          "rank": 6,
+          "team": "Bahia",
+          "played": 36,
+          "points": 54,
+          "gd": 4
+        },
+        {
+          "rank": 7,
+          "team": "Atlético-MG",
+          "played": 36,
+          "points": 52,
+          "gd": 4
+        },
+        {
+          "rank": 8,
+          "team": "Red Bull Bragantino",
+          "played": 36,
+          "points": 50,
+          "gd": 5
+        },
+        {
+          "rank": 9,
+          "team": "Santos",
+          "played": 36,
+          "points": 50,
+          "gd": 0
+        },
+        {
+          "rank": 10,
+          "team": "São Paulo",
+          "played": 37,
+          "points": 48,
+          "gd": 1
+        },
+        {
+          "rank": 11,
+          "team": "Vasco da Gama",
+          "played": 36,
+          "points": 47,
+          "gd": -5
+        },
+        {
+          "rank": 12,
+          "team": "Coritiba",
+          "played": 36,
+          "points": 45,
+          "gd": -11
+        },
+        {
+          "rank": 13,
+          "team": "Vitória",
+          "played": 36,
+          "points": 44,
+          "gd": -12
+        },
+        {
+          "rank": 14,
+          "team": "Botafogo",
+          "played": 36,
+          "points": 43,
+          "gd": -11
+        },
+        {
+          "rank": 15,
+          "team": "Corinthians",
+          "played": 36,
+          "points": 41,
+          "gd": -2
+        },
+        {
+          "rank": 16,
+          "team": "Grêmio",
+          "played": 36,
+          "points": 41,
+          "gd": -7
+        },
+        {
+          "rank": 17,
+          "team": "Mirassol",
+          "played": 36,
+          "points": 41,
+          "gd": -10
+        },
+        {
+          "rank": 18,
+          "team": "Internacional",
+          "played": 36,
+          "points": 38,
+          "gd": -8
+        },
+        {
+          "rank": 19,
+          "team": "Remo",
+          "played": 37,
+          "points": 32,
+          "gd": -22
+        },
+        {
+          "rank": 20,
+          "team": "Chapecoense",
+          "played": 37,
+          "points": 24,
+          "gd": -37
+        }
+      ],
+      "top_scorers": [
+        {
+          "player": "Kevin Viveros",
+          "team": "Athletico Paranaense",
+          "value": "Matches: 32, Goals: 21"
+        },
+        {
+          "player": "Pedro",
+          "team": "Flamengo",
+          "value": "Matches: 36, Goals: 20"
+        },
+        {
+          "player": "Gabriel Barbosa",
+          "team": "Santos",
+          "value": "Matches: 28, Goals: 16"
+        },
+        {
+          "player": "Kaio Jorge",
+          "team": "Cruzeiro",
+          "value": "Matches: 29, Goals: 15"
+        },
+        {
+          "player": "Samuel Lino",
+          "team": "Flamengo",
+          "value": "Matches: 35, Goals: 13"
+        },
+        {
+          "player": "Jonathan Calleri",
+          "team": "São Paulo",
+          "value": "Matches: 31, Goals: 12"
+        },
+        {
+          "player": "Renê",
+          "team": "Vitória",
+          "value": "Matches: 28, Goals: 12"
+        },
+        {
+          "player": "Carlos Vinícius",
+          "team": "Grêmio",
+          "value": "Matches: 34, Goals: 11"
+        }
+      ],
+      "top_assists": [
+        {
+          "player": "Andreas Pereira",
+          "team": "Palmeiras",
+          "value": "Matches: 34, Assists: 10"
+        },
+        {
+          "player": "Josué Pesqueira",
+          "team": "Coritiba",
+          "value": "Matches: 33, Assists: 10"
+        },
+        {
+          "player": "Samuel Lino",
+          "team": "Flamengo",
+          "value": "Matches: 35, Assists: 9"
+        },
+        {
+          "player": "Jorge Carrascal",
+          "team": "Flamengo",
+          "value": "Matches: 29, Assists: 9"
+        },
+        {
+          "player": "Giovanni Augusto",
+          "team": "Chapecoense",
+          "value": "Matches: 28, Assists: 8"
+        },
+        {
+          "player": "Erick",
+          "team": "Vitória",
+          "value": "Matches: 34, Assists: 7"
+        },
+        {
+          "player": "Matheus Pereira",
+          "team": "Cruzeiro",
+          "value": "Matches: 33, Assists: 7"
+        },
+        {
+          "player": "José Manuel López",
+          "team": "Palmeiras",
+          "value": "Matches: 33, Assists: 7"
+        }
+      ]
+    },
+    "Liga Profesional": {
+      "standings": [
+        {
+          "rank": 1,
+          "team": "Instituto (Córdoba)",
+          "played": 16,
+          "points": 34,
+          "gd": 11
+        },
+        {
+          "rank": 2,
+          "team": "Boca Juniors",
+          "played": 16,
+          "points": 33,
+          "gd": 10
+        },
+        {
+          "rank": 3,
+          "team": "Vélez Sarsfield",
+          "played": 16,
+          "points": 28,
+          "gd": 8
+        },
+        {
+          "rank": 4,
+          "team": "Defensa y Justicia",
+          "played": 16,
+          "points": 28,
+          "gd": 6
+        },
+        {
+          "rank": 5,
+          "team": "Lanús",
+          "played": 16,
+          "points": 26,
+          "gd": 7
+        },
+        {
+          "rank": 6,
+          "team": "Newell's Old Boys",
+          "played": 16,
+          "points": 23,
+          "gd": 3
+        },
+        {
+          "rank": 7,
+          "team": "Independiente",
+          "played": 16,
+          "points": 23,
+          "gd": -1
+        },
+        {
+          "rank": 8,
+          "team": "Gimnasia (Mendoza)",
+          "played": 16,
+          "points": 22,
+          "gd": 1
+        },
+        {
+          "rank": 9,
+          "team": "Unión (Santa Fe)",
+          "played": 16,
+          "points": 21,
+          "gd": 0
+        },
+        {
+          "rank": 10,
+          "team": "Platense",
+          "played": 16,
+          "points": 20,
+          "gd": -2
+        },
+        {
+          "rank": 11,
+          "team": "San Lorenzo",
+          "played": 16,
+          "points": 19,
+          "gd": -7
+        },
+        {
+          "rank": 12,
+          "team": "Estudiantes de La Plata",
+          "played": 16,
+          "points": 16,
+          "gd": -1
+        },
+        {
+          "rank": 13,
+          "team": "Talleres (Córdoba)",
+          "played": 16,
+          "points": 13,
+          "gd": -6
+        },
+        {
+          "rank": 14,
+          "team": "Deportivo Riestra",
+          "played": 16,
+          "points": 12,
+          "gd": -8
+        },
+        {
+          "rank": 15,
+          "team": "Central Córdoba (Santiago del Estero)",
+          "played": 16,
+          "points": 11,
+          "gd": -14
+        }
+      ],
+      "top_scorers": [
+        {
+          "player": "Gabriel Ávalos",
+          "team": "Independiente",
+          "value": "Matches: 16, Goals: 9"
+        },
+        {
+          "player": "Jordy Caicedo",
+          "team": "Huracán",
+          "value": "Matches: 15, Goals: 8"
+        },
+        {
+          "player": "Cristian Tarragona",
+          "team": "Unión (Santa Fe)",
+          "value": "Matches: 16, Goals: 7"
+        },
+        {
+          "player": "José Romero",
+          "team": "Tigre",
+          "value": "Matches: 12, Goals: 7"
+        },
+        {
+          "player": "Mauro Méndez",
+          "team": "Tigre",
+          "value": "Matches: 16, Goals: 6"
+        },
+        {
+          "player": "Marcelo Torres",
+          "team": "Gimnasia La Plata",
+          "value": "Matches: 16, Goals: 6"
+        },
+        {
+          "player": "Junior Marabel",
+          "team": "Sarmiento (Junín)",
+          "value": "Matches: 16, Goals: 6"
+        },
+        {
+          "player": "Fabrizio Sartori Prieto",
+          "team": "Independiente Rivadavia",
+          "value": "Matches: 15, Goals: 6"
+        }
+      ],
+      "top_assists": [
+        {
+          "player": "Gabriel Ávalos",
+          "team": "Independiente",
+          "value": "Matches: 16, Assists: 5"
+        },
+        {
+          "player": "Facundo Lencioni",
+          "team": "Gimnasia (Mendoza)",
+          "value": "Matches: 16, Assists: 5"
+        },
+        {
+          "player": "Rafael Profini",
+          "team": "Unión (Santa Fe)",
+          "value": "Matches: 16, Assists: 5"
+        },
+        {
+          "player": "Julián Palacios",
+          "team": "Unión (Santa Fe)",
+          "value": "Matches: 15, Assists: 5"
+        },
+        {
+          "player": "Sebastián Villa",
+          "team": "Boca Juniors",
+          "value": "Matches: 13, Assists: 5"
+        },
+        {
+          "player": "Diego Valdés",
+          "team": "Vélez Sarsfield",
+          "value": "Matches: 13, Assists: 5"
+        },
+        {
+          "player": "Luis Abraham",
+          "team": "Banfield",
+          "value": "Matches: 16, Assists: 4"
+        },
+        {
+          "player": "Santiago López Garcia",
+          "team": "Banfield",
+          "value": "Matches: 16, Assists: 4"
+        }
+      ]
+    },
+    "MLS": {
+      "standings": [
+        {
+          "rank": 1,
+          "team": "Nashville SC",
+          "played": 34,
+          "points": 77,
+          "gd": 46
+        },
+        {
+          "rank": 2,
+          "team": "Inter Miami CF",
+          "played": 34,
+          "points": 60,
+          "gd": 21
+        },
+        {
+          "rank": 3,
+          "team": "New England Revolution",
+          "played": 34,
+          "points": 58,
+          "gd": 8
+        },
+        {
+          "rank": 4,
+          "team": "Chicago Fire FC",
+          "played": 34,
+          "points": 55,
+          "gd": 10
+        },
+        {
+          "rank": 5,
+          "team": "Charlotte FC",
+          "played": 34,
+          "points": 54,
+          "gd": 15
+        },
+        {
+          "rank": 6,
+          "team": "Philadelphia Union",
+          "played": 34,
+          "points": 50,
+          "gd": 14
+        },
+        {
+          "rank": 7,
+          "team": "Columbus Crew",
+          "played": 34,
+          "points": 47,
+          "gd": 7
+        },
+        {
+          "rank": 8,
+          "team": "Orlando City SC",
+          "played": 34,
+          "points": 46,
+          "gd": -15
+        },
+        {
+          "rank": 9,
+          "team": "FC Cincinnati",
+          "played": 34,
+          "points": 46,
+          "gd": -8
+        },
+        {
+          "rank": 10,
+          "team": "Red Bull New York",
+          "played": 34,
+          "points": 42,
+          "gd": -14
+        },
+        {
+          "rank": 11,
+          "team": "New York City FC",
+          "played": 34,
+          "points": 42,
+          "gd": 4
+        },
+        {
+          "rank": 12,
+          "team": "Toronto FC",
+          "played": 34,
+          "points": 39,
+          "gd": -15
+        },
+        {
+          "rank": 13,
+          "team": "Atlanta United FC",
+          "played": 34,
+          "points": 33,
+          "gd": -17
+        },
+        {
+          "rank": 14,
+          "team": "D.C. United",
+          "played": 34,
+          "points": 33,
+          "gd": -22
+        },
+        {
+          "rank": 15,
+          "team": "CF Montréal",
+          "played": 34,
+          "points": 26,
+          "gd": -32
+        }
+      ],
+      "top_scorers": [
+        {
+          "player": "Lionel Messi",
+          "team": "Inter Miami CF",
+          "value": "Matches: 31, Goals: 26"
+        },
+        {
+          "player": "Petar Musa",
+          "team": "FC Dallas",
+          "value": "Matches: 30, Goals: 22"
+        },
+        {
+          "player": "Sam Surridge",
+          "team": "Nashville SC",
+          "value": "Matches: 28, Goals: 21"
+        },
+        {
+          "player": "Brian White",
+          "team": "Vancouver Whitecaps",
+          "value": "Matches: 31, Goals: 20"
+        },
+        {
+          "player": "Milan Iloski",
+          "team": "Philadelphia Union",
+          "value": "Matches: 31, Goals: 19"
+        },
+        {
+          "player": "Kelvin Yeboah",
+          "team": "Minnesota United FC",
+          "value": "Matches: 33, Goals: 18"
+        },
+        {
+          "player": "Denis Bouanga",
+          "team": "LAFC",
+          "value": "Matches: 32, Goals: 18"
+        },
+        {
+          "player": "Hany Mukhtar",
+          "team": "Nashville SC",
+          "value": "Matches: 34, Goals: 17"
+        }
+      ],
+      "top_assists": [
+        {
+          "player": "Joaquín Pereyra",
+          "team": "Minnesota United FC",
+          "value": "Matches: 32, Assists: 16"
+        },
+        {
+          "player": "Lionel Messi",
+          "team": "Inter Miami CF",
+          "value": "Matches: 31, Assists: 16"
+        },
+        {
+          "player": "Evander",
+          "team": "FC Cincinnati",
+          "value": "Matches: 31, Assists: 16"
+        },
+        {
+          "player": "Rodrigo De Paul",
+          "team": "Inter Miami CF",
+          "value": "Matches: 29, Assists: 16"
+        },
+        {
+          "player": "Albert Rusnák",
+          "team": "Seattle Sounders FC",
+          "value": "Matches: 33, Assists: 15"
+        },
+        {
+          "player": "Cristian Espinoza",
+          "team": "Nashville SC",
+          "value": "Matches: 30, Assists: 15"
+        },
+        {
+          "player": "Pep Biel",
+          "team": "Charlotte FC",
+          "value": "Matches: 34, Assists: 14"
+        },
+        {
+          "player": "Anders Dreyer",
+          "team": "San Diego FC",
+          "value": "Matches: 33, Assists: 14"
+        }
+      ]
+    },
+    "Eliteserien": {
+      "standings": [
+        {
+          "rank": 1,
+          "team": "Bodo/Glimt",
+          "played": 28,
+          "points": 68,
+          "gd": 48
+        },
+        {
+          "rank": 2,
+          "team": "Viking FK",
+          "played": 27,
+          "points": 62,
+          "gd": 41
+        },
+        {
+          "rank": 3,
+          "team": "Rosenborg",
+          "played": 28,
+          "points": 50,
+          "gd": 22
+        },
+        {
+          "rank": 4,
+          "team": "Lillestrom",
+          "played": 27,
+          "points": 48,
+          "gd": 6
+        },
+        {
+          "rank": 5,
+          "team": "Molde",
+          "played": 28,
+          "points": 44,
+          "gd": 17
+        },
+        {
+          "rank": 6,
+          "team": "Tromso",
+          "played": 27,
+          "points": 43,
+          "gd": 4
+        },
+        {
+          "rank": 7,
+          "team": "SK Brann",
+          "played": 27,
+          "points": 36,
+          "gd": 4
+        },
+        {
+          "rank": 8,
+          "team": "Vålerenga",
+          "played": 27,
+          "points": 32,
+          "gd": -5
+        },
+        {
+          "rank": 9,
+          "team": "Sarpsborg FK",
+          "played": 27,
+          "points": 31,
+          "gd": -12
+        },
+        {
+          "rank": 10,
+          "team": "Hamarkameratene",
+          "played": 27,
+          "points": 31,
+          "gd": -15
+        },
+        {
+          "rank": 11,
+          "team": "Fredrikstad",
+          "played": 27,
+          "points": 31,
+          "gd": -15
+        },
+        {
+          "rank": 12,
+          "team": "KFUM Oslo",
+          "played": 28,
+          "points": 31,
+          "gd": -20
+        },
+        {
+          "rank": 13,
+          "team": "Sandefjord",
+          "played": 27,
+          "points": 29,
+          "gd": -8
+        },
+        {
+          "rank": 14,
+          "team": "Kristiansund BK",
+          "played": 27,
+          "points": 27,
+          "gd": -21
+        },
+        {
+          "rank": 15,
+          "team": "Aalesund",
+          "played": 27,
+          "points": 25,
+          "gd": -15
+        },
+        {
+          "rank": 16,
+          "team": "IK Start",
+          "played": 27,
+          "points": 22,
+          "gd": -31
+        }
+      ],
+      "top_scorers": [
+        {
+          "player": "Peter Christiansen",
+          "team": "Viking FK",
+          "value": "Matches: 26, Goals: 19"
+        },
+        {
+          "player": "Amin Chiakha",
+          "team": "Rosenborg",
+          "value": "Matches: 26, Goals: 19"
+        },
+        {
+          "player": "Andreas Helmersen",
+          "team": "Bodo/Glimt",
+          "value": "Matches: 24, Goals: 14"
+        },
+        {
+          "player": "Leander Alvheim",
+          "team": "Kristiansund BK",
+          "value": "Matches: 25, Goals: 13"
+        },
+        {
+          "player": "Heine Larsen",
+          "team": "Tromso",
+          "value": "Matches: 27, Goals: 11"
+        },
+        {
+          "player": "Mathias Christensen",
+          "team": "Aalesund",
+          "value": "Matches: 26, Goals: 11"
+        },
+        {
+          "player": "Lucas Haren",
+          "team": "Vålerenga",
+          "value": "Matches: 26, Goals: 11"
+        },
+        {
+          "player": "Emil Breivik",
+          "team": "Molde",
+          "value": "Matches: 26, Goals: 10"
+        }
+      ],
+      "top_assists": [
+        {
+          "player": "Zlatko Tripic",
+          "team": "Viking FK",
+          "value": "Matches: 25, Assists: 20"
+        },
+        {
+          "player": "Emil Breivik",
+          "team": "Molde",
+          "value": "Matches: 26, Assists: 10"
+        },
+        {
+          "player": "Emil Konradsen Ceïde",
+          "team": "Rosenborg",
+          "value": "Matches: 27, Assists: 8"
+        },
+        {
+          "player": "Ruben Jenssen",
+          "team": "Tromso",
+          "value": "Matches: 26, Assists: 8"
+        },
+        {
+          "player": "Ole Selnaes",
+          "team": "Rosenborg",
+          "value": "Matches: 23, Assists: 8"
+        },
+        {
+          "player": "Ole Didrik Blomberg",
+          "team": "Bodo/Glimt",
+          "value": "Matches: 27, Assists: 7"
+        },
+        {
+          "player": "Peter Christiansen",
+          "team": "Viking FK",
+          "value": "Matches: 26, Assists: 7"
+        },
+        {
+          "player": "Mathias Christensen",
+          "team": "Aalesund",
+          "value": "Matches: 26, Assists: 7"
+        }
+      ]
+    },
+    "Allsvenskan": {
+      "standings": [
+        {
+          "rank": 1,
+          "team": "Hammarby IF",
+          "played": 29,
+          "points": 61,
+          "gd": 39
+        },
+        {
+          "rank": 2,
+          "team": "IK Sirius",
+          "played": 29,
+          "points": 61,
+          "gd": 24
+        },
+        {
+          "rank": 3,
+          "team": "Djurgården",
+          "played": 29,
+          "points": 52,
+          "gd": 28
+        },
+        {
+          "rank": 4,
+          "team": "BK Häcken",
+          "played": 29,
+          "points": 52,
+          "gd": 18
+        },
+        {
+          "rank": 5,
+          "team": "IF Elfsborg",
+          "played": 29,
+          "points": 46,
+          "gd": 10
+        },
+        {
+          "rank": 6,
+          "team": "Västerås SK",
+          "played": 29,
+          "points": 45,
+          "gd": 0
+        },
+        {
+          "rank": 7,
+          "team": "GAIS",
+          "played": 29,
+          "points": 43,
+          "gd": 10
+        },
+        {
+          "rank": 8,
+          "team": "Malmö FF",
+          "played": 29,
+          "points": 42,
+          "gd": 6
+        },
+        {
+          "rank": 9,
+          "team": "AIK",
+          "played": 29,
+          "points": 42,
+          "gd": -3
+        },
+        {
+          "rank": 10,
+          "team": "IFK Göteborg",
+          "played": 29,
+          "points": 39,
+          "gd": -12
+        },
+        {
+          "rank": 11,
+          "team": "IF Brommapojkarna",
+          "played": 29,
+          "points": 35,
+          "gd": -8
+        },
+        {
+          "rank": 12,
+          "team": "Mjällby AIF",
+          "played": 29,
+          "points": 29,
+          "gd": -13
+        },
+        {
+          "rank": 13,
+          "team": "Kalmar FF",
+          "played": 29,
+          "points": 26,
+          "gd": -19
+        },
+        {
+          "rank": 14,
+          "team": "Örgryte IS",
+          "played": 29,
+          "points": 23,
+          "gd": -26
+        },
+        {
+          "rank": 15,
+          "team": "Halmstads BK",
+          "played": 29,
+          "points": 23,
+          "gd": -29
+        },
+        {
+          "rank": 16,
+          "team": "Degerfors IF",
+          "played": 29,
+          "points": 21,
+          "gd": -25
+        }
+      ],
+      "top_scorers": [
+        {
+          "player": "Paulos Abraham",
+          "team": "Hammarby IF",
+          "value": "Matches: 29, Goals: 18"
+        },
+        {
+          "player": "Kristian Stromland Lien",
+          "team": "Djurgården",
+          "value": "Matches: 29, Goals: 16"
+        },
+        {
+          "player": "Isak Bjerkebo",
+          "team": "IK Sirius",
+          "value": "Matches: 29, Goals: 15"
+        },
+        {
+          "player": "Robbie Ure",
+          "team": "IK Sirius",
+          "value": "Matches: 15, Goals: 15"
+        },
+        {
+          "player": "Gustav Lindgren",
+          "team": "BK Häcken",
+          "value": "Matches: 28, Goals: 14"
+        },
+        {
+          "player": "Bo Hegland",
+          "team": "Djurgården",
+          "value": "Matches: 29, Goals: 11"
+        },
+        {
+          "player": "Victor Lind",
+          "team": "Hammarby IF",
+          "value": "Matches: 29, Goals: 11"
+        },
+        {
+          "player": "Leo Östman",
+          "team": "IF Elfsborg",
+          "value": "Matches: 29, Goals: 11"
+        }
+      ],
+      "top_assists": [
+        {
+          "player": "Bo Hegland",
+          "team": "Djurgården",
+          "value": "Matches: 29, Assists: 16"
+        },
+        {
+          "player": "Victor Lind",
+          "team": "Hammarby IF",
+          "value": "Matches: 29, Assists: 13"
+        },
+        {
+          "player": "Charles Sagoe Junior",
+          "team": "Kalmar FF",
+          "value": "Matches: 29, Assists: 8"
+        },
+        {
+          "player": "Adrian Svanbäck",
+          "team": "BK Häcken",
+          "value": "Matches: 29, Assists: 8"
+        },
+        {
+          "player": "Julius Lindberg",
+          "team": "BK Häcken",
+          "value": "Matches: 27, Assists: 8"
+        },
+        {
+          "player": "Isak Bjerkebo",
+          "team": "IK Sirius",
+          "value": "Matches: 29, Assists: 7"
+        },
+        {
+          "player": "Marcus Lindberg",
+          "team": "IK Sirius",
+          "value": "Matches: 28, Assists: 7"
+        },
+        {
+          "player": "Tobias Sana",
+          "team": "Örgryte IS",
+          "value": "Matches: 28, Assists: 7"
         }
       ]
     }

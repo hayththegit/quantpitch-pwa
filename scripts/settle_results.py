@@ -16,6 +16,14 @@ ESPN_LEAGUES = {
     "Eredivisie": "ned.1",
     "Liga Portugal": "por.1",
     "Jupiler Pro League": "bel.1",
+    "Championship": "eng.2",
+    "Scottish Premiership": "sco.1",
+    "Super Lig": "tur.1",
+    "Brasileirao Serie A": "bra.1",
+    "Liga Profesional": "arg.1",
+    "MLS": "usa.1",
+    "Eliteserien": "nor.1",
+    "Allsvenskan": "swe.1",
 }
 
 
