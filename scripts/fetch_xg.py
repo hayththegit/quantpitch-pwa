@@ -1,171 +1,400 @@
-import csv, datetime, io, json, os, re, time, urllib.request
+import csv
+import datetime
+import io
+import json
+import os
+import re
+import sys
+import time
+import urllib.error
+import urllib.request
 
 OUT_PATH = "public/data/matches.json"
-HEADERS = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/128.0.0.0 Safari/537.36"}
+FD_API_KEY = os.environ.get("FOOTBALL_DATA_TOKEN", "").strip()
 
+BASE_HEADERS = {
+    "User-Agent": "QuantPitchPWA/1.4 (+https://github.com/hayththegit/quantpitch-pwa)",
+    "Accept": "application/json, text/plain, */*",
+}
+
+# Compétitions ciblées :
+# - fd_v4 : code compétition sur api.football-data.org/v4 (si FOOTBALL_DATA_TOKEN est présent)
+# - fd_csv : code division sur football-data.co.uk (pour stats observées/estimées)
+# - espn_slug : slug scoreboard ESPN en complément public
 LEAGUES = [
-    {"fd": "E0",  "tsdb": "4328", "name": "Premier League"},
-    {"fd": "SP1", "tsdb": "4335", "name": "La Liga"},
-    {"fd": "D1",  "tsdb": "4331", "name": "Bundesliga"},
-    {"fd": "I1",  "tsdb": "4332", "name": "Serie A"},
-    {"fd": "F1",  "tsdb": "4334", "name": "Ligue 1"},
-    {"fd": "N1",  "tsdb": "4337", "name": "Eredivisie"},
-    {"fd": "P1",  "tsdb": "4344", "name": "Liga Portugal"},
-    {"fd": "B1",  "tsdb": "4338", "name": "Jupiler Pro League"},
-    {"fd": None,  "tsdb": "4480", "name": "Champions League"},
-    {"fd": None,  "tsdb": "4481", "name": "Europa League"},
-]
-
-FALLBACK_MATCHES = [
-    {"league": "Premier League", "kickoff": "2026-11-28 15:00", "home": "Arsenal", "away": "Liverpool", "home_xg": 1.88, "home_xga": 0.94, "away_xg": 1.76, "away_xga": 1.05, "league_home": 1.54, "league_away": 1.24},
-    {"league": "Premier League", "kickoff": "2026-11-28 17:30", "home": "Manchester City", "away": "Tottenham Hotspur", "home_xg": 2.12, "home_xga": 0.98, "away_xg": 1.55, "away_xga": 1.32, "league_home": 1.54, "league_away": 1.24},
-    {"league": "La Liga", "kickoff": "2026-11-28 20:00", "home": "Real Madrid", "away": "Atletico Madrid", "home_xg": 2.05, "home_xga": 0.92, "away_xg": 1.48, "away_xga": 0.96, "league_home": 1.49, "league_away": 1.18},
-    {"league": "Bundesliga", "kickoff": "2026-11-28 14:30", "home": "Bayer Leverkusen", "away": "Borussia Dortmund", "home_xg": 1.96, "home_xga": 1.12, "away_xg": 1.72, "away_xga": 1.25, "league_home": 1.62, "league_away": 1.31},
-    {"league": "Ligue 1", "kickoff": "2026-11-28 20:05", "home": "Paris Saint-Germain", "away": "Olympique de Marseille", "home_xg": 2.20, "home_xga": 0.88, "away_xg": 1.52, "away_xga": 1.18, "league_home": 1.51, "league_away": 1.21},
-    {"league": "Eredivisie", "kickoff": "2026-11-29 13:30", "home": "PSV Eindhoven", "away": "Ajax", "home_xg": 2.18, "home_xga": 0.95, "away_xg": 1.64, "away_xga": 1.15, "league_home": 1.66, "league_away": 1.30},
-    {"league": "Liga Portugal", "kickoff": "2026-11-29 20:30", "home": "Sporting CP", "away": "FC Porto", "home_xg": 2.02, "home_xga": 0.85, "away_xg": 1.68, "away_xga": 0.94, "league_home": 1.50, "league_away": 1.16},
-    {"league": "Jupiler Pro League", "kickoff": "2026-11-29 17:30", "home": "Club Brugge", "away": "Anderlecht", "home_xg": 1.84, "home_xga": 1.04, "away_xg": 1.46, "away_xga": 1.19, "league_home": 1.53, "league_away": 1.22},
-    {"league": "Champions League", "kickoff": "2026-12-01 20:00", "home": "Inter Milan", "away": "RB Leipzig", "home_xg": 1.92, "home_xga": 0.90, "away_xg": 1.44, "away_xga": 1.26, "league_home": 1.56, "league_away": 1.25},
-    {"league": "Europa League", "kickoff": "2026-12-03 20:00", "home": "AS Roma", "away": "Real Sociedad", "home_xg": 1.66, "home_xga": 1.08, "away_xg": 1.38, "away_xga": 1.12, "league_home": 1.48, "league_away": 1.20},
+    {"name": "Premier League",     "fd_v4": "PL",  "fd_csv": "E0",  "espn_slug": "eng.1"},
+    {"name": "La Liga",             "fd_v4": "PD",  "fd_csv": "SP1", "espn_slug": "esp.1"},
+    {"name": "Bundesliga",          "fd_v4": "BL1", "fd_csv": "D1",  "espn_slug": "ger.1"},
+    {"name": "Serie A",             "fd_v4": "SA",  "fd_csv": "I1",  "espn_slug": "ita.1"},
+    {"name": "Ligue 1",             "fd_v4": "FL1", "fd_csv": "F1",  "espn_slug": "fra.1"},
+    {"name": "Eredivisie",          "fd_v4": "DED", "fd_csv": "N1",  "espn_slug": "ned.1"},
+    {"name": "Liga Portugal",       "fd_v4": "PPL", "fd_csv": "P1",  "espn_slug": "por.1"},
+    {"name": "Jupiler Pro League",  "fd_v4": None,  "fd_csv": "B1",  "espn_slug": "bel.1"},
+    {"name": "Champions League",    "fd_v4": "CL",  "fd_csv": None,  "espn_slug": "uefa.champions"},
+    {"name": "Europa League",       "fd_v4": "EL",  "fd_csv": None,  "espn_slug": "uefa.europa"},
 ]
 
 ALIASES = {
-    "manunited": "manchesterunited", "mancity": "manchestercity", "nottmforest": "nottinghamforest",
-    "wolves": "wolverhamptonwanderers", "newcastle": "newcastleunited", "tottenham": "tottenhamhotspur",
-    "brighton": "brightonhovealbion", "westham": "westhamunited", "athmadrid": "atleticomadrid",
-    "athbilbao": "athleticclub", "sociedad": "realsociedad", "betis": "realbetis",
-    "leverkusen": "bayerleverkusen", "dortmund": "borussiadortmund", "mgladbach": "borussiamonchengladbach",
-    "einfrankfurt": "eintrachtfrankfurt", "inter": "internazionale", "milan": "acmilan",
-    "parissg": "parissaintgermain", "stetienne": "saintetienne", "spbraga": "sportingbraga",
+    "manunited": "manchesterunited",
+    "manutd": "manchesterunited",
+    "mancity": "manchestercity",
+    "nottmforest": "nottinghamforest",
+    "nottingham": "nottinghamforest",
+    "wolves": "wolverhamptonwanderers",
+    "newcastle": "newcastleunited",
+    "tottenham": "tottenhamhotspur",
+    "spurs": "tottenhamhotspur",
+    "brighton": "brightonhovealbion",
+    "westham": "westhamunited",
+    "athmadrid": "atleticomadrid",
+    "atletico": "atleticomadrid",
+    "athbilbao": "athleticclub",
+    "athleticbilbao": "athleticclub",
+    "sociedad": "realsociedad",
+    "betis": "realbetis",
+    "leverkusen": "bayerleverkusen",
+    "dortmund": "borussiadortmund",
+    "mgladbach": "borussiamonchengladbach",
+    "einfrankfurt": "eintrachtfrankfurt",
+    "inter": "internazionale",
+    "intermilan": "internazionale",
+    "milan": "acmilan",
+    "parissg": "parissaintgermain",
+    "psg": "parissaintgermain",
+    "om": "olympiquedemarseille",
+    "marseille": "olympiquedemarseille",
+    "stetienne": "saintetienne",
+    "spbraga": "sportingbraga",
+    "sportinglisbon": "sportingcp",
 }
 
-def norm(name):
-    s = re.sub(r"[^a-z0-9]", "", name.lower())
+
+def norm_team(name: str) -> str:
+    s = re.sub(r"[^a-z0-9]", "", (name or "").lower())
     return ALIASES.get(s, s)
 
-def http_get(url, timeout=15):
-    req = urllib.request.Request(url, headers=HEADERS)
-    with urllib.request.urlopen(req, timeout=timeout) as r:
-        return r.read().decode("utf-8", errors="replace")
 
-def season_codes():
+def parse_iso_utc(raw_dt: str) -> str | None:
+    if not raw_dt or not isinstance(raw_dt, str):
+        return None
+    s = raw_dt.strip()
+    if not s:
+        return None
+    try:
+        if s.endswith("Z"):
+            s = s[:-1] + "+00:00"
+        dt = datetime.datetime.fromisoformat(s)
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=datetime.timezone.utc)
+        else:
+            dt = dt.astimezone(datetime.timezone.utc)
+        return dt.strftime("%Y-%m-%dT%H:%M:%SZ")
+    except ValueError:
+        return None
+
+
+def http_get_text(url: str, extra_headers: dict | None = None, timeout: int = 15) -> str:
+    headers = dict(BASE_HEADERS)
+    if extra_headers:
+        headers.update(extra_headers)
+    req = urllib.request.Request(url, headers=headers)
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        return resp.read().decode("utf-8", errors="replace")
+
+
+def season_codes() -> list[str]:
     now = datetime.datetime.now(datetime.timezone.utc)
-    y = now.year if now.month >= 8 else now.year - 1
-    return [f"{str(y)[-2:]}{str(y+1)[-2:]}", f"{str(y-1)[-2:]}{str(y)[-2:]}"]
+    start_year = now.year if now.month >= 8 else now.year - 1
+    prev_year = start_year - 1
+    return [
+        f"{str(start_year)[-2:]}{str(start_year + 1)[-2:]}",
+        f"{str(prev_year)[-2:]}{str(prev_year + 1)[-2:]}",
+    ]
 
-def load_fd_stats(div_code, codes):
+
+def load_fd_csv_stats(div_code: str | None, codes: list[str]) -> tuple[dict, float, float]:
+    default_lh, default_la = 1.50, 1.22
     if not div_code:
-        return {}, 1.50, 1.22
-    raw = ""
+        return {}, default_lh, default_la
+
+    raw_csv = ""
     for sc in codes:
+        url = f"https://www.football-data.co.uk/mmz4281/{sc}/{div_code}.csv"
         try:
-            txt = http_get(f"https://www.football-data.co.uk/mmz4281/{sc}/{div_code}.csv")
-            if "HomeTeam" in txt:
-                raw = txt
+            txt = http_get_text(url, timeout=15)
+            if "HomeTeam" in txt and "AwayTeam" in txt:
+                raw_csv = txt
                 break
         except Exception:
             continue
-    if not raw:
-        return {}, 1.50, 1.22
-    rows = list(csv.DictReader(io.StringIO(raw)))
-    teams, th, ta, ng = {}, 0.0, 0.0, 0
-    for r in rows:
-        h, a = r.get("HomeTeam", "").strip(), r.get("AwayTeam", "").strip()
-        if not h or not a or not r.get("FTHG") or not r.get("FTAG"):
+
+    if not raw_csv:
+        return {}, default_lh, default_la
+
+    rows = list(csv.DictReader(io.StringIO(raw_csv)))
+    teams: dict[str, dict] = {}
+    total_home_goals = 0.0
+    total_away_goals = 0.0
+    played_games = 0
+
+    for row in rows:
+        home_raw = (row.get("HomeTeam") or "").strip()
+        away_raw = (row.get("AwayTeam") or "").strip()
+        fthg = row.get("FTHG")
+        ftag = row.get("FTAG")
+        if not home_raw or not away_raw or fthg in (None, "") or ftag in (None, ""):
             continue
-        hg, ag = float(r["FTHG"]), float(r["FTAG"])
-        hp = 0.45 * hg + 0.14 * float(r.get("HST") or 4) + 0.03 * float(r.get("HS") or 11)
-        ap = 0.45 * ag + 0.14 * float(r.get("AST") or 3) + 0.03 * float(r.get("AS") or 9)
-        th += hg; ta += ag; ng += 1
-        for k in (norm(h), norm(a)):
-            teams.setdefault(k, {"hxg": 0.0, "hxga": 0.0, "hn": 0, "axg": 0.0, "axga": 0.0, "an": 0})
-        nh, na = norm(h), norm(a)
-        teams[nh]["hxg"] += hp; teams[nh]["hxga"] += ap; teams[nh]["hn"] += 1
-        teams[na]["axg"] += ap; teams[na]["axga"] += hp; teams[na]["an"] += 1
-    lh = round(th / max(ng, 1), 2) or 1.50
-    la = round(ta / max(ng, 1), 2) or 1.22
-    out = {k: {
-        "home_xg": round((v["hxg"] + 3 * lh) / (v["hn"] + 3), 2),
-        "home_xga": round((v["hxga"] + 3 * la) / (v["hn"] + 3), 2),
-        "away_xg": round((v["axg"] + 3 * la) / (v["an"] + 3), 2),
-        "away_xga": round((v["axga"] + 3 * lh) / (v["an"] + 3), 2),
-    } for k, v in teams.items()}
-    return out, lh, la
+        try:
+            hg = float(fthg)
+            ag = float(ftag)
+            hs = float(row.get("HS") or 11)
+            hst = float(row.get("HST") or 4)
+            as_ = float(row.get("AS") or 9)
+            ast = float(row.get("AST") or 3)
+        except ValueError:
+            continue
 
-def find_team(name, pool):
-    key = norm(name)
-    if key in pool:
-        return pool[key]
-    return next((v for k, v in pool.items() if len(key) >= 5 and (key in k or k in key)), None)
+        # Proxy statistique basé sur buts + tirs cadrés + tirs totaux (pas de vrais xG officiels)
+        home_est = 0.45 * hg + 0.14 * hst + 0.03 * hs
+        away_est = 0.45 * ag + 0.14 * ast + 0.03 * as_
 
-def fetch_tsdb(league_id, league_name, pool, lh, la):
-    url = f"https://www.thesportsdb.com/api/v1/json/3/eventsnextleague.php?id={league_id}"
-    data = json.loads(http_get(url))
-    events = data.get("events") or []
+        total_home_goals += hg
+        total_away_goals += ag
+        played_games += 1
+
+        nh = norm_team(home_raw)
+        na = norm_team(away_raw)
+        for key in (nh, na):
+            if key not in teams:
+                teams[key] = {"h_est": 0.0, "h_est_a": 0.0, "h_n": 0, "a_est": 0.0, "a_est_a": 0.0, "a_n": 0}
+
+        teams[nh]["h_est"] += home_est
+        teams[nh]["h_est_a"] += away_est
+        teams[nh]["h_n"] += 1
+
+        teams[na]["a_est"] += away_est
+        teams[na]["a_est_a"] += home_est
+        teams[na]["a_n"] += 1
+
+    lh = round(total_home_goals / played_games, 2) if played_games > 0 else default_lh
+    la = round(total_away_goals / played_games, 2) if played_games > 0 else default_la
+
+    prior = 3.0
+    stats_pool = {}
+    for key, val in teams.items():
+        hn = val["h_n"]
+        an = val["a_n"]
+        stats_pool[key] = {
+            "home_xg": round((val["h_est"] + prior * lh) / (hn + prior), 2),
+            "home_xga": round((val["h_est_a"] + prior * la) / (hn + prior), 2),
+            "away_xg": round((val["a_est"] + prior * la) / (an + prior), 2),
+            "away_xga": round((val["a_est_a"] + prior * lh) / (an + prior), 2),
+        }
+
+    return stats_pool, lh, la
+
+
+def lookup_team_stats(team_name: str, pool: dict, lh: float, la: float) -> tuple[float, float, float, float]:
+    key = norm_team(team_name)
+    entry = pool.get(key)
+    if not entry and len(key) >= 5:
+        for k, v in pool.items():
+            if len(k) >= 5 and (key in k or k in key):
+                entry = v
+                break
+    if entry:
+        return entry["home_xg"], entry["home_xga"], entry["away_xg"], entry["away_xga"]
+    return lh, la, la, lh
+
+
+def fetch_fd_v4_fixtures(comp_code: str, league_name: str, pool: dict, lh: float, la: float) -> list[dict]:
+    if not FD_API_KEY or not comp_code:
+        return []
+    url = f"https://api.football-data.org/v4/competitions/{comp_code}/matches?status=SCHEDULED,TIMED"
+    raw = http_get_text(url, extra_headers={"X-Auth-Token": FD_API_KEY}, timeout=15)
+    payload = json.loads(raw)
+    matches_raw = payload.get("matches") or []
+
     out = []
-    for ev in events:
-        hn = (ev.get("strHomeTeam") or "").strip()
-        an = (ev.get("strAwayTeam") or "").strip()
-        if not hn or not an:
+    for m in matches_raw:
+        home = ((m.get("homeTeam") or {}).get("name") or (m.get("homeTeam") or {}).get("shortName") or "").strip()
+        away = ((m.get("awayTeam") or {}).get("name") or (m.get("awayTeam") or {}).get("shortName") or "").strip()
+        kickoff_utc = parse_iso_utc(m.get("utcDate") or "")
+        if not home or not away or not kickoff_utc:
             continue
-        hs = find_team(hn, pool) or {"home_xg": lh, "home_xga": la}
-        as_ = find_team(an, pool) or {"away_xg": la, "away_xga": lh}
-        d = ev.get("dateEvent") or ""
-        t = (ev.get("strTime") or "15:00")[:5]
+
+        h_xg, h_xga, _, _ = lookup_team_stats(home, pool, lh, la)
+        _, _, a_xg, a_xga = lookup_team_stats(away, pool, lh, la)
+
         out.append({
+            "id": f"fd4-{m.get('id') or f'{norm_team(home)}-{norm_team(away)}-{kickoff_utc[:10]}'}",
             "league": league_name,
-            "kickoff": f"{d} {t}".strip(),
-            "home": hn,
-            "away": an,
-            "home_xg": hs["home_xg"],
-            "home_xga": hs["home_xga"],
-            "away_xg": as_["away_xg"],
-            "away_xga": as_["away_xga"],
+            "kickoff_utc": kickoff_utc,
+            "kickoff": kickoff_utc.replace("T", " ")[:-4],
+            "status": m.get("status") or "SCHEDULED",
+            "home": home,
+            "away": away,
+            "home_xg": h_xg,
+            "home_xga": h_xga,
+            "away_xg": a_xg,
+            "away_xga": a_xga,
             "league_home": lh,
             "league_away": la,
+            "fixture_source": "football-data.org v4",
+            "stats_mode": "estimated_from_fd_csv",
         })
     return out
 
-def main():
+
+def fetch_espn_fixtures(slug: str, league_name: str, pool: dict, lh: float, la: float) -> list[dict]:
+    if not slug:
+        return []
+    url = f"https://site.api.espn.com/apis/site/v2/sports/soccer/{slug}/scoreboard"
+    raw = http_get_text(url, timeout=15)
+    payload = json.loads(raw)
+    events = payload.get("events") or []
+
+    out = []
+    for ev in events:
+        status_name = (((ev.get("status") or {}).get("type") or {}).get("name") or "").upper()
+        if status_name in ("STATUS_FINAL", "STATUS_FULL_TIME", "STATUS_CANCELED", "STATUS_POSTPONED"):
+            continue
+
+        kickoff_utc = parse_iso_utc(ev.get("date") or "")
+        competitions = ev.get("competitions") or []
+        if not competitions or not kickoff_utc:
+            continue
+
+        competitors = (competitions[0] or {}).get("competitors") or []
+        home = ""
+        away = ""
+        for comp in competitors:
+            side = (comp.get("homeAway") or "").lower()
+            team_obj = comp.get("team") or {}
+            display_name = (team_obj.get("displayName") or team_obj.get("shortDisplayName") or "").strip()
+            if side == "home":
+                home = display_name
+            elif side == "away":
+                away = display_name
+
+        if not home or not away:
+            continue
+
+        h_xg, h_xga, _, _ = lookup_team_stats(home, pool, lh, la)
+        _, _, a_xg, a_xga = lookup_team_stats(away, pool, lh, la)
+
+        out.append({
+            "id": f"espn-{ev.get('id') or f'{norm_team(home)}-{norm_team(away)}-{kickoff_utc[:10]}'}",
+            "league": league_name,
+            "kickoff_utc": kickoff_utc,
+            "kickoff": kickoff_utc.replace("T", " ")[:-4],
+            "status": status_name or "SCHEDULED",
+            "home": home,
+            "away": away,
+            "home_xg": h_xg,
+            "home_xga": h_xga,
+            "away_xg": a_xg,
+            "away_xga": a_xga,
+            "league_home": lh,
+            "league_away": la,
+            "fixture_source": "ESPN Scoreboard",
+            "stats_mode": "estimated_from_fd_csv",
+        })
+    return out
+
+
+def dedupe_key(match: dict) -> tuple:
+    # Clé basée sur la date UTC (YYYY-MM-DD) et les deux équipes normalisées
+    day_utc = (match.get("kickoff_utc") or "")[:10]
+    return (day_utc, norm_team(match.get("home", "")), norm_team(match.get("away", "")))
+
+
+def main() -> None:
     codes = season_codes()
-    gpool, meta, matches = {}, {}, []
-    for lg in LEAGUES:
-        if lg["fd"]:
-            try:
-                p, lh, la = load_fd_stats(lg["fd"], codes)
-                gpool.update(p)
-                meta[lg["name"]] = (p, lh, la)
-                time.sleep(0.2)
-            except Exception as e:
-                print(f"[WARN] CSV {lg['name']}: {e}")
+    global_pool: dict = {}
+    league_stats: dict[str, tuple[dict, float, float]] = {}
 
     for lg in LEAGUES:
-        p, lh, la = meta.get(lg["name"], (gpool, 1.50, 1.22))
         try:
-            fx = fetch_tsdb(lg["tsdb"], lg["name"], p, lh, la)
-            print(f"[FIXTURES] {lg['name']}: {len(fx)} matchs")
-            matches.extend(fx)
-            time.sleep(0.3)
-        except Exception as e:
-            print(f"[WARN] TSDB {lg['name']}: {e}")
+            pool, lh, la = load_fd_csv_stats(lg["fd_csv"], codes)
+            league_stats[lg["name"]] = (pool, lh, la)
+            global_pool.update(pool)
+            if lg["fd_csv"]:
+                print(f"[CSV] {lg['name']} ({lg['fd_csv']}): {len(pool)} equipes (lh={lh}, la={la})")
+            time.sleep(0.15)
+        except Exception as exc:
+            league_stats[lg["name"]] = ({}, 1.50, 1.22)
+            print(f"[WARN] CSV {lg['name']}: {exc}")
 
-    source_label = "Football-Data + TheSportsDB"
-    if len({m["league"] for m in matches}) < 2:
-        existing_keys = {(m["league"], m["home"], m["away"]) for m in matches}
-        for fb in FALLBACK_MATCHES:
-            if (fb["league"], fb["home"], fb["away"]) not in existing_keys:
-                matches.append(fb)
-        source_label = f"{source_label} + Multi-League Fallback"
+    seen_keys: set[tuple] = set()
+    all_matches: list[dict] = []
+    per_league_counts: dict[str, int] = {lg["name"]: 0 for lg in LEAGUES}
+    sources_used: set[str] = set()
 
-    matches.sort(key=lambda m: (m["kickoff"], m["league"]))
+    for lg in LEAGUES:
+        name = lg["name"]
+        pool, lh, la = league_stats.get(name, (global_pool, 1.50, 1.22))
+        merged_pool = dict(global_pool)
+        merged_pool.update(pool)
+
+        league_added = 0
+
+        if FD_API_KEY and lg["fd_v4"]:
+            try:
+                fd_fx = fetch_fd_v4_fixtures(lg["fd_v4"], name, merged_pool, lh, la)
+                for m in fd_fx:
+                    k = dedupe_key(m)
+                    if k not in seen_keys:
+                        seen_keys.add(k)
+                        all_matches.append(m)
+                        league_added += 1
+                        sources_used.add("football-data.org v4")
+                print(f"[FD-V4] {name}: {len(fd_fx)} recues, {league_added} ajoutes")
+                time.sleep(1.2)  # Respecte le rythme de l'API gratuite football-data.org
+            except urllib.error.HTTPError as exc:
+                print(f"[WARN] FD-V4 {name}: HTTP {exc.code}")
+            except Exception as exc:
+                print(f"[WARN] FD-V4 {name}: {exc}")
+
+        if lg["espn_slug"]:
+            try:
+                espn_fx = fetch_espn_fixtures(lg["espn_slug"], name, merged_pool, lh, la)
+                espn_added = 0
+                for m in espn_fx:
+                    k = dedupe_key(m)
+                    if k not in seen_keys:
+                        seen_keys.add(k)
+                        all_matches.append(m)
+                        espn_added += 1
+                        league_added += 1
+                        sources_used.add("ESPN Scoreboard")
+                print(f"[ESPN] {name}: {len(espn_fx)} recues, +{espn_added} uniques")
+                time.sleep(0.25)
+            except Exception as exc:
+                print(f"[WARN] ESPN {name}: {exc}")
+
+        per_league_counts[name] = league_added
+
+    if not all_matches:
+        print("[ERR] Aucune rencontre valide recuperee. public/data/matches.json est conserve intact.")
+        sys.exit(1)
+
+    all_matches.sort(key=lambda item: (item["kickoff_utc"], item["league"], item["home"]))
+
     os.makedirs(os.path.dirname(OUT_PATH), exist_ok=True)
+    output_payload = {
+        "updated_at": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "source": " + ".join(sorted(sources_used)) + " + Football-Data.co.uk CSV",
+        "stats_disclaimer": "Indicateurs estimes (buts/tirs), pas des donnees xG officielles.",
+        "competitions_summary": per_league_counts,
+        "matches": all_matches,
+    }
+
     with open(OUT_PATH, "w", encoding="utf-8") as f:
-        json.dump({
-            "updated_at": datetime.datetime.now(datetime.timezone.utc).isoformat(),
-            "source": source_label,
-            "matches": matches
-        }, f, indent=2, ensure_ascii=False)
-    print(f"[DONE] {len(matches)} matchs ecrits ({source_label}).")
+        json.dump(output_payload, f, indent=2, ensure_ascii=False)
+
+    print(f"[DONE] {len(all_matches)} matchs valides ecrits dans {OUT_PATH}.")
+
 
 if __name__ == "__main__":
     main()
