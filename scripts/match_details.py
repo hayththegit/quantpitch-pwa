@@ -41,7 +41,7 @@ def load_history(div_code, seasons):
     for sc in seasons:
         try:
             txt = urllib.request.urlopen(f"https://www.football-data.co.uk/mmz4281/{sc}/{div_code}.csv", timeout=12).read().decode("utf-8", "replace")
-            if "HomeTeam" in txt: rows.extend(csv.DictReader(io.StringIO(txt)))
+            if ("HomeTeam" in txt or "Home," in txt): rows.extend(csv.DictReader(io.StringIO(txt)))
         except Exception: continue
     for r in rows:
         h, a, hg, ag = (r.get("HomeTeam") or r.get("Home") or "").strip(), (r.get("AwayTeam") or r.get("Away") or "").strip(), r.get("FTHG") if r.get("FTHG") not in (None, "") else r.get("HG"), r.get("FTAG") if r.get("FTAG") not in (None, "") else r.get("AG")
@@ -121,12 +121,12 @@ def _pick_str(d, keys):
     return ""
 
 def _rec_info(x, pool):
-    h_raw = _pick_str(x, ("h", "home", "HomeTeam", "t1", "team1"))
-    a_raw = _pick_str(x, ("a", "away", "AwayTeam", "t2", "team2"))
+    h_raw = _pick_str(x, ("h", "home", "HomeTeam", "Home", "t1", "team1"))
+    a_raw = _pick_str(x, ("a", "away", "AwayTeam", "Away", "t2", "team2"))
     hk, ak = match_key(h_raw, pool), match_key(a_raw, pool)
     dt = _pick_str(x, ("d", "date", "Date"))
-    hg = _pick_int(x, ("hg", "fthg", "FTHG", "home_goals", "home_score", "gh", "hs", "g1"))
-    ag = _pick_int(x, ("ag", "ftag", "FTAG", "away_goals", "away_score", "ga", "as", "g2"))
+    hg = _pick_int(x, ("hg", "fthg", "FTHG", "HG", "home_goals", "home_score", "gh", "hs", "g1"))
+    ag = _pick_int(x, ("ag", "ftag", "FTAG", "AG", "away_goals", "away_score", "ga", "as", "g2"))
     if hg == 0 and ag == 0:
         for k in ("s", "score", "res", "ft", "result"):
             m = re.match(r"^\s*(\d+)\s*[-:]\s*(\d+)\s*$", str(x.get(k) or ""))

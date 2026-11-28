@@ -322,7 +322,6 @@
   function renderDetails(m) {
     qpCurrentMatch = m;
     qpSyncRho(m);
-    qpSyncRho(m);
     setTimeout(() => renderTopSignals(m), 20);
     const host = document.getElementById('qp-match-details') || (() => {
       const c = document.createElement('div');
