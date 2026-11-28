@@ -145,5 +145,22 @@
     } catch (e) {}
   }
 
-  window.addEventListener('DOMContentLoaded', initClubsAndSettle);
+  
+  function bindTabSwitch() {
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute('data-target');
+        if (!target) return;
+        document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b === btn));
+        document.querySelectorAll('.tab-panel, main > section').forEach(sec => {
+          sec.style.display = (sec.id === target) ? 'block' : 'none';
+        });
+        if (target === 'tab-clubs' && !intelData) {
+          initClubsAndSettle();
+        }
+      });
+    });
+  }
+
+  window.addEventListener('DOMContentLoaded', () => { bindTabSwitch(); initClubsAndSettle(); });
 })();
