@@ -7,6 +7,7 @@ import re
 import sys
 import time
 import urllib.error
+import unicodedata
 import urllib.request
 
 OUT_PATH = "public/data/matches.json"
@@ -74,13 +75,24 @@ ALIASES = {
     "stetienne": "saintetienne",
     "spbraga": "sportingbraga",
     "sportinglisbon": "sportingcp",
+    "parissaintgermain": "psg",
+    "paris": "psg",
+    "deportivoalaves": "alaves",
+    "alaves": "alaves",
+    "athleticbilbao": "athleticclub",
+    "bilbao": "athleticclub",
+    "atleticomadrid": "atleticomadrid",
+    "atlmadrid": "atleticomadrid",
+
 }
 
 
 def norm_team(name: str) -> str:
-    s = re.sub(r"[^a-z0-9]", "", (name or "").lower())
+    s = unicodedata.normalize("NFKD", (name or "")).encode("ascii", "ignore").decode("ascii").lower()
+    for token in ("fc ", " fc", "cf ", " cf", "sc ", " sc", "ac ", " ac", "as ", " as", "rc ", "cd ", "ud ", "sd ", "deportivo ", "atletico ", "sporting ", "real "):
+        s = s.replace(token, " ")
+    s = "".join(ch for ch in s if ch.isalnum())
     return ALIASES.get(s, s)
-
 
 def parse_iso_utc(raw_dt: str) -> str | None:
     if not raw_dt or not isinstance(raw_dt, str):
