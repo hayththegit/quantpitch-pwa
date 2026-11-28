@@ -9,7 +9,10 @@
   };
 
   function extractDay(text) {
-    const m = (text || '').match(/(\d{2})-(\d{2})/);
+    const m = (text || "").match(/(\d{2})-(\d{2})/);
+    if (!m) return "";
+    return `${Number(m[1]) < 8 ? "2027" : "2026"}-${m[1]}-${m[2]}`;
+  })-(\d{2})/);
     if (!m) return '';
     const yr = Number(m[1]) < 8 ? '2027' : '2026';
     return `${yr}-${m[1]}-${m[2]}`;
