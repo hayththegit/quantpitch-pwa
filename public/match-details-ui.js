@@ -207,14 +207,14 @@
         <span class="card-title">TOP SIGNAUX DU JOUR · ${dLab} (${top.length})</span>
         <button type="button" id="qp-sig-toggle" style="padding:3px 8px;border-radius:6px;border:1px solid #1e293b;background:#0f172a;color:#94a3b8;font-size:11px;font-weight:600;cursor:pointer;">${qpSignalsOpen ? 'Masquer' : 'Afficher'}</button>
       </div>
-      ${qpSignalsOpen ? top.map(({ idx, m, best, conf }) => {
+      ${qpSignalsOpen ? `<div style="font-size:10px;color:#64748b;margin-bottom:6px;">Clique sur un signal pour charger le match · <span style="color:#94a3b8;">Conf.</span> = fiabilité /100 · <span style="color:#94a3b8;">Réel</span> = fréquence récente</div>` + top.map(({ idx, m, best, conf }) => {
         const pct = (best.p * 100).toFixed(0);
         const odd = (1 / best.p).toFixed(2);
         const tm = (m.kickoff || m.kickoff_utc || '').slice(11, 16);
-        return `<div data-qp-idx="${idx}" style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 6px;border-bottom:1px solid rgba(30,41,59,0.65);cursor:pointer;">
+        return `<div data-qp-idx="${idx}" style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 8px;margin-bottom:4px;border-radius:8px;background:rgba(15,23,42,0.55);border:1px solid rgba(30,41,59,0.75);cursor:pointer;">
           <div style="min-width:0;">
             <div style="font-size:10px;color:#64748b;">${tm} · ${m.league || ''}</div>
-            <div style="font-size:12px;font-weight:700;color:#f8fafc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${m.home} vs ${m.away}</div>
+            <div style="font-size:12px;font-weight:700;color:#f8fafc;line-height:1.3;">${m.home} vs ${m.away}</div>
           </div>
           <div style="flex-shrink:0;text-align:right;">
             <div style="display:inline-block;padding:2px 7px;border-radius:999px;background:rgba(16,185,129,0.16);color:#34d399;font-size:11px;font-weight:800;">${best.mkt} · ${pct}% <span style="color:#94a3b8;font-weight:600;">@${odd}</span></div>
@@ -226,7 +226,11 @@
     const tgl = document.getElementById('qp-sig-toggle');
     if (tgl) tgl.onclick = () => { qpSignalsOpen = !qpSignalsOpen; renderTopSignals(qpCurrentMatch); };
     host.querySelectorAll('[data-qp-idx]').forEach(el => {
-      el.onclick = () => qpSelectMatch(Number(el.dataset.qpIdx));
+      el.onclick = () => {
+        qpSelectMatch(Number(el.dataset.qpIdx));
+        const topCard = document.querySelector('.card');
+        if (topCard) topCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      };
     });
   }
 
