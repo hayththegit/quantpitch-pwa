@@ -22,6 +22,21 @@ ALIASES = {
     "manunited": "manchesterunited", "mancity": "manchestercity",
     "spurs": "tottenhamhotspur", "psg": "parissaintgermain",
     "om": "olympiquedemarseille", "inter": "internazionale",
+    "athleticopr": "athleticoparanaense", "atleticopr": "athleticoparanaense",
+    "atleticomg": "atleticomineiro", "atleticogo": "atleticogoianiense",
+    "redbullbragantino": "bragantino", "rbbragantino": "bragantino",
+    "vascodagama": "vasco", "botafogorj": "botafogo", "flamengorj": "flamengo",
+    "saopaulofc": "saopaulo", "gremiofbpa": "gremio", "ecbahia": "bahia",
+    "ecvitoria": "vitoria", "sportrecife": "sport", "cearasc": "ceara",
+    "fortalezaec": "fortaleza", "cruzeiroec": "cruzeiro", "corinthianssp": "corinthians",
+    "palmeirassp": "palmeiras", "fluminensefc": "fluminense", "internacionalrs": "internacional",
+    "santosfc": "santos", "juventude": "juventude", "cuiabaec": "cuiaba",
+    "houstondynamofc": "houstondynamo", "sanjoseearthquakes": "sanjose",
+    "fccincinnati": "cincinnati", "charlottefc": "charlotte", "austinfc": "austin",
+    "nashvillesc": "nashville", "orlandocitysc": "orlandocity", "columbuscrew": "columbus",
+    "seattlesoundersfc": "seattlesounders", "portlandtimbers": "portland",
+    "minnesotaunitedfc": "minnesota", "realSaltlake": "realsaltlake",
+    "sportingkansascity": "sportingkc", "torontofc": "toronto", "vancouverwhitecapsfc": "vancouver",
 }
 
 def norm(name):
@@ -35,14 +50,24 @@ def parse_dt(raw):
         except ValueError: pass
     return datetime.date(1970, 1, 1)
 
+EXTRA_DIVS = {"BRA", "ARG", "USA", "NOR", "SWE"}
+
 def load_history(div_code, seasons):
     if not div_code: return [], {}
     rows, goals = [], {}
-    for sc in seasons:
+    urls = (
+        [f"https://www.football-data.co.uk/new/{div_code}.csv"]
+        if div_code in EXTRA_DIVS
+        else [f"https://www.football-data.co.uk/mmz4281/{sc}/{div_code}.csv" for sc in seasons]
+    )
+    for url in urls:
         try:
-            txt = urllib.request.urlopen(f"https://www.football-data.co.uk/mmz4281/{sc}/{div_code}.csv", timeout=12).read().decode("utf-8", "replace")
-            if ("HomeTeam" in txt or "Home," in txt): rows.extend(csv.DictReader(io.StringIO(txt)))
-        except Exception: continue
+            req = urllib.request.Request(url, headers={"User-Agent": "QuantPitchPWA/2.0"})
+            txt = urllib.request.urlopen(req, timeout=15).read().decode("utf-8", "replace")
+            if ("HomeTeam" in txt or "Home," in txt):
+                rows.extend(csv.DictReader(io.StringIO(txt)))
+        except Exception:
+            continue
     for r in rows:
         h, a, hg, ag = (r.get("HomeTeam") or r.get("Home") or "").strip(), (r.get("AwayTeam") or r.get("Away") or "").strip(), r.get("FTHG") if r.get("FTHG") not in (None, "") else r.get("HG"), r.get("FTAG") if r.get("FTAG") not in (None, "") else r.get("AG")
         if not h or not a or hg in (None, "") or ag in (None, ""): continue
