@@ -6,6 +6,8 @@
   let selectedAway = '';
   let selectedLeague = '';
   let userSelectedMatch = false;
+  let pageBootedAt = Date.now();
+  let userInteracted = false;
 
   function normKey(s) {
     return String(s || '')
@@ -30,6 +32,10 @@
         return;
       }
       clearActiveMatchSelection();
+      return;
+    }
+    const isBootAutoSelect = !userInteracted && (Date.now() - pageBootedAt < 2500);
+    if (isBootAutoSelect && !userSelectedMatch) {
       return;
     }
     selectedHome = matchObj.home || '';
@@ -245,15 +251,20 @@
     });
   }
 
+  ['pointerdown', 'keydown', 'change'].forEach(ev => {
+    window.addEventListener(ev, () => { userInteracted = true; }, { passive: true });
+  });
   window.addEventListener('quantpitch:match-selected', (e) => {
     syncActiveMatchContext(e && e.detail ? e.detail : null);
   });
   window.addEventListener('DOMContentLoaded', () => {
+    pageBootedAt = Date.now();
     bindTabSwitch();
     initClubsAndSettle();
     const mSel = document.getElementById('match-select');
     if (mSel) {
       mSel.addEventListener('change', () => {
+        userInteracted = true;
         if (!mSel.value) {
           clearActiveMatchSelection();
           return;
