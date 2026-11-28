@@ -43,7 +43,7 @@
     const at = qpSplitMode === 'venue' && d.away_split ? d.away_split.trends : d.away_trends;
     if (!ht || !at || !ht.n || !at.n) return;
 
-    const root = document.getElementById('tab-analyse') || document.body;
+    const root = document.body;
     root.querySelectorAll('div, li, tr').forEach(el => {
       if (el.children.length > 4) return;
       const txt = el.textContent || '';
@@ -75,7 +75,8 @@
         labelEl.appendChild(badge);
       }
       badge.style.cssText = `display:inline-block;margin-left:6px;padding:1px 6px;border-radius:999px;font-size:10px;font-weight:700;background:${bg};color:${fg};vertical-align:middle;`;
-      badge.textContent = `Réel: ${hVal}/${ht.n} · ${aVal}/${at.n}`;
+      const nextTxt = `Réel: ${hVal}/${ht.n} · ${aVal}/${at.n}`;
+      if (badge.textContent !== nextTxt) badge.textContent = nextTxt;
     });
   }
 
@@ -86,7 +87,8 @@
       c.id = 'qp-match-details';
       c.className = 'card';
       c.style.marginBottom = '14px';
-      const anchor = document.querySelector('#tab-analyse .card');
+      const selRef = document.getElementById('matchSelect') || document.querySelectorAll('select')[1];
+      const anchor = (selRef && selRef.closest('.card')) || document.querySelector('.card');
       if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(c, anchor.nextSibling);
       return c;
       const mo = new MutationObserver(() => decorateMarkets());
