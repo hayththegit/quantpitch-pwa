@@ -1,20 +1,89 @@
 {
-  "updated_at": "2026-11-28T02:33:41Z",
-  "source": "football-data.org v4 + Football-Data.co.uk CSV",
+  "updated_at": "2026-11-28T11:32:24Z",
+  "source": "ESPN Scoreboard + football-data.org v4 + Football-Data.co.uk CSV",
   "stats_disclaimer": "Indicateurs estimes (buts/tirs), pas des donnees xG officielles.",
   "competitions_summary": {
-    "Premier League": 269,
-    "La Liga": 250,
-    "Bundesliga": 215,
-    "Serie A": 259,
-    "Ligue 1": 206,
-    "Eredivisie": 188,
-    "Liga Portugal": 207,
-    "Jupiler Pro League": 0,
+    "Premier League": 272,
+    "La Liga": 254,
+    "Bundesliga": 219,
+    "Serie A": 262,
+    "Ligue 1": 211,
+    "Eredivisie": 191,
+    "Liga Portugal": 211,
+    "Jupiler Pro League": 4,
     "Champions League": 54,
     "Europa League": 0
   },
   "matches": [
+    {
+      "id": "espn-401882796",
+      "league": "La Liga",
+      "kickoff_utc": "2026-11-28T13:00:00Z",
+      "kickoff": "2026-11-28 13:00",
+      "status": "STATUS_SCHEDULED",
+      "home": "Real Betis",
+      "away": "Rayo Vallecano",
+      "home_xg": 2.06,
+      "home_xga": 1.59,
+      "away_xg": 1.4,
+      "away_xga": 2.1,
+      "league_home": 1.6,
+      "league_away": 1.28,
+      "fixture_source": "ESPN Scoreboard",
+      "stats_mode": "estimated_from_fd_csv",
+      "details": {
+        "home_form": [
+          "D",
+          "W",
+          "W",
+          "D",
+          "L"
+        ],
+        "away_form": [
+          "L",
+          "L",
+          "W",
+          "L",
+          "D"
+        ],
+        "home_goals": {
+          "played": 89,
+          "scored": 137,
+          "conceded": 114
+        },
+        "away_goals": {
+          "played": 88,
+          "scored": 97,
+          "conceded": 111
+        },
+        "h2h": [
+          {
+            "date": "2026-02-21",
+            "home": "Betis",
+            "away": "Vallecano",
+            "score": "1-1"
+          },
+          {
+            "date": "2025-12-15",
+            "home": "Vallecano",
+            "away": "Betis",
+            "score": "0-0"
+          },
+          {
+            "date": "2025-05-15",
+            "home": "Vallecano",
+            "away": "Betis",
+            "score": "2-2"
+          },
+          {
+            "date": "2024-12-22",
+            "home": "Betis",
+            "away": "Vallecano",
+            "score": "1-1"
+          }
+        ]
+      }
+    },
     {
       "id": "fd4-564760",
       "league": "La Liga",
@@ -82,6 +151,50 @@
             "score": "1-1"
           }
         ]
+      }
+    },
+    {
+      "id": "espn-401875081",
+      "league": "Serie A",
+      "kickoff_utc": "2026-11-28T14:00:00Z",
+      "kickoff": "2026-11-28 14:00",
+      "status": "STATUS_SCHEDULED",
+      "home": "Frosinone",
+      "away": "Parma",
+      "home_xg": 2.4,
+      "home_xga": 1.64,
+      "away_xg": 1.27,
+      "away_xga": 2.07,
+      "league_home": 1.67,
+      "league_away": 1.49,
+      "fixture_source": "ESPN Scoreboard",
+      "stats_mode": "estimated_from_fd_csv",
+      "details": {
+        "home_form": [
+          "L",
+          "L",
+          "W",
+          "W",
+          "D"
+        ],
+        "away_form": [
+          "L",
+          "L",
+          "W",
+          "D",
+          "L"
+        ],
+        "home_goals": {
+          "played": 12,
+          "scored": 25,
+          "conceded": 20
+        },
+        "away_goals": {
+          "played": 88,
+          "scored": 82,
+          "conceded": 126
+        },
+        "h2h": []
       }
     },
     {
@@ -236,6 +349,101 @@
       }
     },
     {
+      "id": "espn-401884721",
+      "league": "Bundesliga",
+      "kickoff_utc": "2026-11-28T14:30:00Z",
+      "kickoff": "2026-11-28 14:30",
+      "status": "STATUS_SCHEDULED",
+      "home": "FC Cologne",
+      "away": "SV Elversberg",
+      "home_xg": 2.07,
+      "home_xga": 1.32,
+      "away_xg": 1.34,
+      "away_xga": 2.11,
+      "league_home": 2.07,
+      "league_away": 1.32,
+      "fixture_source": "ESPN Scoreboard",
+      "stats_mode": "estimated_from_fd_csv",
+      "details": {
+        "home_form": [],
+        "away_form": [
+          "L",
+          "L",
+          "W",
+          "L",
+          "W"
+        ],
+        "home_goals": {
+          "played": 0,
+          "scored": 0,
+          "conceded": 0
+        },
+        "away_goals": {
+          "played": 10,
+          "scored": 17,
+          "conceded": 19
+        },
+        "h2h": []
+      }
+    },
+    {
+      "id": "espn-401884722",
+      "league": "Bundesliga",
+      "kickoff_utc": "2026-11-28T14:30:00Z",
+      "kickoff": "2026-11-28 14:30",
+      "status": "STATUS_SCHEDULED",
+      "home": "Hamburg SV",
+      "away": "Bayern Munich",
+      "home_xg": 1.9,
+      "home_xga": 1.83,
+      "away_xg": 2.12,
+      "away_xga": 1.44,
+      "league_home": 2.07,
+      "league_away": 1.32,
+      "fixture_source": "ESPN Scoreboard",
+      "stats_mode": "estimated_from_fd_csv",
+      "details": {
+        "home_form": [
+          "L",
+          "W",
+          "L",
+          "L",
+          "W"
+        ],
+        "away_form": [
+          "D",
+          "W",
+          "D",
+          "W",
+          "W"
+        ],
+        "home_goals": {
+          "played": 44,
+          "scored": 50,
+          "conceded": 78
+        },
+        "away_goals": {
+          "played": 78,
+          "scored": 251,
+          "conceded": 78
+        },
+        "h2h": [
+          {
+            "date": "2026-01-31",
+            "home": "Hamburg",
+            "away": "Bayern Munich",
+            "score": "2-2"
+          },
+          {
+            "date": "2025-09-13",
+            "home": "Bayern Munich",
+            "away": "Hamburg",
+            "score": "5-0"
+          }
+        ]
+      }
+    },
+    {
       "id": "fd4-565874",
       "league": "Bundesliga",
       "kickoff_utc": "2026-11-28T14:30:00Z",
@@ -271,6 +479,75 @@
           "conceded": 0
         },
         "h2h": []
+      }
+    },
+    {
+      "id": "espn-401884723",
+      "league": "Bundesliga",
+      "kickoff_utc": "2026-11-28T14:30:00Z",
+      "kickoff": "2026-11-28 14:30",
+      "status": "STATUS_SCHEDULED",
+      "home": "Mainz",
+      "away": "1. FC Union Berlin",
+      "home_xg": 1.91,
+      "home_xga": 1.98,
+      "away_xg": 0.77,
+      "away_xga": 2.96,
+      "league_home": 2.07,
+      "league_away": 1.32,
+      "fixture_source": "ESPN Scoreboard",
+      "stats_mode": "estimated_from_fd_csv",
+      "details": {
+        "home_form": [
+          "L",
+          "L",
+          "L",
+          "L",
+          "W"
+        ],
+        "away_form": [
+          "L",
+          "L",
+          "D",
+          "D",
+          "D"
+        ],
+        "home_goals": {
+          "played": 78,
+          "scored": 118,
+          "conceded": 118
+        },
+        "away_goals": {
+          "played": 78,
+          "scored": 87,
+          "conceded": 135
+        },
+        "h2h": [
+          {
+            "date": "2026-05-10",
+            "home": "Mainz",
+            "away": "Union Berlin",
+            "score": "1-3"
+          },
+          {
+            "date": "2026-01-10",
+            "home": "Union Berlin",
+            "away": "Mainz",
+            "score": "2-2"
+          },
+          {
+            "date": "2025-01-19",
+            "home": "Union Berlin",
+            "away": "Mainz",
+            "score": "2-1"
+          },
+          {
+            "date": "2024-08-24",
+            "home": "Mainz",
+            "away": "Union Berlin",
+            "score": "1-1"
+          }
+        ]
       }
     },
     {
@@ -318,6 +595,132 @@
       }
     },
     {
+      "id": "espn-401884719",
+      "league": "Bundesliga",
+      "kickoff_utc": "2026-11-28T14:30:00Z",
+      "kickoff": "2026-11-28 14:30",
+      "status": "STATUS_SCHEDULED",
+      "home": "SC Paderborn 07",
+      "away": "Schalke 04",
+      "home_xg": 1.81,
+      "home_xga": 1.47,
+      "away_xg": 1.43,
+      "away_xga": 2.19,
+      "league_home": 2.07,
+      "league_away": 1.32,
+      "fixture_source": "ESPN Scoreboard",
+      "stats_mode": "estimated_from_fd_csv",
+      "details": {
+        "home_form": [
+          "L",
+          "D",
+          "D",
+          "W",
+          "D"
+        ],
+        "away_form": [
+          "D",
+          "L",
+          "L",
+          "D",
+          "L"
+        ],
+        "home_goals": {
+          "played": 10,
+          "scored": 8,
+          "conceded": 15
+        },
+        "away_goals": {
+          "played": 10,
+          "scored": 5,
+          "conceded": 11
+        },
+        "h2h": []
+      }
+    },
+    {
+      "id": "espn-401878929",
+      "league": "Jupiler Pro League",
+      "kickoff_utc": "2026-11-28T15:00:00Z",
+      "kickoff": "2026-11-28 15:00",
+      "status": "STATUS_SCHEDULED",
+      "home": "KVC Westerlo",
+      "away": "RAAL La Louvière",
+      "home_xg": 2.21,
+      "home_xga": 2.35,
+      "away_xg": 1.33,
+      "away_xga": 1.81,
+      "league_home": 1.81,
+      "league_away": 1.33,
+      "fixture_source": "ESPN Scoreboard",
+      "stats_mode": "estimated_from_fd_csv",
+      "details": {
+        "home_form": [
+          "L",
+          "L",
+          "L",
+          "D",
+          "W"
+        ],
+        "away_form": [],
+        "home_goals": {
+          "played": 92,
+          "scored": 145,
+          "conceded": 153
+        },
+        "away_goals": {
+          "played": 0,
+          "scored": 0,
+          "conceded": 0
+        },
+        "h2h": []
+      }
+    },
+    {
+      "id": "espn-401879227",
+      "league": "Premier League",
+      "kickoff_utc": "2026-11-28T15:00:00Z",
+      "kickoff": "2026-11-28 15:00",
+      "status": "STATUS_SCHEDULED",
+      "home": "Leeds United",
+      "away": "Coventry City",
+      "home_xg": 1.57,
+      "home_xga": 1.2,
+      "away_xg": 1.02,
+      "away_xga": 1.93,
+      "league_home": 1.58,
+      "league_away": 1.17,
+      "fixture_source": "ESPN Scoreboard",
+      "stats_mode": "estimated_from_fd_csv",
+      "details": {
+        "home_form": [
+          "W",
+          "W",
+          "L",
+          "D",
+          "D"
+        ],
+        "away_form": [
+          "W",
+          "L",
+          "W",
+          "L",
+          "L"
+        ],
+        "home_goals": {
+          "played": 49,
+          "scored": 63,
+          "conceded": 65
+        },
+        "away_goals": {
+          "played": 11,
+          "scored": 13,
+          "conceded": 21
+        },
+        "h2h": []
+      }
+    },
+    {
       "id": "fd4-560652",
       "league": "Premier League",
       "kickoff_utc": "2026-11-28T15:00:00Z",
@@ -359,6 +762,75 @@
           "conceded": 21
         },
         "h2h": []
+      }
+    },
+    {
+      "id": "espn-401879226",
+      "league": "Premier League",
+      "kickoff_utc": "2026-11-28T15:00:00Z",
+      "kickoff": "2026-11-28 15:00",
+      "status": "STATUS_SCHEDULED",
+      "home": "Manchester United",
+      "away": "Brentford",
+      "home_xg": 2.11,
+      "home_xga": 1.59,
+      "away_xg": 1.31,
+      "away_xga": 1.83,
+      "league_home": 1.58,
+      "league_away": 1.17,
+      "fixture_source": "ESPN Scoreboard",
+      "stats_mode": "estimated_from_fd_csv",
+      "details": {
+        "home_form": [
+          "L",
+          "D",
+          "L",
+          "L",
+          "D"
+        ],
+        "away_form": [
+          "W",
+          "L",
+          "W",
+          "D",
+          "L"
+        ],
+        "home_goals": {
+          "played": 87,
+          "scored": 127,
+          "conceded": 127
+        },
+        "away_goals": {
+          "played": 87,
+          "scored": 141,
+          "conceded": 120
+        },
+        "h2h": [
+          {
+            "date": "2026-04-27",
+            "home": "Man United",
+            "away": "Brentford",
+            "score": "2-1"
+          },
+          {
+            "date": "2025-09-27",
+            "home": "Brentford",
+            "away": "Man United",
+            "score": "3-1"
+          },
+          {
+            "date": "2025-05-04",
+            "home": "Brentford",
+            "away": "Man United",
+            "score": "4-3"
+          },
+          {
+            "date": "2024-10-19",
+            "home": "Man United",
+            "away": "Brentford",
+            "score": "2-1"
+          }
+        ]
       }
     },
     {
@@ -431,6 +903,38 @@
       }
     },
     {
+      "id": "espn-401882790",
+      "league": "La Liga",
+      "kickoff_utc": "2026-11-28T15:15:00Z",
+      "kickoff": "2026-11-28 15:15",
+      "status": "STATUS_SCHEDULED",
+      "home": "Málaga",
+      "away": "Athletic Club",
+      "home_xg": 1.6,
+      "home_xga": 1.28,
+      "away_xg": 1.26,
+      "away_xga": 1.69,
+      "league_home": 1.6,
+      "league_away": 1.28,
+      "fixture_source": "ESPN Scoreboard",
+      "stats_mode": "estimated_from_fd_csv",
+      "details": {
+        "home_form": [],
+        "away_form": [],
+        "home_goals": {
+          "played": 0,
+          "scored": 0,
+          "conceded": 0
+        },
+        "away_goals": {
+          "played": 0,
+          "scored": 0,
+          "conceded": 0
+        },
+        "h2h": []
+      }
+    },
+    {
       "id": "fd4-564767",
       "league": "La Liga",
       "kickoff_utc": "2026-11-28T15:15:00Z",
@@ -460,6 +964,63 @@
           "conceded": 0
         },
         "h2h": []
+      }
+    },
+    {
+      "id": "espn-401875537",
+      "league": "Eredivisie",
+      "kickoff_utc": "2026-11-28T15:30:00Z",
+      "kickoff": "2026-11-28 15:30",
+      "status": "STATUS_SCHEDULED",
+      "home": "Excelsior",
+      "away": "Telstar",
+      "home_xg": 1.29,
+      "home_xga": 2.65,
+      "away_xg": 1.46,
+      "away_xga": 1.97,
+      "league_home": 1.82,
+      "league_away": 2.08,
+      "fixture_source": "ESPN Scoreboard",
+      "stats_mode": "estimated_from_fd_csv",
+      "details": {
+        "home_form": [
+          "W",
+          "L",
+          "L",
+          "L",
+          "L"
+        ],
+        "away_form": [
+          "L",
+          "D",
+          "W",
+          "L",
+          "L"
+        ],
+        "home_goals": {
+          "played": 47,
+          "scored": 62,
+          "conceded": 87
+        },
+        "away_goals": {
+          "played": 47,
+          "scored": 68,
+          "conceded": 83
+        },
+        "h2h": [
+          {
+            "date": "2026-01-17",
+            "home": "Excelsior",
+            "away": "Telstar",
+            "score": "2-2"
+          },
+          {
+            "date": "2025-11-01",
+            "home": "Telstar",
+            "away": "Excelsior",
+            "score": "2-2"
+          }
+        ]
       }
     },
     {
@@ -515,6 +1076,75 @@
             "home": "Telstar",
             "away": "Excelsior",
             "score": "2-2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "espn-401885392",
+      "league": "Liga Portugal",
+      "kickoff_utc": "2026-11-28T15:30:00Z",
+      "kickoff": "2026-11-28 15:30",
+      "status": "STATUS_SCHEDULED",
+      "home": "Arouca",
+      "away": "Rio Ave",
+      "home_xg": 1.65,
+      "home_xga": 1.08,
+      "away_xg": 1.08,
+      "away_xga": 1.73,
+      "league_home": 1.27,
+      "league_away": 1.37,
+      "fixture_source": "ESPN Scoreboard",
+      "stats_mode": "estimated_from_fd_csv",
+      "details": {
+        "home_form": [
+          "L",
+          "W",
+          "W",
+          "W",
+          "D"
+        ],
+        "away_form": [
+          "L",
+          "L",
+          "L",
+          "W",
+          "L"
+        ],
+        "home_goals": {
+          "played": 79,
+          "scored": 95,
+          "conceded": 121
+        },
+        "away_goals": {
+          "played": 79,
+          "scored": 83,
+          "conceded": 136
+        },
+        "h2h": [
+          {
+            "date": "2026-01-31",
+            "home": "Rio Ave",
+            "away": "Arouca",
+            "score": "0-3"
+          },
+          {
+            "date": "2025-08-23",
+            "home": "Arouca",
+            "away": "Rio Ave",
+            "score": "3-3"
+          },
+          {
+            "date": "2025-02-10",
+            "home": "Arouca",
+            "away": "Rio Ave",
+            "score": "1-1"
+          },
+          {
+            "date": "2024-09-01",
+            "home": "Rio Ave",
+            "away": "Arouca",
+            "score": "1-0"
           }
         ]
       }
@@ -583,6 +1213,75 @@
             "date": "2024-09-01",
             "home": "Rio Ave",
             "away": "Arouca",
+            "score": "1-0"
+          }
+        ]
+      }
+    },
+    {
+      "id": "espn-401885388",
+      "league": "Liga Portugal",
+      "kickoff_utc": "2026-11-28T15:30:00Z",
+      "kickoff": "2026-11-28 15:30",
+      "status": "STATUS_SCHEDULED",
+      "home": "Moreirense",
+      "away": "Santa Clara",
+      "home_xg": 1.32,
+      "home_xga": 1.6,
+      "away_xg": 1.43,
+      "away_xga": 1.01,
+      "league_home": 1.27,
+      "league_away": 1.37,
+      "fixture_source": "ESPN Scoreboard",
+      "stats_mode": "estimated_from_fd_csv",
+      "details": {
+        "home_form": [
+          "L",
+          "W",
+          "W",
+          "L",
+          "D"
+        ],
+        "away_form": [
+          "L",
+          "W",
+          "L",
+          "W",
+          "D"
+        ],
+        "home_goals": {
+          "played": 79,
+          "scored": 92,
+          "conceded": 117
+        },
+        "away_goals": {
+          "played": 79,
+          "scored": 84,
+          "conceded": 81
+        },
+        "h2h": [
+          {
+            "date": "2026-01-24",
+            "home": "Moreirense",
+            "away": "Santa Clara",
+            "score": "1-0"
+          },
+          {
+            "date": "2025-08-17",
+            "home": "Santa Clara",
+            "away": "Moreirense",
+            "score": "0-1"
+          },
+          {
+            "date": "2025-03-09",
+            "home": "Santa Clara",
+            "away": "Moreirense",
+            "score": "1-1"
+          },
+          {
+            "date": "2024-10-05",
+            "home": "Moreirense",
+            "away": "Santa Clara",
             "score": "1-0"
           }
         ]
@@ -658,6 +1357,75 @@
       }
     },
     {
+      "id": "espn-401876394",
+      "league": "Ligue 1",
+      "kickoff_utc": "2026-11-28T16:15:00Z",
+      "kickoff": "2026-11-28 16:15",
+      "status": "STATUS_SCHEDULED",
+      "home": "Angers",
+      "away": "Lens",
+      "home_xg": 1.39,
+      "home_xga": 1.81,
+      "away_xg": 1.53,
+      "away_xga": 1.83,
+      "league_home": 1.63,
+      "league_away": 1.32,
+      "fixture_source": "ESPN Scoreboard",
+      "stats_mode": "estimated_from_fd_csv",
+      "details": {
+        "home_form": [
+          "L",
+          "L",
+          "L",
+          "D",
+          "L"
+        ],
+        "away_form": [
+          "D",
+          "L",
+          "L",
+          "W",
+          "W"
+        ],
+        "home_goals": {
+          "played": 79,
+          "scored": 70,
+          "conceded": 124
+        },
+        "away_goals": {
+          "played": 79,
+          "scored": 126,
+          "conceded": 90
+        },
+        "h2h": [
+          {
+            "date": "2026-03-20",
+            "home": "Lens",
+            "away": "Angers",
+            "score": "5-1"
+          },
+          {
+            "date": "2025-11-30",
+            "home": "Angers",
+            "away": "Lens",
+            "score": "1-2"
+          },
+          {
+            "date": "2025-01-26",
+            "home": "Lens",
+            "away": "Angers",
+            "score": "1-0"
+          },
+          {
+            "date": "2024-08-18",
+            "home": "Angers",
+            "away": "Lens",
+            "score": "0-1"
+          }
+        ]
+      }
+    },
+    {
       "id": "fd4-559612",
       "league": "Ligue 1",
       "kickoff_utc": "2026-11-28T16:15:00Z",
@@ -722,6 +1490,75 @@
             "home": "Angers",
             "away": "Lens",
             "score": "0-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "espn-401874826",
+      "league": "Serie A",
+      "kickoff_utc": "2026-11-28T17:00:00Z",
+      "kickoff": "2026-11-28 17:00",
+      "status": "STATUS_SCHEDULED",
+      "home": "Torino",
+      "away": "Lazio",
+      "home_xg": 1.52,
+      "home_xga": 1.61,
+      "away_xg": 1.95,
+      "away_xga": 1.41,
+      "league_home": 1.67,
+      "league_away": 1.49,
+      "fixture_source": "ESPN Scoreboard",
+      "stats_mode": "estimated_from_fd_csv",
+      "details": {
+        "home_form": [
+          "L",
+          "D",
+          "L",
+          "L",
+          "W"
+        ],
+        "away_form": [
+          "W",
+          "D",
+          "W",
+          "W",
+          "W"
+        ],
+        "home_goals": {
+          "played": 88,
+          "scored": 98,
+          "conceded": 126
+        },
+        "away_goals": {
+          "played": 88,
+          "scored": 130,
+          "conceded": 98
+        },
+        "h2h": [
+          {
+            "date": "2026-03-01",
+            "home": "Torino",
+            "away": "Lazio",
+            "score": "2-0"
+          },
+          {
+            "date": "2025-10-04",
+            "home": "Lazio",
+            "away": "Torino",
+            "score": "3-3"
+          },
+          {
+            "date": "2025-03-31",
+            "home": "Lazio",
+            "away": "Torino",
+            "score": "1-1"
+          },
+          {
+            "date": "2024-09-29",
+            "home": "Torino",
+            "away": "Lazio",
+            "score": "2-3"
           }
         ]
       }
@@ -796,6 +1633,75 @@
       }
     },
     {
+      "id": "espn-401878932",
+      "league": "Jupiler Pro League",
+      "kickoff_utc": "2026-11-28T17:15:00Z",
+      "kickoff": "2026-11-28 17:15",
+      "status": "STATUS_SCHEDULED",
+      "home": "Cercle Brugge KSV",
+      "away": "KV Mechelen",
+      "home_xg": 1.74,
+      "home_xga": 1.65,
+      "away_xg": 1.29,
+      "away_xga": 1.7,
+      "league_home": 1.81,
+      "league_away": 1.33,
+      "fixture_source": "ESPN Scoreboard",
+      "stats_mode": "estimated_from_fd_csv",
+      "details": {
+        "home_form": [
+          "W",
+          "W",
+          "W",
+          "L",
+          "L"
+        ],
+        "away_form": [
+          "L",
+          "L",
+          "W",
+          "W",
+          "W"
+        ],
+        "home_goals": {
+          "played": 84,
+          "scored": 107,
+          "conceded": 137
+        },
+        "away_goals": {
+          "played": 92,
+          "scored": 124,
+          "conceded": 143
+        },
+        "h2h": [
+          {
+            "date": "2025-12-13",
+            "home": "Cercle Brugge",
+            "away": "Mechelen",
+            "score": "2-3"
+          },
+          {
+            "date": "2025-09-21",
+            "home": "Mechelen",
+            "away": "Cercle Brugge",
+            "score": "0-0"
+          },
+          {
+            "date": "2025-01-12",
+            "home": "Cercle Brugge",
+            "away": "Mechelen",
+            "score": "1-0"
+          },
+          {
+            "date": "2024-09-22",
+            "home": "Mechelen",
+            "away": "Cercle Brugge",
+            "score": "2-0"
+          }
+        ]
+      }
+    },
+    {
       "id": "fd4-565870",
       "league": "Bundesliga",
       "kickoff_utc": "2026-11-28T17:30:00Z",
@@ -824,6 +1730,44 @@
           "played": 78,
           "scored": 150,
           "conceded": 117
+        },
+        "away_goals": {
+          "played": 0,
+          "scored": 0,
+          "conceded": 0
+        },
+        "h2h": []
+      }
+    },
+    {
+      "id": "espn-401882793",
+      "league": "La Liga",
+      "kickoff_utc": "2026-11-28T17:30:00Z",
+      "kickoff": "2026-11-28 17:30",
+      "status": "STATUS_SCHEDULED",
+      "home": "Elche",
+      "away": "Atlético Madrid",
+      "home_xg": 1.33,
+      "home_xga": 1.82,
+      "away_xg": 1.28,
+      "away_xga": 1.6,
+      "league_home": 1.6,
+      "league_away": 1.28,
+      "fixture_source": "ESPN Scoreboard",
+      "stats_mode": "estimated_from_fd_csv",
+      "details": {
+        "home_form": [
+          "D",
+          "L",
+          "L",
+          "W",
+          "D"
+        ],
+        "away_form": [],
+        "home_goals": {
+          "played": 51,
+          "scored": 64,
+          "conceded": 78
         },
         "away_goals": {
           "played": 0,
@@ -869,6 +1813,63 @@
           "conceded": 0
         },
         "h2h": []
+      }
+    },
+    {
+      "id": "espn-401878752",
+      "league": "Premier League",
+      "kickoff_utc": "2026-11-28T17:30:00Z",
+      "kickoff": "2026-11-28 17:30",
+      "status": "STATUS_SCHEDULED",
+      "home": "Ipswich Town",
+      "away": "Aston Villa",
+      "home_xg": 1.44,
+      "home_xga": 1.52,
+      "away_xg": 1.4,
+      "away_xga": 1.98,
+      "league_home": 1.58,
+      "league_away": 1.17,
+      "fixture_source": "ESPN Scoreboard",
+      "stats_mode": "estimated_from_fd_csv",
+      "details": {
+        "home_form": [
+          "L",
+          "L",
+          "D",
+          "D",
+          "L"
+        ],
+        "away_form": [
+          "D",
+          "D",
+          "D",
+          "W",
+          "W"
+        ],
+        "home_goals": {
+          "played": 49,
+          "scored": 51,
+          "conceded": 104
+        },
+        "away_goals": {
+          "played": 87,
+          "scored": 128,
+          "conceded": 117
+        },
+        "h2h": [
+          {
+            "date": "2025-02-15",
+            "home": "Aston Villa",
+            "away": "Ipswich",
+            "score": "1-1"
+          },
+          {
+            "date": "2024-09-29",
+            "home": "Ipswich",
+            "away": "Aston Villa",
+            "score": "2-2"
+          }
+        ]
       }
     },
     {
@@ -998,6 +1999,113 @@
       }
     },
     {
+      "id": "espn-401875531",
+      "league": "Eredivisie",
+      "kickoff_utc": "2026-11-28T17:45:00Z",
+      "kickoff": "2026-11-28 17:45",
+      "status": "STATUS_SCHEDULED",
+      "home": "PSV Eindhoven",
+      "away": "Go Ahead Eagles",
+      "home_xg": 2.78,
+      "home_xga": 1.61,
+      "away_xg": 1.78,
+      "away_xga": 2.4,
+      "league_home": 1.82,
+      "league_away": 2.08,
+      "fixture_source": "ESPN Scoreboard",
+      "stats_mode": "estimated_from_fd_csv",
+      "details": {
+        "home_form": [
+          "W",
+          "W",
+          "W",
+          "D",
+          "L"
+        ],
+        "away_form": [
+          "L",
+          "W",
+          "L",
+          "W",
+          "L"
+        ],
+        "home_goals": {
+          "played": 81,
+          "scored": 248,
+          "conceded": 100
+        },
+        "away_goals": {
+          "played": 81,
+          "scored": 135,
+          "conceded": 136
+        },
+        "h2h": [
+          {
+            "date": "2026-05-10",
+            "home": "Go Ahead Eagles",
+            "away": "PSV Eindhoven",
+            "score": "1-4"
+          },
+          {
+            "date": "2025-10-18",
+            "home": "PSV Eindhoven",
+            "away": "Go Ahead Eagles",
+            "score": "2-1"
+          },
+          {
+            "date": "2025-03-01",
+            "home": "Go Ahead Eagles",
+            "away": "PSV Eindhoven",
+            "score": "3-2"
+          },
+          {
+            "date": "2024-09-01",
+            "home": "PSV Eindhoven",
+            "away": "Go Ahead Eagles",
+            "score": "3-0"
+          }
+        ]
+      }
+    },
+    {
+      "id": "espn-401885393",
+      "league": "Liga Portugal",
+      "kickoff_utc": "2026-11-28T18:00:00Z",
+      "kickoff": "2026-11-28 18:00",
+      "status": "STATUS_SCHEDULED",
+      "home": "Académico de Viseu",
+      "away": "Alverca",
+      "home_xg": 1.27,
+      "home_xga": 1.37,
+      "away_xg": 1.6,
+      "away_xga": 1.52,
+      "league_home": 1.27,
+      "league_away": 1.37,
+      "fixture_source": "ESPN Scoreboard",
+      "stats_mode": "estimated_from_fd_csv",
+      "details": {
+        "home_form": [],
+        "away_form": [
+          "D",
+          "L",
+          "L",
+          "W",
+          "W"
+        ],
+        "home_goals": {
+          "played": 0,
+          "scored": 0,
+          "conceded": 0
+        },
+        "away_goals": {
+          "played": 45,
+          "scored": 49,
+          "conceded": 67
+        },
+        "h2h": []
+      }
+    },
+    {
       "id": "fd4-567364",
       "league": "Liga Portugal",
       "kickoff_utc": "2026-11-28T18:00:00Z",
@@ -1031,6 +2139,94 @@
           "played": 45,
           "scored": 49,
           "conceded": 67
+        },
+        "h2h": []
+      }
+    },
+    {
+      "id": "espn-401878931",
+      "league": "Jupiler Pro League",
+      "kickoff_utc": "2026-11-28T19:45:00Z",
+      "kickoff": "2026-11-28 19:45",
+      "status": "STATUS_SCHEDULED",
+      "home": "Lommel SK",
+      "away": "Zulte-Waregem",
+      "home_xg": 1.45,
+      "home_xga": 1.39,
+      "away_xg": 1.34,
+      "away_xga": 2.06,
+      "league_home": 1.81,
+      "league_away": 1.33,
+      "fixture_source": "ESPN Scoreboard",
+      "stats_mode": "estimated_from_fd_csv",
+      "details": {
+        "home_form": [
+          "L",
+          "D",
+          "W",
+          "D",
+          "W"
+        ],
+        "away_form": [
+          "D",
+          "L",
+          "L",
+          "L",
+          "L"
+        ],
+        "home_goals": {
+          "played": 12,
+          "scored": 16,
+          "conceded": 15
+        },
+        "away_goals": {
+          "played": 48,
+          "scored": 68,
+          "conceded": 75
+        },
+        "h2h": []
+      }
+    },
+    {
+      "id": "espn-401878933",
+      "league": "Jupiler Pro League",
+      "kickoff_utc": "2026-11-28T19:45:00Z",
+      "kickoff": "2026-11-28 19:45",
+      "status": "STATUS_SCHEDULED",
+      "home": "Royal Charleroi SC",
+      "away": "Waasland-Beveren",
+      "home_xg": 2.32,
+      "home_xga": 1.61,
+      "away_xg": 1.21,
+      "away_xga": 2.39,
+      "league_home": 1.81,
+      "league_away": 1.33,
+      "fixture_source": "ESPN Scoreboard",
+      "stats_mode": "estimated_from_fd_csv",
+      "details": {
+        "home_form": [
+          "D",
+          "W",
+          "W",
+          "L",
+          "W"
+        ],
+        "away_form": [
+          "W",
+          "L",
+          "L",
+          "D",
+          "L"
+        ],
+        "home_goals": {
+          "played": 92,
+          "scored": 133,
+          "conceded": 111
+        },
+        "away_goals": {
+          "played": 12,
+          "scored": 14,
+          "conceded": 23
         },
         "h2h": []
       }
@@ -1105,6 +2301,119 @@
       }
     },
     {
+      "id": "espn-401876391",
+      "league": "Ligue 1",
+      "kickoff_utc": "2026-11-28T19:45:00Z",
+      "kickoff": "2026-11-28 19:45",
+      "status": "STATUS_SCHEDULED",
+      "home": "Le Havre AC",
+      "away": "Strasbourg",
+      "home_xg": 1.49,
+      "home_xga": 1.91,
+      "away_xg": 1.5,
+      "away_xga": 2.23,
+      "league_home": 1.63,
+      "league_away": 1.32,
+      "fixture_source": "ESPN Scoreboard",
+      "stats_mode": "estimated_from_fd_csv",
+      "details": {
+        "home_form": [
+          "L",
+          "L",
+          "L",
+          "L",
+          "L"
+        ],
+        "away_form": [
+          "L",
+          "L",
+          "W",
+          "L",
+          "L"
+        ],
+        "home_goals": {
+          "played": 79,
+          "scored": 82,
+          "conceded": 140
+        },
+        "away_goals": {
+          "played": 79,
+          "scored": 132,
+          "conceded": 114
+        },
+        "h2h": [
+          {
+            "date": "2026-02-08",
+            "home": "Le Havre",
+            "away": "Strasbourg",
+            "score": "2-1"
+          },
+          {
+            "date": "2025-09-14",
+            "home": "Strasbourg",
+            "away": "Le Havre",
+            "score": "1-0"
+          },
+          {
+            "date": "2025-05-17",
+            "home": "Strasbourg",
+            "away": "Le Havre",
+            "score": "2-3"
+          },
+          {
+            "date": "2024-12-15",
+            "home": "Le Havre",
+            "away": "Strasbourg",
+            "score": "0-3"
+          }
+        ]
+      }
+    },
+    {
+      "id": "espn-401876390",
+      "league": "Ligue 1",
+      "kickoff_utc": "2026-11-28T19:45:00Z",
+      "kickoff": "2026-11-28 19:45",
+      "status": "STATUS_SCHEDULED",
+      "home": "Le Mans",
+      "away": "Lille",
+      "home_xg": 1.64,
+      "home_xga": 1.67,
+      "away_xg": 1.56,
+      "away_xga": 1.59,
+      "league_home": 1.63,
+      "league_away": 1.32,
+      "fixture_source": "ESPN Scoreboard",
+      "stats_mode": "estimated_from_fd_csv",
+      "details": {
+        "home_form": [
+          "W",
+          "D",
+          "L",
+          "D",
+          "L"
+        ],
+        "away_form": [
+          "L",
+          "W",
+          "W",
+          "D",
+          "D"
+        ],
+        "home_goals": {
+          "played": 11,
+          "scored": 15,
+          "conceded": 21
+        },
+        "away_goals": {
+          "played": 79,
+          "scored": 118,
+          "conceded": 81
+        },
+        "h2h": []
+      }
+    },
+    {
       "id": "fd4-559617",
       "league": "Ligue 1",
       "kickoff_utc": "2026-11-28T19:45:00Z",
@@ -1149,6 +2458,50 @@
       }
     },
     {
+      "id": "espn-401876388",
+      "league": "Ligue 1",
+      "kickoff_utc": "2026-11-28T19:45:00Z",
+      "kickoff": "2026-11-28 19:45",
+      "status": "STATUS_SCHEDULED",
+      "home": "Nice",
+      "away": "Troyes",
+      "home_xg": 1.73,
+      "home_xga": 1.58,
+      "away_xg": 0.97,
+      "away_xga": 1.62,
+      "league_home": 1.63,
+      "league_away": 1.32,
+      "fixture_source": "ESPN Scoreboard",
+      "stats_mode": "estimated_from_fd_csv",
+      "details": {
+        "home_form": [
+          "L",
+          "W",
+          "W",
+          "W",
+          "L"
+        ],
+        "away_form": [
+          "W",
+          "L",
+          "W",
+          "D",
+          "L"
+        ],
+        "home_goals": {
+          "played": 79,
+          "scored": 120,
+          "conceded": 116
+        },
+        "away_goals": {
+          "played": 11,
+          "scored": 10,
+          "conceded": 18
+        },
+        "h2h": []
+      }
+    },
+    {
       "id": "fd4-559620",
       "league": "Ligue 1",
       "kickoff_utc": "2026-11-28T19:45:00Z",
@@ -1188,6 +2541,44 @@
           "played": 11,
           "scored": 10,
           "conceded": 18
+        },
+        "h2h": []
+      }
+    },
+    {
+      "id": "espn-401876387",
+      "league": "Ligue 1",
+      "kickoff_utc": "2026-11-28T19:45:00Z",
+      "kickoff": "2026-11-28 19:45",
+      "status": "STATUS_SCHEDULED",
+      "home": "Paris Saint-Germain",
+      "away": "Lorient",
+      "home_xg": 2.18,
+      "home_xga": 1.15,
+      "away_xg": 1.07,
+      "away_xga": 1.41,
+      "league_home": 1.63,
+      "league_away": 1.32,
+      "fixture_source": "ESPN Scoreboard",
+      "stats_mode": "estimated_from_fd_csv",
+      "details": {
+        "home_form": [],
+        "away_form": [
+          "D",
+          "W",
+          "L",
+          "D",
+          "W"
+        ],
+        "home_goals": {
+          "played": 0,
+          "scored": 0,
+          "conceded": 0
+        },
+        "away_goals": {
+          "played": 45,
+          "scored": 58,
+          "conceded": 60
         },
         "h2h": []
       }
@@ -1300,6 +2691,119 @@
       }
     },
     {
+      "id": "espn-401874977",
+      "league": "Serie A",
+      "kickoff_utc": "2026-11-28T19:45:00Z",
+      "kickoff": "2026-11-28 19:45",
+      "status": "STATUS_SCHEDULED",
+      "home": "Internazionale",
+      "away": "Genoa",
+      "home_xg": 2.67,
+      "home_xga": 1.32,
+      "away_xg": 1.3,
+      "away_xga": 1.66,
+      "league_home": 1.67,
+      "league_away": 1.49,
+      "fixture_source": "ESPN Scoreboard",
+      "stats_mode": "estimated_from_fd_csv",
+      "details": {
+        "home_form": [
+          "D",
+          "W",
+          "L",
+          "W",
+          "W"
+        ],
+        "away_form": [
+          "W",
+          "L",
+          "W",
+          "W",
+          "W"
+        ],
+        "home_goals": {
+          "played": 88,
+          "scored": 200,
+          "conceded": 87
+        },
+        "away_goals": {
+          "played": 88,
+          "scored": 91,
+          "conceded": 116
+        },
+        "h2h": [
+          {
+            "date": "2026-02-28",
+            "home": "Inter",
+            "away": "Genoa",
+            "score": "2-0"
+          },
+          {
+            "date": "2025-12-14",
+            "home": "Genoa",
+            "away": "Inter",
+            "score": "1-2"
+          },
+          {
+            "date": "2025-02-22",
+            "home": "Inter",
+            "away": "Genoa",
+            "score": "1-0"
+          },
+          {
+            "date": "2024-08-17",
+            "home": "Genoa",
+            "away": "Inter",
+            "score": "2-2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "espn-401875530",
+      "league": "Eredivisie",
+      "kickoff_utc": "2026-11-28T20:00:00Z",
+      "kickoff": "2026-11-28 20:00",
+      "status": "STATUS_SCHEDULED",
+      "home": "SC Cambuur",
+      "away": "Sparta Rotterdam",
+      "home_xg": 1.88,
+      "home_xga": 2.36,
+      "away_xg": 2.1,
+      "away_xga": 2.3,
+      "league_home": 1.82,
+      "league_away": 2.08,
+      "fixture_source": "ESPN Scoreboard",
+      "stats_mode": "estimated_from_fd_csv",
+      "details": {
+        "home_form": [
+          "W",
+          "L",
+          "W",
+          "W",
+          "D"
+        ],
+        "away_form": [
+          "L",
+          "L",
+          "W",
+          "L",
+          "W"
+        ],
+        "home_goals": {
+          "played": 13,
+          "scored": 28,
+          "conceded": 29
+        },
+        "away_goals": {
+          "played": 81,
+          "scored": 101,
+          "conceded": 139
+        },
+        "h2h": []
+      }
+    },
+    {
       "id": "fd4-558819",
       "league": "Eredivisie",
       "kickoff_utc": "2026-11-28T20:00:00Z",
@@ -1339,6 +2843,44 @@
           "played": 81,
           "scored": 101,
           "conceded": 139
+        },
+        "h2h": []
+      }
+    },
+    {
+      "id": "espn-401882789",
+      "league": "La Liga",
+      "kickoff_utc": "2026-11-28T20:00:00Z",
+      "kickoff": "2026-11-28 20:00",
+      "status": "STATUS_SCHEDULED",
+      "home": "Real Madrid",
+      "away": "Alavés",
+      "home_xg": 2.62,
+      "home_xga": 1.25,
+      "away_xg": 1.28,
+      "away_xga": 1.6,
+      "league_home": 1.6,
+      "league_away": 1.28,
+      "fixture_source": "ESPN Scoreboard",
+      "stats_mode": "estimated_from_fd_csv",
+      "details": {
+        "home_form": [
+          "W",
+          "W",
+          "W",
+          "W",
+          "W"
+        ],
+        "away_form": [],
+        "home_goals": {
+          "played": 89,
+          "scored": 188,
+          "conceded": 84
+        },
+        "away_goals": {
+          "played": 0,
+          "scored": 0,
+          "conceded": 0
         },
         "h2h": []
       }
@@ -1417,6 +2959,75 @@
           "conceded": 128
         },
         "h2h": []
+      }
+    },
+    {
+      "id": "espn-401885385",
+      "league": "Liga Portugal",
+      "kickoff_utc": "2026-11-28T20:30:00Z",
+      "kickoff": "2026-11-28 20:30",
+      "status": "STATUS_SCHEDULED",
+      "home": "Vitória de Guimaraes",
+      "away": "Estrela",
+      "home_xg": 1.78,
+      "home_xga": 1.03,
+      "away_xg": 1.62,
+      "away_xga": 1.62,
+      "league_home": 1.27,
+      "league_away": 1.37,
+      "fixture_source": "ESPN Scoreboard",
+      "stats_mode": "estimated_from_fd_csv",
+      "details": {
+        "home_form": [
+          "L",
+          "D",
+          "W",
+          "L",
+          "D"
+        ],
+        "away_form": [
+          "L",
+          "L",
+          "L",
+          "L",
+          "L"
+        ],
+        "home_goals": {
+          "played": 79,
+          "scored": 97,
+          "conceded": 100
+        },
+        "away_goals": {
+          "played": 79,
+          "scored": 79,
+          "conceded": 128
+        },
+        "h2h": [
+          {
+            "date": "2026-02-14",
+            "home": "Guimaraes",
+            "away": "Estrela",
+            "score": "2-1"
+          },
+          {
+            "date": "2025-09-14",
+            "home": "Estrela",
+            "away": "Guimaraes",
+            "score": "0-2"
+          },
+          {
+            "date": "2025-03-16",
+            "home": "Guimaraes",
+            "away": "Estrela",
+            "score": "2-0"
+          },
+          {
+            "date": "2024-10-27",
+            "home": "Estrela",
+            "away": "Guimaraes",
+            "score": "2-2"
+          }
+        ]
       }
     },
     {
