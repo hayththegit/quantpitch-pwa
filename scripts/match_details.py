@@ -48,6 +48,21 @@ def match_key(name, pool):
             return cand
     return k
 
+
+def recent_trends(team_key, recs, limit=5):
+    n = o25 = btts = 0
+    for x in recs:
+        if x.get("hk") == team_key or x.get("ak") == team_key:
+            try:
+                hg, ag = map(int, x["score"].split("-"))
+            except Exception:
+                continue
+            n += 1
+            if hg + ag >= 3: o25 += 1
+            if hg > 0 and ag > 0: btts += 1
+            if n >= limit: break
+    return {"n": n, "over25": o25, "btts": btts}
+
 def build_details(home, away, recs, goals):
     hk, ak = match_key(home, goals), match_key(away, goals)
     hf, af, h2h = [], [], []
@@ -62,4 +77,4 @@ def build_details(home, away, recs, goals):
             h2h.append({"date": x["date"], "home": x["h"], "away": x["a"], "score": x["score"]})
         if len(hf) >= 5 and len(af) >= 5 and len(h2h) >= 5: break
     empty = {"played": 0, "scored": 0, "conceded": 0}
-    return {"home_form": hf, "away_form": af, "home_goals": goals.get(hk, empty), "away_goals": goals.get(ak, empty), "h2h": h2h}
+    return {"home_form": hf, "away_form": af, "home_goals": goals.get(hk, empty), "away_goals": goals.get(ak, empty), "home_trends": recent_trends(hk, recs), "away_trends": recent_trends(ak, recs), "h2h": h2h}

@@ -28,6 +28,10 @@
     const d = m.details;
     const hg = d.home_goals || { played: 0, scored: 0, conceded: 0 };
     const ag = d.away_goals || { played: 0, scored: 0, conceded: 0 };
+    const ht = d.home_trends || { n: 0, over25: 0, btts: 0 };
+    const at = d.away_trends || { n: 0, over25: 0, btts: 0 };
+    const avg = (g) => g.played ? `${(g.scored/g.played).toFixed(2)} / ${(g.conceded/g.played).toFixed(2)} par m.` : "N/D";
+    const tr = (t) => t.n ? `O2.5: <b>${t.over25}/${t.n}</b> · BTTS: <b>${t.btts}/${t.n}</b>` : "Tendances: N/D";
     const hf = (d.home_form || []).map(badge).join('') || '<span style="opacity:.6">N/D</span>';
     const af = (d.away_form || []).map(badge).join('') || '<span style="opacity:.6">N/D</span>';
     const h2hHtml = (d.h2h && d.h2h.length)
@@ -37,8 +41,8 @@
     box.innerHTML = `
       <div class="card-header"><span class="card-title">FORME, BUTS & H2H</span><span class="badge badge-neutral">CSV Hist.</span></div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;font-size:13px;">
-        <div><b>${m.home}</b><div style="margin:4px 0;">${hf}</div><div style="font-size:12px;opacity:.85;">Buts : <b>${hg.scored}</b> marqués / <b>${hg.conceded}</b> encaissés (${hg.played} m.)</div></div>
-        <div><b>${m.away}</b><div style="margin:4px 0;">${af}</div><div style="font-size:12px;opacity:.85;">Buts : <b>${ag.scored}</b> marqués / <b>${ag.conceded}</b> encaissés (${ag.played} m.)</div></div>
+        <div><b>${m.home}</b><div style="margin:4px 0;">${hf}</div><div style="font-size:12px;opacity:.85;">Buts : <b>${hg.scored}</b> marqués / <b>${hg.conceded}</b> encaissés (${hg.played} m. · ${avg(hg)})</div><div style="font-size:11px;color:#93c5fd;margin-top:2px;">${tr(ht)}</div></div>
+        <div><b>${m.away}</b><div style="margin:4px 0;">${af}</div><div style="font-size:12px;opacity:.85;">Buts : <b>${ag.scored}</b> marqués / <b>${ag.conceded}</b> encaissés (${ag.played} m. · ${avg(ag)})</div><div style="font-size:11px;color:#93c5fd;margin-top:2px;">${tr(at)}</div></div>
       </div>
       <div style="font-size:12px;font-weight:600;margin-bottom:4px;">5 dernières confrontations (H2H)</div>
       ${h2hHtml}`;
