@@ -5,6 +5,7 @@
   let selectedHome = '';
   let selectedAway = '';
   let selectedLeague = '';
+  let userSelectedMatch = false;
 
   function normKey(s) {
     return String(s || '')
@@ -14,23 +15,28 @@
       .replace(/[^a-z0-9]/g, '');
   }
 
+  function clearActiveMatchSelection() {
+    selectedHome = '';
+    selectedAway = '';
+    selectedLeague = '';
+    userSelectedMatch = false;
+    renderClubsView();
+  }
+
   function syncActiveMatchContext(matchObj) {
-    if (matchObj) {
-      selectedHome = matchObj.home || '';
-      selectedAway = matchObj.away || '';
-      selectedLeague = matchObj.league || '';
-    } else {
-      const hEl = document.getElementById('home-name');
-      const aEl = document.getElementById('away-name');
-      if (hEl && hEl.value) selectedHome = hEl.value.trim();
-      if (aEl && aEl.value) selectedAway = aEl.value.trim();
-      if (Array.isArray(window.loadedMatches) && selectedHome && selectedAway) {
-        const found = window.loadedMatches.find(
-          m => normKey(m.home) === normKey(selectedHome) && normKey(m.away) === normKey(selectedAway)
-        );
-        if (found && found.league) selectedLeague = found.league;
+    if (!matchObj || (!matchObj.home && !matchObj.away)) {
+      if (!userSelectedMatch) {
+        renderClubsView();
+        return;
       }
+      clearActiveMatchSelection();
+      return;
     }
+    selectedHome = matchObj.home || '';
+    selectedAway = matchObj.away || '';
+    selectedLeague = matchObj.league || '';
+    userSelectedMatch = true;
+
     const lSel = document.getElementById('clubs-league-select');
     if (lSel && selectedLeague && [...lSel.options].some(o => o.value === selectedLeague)) {
       lSel.value = selectedLeague;
@@ -39,6 +45,7 @@
   }
 
   function matchSideRole(teamName) {
+    if (!userSelectedMatch || (!selectedHome && !selectedAway)) return null;
     const k = normKey(teamName);
     if (!k) return null;
     const hk = normKey(selectedHome);
@@ -244,9 +251,17 @@
   window.addEventListener('DOMContentLoaded', () => {
     bindTabSwitch();
     initClubsAndSettle();
-    const hEl = document.getElementById('home-name');
-    const aEl = document.getElementById('away-name');
-    if (hEl) hEl.addEventListener('change', () => syncActiveMatchContext(null));
-    if (aEl) aEl.addEventListener('change', () => syncActiveMatchContext(null));
+    const mSel = document.getElementById('match-select');
+    if (mSel) {
+      mSel.addEventListener('change', () => {
+        if (!mSel.value) {
+          clearActiveMatchSelection();
+          return;
+        }
+        const list = Array.isArray(window.loadedMatches) ? window.loadedMatches : [];
+        const found = list.find(m => String(m.id) === String(mSel.value));
+        if (found) syncActiveMatchContext(found);
+      });
+    }
   });
 })();
