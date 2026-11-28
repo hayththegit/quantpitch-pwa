@@ -44,7 +44,7 @@
     const gf = g.gf ?? g.scored ?? g.f ?? 0;
     const ga = g.ga ?? g.conceded ?? g.a ?? 0;
     if (!m) return 'Buts : N/D';
-    return `Buts : ${gf} / ${ga} (${m} m. · ${(gf / m).toFixed(2)} / ${(ga / m).toFixed(2)})`;
+    return `Buts : ${gf} / ${ga} (hist. ${m} m. · ${(gf / m).toFixed(2)} / ${(ga / m).toFixed(2)})`;
   }
 
   function decorateMarkets() {
@@ -385,7 +385,7 @@
           <div style="font-size:11.5px;line-height:1.45;color:#e2e8f0;">${story}</div>
           ${qpHelpOpen ? `<div style="margin-top:8px;padding-top:7px;border-top:1px dashed #334155;font-size:10.5px;line-height:1.45;color:#94a3b8;">
             <div><strong style="color:#f8fafc;">• Force (Elo) :</strong> mesure le niveau réel du club. +100 pts = net avantage.</div>
-            <div><strong style="color:#f8fafc;">• Dynamique (5 m.) :</strong> points gagnés pondérés selon la difficulté des adversaires.</div>
+            <div><strong style="color:#f8fafc;">• Dynamique (5 m.) :</strong> indice pondéré par le niveau des adversaires (distinct des buts sur 5 matchs).</div>
             <div><strong style="color:#f8fafc;">• Fiabilité :</strong> régularité des scores récents. Sous 50, évite les grosses mises.</div>
             <div><strong style="color:#f8fafc;">• λ (Buts attendus) :</strong> moyenne de buts estimée par le modèle Poisson / Dixon-Coles.</div>
           </div>` : ''}
