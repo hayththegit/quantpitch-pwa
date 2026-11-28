@@ -196,10 +196,21 @@
     const recent = (settleData.recent_settled || []).slice(0, 6);
     box.innerHTML = `
       <div class="card-header"><span class="card-title">⚖️ Bilan Auto des Signaux (ESPN)</span></div>
+      ${(() => {
+        const wAll = Number(settleData.wins_all || 0);
+        const tAll = Number(settleData.total_settled || 0);
+        const pctAll = settleData.winrate_all ?? (tAll ? Math.round((wAll / tAll) * 100) : 0);
+        const wLive = Number(settleData.wins_live || 0);
+        const tLive = Number(settleData.live_settled || 0);
+        const pctLive = settleData.winrate_live ?? (tLive ? Math.round((wLive / tLive) * 100) : 0);
+        const liveCol = tLive === 0 ? '#94a3b8' : (pctLive > 0 ? '#34d399' : '#f87171');
+        return `
       <div class="kpi-grid">
-        <div class="kpi-box"><span>Signaux Soldés</span><strong>${settleData.wins_all || 0} / ${settleData.total_settled || 0} (${settleData.winrate_all || 0}%)</strong></div>
-        <div class="kpi-box"><span>Winrate LIVE_PICK</span><strong style="color:#34d399;">${settleData.winrate_live || 0}% (${settleData.wins_live || 0}/${settleData.live_settled || 0})</strong></div>
+        <div class="kpi-box"><span>Signaux Soldés</span><strong>${wAll} gagnés / ${tAll} (${pctAll}%)</strong></div>
+        <div class="kpi-box"><span>Winrate LIVE_PICK</span><strong style="color:${liveCol};">${pctLive}% (${wLive}/${tLive})</strong></div>
       </div>
+      <div class="helper-text" style="margin-top:4px;margin-bottom:6px;font-size:10.5px;">Suivi automatique des signaux détectés (distinct de tes paris enregistrés ci-dessous).</div>`;
+      })()}
       ${recent.length ? recent.map(r => `
         <div style="display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid rgba(30,41,59,0.6);font-size:11.5px;">
           <span>${r.home} vs ${r.away} <strong style="color:#38bdf8;">[${r.market}]</strong></span>
