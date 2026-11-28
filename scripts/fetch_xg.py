@@ -35,11 +35,11 @@ LEAGUES = [
     {"name": "Championship",         "fd_v4": "ELC", "fd_csv": "E1",  "espn_slug": "eng.2"},
     {"name": "Scottish Premiership", "fd_v4": None,  "fd_csv": "SC0", "espn_slug": "sco.1"},
     {"name": "Super Lig",            "fd_v4": None,  "fd_csv": "T1",  "espn_slug": "tur.1"},
-    {"name": "Brasileirao Serie A",  "fd_v4": "BSA", "fd_csv": None,  "espn_slug": "bra.1"},
-    {"name": "Liga Profesional",     "fd_v4": None,  "fd_csv": None,  "espn_slug": "arg.1"},
-    {"name": "MLS",                  "fd_v4": None,  "fd_csv": None,  "espn_slug": "usa.1"},
-    {"name": "Eliteserien",          "fd_v4": None,  "fd_csv": None,  "espn_slug": "nor.1"},
-    {"name": "Allsvenskan",          "fd_v4": None,  "fd_csv": None,  "espn_slug": "swe.1"},
+    {"name": "Brasileirao Serie A",  "fd_v4": "BSA", "fd_csv": "BRA",  "espn_slug": "bra.1"},
+    {"name": "Liga Profesional",     "fd_v4": None,  "fd_csv": "ARG",  "espn_slug": "arg.1"},
+    {"name": "MLS",                  "fd_v4": None,  "fd_csv": "USA",  "espn_slug": "usa.1"},
+    {"name": "Eliteserien",          "fd_v4": None,  "fd_csv": "NOR",  "espn_slug": "nor.1"},
+    {"name": "Allsvenskan",          "fd_v4": None,  "fd_csv": "SWE",  "espn_slug": "swe.1"},
 ]
 
 ALIASES = {
@@ -126,11 +126,13 @@ def load_fd_csv_stats(div_code: str | None, codes: list[str]) -> tuple[dict, flo
         return {}, default_lh, default_la
 
     raw_csv = ""
-    for sc in codes:
-        url = f"https://www.football-data.co.uk/mmz4281/{sc}/{div_code}.csv"
+    urls = [f"https://www.football-data.co.uk/mmz4281/{sc}/{div_code}.csv" for sc in codes]
+    if div_code in {"BRA", "ARG", "USA", "NOR", "SWE"}:
+        urls = [f"https://www.football-data.co.uk/new/{div_code}.csv"] + urls
+    for url in urls:
         try:
             txt = http_get_text(url, timeout=15)
-            if "HomeTeam" in txt and "AwayTeam" in txt:
+            if ("HomeTeam" in txt and "AwayTeam" in txt) or ("Home,Away," in txt or ",Home,Away," in txt):
                 raw_csv = txt
                 break
         except Exception:
@@ -139,7 +141,23 @@ def load_fd_csv_stats(div_code: str | None, codes: list[str]) -> tuple[dict, flo
     if not raw_csv:
         return {}, default_lh, default_la
 
-    rows = list(csv.DictReader(io.StringIO(raw_csv)))
+    raw_rows = list(csv.DictReader(io.StringIO(raw_csv)))
+    cutoff = (datetime.date.today() - datetime.timedelta(days=450)).isoformat()
+    rows = []
+    for r in raw_rows:
+        if "Home" in r and "HomeTeam" not in r:
+            r["HomeTeam"] = r.get("Home", "")
+            r["AwayTeam"] = r.get("Away", "")
+            r["FTHG"] = r.get("HG", "")
+            r["FTAG"] = r.get("AG", "")
+            d_raw = (r.get("Date") or "").strip()
+            if "/" in d_raw:
+                pts = d_raw.split("/")
+                if len(pts) == 3 and len(pts[2]) == 4:
+                    iso_d = f"{pts[2]}-{pts[1].zfill(2)}-{pts[0].zfill(2)}"
+                    if iso_d < cutoff:
+                        continue
+        rows.append(r)
     teams: dict[str, dict] = {}
     total_home_goals = 0.0
     total_away_goals = 0.0

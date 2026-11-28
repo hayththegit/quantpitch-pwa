@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-11-28T19:21:58Z",
+  "updated_at": "2026-11-28T19:31:30Z",
   "source": "ESPN Scoreboard + Football-Data.co.uk CSV",
   "stats_disclaimer": "Indicateurs estimes (buts/tirs), pas des donnees xG officielles.",
   "competitions_summary": {
-    "Premier League": 1,
-    "La Liga": 2,
-    "Bundesliga": 1,
+    "Premier League": 0,
+    "La Liga": 1,
+    "Bundesliga": 0,
     "Serie A": 1,
     "Ligue 1": 4,
     "Eredivisie": 2,
@@ -24,372 +24,6 @@
   },
   "matches": [
     {
-      "id": "espn-401884726",
-      "league": "Bundesliga",
-      "kickoff_utc": "2026-11-28T17:30:00Z",
-      "kickoff": "2026-11-28 17:30",
-      "status": "STATUS_SECOND_HALF",
-      "home": "VfB Stuttgart",
-      "away": "Eintracht Frankfurt",
-      "home_xg": 2.06,
-      "home_xga": 1.55,
-      "away_xg": 1.59,
-      "away_xga": 2.41,
-      "league_home": 2.07,
-      "league_away": 1.32,
-      "fixture_source": "ESPN Scoreboard",
-      "stats_mode": "estimated_from_fd_csv",
-      "details": {
-        "home_form": [
-          "N",
-          "V",
-          "V",
-          "D",
-          "D"
-        ],
-        "away_form": [
-          "V",
-          "N",
-          "V",
-          "D",
-          "V"
-        ],
-        "home_goals": {
-          "played": 78,
-          "scored": 150,
-          "conceded": 117
-        },
-        "away_goals": {
-          "played": 78,
-          "scored": 145,
-          "conceded": 131
-        },
-        "home_trends": {
-          "n": 5,
-          "over25": 2,
-          "btts": 2
-        },
-        "away_trends": {
-          "n": 5,
-          "over25": 2,
-          "btts": 2
-        },
-        "home_split": {
-          "form": [
-            "V",
-            "D",
-            "D",
-            "V",
-            "V"
-          ],
-          "goals": {
-            "gf": 72,
-            "ga": 48,
-            "m": 38
-          },
-          "trends": {
-            "n": 5,
-            "over25": 3,
-            "btts": 3
-          }
-        },
-        "away_split": {
-          "form": [
-            "N",
-            "D",
-            "D",
-            "V",
-            "N"
-          ],
-          "goals": {
-            "gf": 67,
-            "ga": 75,
-            "m": 39
-          },
-          "trends": {
-            "n": 5,
-            "over25": 4,
-            "btts": 3
-          }
-        },
-        "home_recent": [
-          {
-            "d": "2026-11-21",
-            "opp": "Schalke 04",
-            "v": "E",
-            "gf": 0,
-            "ga": 0,
-            "r": "N"
-          },
-          {
-            "d": "2026-11-07",
-            "opp": "Werder Bremen",
-            "v": "D",
-            "gf": 1,
-            "ga": 0,
-            "r": "V"
-          },
-          {
-            "d": "2026-10-31",
-            "opp": "Leverkusen",
-            "v": "E",
-            "gf": 4,
-            "ga": 2,
-            "r": "V"
-          },
-          {
-            "d": "2026-10-23",
-            "opp": "M'gladbach",
-            "v": "D",
-            "gf": 2,
-            "ga": 3,
-            "r": "D"
-          },
-          {
-            "d": "2026-10-17",
-            "opp": "Hamburg",
-            "v": "E",
-            "gf": 0,
-            "ga": 1,
-            "r": "D"
-          }
-        ],
-        "away_recent": [
-          {
-            "d": "2026-11-21",
-            "opp": "Hoffenheim",
-            "v": "D",
-            "gf": 1,
-            "ga": 0,
-            "r": "V"
-          },
-          {
-            "d": "2026-11-07",
-            "opp": "Paderborn",
-            "v": "E",
-            "gf": 2,
-            "ga": 2,
-            "r": "N"
-          },
-          {
-            "d": "2026-11-01",
-            "opp": "Hamburg",
-            "v": "D",
-            "gf": 3,
-            "ga": 1,
-            "r": "V"
-          },
-          {
-            "d": "2026-10-24",
-            "opp": "Dortmund",
-            "v": "E",
-            "gf": 0,
-            "ga": 1,
-            "r": "D"
-          },
-          {
-            "d": "2026-10-16",
-            "opp": "FC Koln",
-            "v": "D",
-            "gf": 1,
-            "ga": 0,
-            "r": "V"
-          }
-        ],
-        "h2h": [
-          {
-            "d": "2026-05-16",
-            "h": "Ein Frankfurt",
-            "a": "Stuttgart",
-            "hg": 2,
-            "ag": 2
-          },
-          {
-            "d": "2026-01-13",
-            "h": "Stuttgart",
-            "a": "Ein Frankfurt",
-            "hg": 3,
-            "ag": 2
-          },
-          {
-            "d": "2025-03-29",
-            "h": "Ein Frankfurt",
-            "a": "Stuttgart",
-            "hg": 1,
-            "ag": 0
-          },
-          {
-            "d": "2024-11-10",
-            "h": "Stuttgart",
-            "a": "Ein Frankfurt",
-            "hg": 2,
-            "ag": 3
-          }
-        ],
-        "intel": {
-          "home_elo": 1711,
-          "away_elo": 1671,
-          "elo_diff": 40,
-          "league_rho": -0.052,
-          "home_ppm": 1.4,
-          "home_adj_ppm": 1.33,
-          "away_ppm": 2.0,
-          "away_adj_ppm": 1.71,
-          "confidence": 31,
-          "conf_label": "Volatile"
-        },
-        "pick": {
-          "pick_status": "BLOCKED_PICK",
-          "recommended_market": "Under 2.5",
-          "pick_reasons": [
-            "Fiabilité faible (31/100)"
-          ]
-        }
-      }
-    },
-    {
-      "id": "espn-401882793",
-      "league": "La Liga",
-      "kickoff_utc": "2026-11-28T17:30:00Z",
-      "kickoff": "2026-11-28 17:30",
-      "status": "STATUS_SECOND_HALF",
-      "home": "Elche",
-      "away": "Atlético Madrid",
-      "home_xg": 1.33,
-      "home_xga": 1.82,
-      "away_xg": 1.28,
-      "away_xga": 1.6,
-      "league_home": 1.6,
-      "league_away": 1.28,
-      "fixture_source": "ESPN Scoreboard",
-      "stats_mode": "estimated_from_fd_csv",
-      "details": {
-        "home_form": [
-          "N",
-          "D",
-          "D",
-          "V",
-          "N"
-        ],
-        "away_form": [],
-        "home_goals": {
-          "played": 51,
-          "scored": 64,
-          "conceded": 78
-        },
-        "away_goals": {
-          "gf": 0,
-          "ga": 0,
-          "m": 0
-        },
-        "home_trends": {
-          "n": 5,
-          "over25": 1,
-          "btts": 1
-        },
-        "away_trends": {
-          "n": 0,
-          "over25": 0,
-          "btts": 0
-        },
-        "home_split": {
-          "form": [
-            "D",
-            "D",
-            "N",
-            "D",
-            "D"
-          ],
-          "goals": {
-            "gf": 34,
-            "ga": 33,
-            "m": 25
-          },
-          "trends": {
-            "n": 5,
-            "over25": 2,
-            "btts": 2
-          }
-        },
-        "away_split": {
-          "form": [],
-          "goals": {
-            "gf": 0,
-            "ga": 0,
-            "m": 0
-          },
-          "trends": {
-            "n": 0,
-            "over25": 0,
-            "btts": 0
-          }
-        },
-        "home_recent": [
-          {
-            "d": "2026-11-23",
-            "opp": "Levante",
-            "v": "E",
-            "gf": 1,
-            "ga": 1,
-            "r": "N"
-          },
-          {
-            "d": "2026-11-08",
-            "opp": "Betis",
-            "v": "D",
-            "gf": 0,
-            "ga": 2,
-            "r": "D"
-          },
-          {
-            "d": "2026-11-01",
-            "opp": "Valencia",
-            "v": "D",
-            "gf": 0,
-            "ga": 1,
-            "r": "D"
-          },
-          {
-            "d": "2026-10-24",
-            "opp": "Vallecano",
-            "v": "E",
-            "gf": 3,
-            "ga": 0,
-            "r": "V"
-          },
-          {
-            "d": "2026-10-17",
-            "opp": "Villarreal",
-            "v": "E",
-            "gf": 0,
-            "ga": 0,
-            "r": "N"
-          }
-        ],
-        "away_recent": [],
-        "h2h": [],
-        "intel": {
-          "home_elo": 1614,
-          "away_elo": 1650,
-          "elo_diff": -36,
-          "league_rho": -0.023,
-          "home_ppm": 1.0,
-          "home_adj_ppm": 1.4,
-          "away_ppm": 1.5,
-          "away_adj_ppm": 1.5,
-          "confidence": 52,
-          "conf_label": "Modérée"
-        },
-        "pick": {
-          "pick_status": "BLOCKED_PICK",
-          "recommended_market": "Under 2.5",
-          "pick_reasons": [
-            "Historique incomplet (5/5, 0/5)"
-          ]
-        }
-      }
-    },
-    {
       "id": "espn-401933737",
       "league": "MLS",
       "kickoff_utc": "2026-11-28T17:30:00Z",
@@ -397,12 +31,12 @@
       "status": "STATUS_SECOND_HALF",
       "home": "Charlotte FC",
       "away": "Chicago Fire FC",
-      "home_xg": 1.5,
-      "home_xga": 1.22,
-      "away_xg": 1.22,
-      "away_xga": 1.5,
-      "league_home": 1.5,
-      "league_away": 1.22,
+      "home_xg": 1.79,
+      "home_xga": 1.21,
+      "away_xg": 1.59,
+      "away_xga": 1.68,
+      "league_home": 1.83,
+      "league_away": 1.42,
       "fixture_source": "ESPN Scoreboard",
       "stats_mode": "estimated_from_fd_csv",
       "details": {
@@ -474,216 +108,6 @@
           "recommended_market": "Under 2.5",
           "pick_reasons": [
             "Historique incomplet (0/5, 0/5)",
-            "Fiabilité faible (35/100)"
-          ]
-        }
-      }
-    },
-    {
-      "id": "espn-401878752",
-      "league": "Premier League",
-      "kickoff_utc": "2026-11-28T17:30:00Z",
-      "kickoff": "2026-11-28 17:30",
-      "status": "STATUS_SECOND_HALF",
-      "home": "Ipswich Town",
-      "away": "Aston Villa",
-      "home_xg": 1.44,
-      "home_xga": 1.52,
-      "away_xg": 1.4,
-      "away_xga": 1.98,
-      "league_home": 1.58,
-      "league_away": 1.17,
-      "fixture_source": "ESPN Scoreboard",
-      "stats_mode": "estimated_from_fd_csv",
-      "details": {
-        "home_form": [
-          "D",
-          "D",
-          "N",
-          "N",
-          "D"
-        ],
-        "away_form": [
-          "N",
-          "N",
-          "N",
-          "V",
-          "V"
-        ],
-        "home_goals": {
-          "played": 49,
-          "scored": 51,
-          "conceded": 104
-        },
-        "away_goals": {
-          "played": 87,
-          "scored": 128,
-          "conceded": 117
-        },
-        "home_trends": {
-          "n": 5,
-          "over25": 3,
-          "btts": 4
-        },
-        "away_trends": {
-          "n": 5,
-          "over25": 2,
-          "btts": 3
-        },
-        "home_split": {
-          "form": [
-            "D",
-            "N",
-            "V",
-            "D",
-            "V"
-          ],
-          "goals": {
-            "gf": 20,
-            "ga": 51,
-            "m": 24
-          },
-          "trends": {
-            "n": 5,
-            "over25": 3,
-            "btts": 4
-          }
-        },
-        "away_split": {
-          "form": [
-            "N",
-            "V",
-            "V",
-            "N",
-            "D"
-          ],
-          "goals": {
-            "gf": 56,
-            "ga": 68,
-            "m": 43
-          },
-          "trends": {
-            "n": 5,
-            "over25": 3,
-            "btts": 2
-          }
-        },
-        "home_recent": [
-          {
-            "d": "2026-11-21",
-            "opp": "Tottenham",
-            "v": "E",
-            "gf": 0,
-            "ga": 2,
-            "r": "D"
-          },
-          {
-            "d": "2026-11-08",
-            "opp": "Bournemouth",
-            "v": "D",
-            "gf": 1,
-            "ga": 2,
-            "r": "D"
-          },
-          {
-            "d": "2026-10-31",
-            "opp": "Hull",
-            "v": "E",
-            "gf": 2,
-            "ga": 2,
-            "r": "N"
-          },
-          {
-            "d": "2026-10-23",
-            "opp": "Nott'm Forest",
-            "v": "D",
-            "gf": 1,
-            "ga": 1,
-            "r": "N"
-          },
-          {
-            "d": "2026-10-17",
-            "opp": "Man City",
-            "v": "E",
-            "gf": 2,
-            "ga": 3,
-            "r": "D"
-          }
-        ],
-        "away_recent": [
-          {
-            "d": "2026-11-21",
-            "opp": "Sunderland",
-            "v": "D",
-            "gf": 0,
-            "ga": 0,
-            "r": "N"
-          },
-          {
-            "d": "2026-11-08",
-            "opp": "Man United",
-            "v": "E",
-            "gf": 4,
-            "ga": 4,
-            "r": "N"
-          },
-          {
-            "d": "2026-10-31",
-            "opp": "Fulham",
-            "v": "D",
-            "gf": 1,
-            "ga": 1,
-            "r": "N"
-          },
-          {
-            "d": "2026-10-24",
-            "opp": "Man City",
-            "v": "D",
-            "gf": 2,
-            "ga": 1,
-            "r": "V"
-          },
-          {
-            "d": "2026-10-17",
-            "opp": "Newcastle",
-            "v": "E",
-            "gf": 1,
-            "ga": 0,
-            "r": "V"
-          }
-        ],
-        "h2h": [
-          {
-            "d": "2025-02-15",
-            "h": "Aston Villa",
-            "a": "Ipswich",
-            "hg": 1,
-            "ag": 1
-          },
-          {
-            "d": "2024-09-29",
-            "h": "Ipswich",
-            "a": "Aston Villa",
-            "hg": 2,
-            "ag": 2
-          }
-        ],
-        "intel": {
-          "home_elo": 1529,
-          "away_elo": 1718,
-          "elo_diff": -189,
-          "league_rho": -0.069,
-          "home_ppm": 0.4,
-          "home_adj_ppm": 1.27,
-          "away_ppm": 1.8,
-          "away_adj_ppm": 1.56,
-          "confidence": 35,
-          "conf_label": "Volatile"
-        },
-        "pick": {
-          "pick_status": "BLOCKED_PICK",
-          "recommended_market": "Under 2.5",
-          "pick_reasons": [
             "Fiabilité faible (35/100)"
           ]
         }
@@ -1153,12 +577,12 @@
       "status": "STATUS_SCHEDULED",
       "home": "Houston Dynamo FC",
       "away": "San Jose Earthquakes",
-      "home_xg": 1.5,
-      "home_xga": 1.22,
-      "away_xg": 1.22,
-      "away_xga": 1.5,
-      "league_home": 1.5,
-      "league_away": 1.22,
+      "home_xg": 1.46,
+      "home_xga": 1.18,
+      "away_xg": 1.38,
+      "away_xga": 1.61,
+      "league_home": 1.83,
+      "league_away": 1.42,
       "fixture_source": "ESPN Scoreboard",
       "stats_mode": "estimated_from_fd_csv",
       "details": {
@@ -3236,12 +2660,12 @@
       "status": "STATUS_SCHEDULED",
       "home": "Philadelphia Union",
       "away": "New England Revolution",
-      "home_xg": 1.5,
-      "home_xga": 1.22,
-      "away_xg": 1.22,
-      "away_xga": 1.5,
-      "league_home": 1.5,
-      "league_away": 1.22,
+      "home_xg": 1.68,
+      "home_xga": 1.19,
+      "away_xg": 1.31,
+      "away_xga": 1.7,
+      "league_home": 1.83,
+      "league_away": 1.42,
       "fixture_source": "ESPN Scoreboard",
       "stats_mode": "estimated_from_fd_csv",
       "details": {
@@ -3326,12 +2750,12 @@
       "status": "STATUS_SCHEDULED",
       "home": "Vélez Sarsfield",
       "away": "Independiente",
-      "home_xg": 1.5,
-      "home_xga": 1.22,
-      "away_xg": 1.22,
-      "away_xga": 1.5,
-      "league_home": 1.5,
-      "league_away": 1.22,
+      "home_xg": 1.18,
+      "home_xga": 0.94,
+      "away_xg": 1.15,
+      "away_xga": 1.32,
+      "league_home": 1.18,
+      "league_away": 0.94,
       "fixture_source": "ESPN Scoreboard",
       "stats_mode": "estimated_from_fd_csv",
       "details": {
@@ -3416,12 +2840,12 @@
       "status": "STATUS_SCHEDULED",
       "home": "FC Cincinnati",
       "away": "Nashville SC",
-      "home_xg": 1.5,
-      "home_xga": 1.22,
-      "away_xg": 1.22,
-      "away_xga": 1.5,
-      "league_home": 1.5,
-      "league_away": 1.22,
+      "home_xg": 1.83,
+      "home_xga": 1.45,
+      "away_xg": 1.28,
+      "away_xga": 1.43,
+      "league_home": 1.83,
+      "league_away": 1.42,
       "fixture_source": "ESPN Scoreboard",
       "stats_mode": "estimated_from_fd_csv",
       "details": {
@@ -3506,12 +2930,12 @@
       "status": "STATUS_SCHEDULED",
       "home": "Botafogo",
       "away": "Bahia",
-      "home_xg": 1.5,
-      "home_xga": 1.22,
-      "away_xg": 1.22,
-      "away_xga": 1.5,
-      "league_home": 1.5,
-      "league_away": 1.22,
+      "home_xg": 1.69,
+      "home_xga": 1.3,
+      "away_xg": 1.19,
+      "away_xga": 1.62,
+      "league_home": 1.57,
+      "league_away": 1.08,
       "fixture_source": "ESPN Scoreboard",
       "stats_mode": "estimated_from_fd_csv",
       "details": {
@@ -3597,11 +3021,11 @@
       "home": "Instituto (Córdoba)",
       "away": "River Plate",
       "home_xg": 1.5,
-      "home_xga": 1.22,
-      "away_xg": 1.22,
-      "away_xga": 1.5,
-      "league_home": 1.5,
-      "league_away": 1.22,
+      "home_xga": 1.06,
+      "away_xg": 1.17,
+      "away_xga": 1.29,
+      "league_home": 1.18,
+      "league_away": 0.94,
       "fixture_source": "ESPN Scoreboard",
       "stats_mode": "estimated_from_fd_csv",
       "details": {
@@ -3686,12 +3110,12 @@
       "status": "STATUS_SCHEDULED",
       "home": "LAFC",
       "away": "St. Louis CITY SC",
-      "home_xg": 1.5,
-      "home_xga": 1.22,
-      "away_xg": 1.22,
-      "away_xga": 1.5,
-      "league_home": 1.5,
-      "league_away": 1.22,
+      "home_xg": 1.83,
+      "home_xga": 1.42,
+      "away_xg": 1.39,
+      "away_xga": 1.54,
+      "league_home": 1.83,
+      "league_away": 1.42,
       "fixture_source": "ESPN Scoreboard",
       "stats_mode": "estimated_from_fd_csv",
       "details": {
@@ -3776,12 +3200,12 @@
       "status": "STATUS_SCHEDULED",
       "home": "Portland Timbers",
       "away": "FC Dallas",
-      "home_xg": 1.5,
-      "home_xga": 1.22,
-      "away_xg": 1.22,
-      "away_xga": 1.5,
-      "league_home": 1.5,
-      "league_away": 1.22,
+      "home_xg": 1.83,
+      "home_xga": 1.46,
+      "away_xg": 1.43,
+      "away_xga": 1.67,
+      "league_home": 1.83,
+      "league_away": 1.42,
       "fixture_source": "ESPN Scoreboard",
       "stats_mode": "estimated_from_fd_csv",
       "details": {
@@ -3866,12 +3290,12 @@
       "status": "STATUS_SCHEDULED",
       "home": "Degerfors IF",
       "away": "Örgryte IS",
-      "home_xg": 1.5,
-      "home_xga": 1.22,
-      "away_xg": 1.22,
-      "away_xga": 1.5,
-      "league_home": 1.5,
-      "league_away": 1.22,
+      "home_xg": 1.31,
+      "home_xga": 1.34,
+      "away_xg": 1.31,
+      "away_xga": 1.57,
+      "league_home": 1.57,
+      "league_away": 1.31,
       "fixture_source": "ESPN Scoreboard",
       "stats_mode": "estimated_from_fd_csv",
       "details": {
@@ -3956,12 +3380,12 @@
       "status": "STATUS_SCHEDULED",
       "home": "Djurgården",
       "away": "BK Häcken",
-      "home_xg": 1.5,
-      "home_xga": 1.22,
-      "away_xg": 1.22,
-      "away_xga": 1.5,
-      "league_home": 1.5,
-      "league_away": 1.22,
+      "home_xg": 1.57,
+      "home_xga": 1.31,
+      "away_xg": 1.31,
+      "away_xga": 1.57,
+      "league_home": 1.57,
+      "league_away": 1.31,
       "fixture_source": "ESPN Scoreboard",
       "stats_mode": "estimated_from_fd_csv",
       "details": {
@@ -4046,12 +3470,12 @@
       "status": "STATUS_SCHEDULED",
       "home": "Halmstads BK",
       "away": "Mjällby AIF",
-      "home_xg": 1.5,
-      "home_xga": 1.22,
-      "away_xg": 1.22,
-      "away_xga": 1.5,
-      "league_home": 1.5,
-      "league_away": 1.22,
+      "home_xg": 1.27,
+      "home_xga": 1.36,
+      "away_xg": 1.31,
+      "away_xga": 1.57,
+      "league_home": 1.57,
+      "league_away": 1.31,
       "fixture_source": "ESPN Scoreboard",
       "stats_mode": "estimated_from_fd_csv",
       "details": {
@@ -4136,12 +3560,12 @@
       "status": "STATUS_SCHEDULED",
       "home": "IF Elfsborg",
       "away": "GAIS",
-      "home_xg": 1.5,
-      "home_xga": 1.22,
-      "away_xg": 1.22,
-      "away_xga": 1.5,
-      "league_home": 1.5,
-      "league_away": 1.22,
+      "home_xg": 1.65,
+      "home_xga": 1.16,
+      "away_xg": 1.23,
+      "away_xga": 1.57,
+      "league_home": 1.57,
+      "league_away": 1.31,
       "fixture_source": "ESPN Scoreboard",
       "stats_mode": "estimated_from_fd_csv",
       "details": {
@@ -4226,12 +3650,12 @@
       "status": "STATUS_SCHEDULED",
       "home": "IFK Göteborg",
       "away": "IK Sirius",
-      "home_xg": 1.5,
-      "home_xga": 1.22,
-      "away_xg": 1.22,
-      "away_xga": 1.5,
-      "league_home": 1.5,
-      "league_away": 1.22,
+      "home_xg": 1.57,
+      "home_xga": 1.31,
+      "away_xg": 1.53,
+      "away_xga": 1.58,
+      "league_home": 1.57,
+      "league_away": 1.31,
       "fixture_source": "ESPN Scoreboard",
       "stats_mode": "estimated_from_fd_csv",
       "details": {
@@ -4316,12 +3740,12 @@
       "status": "STATUS_SCHEDULED",
       "home": "Kalmar FF",
       "away": "AIK",
-      "home_xg": 1.5,
-      "home_xga": 1.22,
-      "away_xg": 1.22,
-      "away_xga": 1.5,
-      "league_home": 1.5,
-      "league_away": 1.22,
+      "home_xg": 1.41,
+      "home_xga": 1.36,
+      "away_xg": 1.39,
+      "away_xga": 1.51,
+      "league_home": 1.57,
+      "league_away": 1.31,
       "fixture_source": "ESPN Scoreboard",
       "stats_mode": "estimated_from_fd_csv",
       "details": {
@@ -4406,12 +3830,12 @@
       "status": "STATUS_SCHEDULED",
       "home": "Malmö FF",
       "away": "IF Brommapojkarna",
-      "home_xg": 1.5,
-      "home_xga": 1.22,
-      "away_xg": 1.22,
-      "away_xga": 1.5,
-      "league_home": 1.5,
-      "league_away": 1.22,
+      "home_xg": 1.57,
+      "home_xga": 1.31,
+      "away_xg": 1.36,
+      "away_xga": 1.67,
+      "league_home": 1.57,
+      "league_away": 1.31,
       "fixture_source": "ESPN Scoreboard",
       "stats_mode": "estimated_from_fd_csv",
       "details": {
@@ -4496,12 +3920,12 @@
       "status": "STATUS_SCHEDULED",
       "home": "Västerås SK",
       "away": "Hammarby IF",
-      "home_xg": 1.5,
-      "home_xga": 1.22,
-      "away_xg": 1.22,
-      "away_xga": 1.5,
-      "league_home": 1.5,
-      "league_away": 1.22,
+      "home_xg": 1.57,
+      "home_xga": 1.31,
+      "away_xg": 1.37,
+      "away_xga": 1.43,
+      "league_home": 1.57,
+      "league_away": 1.31,
       "fixture_source": "ESPN Scoreboard",
       "stats_mode": "estimated_from_fd_csv",
       "details": {

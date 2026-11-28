@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-28T19:22:25Z",
+  "updated_at": "2026-11-28T19:31:57Z",
   "clubs": [
     {
       "team": "PSV Eindhoven",
@@ -327,136 +327,6 @@
       ]
     },
     {
-      "team": "Aston Villa",
-      "league": "Premier League",
-      "elo": 1718,
-      "adj_ppm": 1.56,
-      "form": [
-        "N",
-        "N",
-        "N",
-        "V",
-        "V"
-      ],
-      "played": 0,
-      "gf_pg": 0.0,
-      "ga_pg": 0.0,
-      "over25_pct": 40,
-      "btts_pct": 60,
-      "split_goals": {
-        "gf": 56,
-        "ga": 68,
-        "m": 43
-      },
-      "recent": [
-        {
-          "d": "2026-11-21",
-          "opp": "Sunderland",
-          "v": "D",
-          "gf": 0,
-          "ga": 0,
-          "r": "N"
-        },
-        {
-          "d": "2026-11-08",
-          "opp": "Man United",
-          "v": "E",
-          "gf": 4,
-          "ga": 4,
-          "r": "N"
-        },
-        {
-          "d": "2026-10-31",
-          "opp": "Fulham",
-          "v": "D",
-          "gf": 1,
-          "ga": 1,
-          "r": "N"
-        },
-        {
-          "d": "2026-10-24",
-          "opp": "Man City",
-          "v": "D",
-          "gf": 2,
-          "ga": 1,
-          "r": "V"
-        },
-        {
-          "d": "2026-10-17",
-          "opp": "Newcastle",
-          "v": "E",
-          "gf": 1,
-          "ga": 0,
-          "r": "V"
-        }
-      ]
-    },
-    {
-      "team": "VfB Stuttgart",
-      "league": "Bundesliga",
-      "elo": 1711,
-      "adj_ppm": 1.33,
-      "form": [
-        "N",
-        "V",
-        "V",
-        "D",
-        "D"
-      ],
-      "played": 0,
-      "gf_pg": 0.0,
-      "ga_pg": 0.0,
-      "over25_pct": 40,
-      "btts_pct": 40,
-      "split_goals": {
-        "gf": 72,
-        "ga": 48,
-        "m": 38
-      },
-      "recent": [
-        {
-          "d": "2026-11-21",
-          "opp": "Schalke 04",
-          "v": "E",
-          "gf": 0,
-          "ga": 0,
-          "r": "N"
-        },
-        {
-          "d": "2026-11-07",
-          "opp": "Werder Bremen",
-          "v": "D",
-          "gf": 1,
-          "ga": 0,
-          "r": "V"
-        },
-        {
-          "d": "2026-10-31",
-          "opp": "Leverkusen",
-          "v": "E",
-          "gf": 4,
-          "ga": 2,
-          "r": "V"
-        },
-        {
-          "d": "2026-10-23",
-          "opp": "M'gladbach",
-          "v": "D",
-          "gf": 2,
-          "ga": 3,
-          "r": "D"
-        },
-        {
-          "d": "2026-10-17",
-          "opp": "Hamburg",
-          "v": "E",
-          "gf": 0,
-          "ga": 1,
-          "r": "D"
-        }
-      ]
-    },
-    {
       "team": "Royal Charleroi SC",
       "league": "Jupiler Pro League",
       "elo": 1705,
@@ -515,71 +385,6 @@
           "d": "2026-10-11",
           "opp": "Standard",
           "v": "E",
-          "gf": 1,
-          "ga": 0,
-          "r": "V"
-        }
-      ]
-    },
-    {
-      "team": "Eintracht Frankfurt",
-      "league": "Bundesliga",
-      "elo": 1671,
-      "adj_ppm": 1.71,
-      "form": [
-        "V",
-        "N",
-        "V",
-        "D",
-        "V"
-      ],
-      "played": 0,
-      "gf_pg": 0.0,
-      "ga_pg": 0.0,
-      "over25_pct": 40,
-      "btts_pct": 40,
-      "split_goals": {
-        "gf": 67,
-        "ga": 75,
-        "m": 39
-      },
-      "recent": [
-        {
-          "d": "2026-11-21",
-          "opp": "Hoffenheim",
-          "v": "D",
-          "gf": 1,
-          "ga": 0,
-          "r": "V"
-        },
-        {
-          "d": "2026-11-07",
-          "opp": "Paderborn",
-          "v": "E",
-          "gf": 2,
-          "ga": 2,
-          "r": "N"
-        },
-        {
-          "d": "2026-11-01",
-          "opp": "Hamburg",
-          "v": "D",
-          "gf": 3,
-          "ga": 1,
-          "r": "V"
-        },
-        {
-          "d": "2026-10-24",
-          "opp": "Dortmund",
-          "v": "E",
-          "gf": 0,
-          "ga": 1,
-          "r": "D"
-        },
-        {
-          "d": "2026-10-16",
-          "opp": "FC Koln",
-          "v": "D",
           "gf": 1,
           "ga": 0,
           "r": "V"
@@ -884,24 +689,6 @@
     },
     {
       "team": "Alavés",
-      "league": "La Liga",
-      "elo": 1650,
-      "adj_ppm": 1.5,
-      "form": [],
-      "played": 0,
-      "gf_pg": 0.0,
-      "ga_pg": 0.0,
-      "over25_pct": 0,
-      "btts_pct": 0,
-      "split_goals": {
-        "gf": 0,
-        "ga": 0,
-        "m": 0
-      },
-      "recent": []
-    },
-    {
-      "team": "Atlético Madrid",
       "league": "La Liga",
       "elo": 1650,
       "adj_ppm": 1.5,
@@ -2134,71 +1921,6 @@
       ]
     },
     {
-      "team": "Elche",
-      "league": "La Liga",
-      "elo": 1614,
-      "adj_ppm": 1.4,
-      "form": [
-        "N",
-        "D",
-        "D",
-        "V",
-        "N"
-      ],
-      "played": 0,
-      "gf_pg": 0.0,
-      "ga_pg": 0.0,
-      "over25_pct": 20,
-      "btts_pct": 20,
-      "split_goals": {
-        "gf": 34,
-        "ga": 33,
-        "m": 25
-      },
-      "recent": [
-        {
-          "d": "2026-11-23",
-          "opp": "Levante",
-          "v": "E",
-          "gf": 1,
-          "ga": 1,
-          "r": "N"
-        },
-        {
-          "d": "2026-11-08",
-          "opp": "Betis",
-          "v": "D",
-          "gf": 0,
-          "ga": 2,
-          "r": "D"
-        },
-        {
-          "d": "2026-11-01",
-          "opp": "Valencia",
-          "v": "D",
-          "gf": 0,
-          "ga": 1,
-          "r": "D"
-        },
-        {
-          "d": "2026-10-24",
-          "opp": "Vallecano",
-          "v": "E",
-          "gf": 3,
-          "ga": 0,
-          "r": "V"
-        },
-        {
-          "d": "2026-10-17",
-          "opp": "Villarreal",
-          "v": "E",
-          "gf": 0,
-          "ga": 0,
-          "r": "N"
-        }
-      ]
-    },
-    {
       "team": "Sparta Rotterdam",
       "league": "Eredivisie",
       "elo": 1602,
@@ -2392,71 +2114,6 @@
           "r": "D"
         }
       ]
-    },
-    {
-      "team": "Ipswich Town",
-      "league": "Premier League",
-      "elo": 1529,
-      "adj_ppm": 1.27,
-      "form": [
-        "D",
-        "D",
-        "N",
-        "N",
-        "D"
-      ],
-      "played": 0,
-      "gf_pg": 0.0,
-      "ga_pg": 0.0,
-      "over25_pct": 60,
-      "btts_pct": 80,
-      "split_goals": {
-        "gf": 20,
-        "ga": 51,
-        "m": 24
-      },
-      "recent": [
-        {
-          "d": "2026-11-21",
-          "opp": "Tottenham",
-          "v": "E",
-          "gf": 0,
-          "ga": 2,
-          "r": "D"
-        },
-        {
-          "d": "2026-11-08",
-          "opp": "Bournemouth",
-          "v": "D",
-          "gf": 1,
-          "ga": 2,
-          "r": "D"
-        },
-        {
-          "d": "2026-10-31",
-          "opp": "Hull",
-          "v": "E",
-          "gf": 2,
-          "ga": 2,
-          "r": "N"
-        },
-        {
-          "d": "2026-10-23",
-          "opp": "Nott'm Forest",
-          "v": "D",
-          "gf": 1,
-          "ga": 1,
-          "r": "N"
-        },
-        {
-          "d": "2026-10-17",
-          "opp": "Man City",
-          "v": "E",
-          "gf": 2,
-          "ga": 3,
-          "r": "D"
-        }
-      ]
     }
   ],
   "leagues": {
@@ -2534,17 +2191,17 @@
         },
         {
           "rank": 11,
+          "team": "Aston Villa",
+          "played": 12,
+          "points": 15,
+          "gd": -3
+        },
+        {
+          "rank": 12,
           "team": "Hull City",
           "played": 11,
           "points": 14,
           "gd": 2
-        },
-        {
-          "rank": 12,
-          "team": "Aston Villa",
-          "played": 11,
-          "points": 14,
-          "gd": -3
         },
         {
           "rank": 13,
@@ -2562,24 +2219,24 @@
         },
         {
           "rank": 15,
+          "team": "Ipswich Town",
+          "played": 12,
+          "points": 12,
+          "gd": -7
+        },
+        {
+          "rank": 16,
           "team": "Coventry City",
           "played": 12,
           "points": 12,
           "gd": -11
         },
         {
-          "rank": 16,
+          "rank": 17,
           "team": "Fulham",
           "played": 11,
           "points": 11,
           "gd": -2
-        },
-        {
-          "rank": 17,
-          "team": "Ipswich Town",
-          "played": 11,
-          "points": 11,
-          "gd": -7
         },
         {
           "rank": 18,
@@ -2699,17 +2356,17 @@
         },
         {
           "rank": 2,
+          "team": "Atlético Madrid",
+          "played": 14,
+          "points": 34,
+          "gd": 17
+        },
+        {
+          "rank": 3,
           "team": "Real Madrid",
           "played": 13,
           "points": 33,
           "gd": 22
-        },
-        {
-          "rank": 3,
-          "team": "Atlético Madrid",
-          "played": 13,
-          "points": 31,
-          "gd": 16
         },
         {
           "rank": 4,
@@ -2819,9 +2476,9 @@
         {
           "rank": 19,
           "team": "Elche",
-          "played": 13,
+          "played": 14,
           "points": 11,
-          "gd": -6
+          "gd": -7
         },
         {
           "rank": 20,
@@ -2963,28 +2620,28 @@
         {
           "rank": 7,
           "team": "Eintracht Frankfurt",
-          "played": 10,
-          "points": 15,
+          "played": 11,
+          "points": 16,
           "gd": -4
         },
         {
           "rank": 8,
+          "team": "VfB Stuttgart",
+          "played": 11,
+          "points": 14,
+          "gd": 0
+        },
+        {
+          "rank": 9,
           "team": "FC Cologne",
           "played": 11,
           "points": 13,
           "gd": 1
         },
         {
-          "rank": 9,
+          "rank": 10,
           "team": "SC Paderborn 07",
           "played": 11,
-          "points": 13,
-          "gd": 0
-        },
-        {
-          "rank": 10,
-          "team": "VfB Stuttgart",
-          "played": 10,
           "points": 13,
           "gd": 0
         },
