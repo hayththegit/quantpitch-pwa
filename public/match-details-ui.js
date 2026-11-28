@@ -173,8 +173,26 @@
       if (cands[0]) picks.push({ idx, m, best: cands[0], conf });
     });
 
+    const seen = new Set();
+    const uniq = [];
     picks.sort((a, b) => b.best.sc - a.best.sc);
-    const top = picks.slice(0, 6);
+    for (const item of picks) {
+      const m = item.m;
+      const k = ((m.kickoff || m.kickoff_utc || '').slice(11, 16)) + '|' +
+        (m.home || '').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 7) + '|' +
+        (m.away || '').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 7);
+      if (seen.has(k)) continue;
+      seen.add(k);
+      uniq.push(item);
+    }
+    const mktCnt = {}, top = [];
+    for (const item of uniq) {
+      const cat = item.best.mkt.startsWith('Over') || item.best.mkt.startsWith('Under') ? 'OU' : (item.best.mkt.startsWith('BTTS') ? 'BTTS' : '1X2');
+      if ((mktCnt[cat] || 0) >= 3) continue;
+      mktCnt[cat] = (mktCnt[cat] || 0) + 1;
+      top.push(item);
+      if (top.length >= 6) break;
+    }
     if (!top.length) { host.style.display = 'none'; return; }
     host.style.display = '';
     const dLab = day.slice(8, 10) + '/' + day.slice(5, 7);
