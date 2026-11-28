@@ -170,7 +170,11 @@
       if (st.pu25 >= 0.58) cands.push({ mkt: 'Under 2.5', p: st.pu25, sc: st.pu25 * 100 + conf * 0.25 + (1 - rO25) * 16, tag: tn ? 'Réel ' + (tn - (ht.over25||0) - (at.over25||0)) + '/' + tn : '' });
       if (st.pbtts >= 0.60) cands.push({ mkt: 'BTTS Oui', p: st.pbtts, sc: st.pbtts * 100 + conf * 0.25 + rBtts * 16, tag: tn ? 'Réel ' + ((ht.btts||0)+(at.btts||0)) + '/' + tn : '' });
       cands.sort((a, b) => b.sc - a.sc);
-      if (cands[0]) picks.push({ idx, m, best: cands[0], conf });
+      if (cands[0]) { const dupKey = (m.kickoff || m.kickoff_utc || '').slice(11, 16) + '|' + (m.home || '').slice(0, 8).toLowerCase();
+      if (!picks.some(p => ((p.m.kickoff || p.m.kickoff_utc || '').slice(11, 16) + '|' + (p.m.home || '').slice(0, 8).toLowerCase()) === dupKey)) {
+        picks.push({ idx, m, best: cands[0], conf });
+      }
+      }
     });
 
     const seen = new Set();
@@ -223,6 +227,42 @@
     host.querySelectorAll('[data-qp-idx]').forEach(el => {
       el.onclick = () => qpSelectMatch(Number(el.dataset.qpIdx));
     });
+  }
+
+  let qpHelpOpen = false;
+
+  function qpBuildStory(m, d) {
+    const it = d.intel || {};
+    const st = qpDcScan(m);
+    const diff = it.elo_diff || 0;
+    const hN = qpShort(m.home), aN = qpShort(m.away);
+    let force = `Match équilibré sur le papier entre ${hN} et ${aN}`;
+    if (diff >= 90) force = `${hN} part net favori à domicile (écart Elo +${diff})`;
+    else if (diff >= 35) force = `Léger avantage pour ${hN} à domicile (+${diff} Elo)`;
+    else if (diff <= -90) force = `${aN} supérieur sur le papier malgré le déplacement (+${-diff} Elo)`;
+    else if (diff <= -35) force = `Léger avantage visiteur pour ${aN} (+${-diff} Elo)`;
+
+    const totG = ((m.home_xg || 1.4) + (m.away_xg || 1.2)).toFixed(1);
+    let pace = `Rythme modéré (${totG} buts attendus)`;
+    if (st.po25 >= 0.65) pace = `Rencontre annoncée ouverte (${totG} buts attendus, Over 2.5 à ${(st.po25 * 100).toFixed(0)}%)`;
+    else if (st.pu25 >= 0.62) pace = `Match fermé attendu (${totG} buts estimés, Under 2.5 à ${(st.pu25 * 100).toFixed(0)}%)`;
+    if (st.pbtts >= 0.65) pace += ` avec deux attaques capables de marquer (BTTS ${(st.pbtts * 100).toFixed(0)}%)`;
+
+    const c = it.confidence ?? 50;
+    const risk = c >= 72
+      ? `Fiabilité élevée (${c}/100) : scores récents réguliers.`
+      : (c >= 52
+        ? `Fiabilité modérée (${c}/100) : privilégier une mise standard.`
+        : `Fiabilité volatile (${c}/100) : résultats récents irréguliers, réduire la mise.`);
+
+    return `${force}. ${pace}. ${risk}`;
+  }
+
+  function qpDynTag(ppm) {
+    if (typeof ppm !== 'number') return '-';
+    if (ppm >= 1.85) return `En forme (${ppm})`;
+    if (ppm >= 1.35) return `Solide (${ppm})`;
+    return `En peine (${ppm})`;
   }
 
   function qpSyncRho(m) {
@@ -330,23 +370,25 @@
         const dCol = diff > 25 ? '#34d399' : (diff < -25 ? '#f87171' : '#94a3b8');
         const cVal = it.confidence ?? 50;
         const cCol = cVal >= 72 ? '#34d399' : (cVal >= 52 ? '#fbbf24' : '#f87171');
-        return `<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px;padding:7px 8px;border-radius:8px;background:#0b1220;border:1px solid #1e293b;font-size:11px;">
-          <div><div style="color:#64748b;font-size:10px;">ELO</div><div style="color:#f8fafc;font-weight:700;">${it.home_elo} · ${it.away_elo} <span style="color:${dCol};">(${diff >= 0 ? '+' : ''}${diff})</span></div></div>
-          <div><div style="color:#64748b;font-size:10px;">PPM ADJ.</div><div style="color:#e2e8f0;font-weight:700;">${it.home_adj_ppm ?? '-'} vs ${it.away_adj_ppm ?? '-'}</div></div>
-          <div style="text-align:right;"><div style="color:#64748b;font-size:10px;">CONFIANCE</div><div style="color:${cCol};font-weight:800;">${cVal}/100 · ${it.conf_label || ''}</div></div>
-        </div>`;
-      })()}
-      ${(() => {
-        const it = d.intel || {};
-        if (!it.home_elo) return '';
-        const diff = it.elo_diff || 0;
-        const dCol = diff > 25 ? '#34d399' : (diff < -25 ? '#f87171' : '#94a3b8');
-        const cVal = it.confidence ?? 50;
-        const cCol = cVal >= 72 ? '#34d399' : (cVal >= 52 ? '#fbbf24' : '#f87171');
-        return `<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px;padding:7px 8px;border-radius:8px;background:#0b1220;border:1px solid #1e293b;font-size:11px;">
-          <div><div style="color:#64748b;font-size:10px;">ELO</div><div style="color:#f8fafc;font-weight:700;">${it.home_elo} · ${it.away_elo} <span style="color:${dCol};">(${diff >= 0 ? '+' : ''}${diff})</span></div></div>
-          <div><div style="color:#64748b;font-size:10px;">PPM ADJ.</div><div style="color:#e2e8f0;font-weight:700;">${it.home_adj_ppm ?? '-'} vs ${it.away_adj_ppm ?? '-'}</div></div>
-          <div style="text-align:right;"><div style="color:#64748b;font-size:10px;">CONFIANCE</div><div style="color:${cCol};font-weight:800;">${cVal}/100 · ${it.conf_label || ''}</div></div>
+        const cHint = cVal >= 72 ? 'Régulier' : (cVal >= 52 ? 'Correct' : 'Irrégulier');
+        const story = qpBuildStory(m, d);
+        return `<div style="margin-bottom:10px;padding:9px 10px;border-radius:8px;background:rgba(16,185,129,0.08);border:1px solid rgba(16,185,129,0.28);">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+            <span style="font-size:10px;font-weight:800;letter-spacing:.04em;color:#34d399;">LECTURE DU MATCH</span>
+            <button type="button" id="qp-help-btn" style="padding:1px 7px;border-radius:999px;border:1px solid #334155;background:#0f172a;color:#cbd5e1;font-size:10px;font-weight:700;cursor:pointer;">${qpHelpOpen ? 'Fermer l’aide' : '? Comprendre'}</button>
+          </div>
+          <div style="font-size:11.5px;line-height:1.45;color:#e2e8f0;">${story}</div>
+          ${qpHelpOpen ? `<div style="margin-top:8px;padding-top:7px;border-top:1px dashed #334155;font-size:10.5px;line-height:1.45;color:#94a3b8;">
+            <div><strong style="color:#f8fafc;">• Force (Elo) :</strong> mesure le niveau réel du club. +100 pts = net avantage.</div>
+            <div><strong style="color:#f8fafc;">• Dynamique (5 m.) :</strong> points gagnés pondérés selon la difficulté des adversaires.</div>
+            <div><strong style="color:#f8fafc;">• Fiabilité :</strong> régularité des scores récents. Sous 50, évite les grosses mises.</div>
+            <div><strong style="color:#f8fafc;">• λ (Buts attendus) :</strong> moyenne de buts estimée par le modèle Poisson / Dixon-Coles.</div>
+          </div>` : ''}
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px;padding:7px 8px;border-radius:8px;background:#0b1220;border:1px solid #1e293b;font-size:11px;">
+          <div><div style="color:#64748b;font-size:9.5px;">FORCE (ELO)</div><div style="color:#f8fafc;font-weight:700;">${it.home_elo} · ${it.away_elo} <span style="color:${dCol};">(${diff >= 0 ? '+' : ''}${diff})</span></div></div>
+          <div><div style="color:#64748b;font-size:9.5px;">DYNAMIQUE (5 M.)</div><div style="color:#e2e8f0;font-weight:700;font-size:10.5px;">${qpDynTag(it.home_adj_ppm)}</div><div style="color:#94a3b8;font-size:10px;">vs ${qpDynTag(it.away_adj_ppm)}</div></div>
+          <div style="text-align:right;"><div style="color:#64748b;font-size:9.5px;">FIABILITÉ</div><div style="color:${cCol};font-weight:800;">${cVal}/100</div><div style="color:${cCol};font-size:10px;">${cHint}</div></div>
         </div>`;
       })()}
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;">
