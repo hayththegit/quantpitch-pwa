@@ -247,7 +247,7 @@
     qpHasExplicitMatch = false;
     qpCurrentMatch = null;
     const host = document.getElementById('qp-match-details-card');
-    if (host) host.innerHTML = '<div class="card-header"><span class="card-title">FORME, BUTS & HISTORIQUE</span></div><div class="qp-empty-state">Aucun match sélectionné. Choisis un match pour afficher la lecture, la forme et l'historique.</div>';
+    if (host) host.innerHTML = `<div class="card-header"><span class="card-title">FORME, BUTS & HISTORIQUE</span></div><div class="qp-empty-state">Aucun match sélectionné. Choisis un match pour afficher la lecture, la forme et l'historique.</div>`;
   });
 
   function qpBuildStory(m, d) {
@@ -375,7 +375,7 @@
     }
 
     if (!qpHasExplicitMatch && !qpCurrentMatch) {
-      host.innerHTML = '<div class="card-header"><span class="card-title">FORME, BUTS & HISTORIQUE</span></div><div class="qp-empty-state">Aucun match sélectionné. Choisis un match pour afficher la lecture, la forme et l'historique.</div>';
+      host.innerHTML = `<div class="card-header"><span class="card-title">FORME, BUTS & HISTORIQUE</span></div><div class="qp-empty-state">Aucun match sélectionné. Choisis un match pour afficher la lecture, la forme et l\'historique.</div>`;
       return;
     }
     host.innerHTML = `
