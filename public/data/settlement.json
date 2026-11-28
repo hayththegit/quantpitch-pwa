@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-11-28T19:32:02Z",
+  "updated_at": "2026-11-28T19:39:25Z",
   "total_tracked": 9,
-  "total_settled": 1,
+  "total_settled": 2,
   "wins_all": 0,
   "winrate_all": 0.0,
   "live_settled": 0,
@@ -19,6 +19,18 @@
       "settled": true,
       "won": false,
       "score": "1-2"
+    },
+    {
+      "day": "2026-11-28",
+      "league": "Eredivisie",
+      "home": "PSV Eindhoven",
+      "away": "Go Ahead Eagles",
+      "status": "WATCH_PICK",
+      "market": "Under 2.5",
+      "confidence": 44,
+      "settled": true,
+      "won": false,
+      "score": "4-0"
     }
   ]
 }

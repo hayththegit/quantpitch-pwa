@@ -1,71 +1,6 @@
 {
-  "updated_at": "2026-11-28T19:31:57Z",
+  "updated_at": "2026-11-28T19:39:18Z",
   "clubs": [
-    {
-      "team": "PSV Eindhoven",
-      "league": "Eredivisie",
-      "elo": 1870,
-      "adj_ppm": 1.37,
-      "form": [
-        "V",
-        "V",
-        "V",
-        "N",
-        "D"
-      ],
-      "played": 0,
-      "gf_pg": 0.0,
-      "ga_pg": 0.0,
-      "over25_pct": 80,
-      "btts_pct": 80,
-      "split_goals": {
-        "gf": 134,
-        "ga": 46,
-        "m": 40
-      },
-      "recent": [
-        {
-          "d": "2026-11-21",
-          "opp": "Nijmegen",
-          "v": "E",
-          "gf": 4,
-          "ga": 1,
-          "r": "V"
-        },
-        {
-          "d": "2026-11-08",
-          "opp": "Cambuur",
-          "v": "E",
-          "gf": 5,
-          "ga": 2,
-          "r": "V"
-        },
-        {
-          "d": "2026-10-31",
-          "opp": "Willem II",
-          "v": "D",
-          "gf": 7,
-          "ga": 0,
-          "r": "V"
-        },
-        {
-          "d": "2026-10-25",
-          "opp": "Feyenoord",
-          "v": "D",
-          "gf": 1,
-          "ga": 1,
-          "r": "N"
-        },
-        {
-          "d": "2026-10-17",
-          "opp": "Den Haag",
-          "v": "E",
-          "gf": 1,
-          "ga": 2,
-          "r": "D"
-        }
-      ]
-    },
     {
       "team": "Internazionale",
       "league": "Serie A",
@@ -760,42 +695,6 @@
       "recent": []
     },
     {
-      "team": "Charlotte FC",
-      "league": "MLS",
-      "elo": 1650,
-      "adj_ppm": 1.5,
-      "form": [],
-      "played": 0,
-      "gf_pg": 0.0,
-      "ga_pg": 0.0,
-      "over25_pct": 0,
-      "btts_pct": 0,
-      "split_goals": {
-        "gf": 0,
-        "ga": 0,
-        "m": 0
-      },
-      "recent": []
-    },
-    {
-      "team": "Chicago Fire FC",
-      "league": "MLS",
-      "elo": 1650,
-      "adj_ppm": 1.5,
-      "form": [],
-      "played": 0,
-      "gf_pg": 0.0,
-      "ga_pg": 0.0,
-      "over25_pct": 0,
-      "btts_pct": 0,
-      "split_goals": {
-        "gf": 0,
-        "ga": 0,
-        "m": 0
-      },
-      "recent": []
-    },
-    {
       "team": "Degerfors IF",
       "league": "Allsvenskan",
       "elo": 1650,
@@ -906,24 +805,6 @@
     {
       "team": "Hammarby IF",
       "league": "Allsvenskan",
-      "elo": 1650,
-      "adj_ppm": 1.5,
-      "form": [],
-      "played": 0,
-      "gf_pg": 0.0,
-      "ga_pg": 0.0,
-      "over25_pct": 0,
-      "btts_pct": 0,
-      "split_goals": {
-        "gf": 0,
-        "ga": 0,
-        "m": 0
-      },
-      "recent": []
-    },
-    {
-      "team": "Hibernian",
-      "league": "Scottish Premiership",
       "elo": 1650,
       "adj_ppm": 1.5,
       "form": [],
@@ -1122,24 +1003,6 @@
     {
       "team": "Mjällby AIF",
       "league": "Allsvenskan",
-      "elo": 1650,
-      "adj_ppm": 1.5,
-      "form": [],
-      "played": 0,
-      "gf_pg": 0.0,
-      "ga_pg": 0.0,
-      "over25_pct": 0,
-      "btts_pct": 0,
-      "split_goals": {
-        "gf": 0,
-        "ga": 0,
-        "m": 0
-      },
-      "recent": []
-    },
-    {
-      "team": "Motherwell",
-      "league": "Scottish Premiership",
       "elo": 1650,
       "adj_ppm": 1.5,
       "form": [],
@@ -1461,71 +1324,6 @@
           "v": "D",
           "gf": 0,
           "ga": 3,
-          "r": "D"
-        }
-      ]
-    },
-    {
-      "team": "Go Ahead Eagles",
-      "league": "Eredivisie",
-      "elo": 1639,
-      "adj_ppm": 1.36,
-      "form": [
-        "D",
-        "V",
-        "D",
-        "V",
-        "D"
-      ],
-      "played": 0,
-      "gf_pg": 0.0,
-      "ga_pg": 0.0,
-      "over25_pct": 60,
-      "btts_pct": 40,
-      "split_goals": {
-        "gf": 55,
-        "ga": 81,
-        "m": 41
-      },
-      "recent": [
-        {
-          "d": "2026-11-22",
-          "opp": "For Sittard",
-          "v": "D",
-          "gf": 0,
-          "ga": 1,
-          "r": "D"
-        },
-        {
-          "d": "2026-11-07",
-          "opp": "Excelsior",
-          "v": "E",
-          "gf": 1,
-          "ga": 0,
-          "r": "V"
-        },
-        {
-          "d": "2026-10-31",
-          "opp": "Cambuur",
-          "v": "E",
-          "gf": 0,
-          "ga": 4,
-          "r": "D"
-        },
-        {
-          "d": "2026-10-23",
-          "opp": "Telstar",
-          "v": "D",
-          "gf": 3,
-          "ga": 2,
-          "r": "V"
-        },
-        {
-          "d": "2026-10-18",
-          "opp": "Zwolle",
-          "v": "E",
-          "gf": 1,
-          "ga": 4,
           "r": "D"
         }
       ]
@@ -3234,9 +3032,9 @@
         {
           "rank": 1,
           "team": "PSV Eindhoven",
-          "played": 13,
-          "points": 29,
-          "gd": 28
+          "played": 14,
+          "points": 32,
+          "gd": 32
         },
         {
           "rank": 2,
@@ -3290,9 +3088,9 @@
         {
           "rank": 9,
           "team": "Go Ahead Eagles",
-          "played": 13,
+          "played": 14,
           "points": 17,
-          "gd": -4
+          "gd": -8
         },
         {
           "rank": 10,
@@ -4187,24 +3985,24 @@
         },
         {
           "rank": 9,
-          "team": "Hibernian",
-          "played": 14,
-          "points": 14,
-          "gd": -5
+          "team": "Motherwell",
+          "played": 15,
+          "points": 16,
+          "gd": -4
         },
         {
           "rank": 10,
+          "team": "Hibernian",
+          "played": 15,
+          "points": 14,
+          "gd": -8
+        },
+        {
+          "rank": 11,
           "team": "St Mirren",
           "played": 15,
           "points": 14,
           "gd": -16
-        },
-        {
-          "rank": 11,
-          "team": "Motherwell",
-          "played": 14,
-          "points": 13,
-          "gd": -7
         },
         {
           "rank": 12,
