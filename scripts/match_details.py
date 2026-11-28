@@ -44,7 +44,7 @@ def load_history(div_code, seasons):
             if "HomeTeam" in txt: rows.extend(csv.DictReader(io.StringIO(txt)))
         except Exception: continue
     for r in rows:
-        h, a, hg, ag = (r.get("HomeTeam") or "").strip(), (r.get("AwayTeam") or "").strip(), r.get("FTHG"), r.get("FTAG")
+        h, a, hg, ag = (r.get("HomeTeam") or r.get("Home") or "").strip(), (r.get("AwayTeam") or r.get("Away") or "").strip(), r.get("FTHG") if r.get("FTHG") not in (None, "") else r.get("HG"), r.get("FTAG") if r.get("FTAG") not in (None, "") else r.get("AG")
         if not h or not a or hg in (None, "") or ag in (None, ""): continue
         try: ih, ia = int(float(hg)), int(float(ag))
         except ValueError: continue

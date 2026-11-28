@@ -39,15 +39,19 @@
   }
 
   function qpGoalsText(g) {
-    if (!g) return 'Buts : N/D';
-    const m = g.m ?? g.played ?? g.n ?? 0;
-    const gf = g.gf ?? g.scored ?? g.f ?? 0;
-    const ga = g.ga ?? g.conceded ?? g.a ?? 0;
-    if (!m) return 'Buts : N/D';
-    return `<div style="display:flex;flex-direction:column;gap:3px;margin-top:4px;">
-      <span style="font-weight:700;color:#e2e8f0;">Moy. ${(gf / m).toFixed(2)} / ${(ga / m).toFixed(2)} <span style="color:#94a3b8;font-weight:500;">buts/m</span></span>
-      <span style="display:inline-flex;align-items:center;gap:4px;font-size:10px;color:#94a3b8;background:#0f172a;border:1px solid #1e293b;border-radius:6px;padding:2px 6px;width:max-content;">Base archive · ${m} m. · ${gf} BP / ${ga} BC</span>
-    </div>`;
+    if (!g) return '<span style="color:#64748b;">Aucune donnée de buts</span>';
+    const m = Number(g.played ?? g.m ?? 0);
+    const gf = Number(g.scored ?? g.gf ?? 0);
+    const ga = Number(g.conceded ?? g.ga ?? 0);
+    if (!m) return '<span style="color:#64748b;">0 match enregistré</span>';
+    const avgF = (gf / m).toFixed(2);
+    const avgA = (ga / m).toFixed(2);
+    return `
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px;">
+        <span style="padding:2px 6px;border-radius:5px;background:rgba(16,185,129,0.12);color:#34d399;font-weight:700;font-size:11px;">Marqués : ${avgF}/m</span>
+        <span style="padding:2px 6px;border-radius:5px;background:rgba(248,113,113,0.12);color:#fca5a5;font-weight:700;font-size:11px;">Encaissés : ${avgA}/m</span>
+      </div>
+      <div style="font-size:10px;color:#94a3b8;">Archive (${m} matchs) : ${gf} marqués · ${ga} encaissés</div>`;
   }
 
   function decorateMarkets() {
@@ -362,25 +366,34 @@
         const an = x.a || x.away || x.t2 || x.AwayTeam || '';
         const sc = (x.score ?? x.s ?? x.res) != null ? (x.score ?? x.s ?? x.res) : `${x.hg ?? x.fthg ?? '?'}-${x.ag ?? x.ftag ?? '?'}`;
         return `
-        <div style="display:flex;justify-content:space-between;align-items:center;padding:4px 0;border-bottom:1px solid rgba(30,41,59,0.6);font-size:12px;">
-          <span style="color:#94a3b8;">${dt}</span>
-          <span style="color:#e2e8f0;font-weight:600;">${hn} ${sc} ${an}</span>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 8px;margin-bottom:4px;border-radius:7px;background:#0b1220;border:1px solid #1e293b;font-size:11.5px;">
+          <span style="color:#64748b;font-family:var(--mono);font-size:10.5px;flex-shrink:0;">${dt}</span>
+          <span style="color:#e2e8f0;font-weight:600;text-align:right;overflow:hidden;text-overflow:ellipsis;">${hn} <strong style="color:#38bdf8;font-family:var(--mono);padding:0 4px;">${sc}</strong> ${an}</span>
         </div>`;
-      }).join('') : '<div style="font-size:12px;color:#64748b;padding:4px 0;">Aucun historique H2H</div>';
+      }).join('') : '<div style="font-size:12px;color:#64748b;padding:6px 0;">Aucune confrontation directe récente dans l\'archive.</div>';
     } else {
       const list = qpHistTab === 'home' ? (d.home_recent || []) : (d.away_recent || []);
-      rowsHtml = list.length ? list.map(x => {
+      const venueTitle = qpHistTab === 'home'
+        ? (qpSplitMode === 'venue' ? `Derniers matchs à DOMICILE de ${m.home}` : `Derniers matchs (toutes compétitions) de ${m.home}`)
+        : (qpSplitMode === 'venue' ? `Derniers matchs à l'EXTÉRIEUR de ${m.away}` : `Derniers matchs (toutes compétitions) de ${m.away}`);
+      const subHeader = `<div style="font-size:10.5px;color:#94a3b8;margin-bottom:6px;font-weight:600;">${venueTitle}</div>`;
+      rowsHtml = list.length ? subHeader + list.map(x => {
         const sc = x.r === 'V' ? '#34d399' : (x.r === 'N' ? '#fbbf24' : '#f87171');
+        const bg = x.r === 'V' ? 'rgba(16,185,129,0.14)' : (x.r === 'N' ? 'rgba(251,191,36,0.14)' : 'rgba(248,113,113,0.14)');
+        const lieu = x.v === 'D' || x.v === 'H' ? 'DOM' : 'EXT';
         return `
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:4px 0;border-bottom:1px solid rgba(30,41,59,0.6);font-size:12px;white-space:nowrap;">
-          <div style="overflow:hidden;text-overflow:ellipsis;color:#cbd5e1;">
-            <span style="color:#64748b;font-size:11px;">${(x.d || '').slice(5)}</span>
-            <span style="display:inline-block;margin:0 4px;padding:0 4px;border-radius:3px;background:#1e293b;color:#94a3b8;font-size:10px;">${x.v}</span>
-            <span>${x.opp}</span>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 8px;margin-bottom:4px;border-radius:7px;background:#0b1220;border:1px solid #1e293b;font-size:11.5px;">
+          <div style="display:flex;align-items:center;gap:6px;min-width:0;">
+            <span style="display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:4px;background:${bg};color:${sc};font-weight:800;font-size:10px;flex-shrink:0;">${x.r}</span>
+            <span style="padding:1px 4px;border-radius:4px;background:#1e293b;color:#94a3b8;font-size:9.5px;font-weight:700;flex-shrink:0;">${lieu}</span>
+            <span style="color:#e2e8f0;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">vs ${x.opp}</span>
           </div>
-          <span style="flex-shrink:0;font-weight:700;color:${sc};">${x.gf}-${x.ga} (${x.r})</span>
+          <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">
+            <span style="font-family:var(--mono);font-weight:800;color:${sc};">${x.gf}-${x.ga}</span>
+            <span style="color:#64748b;font-family:var(--mono);font-size:10px;">${(x.d || '').slice(5)}</span>
+          </div>
         </div>`;
-      }).join('') : '<div style="font-size:12px;color:#64748b;padding:4px 0;">Aucun match récent</div>';
+      }).join('') : '<div style="font-size:12px;color:#64748b;padding:6px 0;">Aucun match récent sur ce filtre.</div>';
     }
 
     if (!qpHasExplicitMatch || !m) {
@@ -423,6 +436,7 @@
           <div style="text-align:right;"><div style="color:#64748b;font-size:9.5px;">FIABILITÉ</div><div style="color:${cCol};font-weight:800;">${cVal}/100</div><div style="color:${cCol};font-size:10px;">${cHint}</div></div>
         </div>`;
       })()}
+      ${useSplit ? '<div style="margin-bottom:8px;padding:5px 8px;border-radius:6px;background:rgba(56,189,248,0.1);border:1px solid rgba(56,189,248,0.28);color:#7dd3fc;font-size:10.5px;">Mode <strong>Dom./Ext.</strong> : stats de <strong>' + m.home + ' à domicile</strong> vs <strong>' + m.away + ' à l\'extérieur</strong>.</div>' : ''}
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;">
         <div>
           <div style="font-weight:700;color:#f8fafc;font-size:13px;margin-bottom:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">

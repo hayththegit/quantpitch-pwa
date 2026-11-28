@@ -114,7 +114,7 @@
         ? `<button type="button" id="qp-toggle-zero-clubs" style="padding:3px 8px;border-radius:6px;border:1px solid #334155;background:#0f172a;color:#cbd5e1;font-size:10.5px;font-weight:600;cursor:pointer;">${showZero ? 'Masquer 0 match (' + zeroCount + ')' : 'Voir 0 match (' + zeroCount + ')'}</button>`
         : '';
       const intro = `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;"><div class="helper-text" style="margin:0;">Classement par force <strong>Elo</strong> (clubs avec historique).</div>${toggleBtn}</div>` +
-        (!clubs.length ? `<div class="helper-text" style="margin-bottom:8px;">Aucun club avec match joué sur ce filtre. ${zeroCount} club(s) sans historique (Base Elo 1650).</div>` : '');
+        (!clubs.length ? `<div class="helper-text" style="margin-bottom:8px;">Historique détaillé absent pour ce championnat (${zeroCount} club(s) en base Elo 1650). Consulte l'onglet <strong>Classement</strong> ci-dessus pour le tableau officiel ou clique sur <em>Voir 0 match</em>.</div>` : '');
       host.innerHTML = intro + clubs.map(c => {
         const st = roleStyle(matchSideRole(c.team));
         const playedNum = Number(c.played) || 0;
@@ -122,7 +122,7 @@
         const matchWord = playedNum === 1 ? 'match' : 'matchs';
         const eloLabel = hasPlayed ? `Elo ${c.elo}` : `Base Elo ${c.elo}`;
         const dynLabel = hasPlayed ? `Dyn. ${c.adj_ppm} pts/m` : 'Dyn. n/d';
-        const goalsLabel = (hasPlayed || Number(c.gf_pg) > 0 || Number(c.ga_pg) > 0) ? `BP/m ${c.gf_pg} · BC/m ${c.ga_pg}` : 'Stats n/d';
+        const goalsLabel = (hasPlayed || Number(c.gf_pg) > 0 || Number(c.ga_pg) > 0) ? `Marqués ${c.gf_pg}/m · Encaissés ${c.ga_pg}/m` : 'Stats n/d';
         const o25Label = hasPlayed ? `${c.over25_pct}%` : 'n/d';
         const bttsLabel = hasPlayed ? `${c.btts_pct}%` : 'n/d';
         return `
@@ -236,7 +236,7 @@
         const lSel = document.getElementById('clubs-league-select');
         if (lSel) {
           const leagues = Object.keys(intelData.leagues || {});
-          lSel.innerHTML = `<option value="ALL">Tous les championnats (${(intelData.clubs || []).length} clubs actifs)</option>` +
+          lSel.innerHTML = `<option value="ALL">Tous les championnats (${(intelData.clubs || []).length} clubs au programme)</option>` +
             leagues.map(l => `<option value="${l}">${l}</option>`).join('');
           lSel.onchange = renderClubsView;
         }
