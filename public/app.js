@@ -89,19 +89,59 @@ async function loadDailyMatches() {
   }
 }
 
-document.getElementById('auto-match-select').addEventListener('change', (e) => {
-  const m = loadedMatches[e.target.value];
+
+function applyMatchToForm(m) {
   if (!m) return;
-  document.getElementById('home-name').value = m.home;
-  document.getElementById('away-name').value = m.away;
-  document.getElementById('home-xg').value = m.home_xg;
-  document.getElementById('home-xga').value = m.home_xga;
-  document.getElementById('away-xg').value = m.away_xg;
-  document.getElementById('away-xga').value = m.away_xga;
+  document.getElementById('home-name').value = m.home || '';
+  document.getElementById('away-name').value = m.away || '';
+  document.getElementById('home-xg').value = m.home_xg ?? 1.4;
+  document.getElementById('home-xga').value = m.home_xga ?? 1.1;
+  document.getElementById('away-xg').value = m.away_xg ?? 1.2;
+  document.getElementById('away-xga').value = m.away_xga ?? 1.3;
   document.getElementById('league-home-avg').value = m.league_home || 1.50;
   document.getElementById('league-away-avg').value = m.league_away || 1.20;
   runAnalysis();
+  window.dispatchEvent(new CustomEvent('quantpitch:match-selected', { detail: m }));
+}
+
+window.selectMatchById = function(matchId) {
+  if (!Array.isArray(loadedMatches)) return null;
+  const idx = loadedMatches.findIndex(x => String(x.id) === String(matchId));
+  if (idx === -1) return null;
+  const select = document.getElementById('auto-match-select');
+  if (select) {
+    if (![...select.options].some(o => o.value === String(idx))) {
+      const m = loadedMatches[idx];
+      const opt = document.createElement('option');
+      opt.value = String(idx);
+      opt.textContent = `${m.kickoff ? m.kickoff.slice(5, 16) + ' · ' : ''}${m.home} vs ${m.away}`;
+      select.appendChild(opt);
+    }
+    select.value = String(idx);
+  }
+  applyMatchToForm(loadedMatches[idx]);
+  return loadedMatches[idx];
+};
+
+document.getElementById('auto-match-select').addEventListener('change', (e) => {
+  const m = loadedMatches[e.target.value];
+  if (!m) return;
+  applyMatchToForm(m);
 });
+
+document.addEventListener('click', (e) => {
+  const card = e.target.closest('[data-match-id], [data-id], .match-card, .fixture-card, .match-item');
+  if (!card) return;
+  const mid = card.dataset.matchId || card.dataset.id;
+  if (mid) {
+    window.selectMatchById(mid);
+    return;
+  }
+  const txt = (card.textContent || '').toLowerCase();
+  const found = loadedMatches.find(m => m.home && m.away && txt.includes(m.home.toLowerCase().slice(0, 8)) && txt.includes(m.away.toLowerCase().slice(0, 6)));
+  if (found) window.selectMatchById(found.id);
+});
+
 function runAnalysis() {
   const homeName = document.getElementById('home-name').value.trim() || 'Domicile';
   const awayName = document.getElementById('away-name').value.trim() || 'Extérieur';
