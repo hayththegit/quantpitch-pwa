@@ -146,7 +146,30 @@ document.addEventListener('click', (e) => {
 
 let hasUserSelectedMatch = false;
 
+function renderEmptyAnalysisState() {
+  lastModel = null;
+  const setText = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+  setText('txt-p1', '1: --');
+  setText('txt-px', 'X: --');
+  setText('txt-p2', '2: --');
+  const setW = (id, w) => { const el = document.getElementById(id); if (el) el.style.width = w; };
+  setW('bar-p1', '0%');
+  setW('bar-px', '0%');
+  setW('bar-p2', '0%');
+  const derived = document.getElementById('derived-markets-list');
+  if (derived) derived.innerHTML = '<div class="qp-empty-state">Aucun match sélectionné. Choisis un match pour afficher l\'espérance de buts et les probabilités.</div>';
+  const topScores = document.getElementById('top-scores-list');
+  if (topScores) topScores.innerHTML = '<div class="qp-empty-state">En attente d\'un match sélectionné.</div>';
+  const matrix = document.getElementById('score-matrix');
+  if (matrix) matrix.innerHTML = '';
+  window.dispatchEvent(new CustomEvent('quantpitch:match-cleared'));
+}
+
 function runAnalysis() {
+  if (!hasUserSelectedMatch) {
+    renderEmptyAnalysisState();
+    return;
+  }
   const homeName = document.getElementById('home-name').value.trim() || 'Domicile';
   const awayName = document.getElementById('away-name').value.trim() || 'Extérieur';
   lastModel = {

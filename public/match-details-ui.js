@@ -44,7 +44,10 @@
     const gf = g.gf ?? g.scored ?? g.f ?? 0;
     const ga = g.ga ?? g.conceded ?? g.a ?? 0;
     if (!m) return 'Buts : N/D';
-    return `Moy. ${(gf / m).toFixed(2)} / ${(ga / m).toFixed(2)} (${gf}:${ga} · ${m}m hist.)`;
+    return `<div style="display:flex;flex-direction:column;gap:3px;margin-top:4px;">
+      <span style="font-weight:700;color:#e2e8f0;">Moy. ${(gf / m).toFixed(2)} / ${(ga / m).toFixed(2)} <span style="color:#94a3b8;font-weight:500;">buts/m</span></span>
+      <span style="display:inline-flex;align-items:center;gap:4px;font-size:10px;color:#94a3b8;background:#0f172a;border:1px solid #1e293b;border-radius:6px;padding:2px 6px;width:max-content;">Archive cumulée · ${m} m. (${gf} BP / ${ga} BC)</span>
+    </div>`;
   }
 
   function decorateMarkets() {
@@ -235,6 +238,12 @@
   }
 
   let qpHelpOpen = false;
+
+    window.addEventListener('quantpitch:match-cleared', () => {
+    qpCurrentMatch = null;
+    const host = document.getElementById('qp-match-details-card');
+    if (host) host.innerHTML = '<div class="card-header"><span class="card-title">FORME, BUTS & HISTORIQUE</span></div><div class="qp-empty-state">Aucun match sélectionné. Choisis un match pour afficher la lecture, la forme et l\'historique.</div>';
+  });
 
   function qpBuildStory(m, d) {
     const it = d.intel || {};
