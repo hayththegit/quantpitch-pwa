@@ -5,6 +5,13 @@ on:
     - cron: "0 8 * * *"
     - cron: "0 23 * * *"
   workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - "scripts/fetch_teams_intel.py"
+      - "scripts/match_details.py"
+      - ".github/workflows/update-xg.yml"
 
 permissions:
   contents: write

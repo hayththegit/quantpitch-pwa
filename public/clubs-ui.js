@@ -1,6 +1,7 @@
 (function () {
   let intelData = null;
-  let settleData = null;
+  let signalHistoryData = { items: {} };
+  let trackedSignalKeys = loadTrackedSignalKeys();
   let activeView = 'clubs';
   let selectedHome = '';
   let selectedAway = '';
@@ -43,10 +44,6 @@
     selectedLeague = matchObj.league || '';
     userSelectedMatch = true;
 
-    const lSel = document.getElementById('clubs-league-select');
-    if (lSel && selectedLeague && [...lSel.options].some(o => o.value === selectedLeague)) {
-      lSel.value = selectedLeague;
-    }
     renderClubsView();
   }
 
@@ -101,48 +98,33 @@
     const lgObj = (intelData.leagues || {})[league] || {};
 
     if (activeView === 'clubs') {
-      const allLeagueClubs = (intelData.clubs || []).filter(c => league === 'ALL' || c.league === league);
-      const activeClubs = allLeagueClubs.filter(c => (Number(c.played) || 0) > 0);
-      const zeroCount = allLeagueClubs.length - activeClubs.length;
-      const showZero = Boolean(window.__qpShowZeroClubs);
-      const clubs = showZero ? allLeagueClubs : activeClubs;
-      if (!clubs.length && !zeroCount) {
-        const standings = Array.isArray(lgObj.standings) ? lgObj.standings : [];
-        const scorers = Array.isArray(lgObj.scorers) ? lgObj.scorers : [];
-        let extraHtml = '';
-        if (standings.length) {
-          extraHtml += `<div class="section-title" style="margin-top:10px;">CLASSEMENT · ${league}</div>` +
-            standings.slice(0, 10).map((r, i) => `<div class="market-row"><span><strong>${r.rank || (i+1)}. ${r.team || r.name || 'Club'}</strong></span><span>${r.pts ?? r.points ?? '—'} pts</span></div>`).join('');
-        } else if (scorers.length) {
-          extraHtml += `<div class="section-title" style="margin-top:10px;">BUTEURS · ${league}</div>` +
-            scorers.slice(0, 8).map((s, i) => `<div class="market-row"><span><strong>${i+1}. ${s.player || s.name || 'Joueur'}</strong> <span class="helper-text">(${s.team || ''})</span></span><span>${s.goals ?? s.value ?? 0} buts</span></div>`).join('');
-        }
-        host.innerHTML = `<div class="card"><div class="section-title">${league}</div>` +
-          `<div class="helper-text">Aucun match de <strong>${league}</strong> n'est au programme aujourd'hui (0 club actif sur le flux du jour).</div>${extraHtml}</div>`;
+      const clubs = (intelData.clubs || [])
+        .filter(c => league === 'ALL' || c.league === league)
+        .sort((a, b) => (Number(b.elo) || 0) - (Number(a.elo) || 0) ||
+          String(a.team || '').localeCompare(String(b.team || ''), 'fr'));
+      if (!clubs.length) {
+        host.innerHTML = `<div class="card"><div class="section-title">${league === 'ALL' ? 'Clubs' : league}</div><div class="helper-text">Aucun classement de clubs disponible pour cette sélection.</div></div>`;
         return;
       }
-      const toggleBtn = zeroCount > 0
-        ? `<button type="button" id="qp-toggle-zero-clubs" style="padding:3px 8px;border-radius:6px;border:1px solid #334155;background:#0f172a;color:#cbd5e1;font-size:10.5px;font-weight:600;cursor:pointer;">${showZero ? 'Masquer 0 match (' + zeroCount + ')' : 'Voir 0 match (' + zeroCount + ')'}</button>`
-        : '';
-      const intro = `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;"><div class="helper-text" style="margin:0;">Classement par force <strong>Elo</strong> (clubs avec historique).</div>${toggleBtn}</div>` +
-        (!clubs.length ? `<div class="helper-text" style="margin-bottom:8px;">Historique détaillé absent pour ce championnat (${zeroCount} club(s) en base Elo 1650). Consulte l'onglet <strong>Classement</strong> ci-dessus pour le tableau officiel ou clique sur <em>Voir 0 match</em>.</div>` : '');
+      const intro = `<div class="helper-text" style="margin-bottom:8px;">${clubs.length} club(s) classé(s) par <strong>Elo décroissant</strong>, indépendamment du calendrier des matchs.</div>`;
       host.innerHTML = intro + clubs.map(c => {
         const st = roleStyle(matchSideRole(c.team));
         const playedNum = Number(c.played) || 0;
-        const hasPlayed = playedNum > 0;
-        const matchWord = playedNum === 1 ? 'match' : 'matchs';
-        const eloLabel = hasPlayed ? `Elo ${c.elo}` : `Base Elo ${c.elo}`;
-        const dynLabel = hasPlayed ? `Dyn. ${c.adj_ppm} pts/m` : 'Dyn. n/d';
-        const goalsLabel = (hasPlayed || Number(c.gf_pg) > 0 || Number(c.ga_pg) > 0) ? `Marqués ${c.gf_pg}/m · Encaissés ${c.ga_pg}/m` : 'Stats n/d';
-        const o25Label = hasPlayed ? `${c.over25_pct}%` : 'n/d';
-        const bttsLabel = hasPlayed ? `${c.btts_pct}%` : 'n/d';
+        const hasHistory = c.has_history === true || (c.has_history == null && playedNum > 0);
+        const historyLabel = hasHistory ? `${playedNum} matchs d’historique` : 'Historique détaillé indisponible';
+        const eloRating = Number.isFinite(Number(c.elo)) ? Number(c.elo) : 1650;
+        const eloLabel = c.elo_source === 'base' ? `Elo provisoire ${eloRating.toFixed(0)}` : `Elo ${eloRating.toFixed(0)}`;
+        const dynLabel = hasHistory && Number.isFinite(Number(c.adj_ppm)) ? `Dyn. ${Number(c.adj_ppm).toFixed(2)} pts/m` : 'Dyn. n/d';
+        const goalsLabel = hasHistory && Number.isFinite(Number(c.gf_pg)) && Number.isFinite(Number(c.ga_pg)) ? `Marqués ${Number(c.gf_pg).toFixed(2)}/m · Encaissés ${Number(c.ga_pg).toFixed(2)}/m` : 'Stats n/d';
+        const o25Label = hasHistory && Number.isFinite(Number(c.over25_pct)) ? `${c.over25_pct}%` : 'n/d';
+        const bttsLabel = hasHistory && Number.isFinite(Number(c.btts_pct)) ? `${c.btts_pct}%` : 'n/d';
         return `
         <div style="background:${st.bg};border:${st.border};border-radius:10px;padding:10px;margin-bottom:8px;">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
             <strong style="color:${st.accent};font-size:13px;">${c.team}${st.tag}</strong>
-            <span style="font-size:11px;font-weight:800;color:${hasPlayed ? '#34d399' : '#94a3b8'};font-family:var(--mono);">${eloLabel}</span>
+            <span style="font-size:11px;font-weight:800;color:${hasHistory ? '#34d399' : '#94a3b8'};font-family:var(--mono);">${eloLabel}</span>
           </div>
-          <div style="font-size:11px;color:#94a3b8;margin-bottom:6px;">${c.league} · ${playedNum} ${matchWord} · ${dynLabel}</div>
+          <div style="font-size:11px;color:#94a3b8;margin-bottom:6px;">${c.league} · ${historyLabel} · ${dynLabel}</div>
           <div style="display:flex;justify-content:space-between;align-items:center;font-size:11px;margin-bottom:6px;">
             <div style="display:flex;gap:3px;">${(c.form || []).map(badgeHtml).join('')}</div>
             <span style="color:#94a3b8;font-family:var(--mono);">${goalsLabel}</span>
@@ -202,41 +184,72 @@
     }
   }
 
+  function loadTrackedSignalKeys() {
+    try {
+      const saved = JSON.parse(localStorage.getItem('qp_tracked_signals_v1') || '[]');
+      return new Set(Array.isArray(saved) ? saved.map(String) : []);
+    } catch (_) {
+      return new Set();
+    }
+  }
+
+  function saveTrackedSignalKeys() {
+    try {
+      localStorage.setItem('qp_tracked_signals_v1', JSON.stringify(Array.from(trackedSignalKeys)));
+    } catch (_) {}
+  }
+
+  function toggleTrackedSignal(key) {
+    const signalKey = String(key);
+    if (trackedSignalKeys.has(signalKey)) trackedSignalKeys.delete(signalKey);
+    else trackedSignalKeys.add(signalKey);
+    saveTrackedSignalKeys();
+    renderSettlementCard();
+  }
+
   function renderSettlementCard() {
     const tabJ = document.getElementById('tab-journal');
-    if (!tabJ || !settleData) return;
+    if (!tabJ) return;
     let box = document.getElementById('qp-settlement-card');
     if (!box) {
       box = document.createElement('div');
       box.id = 'qp-settlement-card';
       box.className = 'card';
       tabJ.insertBefore(box, tabJ.firstChild);
+      box.addEventListener('click', (event) => {
+        const button = event.target.closest('[data-signal-toggle]');
+        if (!button) return;
+        toggleTrackedSignal(decodeURIComponent(button.dataset.signalKey || ''));
+      });
     }
-    const recent = (settleData.recent_settled || []).slice(0, 6);
-    box.innerHTML = `
-      <div class="card-header"><span class="card-title">⚖️ Bilan Auto des Signaux (ESPN)</span></div>
-      ${(() => {
-        const wAll = Number(settleData.wins_all || 0);
-        const tAll = Number(settleData.total_settled || 0);
-        const pctAll = settleData.winrate_all ?? (tAll ? Math.round((wAll / tAll) * 100) : 0);
-        const wLive = Number(settleData.wins_live || 0);
-        const tLive = Number(settleData.live_settled || 0);
-        const pctLive = settleData.winrate_live ?? (tLive ? Math.round((wLive / tLive) * 100) : 0);
-        const liveCol = tLive === 0 ? '#94a3b8' : (pctLive > 0 ? '#34d399' : '#f87171');
-        return `
-      <div class="kpi-grid">
-        <div class="kpi-box"><span>Signaux Soldés</span><strong>${wAll} gagnés / ${tAll} (${pctAll}%)</strong></div>
-        <div class="kpi-box"><span>Winrate LIVE_PICK</span><strong style="color:${liveCol};">${pctLive}% (${wLive}/${tLive})</strong></div>
-      </div>
-      <div class="helper-text" style="margin-top:4px;margin-bottom:6px;font-size:10.5px;">Suivi automatique des signaux détectés (distinct de tes paris enregistrés ci-dessous).</div>`;
-      })()}
-      ${recent.length ? recent.map(r => `
-        <div style="display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid rgba(30,41,59,0.6);font-size:11.5px;">
-          <span>${r.home} vs ${r.away} <strong style="color:#38bdf8;">[${r.market}]</strong></span>
-          <span style="font-family:var(--mono);font-weight:800;color:${r.won ? '#34d399' : '#f87171'};">${r.score} ${r.won ? '✓' : '✗'}</span>
-        </div>
-      `).join('') : `<div class="helper-text">${settleData.total_tracked || 0} signaux en cours de suivi — règlement automatique dès la fin des matchs.</div>`}
-    `;
+
+    const entries = Object.entries((signalHistoryData && signalHistoryData.items) || {})
+      .sort((a, b) => String(b[1].day || '').localeCompare(String(a[1].day || '')));
+    const tracked = entries.filter(([key]) => trackedSignalKeys.has(String(key)));
+    const settled = tracked.filter(([, item]) => item.settled);
+    const wins = settled.filter(([, item]) => item.won === true).length;
+    const accuracy = settled.length ? (100 * wins / settled.length).toFixed(1) : '—';
+    const signalRows = entries.filter(([key], index) => index < 40 || trackedSignalKeys.has(String(key))).map(([key, item]) => {
+      const isTracked = trackedSignalKeys.has(String(key));
+      const state = item.settled
+        ? ((item.score || 'Terminé') + ' · ' + (item.won === true ? 'prédiction correcte' : 'prédiction incorrecte'))
+        : 'Résultat en attente';
+      const signalKey = encodeURIComponent(String(key));
+      return '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid rgba(30,41,59,0.6);font-size:11.5px;">' +
+        '<div style="min-width:0;"><strong>' + (item.home || 'Domicile') + ' – ' + (item.away || 'Extérieur') + '</strong>' +
+        '<div class="helper-text">' + (item.day || '') + ' · ' + (item.league || '') + ' · ' + (item.market || 'Signal') +
+        ' · ' + state + '</div></div>' +
+        '<button type="button" data-signal-toggle data-signal-key="' + signalKey + '" style="flex:none;padding:4px 8px;border-radius:6px;border:1px solid #334155;background:#0f172a;color:#cbd5e1;font-size:10.5px;cursor:pointer;">' +
+        (isTracked ? 'Retirer' : 'Ajouter') + '</button></div>';
+    }).join('');
+
+    box.innerHTML = '<div class="card-header"><span class="card-title">Suivi de simulation des signaux</span></div>' +
+      '<div class="kpi-grid">' +
+      '<div class="kpi-box"><span>Signaux suivis sur cet appareil</span><strong>' + tracked.length + '</strong></div>' +
+      '<div class="kpi-box"><span>Résultats connus · précision</span><strong>' + settled.length + ' · ' + accuracy + (accuracy === '—' ? '' : '%') + ' (' + wins + '/' + settled.length + ')</strong></div>' +
+      '</div>' +
+      '<div class="helper-text" style="margin:5px 0 8px;">Ajoute ou retire les signaux de test. Cette sélection est enregistrée dans ce navigateur et sert uniquement à mesurer les prédictions du modèle.</div>' +
+      (signalRows || '<div class="helper-text">Aucun signal détecté dans l’historique disponible.</div>');
   }
 
   async function initClubsAndSettle() {
@@ -253,7 +266,7 @@
             'Brasileirao Serie A', 'Liga Profesional', 'MLS', 'Eliteserien', 'Allsvenskan'
           ];
           const leagues = Array.from(new Set([...ALL_LEAGUES, ...Object.keys(intelData.leagues || {})]));
-          lSel.innerHTML = `<option value="ALL">Tous les championnats (${(intelData.clubs || []).length} clubs au programme)</option>` +
+          lSel.innerHTML = `<option value="ALL">Tous les championnats (${(intelData.clubs || []).length} clubs classés)</option>` +
             leagues.map(l => `<option value="${l}">${l}</option>`).join('');
           lSel.onchange = renderClubsView;
         }
@@ -271,12 +284,15 @@
     } catch (e) {}
 
     try {
-      const r2 = await fetch('./data/settlement.json?t=' + Date.now());
+      const r2 = await fetch('./data/picks_history.json?t=' + Date.now(), { cache: 'no-cache' });
       if (r2.ok) {
-        settleData = await r2.json();
+        signalHistoryData = await r2.json();
+        if (!signalHistoryData || typeof signalHistoryData.items !== 'object') signalHistoryData = { items: {} };
         renderSettlementCard();
       }
-    } catch (e) {}
+    } catch (e) {
+      renderSettlementCard();
+    }
   }
 
   
