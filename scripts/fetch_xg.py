@@ -233,20 +233,89 @@ def load_fd_csv_stats(div_code: str | None, codes: list[str]) -> tuple[dict, flo
     return stats_pool, lh, la
 
 
-def lookup_team_stats(team_name: str, pool: dict, lh: float, la: float) -> tuple[float, float, float, float]:
+
+UNDERSTAT_SLUGS = {
+    "Premier League": "EPL",
+    "La Liga": "La_liga",
+    "Bundesliga": "Bundesliga",
+    "Serie A": "Serie_A",
+    "Ligue 1": "Ligue_1",
+}
+
+def fetch_understat_pool(league_name: str, lh: float, la: float) -> dict:
+    slug = UNDERSTAT_SLUGS.get(league_name)
+    if not slug:
+        return {}
+    now_utc = datetime.datetime.now(datetime.timezone.utc)
+    season_yr = now_utc.year if now_utc.month >= 7 else now_utc.year - 1
+    url = f"https://understat.com/league/{slug}/{season_yr}"
+    try:
+        html = http_get_text(url, timeout=14)
+        m = re.search(r"teamsData\s*=\s*JSON\.parse\('([^']+)'\)", html)
+        if not m:
+            return {}
+        decoded = m.group(1).encode("utf-8").decode("unicode_escape")
+        teams_data = json.loads(decoded)
+        pool = {}
+        prior = 3.0
+        for _, info in teams_data.items():
+            title = info.get("title") or ""
+            hist = info.get("history") or []
+            if not title or not hist:
+                continue
+            h_xg = h_xga = a_xg = a_xga = 0.0
+            hn = an = 0
+            for g in hist:
+                xg_v = float(g.get("xG") or 0.0)
+                xga_v = float(g.get("xGA") or 0.0)
+                if g.get("h_a") == "h":
+                    h_xg += xg_v; h_xga += xga_v; hn += 1
+                else:
+                    a_xg += xg_v; a_xga += xga_v; an += 1
+            k = norm_team(title)
+            pool[k] = {
+                "home_xg": round((h_xg + prior * lh) / (hn + prior), 2),
+                "home_xga": round((h_xga + prior * la) / (hn + prior), 2),
+                "away_xg": round((a_xg + prior * la) / (an + prior), 2),
+                "away_xga": round((a_xga + prior * lh) / (an + prior), 2),
+                "source": "understat",
+            }
+        if pool:
+            print(f"[UNDERSTAT] {league_name}: {len(pool)} equipes xG chargees")
+        return pool
+    except Exception as exc:
+        print(f"[WARN] Understat {league_name} indisponible (repli CSV): {exc}")
+        return {}
+
+
+def _find_in_pool(team_name: str, pool: dict):
     key = norm_team(team_name)
     entry = pool.get(key)
     if not entry and len(key) >= 5:
         for k, v in pool.items():
             if len(k) >= 5 and (key in k or k in key):
-                entry = v
-                break
-    if entry:
-        return entry["home_xg"], entry["home_xga"], entry["away_xg"], entry["away_xga"]
-    return lh, la, la, lh
+                return v
+    return entry
+
+def lookup_team_stats(team_name: str, pool: dict, lh: float, la: float, us_pool: dict = None) -> tuple[float, float, float, float, str]:
+    us_entry = _find_in_pool(team_name, us_pool or {})
+    csv_entry = _find_in_pool(team_name, pool)
+    if us_entry and csv_entry:
+        return (
+            round(0.75 * us_entry["home_xg"] + 0.25 * csv_entry["home_xg"], 2),
+            round(0.75 * us_entry["home_xga"] + 0.25 * csv_entry["home_xga"], 2),
+            round(0.75 * us_entry["away_xg"] + 0.25 * csv_entry["away_xg"], 2),
+            round(0.75 * us_entry["away_xga"] + 0.25 * csv_entry["away_xga"], 2),
+            "understat_xg_hybrid",
+        )
+    if us_entry:
+        return us_entry["home_xg"], us_entry["home_xga"], us_entry["away_xg"], us_entry["away_xga"], "understat_xg"
+    if csv_entry:
+        return csv_entry["home_xg"], csv_entry["home_xga"], csv_entry["away_xg"], csv_entry["away_xga"], "estimated_from_fd_csv"
+    return lh, la, la, lh, "league_baseline"
 
 
-def fetch_fd_v4_fixtures(comp_code: str, league_name: str, pool: dict, lh: float, la: float) -> list[dict]:
+def fetch_fd_v4_fixtures(comp_code: str, league_name: str, pool: dict, lh: float, la: float, us_pool: dict = None) -> list[dict]:
     if not FD_API_KEY or not comp_code:
         return []
     url = f"https://api.football-data.org/v4/competitions/{comp_code}/matches?status=SCHEDULED,TIMED"
@@ -262,8 +331,9 @@ def fetch_fd_v4_fixtures(comp_code: str, league_name: str, pool: dict, lh: float
         if not home or not away or not kickoff_utc:
             continue
 
-        h_xg, h_xga, _, _ = lookup_team_stats(home, pool, lh, la)
-        _, _, a_xg, a_xga = lookup_team_stats(away, pool, lh, la)
+        h_xg, h_xga, _, _, m_h = lookup_team_stats(home, pool, lh, la, us_pool)
+        _, _, a_xg, a_xga, m_a = lookup_team_stats(away, pool, lh, la, us_pool)
+        st_mode = m_h if "understat" in m_h else m_a
 
         out.append({
             "id": f"fd4-{m.get('id') or f'{norm_team(home)}-{norm_team(away)}-{kickoff_utc[:10]}'}",
@@ -280,12 +350,12 @@ def fetch_fd_v4_fixtures(comp_code: str, league_name: str, pool: dict, lh: float
             "league_home": lh,
             "league_away": la,
             "fixture_source": "football-data.org v4",
-            "stats_mode": "estimated_from_fd_csv",
+            "stats_mode": st_mode,
         })
     return out
 
 
-def fetch_espn_fixtures(slug: str, league_name: str, pool: dict, lh: float, la: float) -> list[dict]:
+def fetch_espn_fixtures(slug: str, league_name: str, pool: dict, lh: float, la: float, us_pool: dict = None) -> list[dict]:
     if not slug:
         return []
     url = f"https://site.api.espn.com/apis/site/v2/sports/soccer/{slug}/scoreboard"
@@ -319,8 +389,9 @@ def fetch_espn_fixtures(slug: str, league_name: str, pool: dict, lh: float, la: 
         if not home or not away:
             continue
 
-        h_xg, h_xga, _, _ = lookup_team_stats(home, pool, lh, la)
-        _, _, a_xg, a_xga = lookup_team_stats(away, pool, lh, la)
+        h_xg, h_xga, _, _, m_h = lookup_team_stats(home, pool, lh, la, us_pool)
+        _, _, a_xg, a_xga, m_a = lookup_team_stats(away, pool, lh, la, us_pool)
+        st_mode = m_h if "understat" in m_h else m_a
 
         out.append({
             "id": f"espn-{ev.get('id') or f'{norm_team(home)}-{norm_team(away)}-{kickoff_utc[:10]}'}",
@@ -337,7 +408,7 @@ def fetch_espn_fixtures(slug: str, league_name: str, pool: dict, lh: float, la: 
             "league_home": lh,
             "league_away": la,
             "fixture_source": "ESPN Scoreboard",
-            "stats_mode": "estimated_from_fd_csv",
+            "stats_mode": st_mode,
         })
     return out
 
@@ -486,8 +557,11 @@ def main() -> None:
                     g = goals.setdefault(k, {"played": 0, "scored": 0, "conceded": 0})
                     g["played"] += 1; g["scored"] += s; g["conceded"] += c
                 d_raw = r.get("Date") or r.get("date") or ""
+                dt_parsed = _parse_dt(d_raw) if d_raw else _dt.date(1970, 1, 1)
+                if dt_parsed < _dt.date(2024, 1, 1):
+                    continue
                 rec = {
-                    "d": _parse_dt(d_raw) if d_raw else _dt.date(1970, 1, 1),
+                    "d": dt_parsed,
                     "h": h, "a": a, "nh": nh, "na": na,
                     "score": f"{ih}-{ia}", "ih": ih, "ia": ia,
                 }
@@ -517,6 +591,11 @@ def main() -> None:
                 _rho_map.setdefault(lg, estimate_league_rho(recs)),
             )
             m["details"] = det
+            ediff = ((det or {}).get("intel") or {}).get("elo_diff")
+            if isinstance(ediff, (int, float)) and ediff != 0:
+                elo_factor = max(0.78, min(1.28, 10.0 ** (ediff / 800.0)))
+                m["home_xg"] = round(max(0.25, float(m["home_xg"]) * (0.75 + 0.25 * elo_factor)), 2)
+                m["away_xg"] = round(max(0.25, float(m["away_xg"]) * (0.75 + 0.25 / elo_factor)), 2)
             h_cnt = len((det or {}).get("home_recent") or [])
             a_cnt = len((det or {}).get("away_recent") or [])
             if h_cnt > 0 and a_cnt > 0:
