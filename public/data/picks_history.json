@@ -34,7 +34,8 @@
       "confidence": 57,
       "settled": false,
       "won": null,
-      "score": null
+      "score": null,
+      "data_quality": "full"
     },
     "2026-11-28|royal charleroi sc|waasland-beveren": {
       "day": "2026-11-28",
@@ -46,7 +47,8 @@
       "confidence": 41,
       "settled": false,
       "won": null,
-      "score": null
+      "score": null,
+      "data_quality": "full"
     },
     "2026-11-28|le havre ac|strasbourg": {
       "day": "2026-11-28",
@@ -58,7 +60,8 @@
       "confidence": 51,
       "settled": false,
       "won": null,
-      "score": null
+      "score": null,
+      "data_quality": "full"
     },
     "2026-11-28|le mans|lille": {
       "day": "2026-11-28",
@@ -70,7 +73,8 @@
       "confidence": 66,
       "settled": false,
       "won": null,
-      "score": null
+      "score": null,
+      "data_quality": "full"
     },
     "2026-11-28|paris saint-germain|lorient": {
       "day": "2026-11-28",
@@ -82,7 +86,8 @@
       "confidence": 50,
       "settled": false,
       "won": null,
-      "score": null
+      "score": null,
+      "data_quality": "full"
     },
     "2026-11-28|sc cambuur|sparta rotterdam": {
       "day": "2026-11-28",
@@ -94,7 +99,8 @@
       "confidence": 55,
       "settled": false,
       "won": null,
-      "score": null
+      "score": null,
+      "data_quality": "full"
     },
     "2026-11-28|vitória de guimaraes|estrela": {
       "day": "2026-11-28",
@@ -106,7 +112,8 @@
       "confidence": 42,
       "settled": false,
       "won": null,
-      "score": null
+      "score": null,
+      "data_quality": "full"
     },
     "2026-11-28|real madrid|alavés": {
       "day": "2026-11-28",
@@ -118,7 +125,8 @@
       "confidence": 52,
       "settled": false,
       "won": null,
-      "score": null
+      "score": null,
+      "data_quality": "full"
     }
   }
 }

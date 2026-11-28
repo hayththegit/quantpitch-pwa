@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-28T19:56:18Z",
+  "updated_at": "2026-11-28T20:27:45Z",
   "source": "ESPN Scoreboard + Football-Data.co.uk CSV",
   "stats_disclaimer": "Indicateurs estimes (buts/tirs), pas des donnees xG officielles.",
   "competitions_summary": {
@@ -9,7 +9,7 @@
     "Serie A": 1,
     "Ligue 1": 4,
     "Eredivisie": 1,
-    "Liga Portugal": 2,
+    "Liga Portugal": 1,
     "Jupiler Pro League": 2,
     "Champions League": 0,
     "Europa League": 0,
@@ -23,148 +23,6 @@
     "Allsvenskan": 8
   },
   "matches": [
-    {
-      "id": "espn-401885393",
-      "league": "Liga Portugal",
-      "kickoff_utc": "2026-11-28T18:00:00Z",
-      "kickoff": "2026-11-28 18:00",
-      "status": "STATUS_SECOND_HALF",
-      "home": "Académico de Viseu",
-      "away": "Alverca",
-      "home_xg": 1.27,
-      "home_xga": 1.37,
-      "away_xg": 1.6,
-      "away_xga": 1.52,
-      "league_home": 1.27,
-      "league_away": 1.37,
-      "fixture_source": "ESPN Scoreboard",
-      "stats_mode": "estimated_from_fd_csv",
-      "details": {
-        "home_form": [],
-        "away_form": [
-          "N",
-          "D",
-          "D",
-          "V",
-          "V"
-        ],
-        "home_goals": {
-          "gf": 0,
-          "ga": 0,
-          "m": 0
-        },
-        "away_goals": {
-          "played": 45,
-          "scored": 49,
-          "conceded": 67
-        },
-        "home_trends": {
-          "n": 0,
-          "over25": 0,
-          "btts": 0
-        },
-        "away_trends": {
-          "n": 5,
-          "over25": 1,
-          "btts": 2
-        },
-        "home_split": {
-          "form": [],
-          "goals": {
-            "gf": 0,
-            "ga": 0,
-            "m": 0
-          },
-          "trends": {
-            "n": 0,
-            "over25": 0,
-            "btts": 0
-          }
-        },
-        "away_split": {
-          "form": [
-            "D",
-            "V",
-            "V",
-            "D",
-            "D"
-          ],
-          "goals": {
-            "gf": 25,
-            "ga": 37,
-            "m": 22
-          },
-          "trends": {
-            "n": 5,
-            "over25": 3,
-            "btts": 3
-          }
-        },
-        "home_recent": [],
-        "away_recent": [
-          {
-            "d": "2026-11-07",
-            "opp": "Casa Pia",
-            "v": "D",
-            "gf": 1,
-            "ga": 1,
-            "r": "N"
-          },
-          {
-            "d": "2026-11-02",
-            "opp": "Benfica",
-            "v": "E",
-            "gf": 0,
-            "ga": 1,
-            "r": "D"
-          },
-          {
-            "d": "2026-10-24",
-            "opp": "Arouca",
-            "v": "D",
-            "gf": 0,
-            "ga": 1,
-            "r": "D"
-          },
-          {
-            "d": "2026-10-12",
-            "opp": "Famalicao",
-            "v": "E",
-            "gf": 4,
-            "ga": 1,
-            "r": "V"
-          },
-          {
-            "d": "2026-09-19",
-            "opp": "Rio Ave",
-            "v": "D",
-            "gf": 1,
-            "ga": 0,
-            "r": "V"
-          }
-        ],
-        "h2h": [],
-        "intel": {
-          "home_elo": 1650,
-          "away_elo": 1622,
-          "elo_diff": 28,
-          "league_rho": 0.02,
-          "home_ppm": 1.5,
-          "home_adj_ppm": 1.5,
-          "away_ppm": 1.4,
-          "away_adj_ppm": 1.52,
-          "confidence": 41,
-          "conf_label": "Volatile"
-        },
-        "pick": {
-          "pick_status": "BLOCKED_PICK",
-          "recommended_market": "Under 2.5",
-          "pick_reasons": [
-            "Historique incomplet (0/5, 5/5)"
-          ]
-        }
-      }
-    },
     {
       "id": "espn-401933724",
       "league": "MLS",
@@ -253,7 +111,8 @@
             "Fiabilité faible (35/100)"
           ]
         }
-      }
+      },
+      "data_quality": "missing"
     },
     {
       "id": "espn-401878931",
@@ -446,7 +305,8 @@
           "recommended_market": "Under 2.5",
           "pick_reasons": []
         }
-      }
+      },
+      "data_quality": "full"
     },
     {
       "id": "espn-401878933",
@@ -641,7 +501,8 @@
             "Signal modéré (conf. 41/100, écart Elo 76)"
           ]
         }
-      }
+      },
+      "data_quality": "full"
     },
     {
       "id": "espn-401876391",
@@ -865,7 +726,8 @@
             "Signal modéré (conf. 51/100, écart Elo 127)"
           ]
         }
-      }
+      },
+      "data_quality": "full"
     },
     {
       "id": "espn-401876390",
@@ -1058,7 +920,8 @@
           "recommended_market": "Under 2.5",
           "pick_reasons": []
         }
-      }
+      },
+      "data_quality": "full"
     },
     {
       "id": "espn-401876388",
@@ -1253,7 +1116,8 @@
             "Fiabilité faible (33/100)"
           ]
         }
-      }
+      },
+      "data_quality": "full"
     },
     {
       "id": "espn-401876387",
@@ -1463,7 +1327,8 @@
             "Signal modéré (conf. 50/100, écart Elo 193)"
           ]
         }
-      }
+      },
+      "data_quality": "full"
     },
     {
       "id": "espn-401874977",
@@ -1687,14 +1552,15 @@
             "Fiabilité faible (34/100)"
           ]
         }
-      }
+      },
+      "data_quality": "full"
     },
     {
       "id": "espn-401875530",
       "league": "Eredivisie",
       "kickoff_utc": "2026-11-28T20:00:00Z",
       "kickoff": "2026-11-28 20:00",
-      "status": "STATUS_SCHEDULED",
+      "status": "STATUS_FIRST_HALF",
       "home": "SC Cambuur",
       "away": "Sparta Rotterdam",
       "home_xg": 1.88,
@@ -1880,14 +1746,15 @@
           "recommended_market": "Under 2.5",
           "pick_reasons": []
         }
-      }
+      },
+      "data_quality": "full"
     },
     {
       "id": "espn-401882789",
       "league": "La Liga",
       "kickoff_utc": "2026-11-28T20:00:00Z",
       "kickoff": "2026-11-28 20:00",
-      "status": "STATUS_SCHEDULED",
+      "status": "STATUS_FIRST_HALF",
       "home": "Real Madrid",
       "away": "Alavés",
       "home_xg": 2.62,
@@ -2104,7 +1971,8 @@
             "Signal modéré (conf. 52/100, écart Elo 243)"
           ]
         }
-      }
+      },
+      "data_quality": "full"
     },
     {
       "id": "espn-401885385",
@@ -2328,7 +2196,8 @@
             "Signal modéré (conf. 42/100, écart Elo 63)"
           ]
         }
-      }
+      },
+      "data_quality": "full"
     },
     {
       "id": "espn-401933723",
@@ -2418,7 +2287,8 @@
             "Fiabilité faible (35/100)"
           ]
         }
-      }
+      },
+      "data_quality": "missing"
     },
     {
       "id": "espn-401936353",
@@ -2508,7 +2378,8 @@
             "Fiabilité faible (35/100)"
           ]
         }
-      }
+      },
+      "data_quality": "missing"
     },
     {
       "id": "espn-401933722",
@@ -2598,7 +2469,8 @@
             "Fiabilité faible (35/100)"
           ]
         }
-      }
+      },
+      "data_quality": "missing"
     },
     {
       "id": "espn-401841336",
@@ -2688,7 +2560,8 @@
             "Fiabilité faible (35/100)"
           ]
         }
-      }
+      },
+      "data_quality": "missing"
     },
     {
       "id": "espn-401936413",
@@ -2778,7 +2651,8 @@
             "Fiabilité faible (35/100)"
           ]
         }
-      }
+      },
+      "data_quality": "missing"
     },
     {
       "id": "espn-401933726",
@@ -2868,7 +2742,8 @@
             "Fiabilité faible (35/100)"
           ]
         }
-      }
+      },
+      "data_quality": "missing"
     },
     {
       "id": "espn-401933721",
@@ -2958,7 +2833,8 @@
             "Fiabilité faible (35/100)"
           ]
         }
-      }
+      },
+      "data_quality": "missing"
     },
     {
       "id": "espn-401842890",
@@ -3048,7 +2924,8 @@
             "Fiabilité faible (35/100)"
           ]
         }
-      }
+      },
+      "data_quality": "missing"
     },
     {
       "id": "espn-401842896",
@@ -3138,7 +3015,8 @@
             "Fiabilité faible (35/100)"
           ]
         }
-      }
+      },
+      "data_quality": "missing"
     },
     {
       "id": "espn-401842894",
@@ -3228,7 +3106,8 @@
             "Fiabilité faible (35/100)"
           ]
         }
-      }
+      },
+      "data_quality": "missing"
     },
     {
       "id": "espn-401842895",
@@ -3318,7 +3197,8 @@
             "Fiabilité faible (35/100)"
           ]
         }
-      }
+      },
+      "data_quality": "missing"
     },
     {
       "id": "espn-401842893",
@@ -3408,7 +3288,8 @@
             "Fiabilité faible (35/100)"
           ]
         }
-      }
+      },
+      "data_quality": "missing"
     },
     {
       "id": "espn-401842892",
@@ -3498,7 +3379,8 @@
             "Fiabilité faible (35/100)"
           ]
         }
-      }
+      },
+      "data_quality": "missing"
     },
     {
       "id": "espn-401842891",
@@ -3588,7 +3470,8 @@
             "Fiabilité faible (35/100)"
           ]
         }
-      }
+      },
+      "data_quality": "missing"
     },
     {
       "id": "espn-401842897",
@@ -3678,7 +3561,8 @@
             "Fiabilité faible (35/100)"
           ]
         }
-      }
+      },
+      "data_quality": "missing"
     }
   ]
 }
