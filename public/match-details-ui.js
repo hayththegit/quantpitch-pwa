@@ -218,8 +218,20 @@
     }
   }
 
+  function qpSyncRho(m) {
+    const r = m && m.details && m.details.intel && m.details.intel.league_rho;
+    if (typeof r !== 'number' || Number.isNaN(r)) return;
+    if (typeof settings !== 'undefined' && settings.rho !== r) {
+      settings.rho = r;
+      const inp = document.getElementById('set-rho');
+      if (inp) inp.value = r;
+      if (typeof runAnalysis === 'function') runAnalysis();
+    }
+  }
+
   function renderDetails(m) {
     qpCurrentMatch = m;
+    qpSyncRho(m);
     qpSyncRho(m);
     setTimeout(() => renderTopSignals(m), 20);
     const host = document.getElementById('qp-match-details') || (() => {
@@ -293,6 +305,19 @@
           <button type="button" data-qp-split="venue" style="${btnStyle(qpSplitMode === 'venue')}">Dom./Ext.</button>
         </div>
       </div>
+      ${(() => {
+        const it = d.intel || {};
+        if (!it.home_elo) return '';
+        const diff = it.elo_diff || 0;
+        const dCol = diff > 25 ? '#34d399' : (diff < -25 ? '#f87171' : '#94a3b8');
+        const cVal = it.confidence ?? 50;
+        const cCol = cVal >= 72 ? '#34d399' : (cVal >= 52 ? '#fbbf24' : '#f87171');
+        return `<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px;padding:7px 8px;border-radius:8px;background:#0b1220;border:1px solid #1e293b;font-size:11px;">
+          <div><div style="color:#64748b;font-size:10px;">ELO</div><div style="color:#f8fafc;font-weight:700;">${it.home_elo} · ${it.away_elo} <span style="color:${dCol};">(${diff >= 0 ? '+' : ''}${diff})</span></div></div>
+          <div><div style="color:#64748b;font-size:10px;">PPM ADJ.</div><div style="color:#e2e8f0;font-weight:700;">${it.home_adj_ppm ?? '-'} vs ${it.away_adj_ppm ?? '-'}</div></div>
+          <div style="text-align:right;"><div style="color:#64748b;font-size:10px;">CONFIANCE</div><div style="color:${cCol};font-weight:800;">${cVal}/100 · ${it.conf_label || ''}</div></div>
+        </div>`;
+      })()}
       ${(() => {
         const it = d.intel || {};
         if (!it.home_elo) return '';
