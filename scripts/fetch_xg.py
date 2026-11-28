@@ -437,8 +437,52 @@ def main() -> None:
         "Premier League": "E0", "La Liga": "SP1", "Bundesliga": "D1",
         "Serie A": "I1", "Ligue 1": "F1", "Eredivisie": "N1",
         "Liga Portugal": "P1", "Jupiler Pro League": "B1",
+        "Championship": "E1", "Scottish Premiership": "SC0", "Super Lig": "T1",
     }
     hist_cache = {lg: load_history(c, ["2627", "2526", "2425"]) for lg, c in div_codes.items()}
+
+    new_div_codes = {
+        "Brasileirao Serie A": "BRA",
+        "Liga Profesional": "ARG",
+        "MLS": "USA",
+        "Eliteserien": "NOR",
+        "Allsvenskan": "SWE",
+    }
+    for lg, code in new_div_codes.items():
+        try:
+            import csv as _csv, io as _io, datetime as _dt
+            from match_details import norm as _norm, parse_dt as _parse_dt
+            txt = http_get_text(f"https://www.football-data.co.uk/new/{code}.csv", timeout=15)
+            if txt:
+                rows, goals = [], {}
+                for r in _csv.DictReader(_io.StringIO(txt)):
+                    h = (r.get("Home") or r.get("HomeTeam") or "").strip()
+                    a = (r.get("Away") or r.get("AwayTeam") or "").strip()
+                    hg = r.get("HG") if r.get("HG") not in (None, "") else r.get("FTHG")
+                    ag = r.get("AG") if r.get("AG") not in (None, "") else r.get("FTAG")
+                    if not h or not a or hg in (None, "") or ag in (None, ""):
+                        continue
+                    try:
+                        ih, ia = int(float(hg)), int(float(ag))
+                    except ValueError:
+                        continue
+                    nh, na = _norm(h), _norm(a)
+                    for k, s, c in ((nh, ih, ia), (na, ia, ih)):
+                        g = goals.setdefault(k, {"played": 0, "scored": 0, "conceded": 0})
+                        g["played"] += 1; g["scored"] += s; g["conceded"] += c
+                    d_raw = r.get("Date") or r.get("date") or ""
+                    rec = {
+                        "d": _parse_dt(d_raw) if d_raw else _dt.date(1970, 1, 1),
+                        "h": h, "a": a, "nh": nh, "na": na,
+                        "score": f"{ih}-{ia}", "ih": ih, "ia": ia,
+                    }
+                    rec["date"] = rec["d"].isoformat()
+                    goals.setdefault("_records", []).append(rec)
+                recs = sorted(goals.pop("_records", []), key=lambda x: x["d"], reverse=True)
+                if recs:
+                    hist_cache[lg] = (recs, goals)
+        except Exception:
+            pass
     _elo_map, _rho_map, _csv_elo = fetch_club_elo(), {}, {}
     q_counts = {"full": 0, "partial": 0, "missing": 0}
     for m in all_matches:

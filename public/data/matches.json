@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-28T20:27:45Z",
+  "updated_at": "2026-11-28T20:32:37Z",
   "source": "ESPN Scoreboard + Football-Data.co.uk CSV",
   "stats_disclaimer": "Indicateurs estimes (buts/tirs), pas des donnees xG officielles.",
   "competitions_summary": {
@@ -28,7 +28,7 @@
       "league": "MLS",
       "kickoff_utc": "2026-11-28T19:30:00Z",
       "kickoff": "2026-11-28 19:30",
-      "status": "STATUS_FIRST_HALF",
+      "status": "STATUS_HALFTIME",
       "home": "Houston Dynamo FC",
       "away": "San Jose Earthquakes",
       "home_xg": 1.46,
@@ -40,86 +40,227 @@
       "fixture_source": "ESPN Scoreboard",
       "stats_mode": "estimated_from_fd_csv",
       "details": {
-        "home_form": [],
-        "away_form": [],
+        "home_form": [
+          "D",
+          "D",
+          "D",
+          "V",
+          "N"
+        ],
+        "away_form": [
+          "V",
+          "D",
+          "V",
+          "N",
+          "D"
+        ],
         "home_goals": {
-          "gf": 0,
-          "ga": 0,
-          "m": 0
+          "played": 523,
+          "scored": 691,
+          "conceded": 748
         },
         "away_goals": {
-          "gf": 0,
-          "ga": 0,
-          "m": 0
+          "played": 507,
+          "scored": 698,
+          "conceded": 827
         },
         "home_trends": {
-          "n": 0,
-          "over25": 0,
-          "btts": 0
+          "n": 5,
+          "over25": 2,
+          "btts": 2
         },
         "away_trends": {
-          "n": 0,
-          "over25": 0,
-          "btts": 0
+          "n": 5,
+          "over25": 5,
+          "btts": 4
         },
         "home_split": {
-          "form": [],
+          "form": [
+            "D",
+            "N",
+            "N",
+            "D",
+            "N"
+          ],
           "goals": {
-            "gf": 0,
-            "ga": 0,
-            "m": 0
+            "gf": 416,
+            "ga": 291,
+            "m": 260
           },
           "trends": {
-            "n": 0,
-            "over25": 0,
-            "btts": 0
+            "n": 5,
+            "over25": 2,
+            "btts": 2
           }
         },
         "away_split": {
-          "form": [],
+          "form": [
+            "D",
+            "D",
+            "N",
+            "N",
+            "V"
+          ],
           "goals": {
-            "gf": 0,
-            "ga": 0,
-            "m": 0
+            "gf": 297,
+            "ga": 483,
+            "m": 254
           },
           "trends": {
-            "n": 0,
-            "over25": 0,
-            "btts": 0
+            "n": 5,
+            "over25": 3,
+            "btts": 4
           }
         },
-        "home_recent": [],
-        "away_recent": [],
-        "h2h": [],
+        "home_recent": [
+          {
+            "d": "2026-11-25",
+            "opp": "San Jose Earthquakes",
+            "v": "E",
+            "gf": 1,
+            "ga": 2,
+            "r": "D"
+          },
+          {
+            "d": "2026-11-08",
+            "opp": "St. Louis City",
+            "v": "D",
+            "gf": 0,
+            "ga": 1,
+            "r": "D"
+          },
+          {
+            "d": "2026-11-02",
+            "opp": "Portland Timbers",
+            "v": "E",
+            "gf": 1,
+            "ga": 3,
+            "r": "D"
+          },
+          {
+            "d": "2026-10-29",
+            "opp": "Seattle Sounders",
+            "v": "E",
+            "gf": 1,
+            "ga": 0,
+            "r": "V"
+          },
+          {
+            "d": "2026-10-25",
+            "opp": "Minnesota United",
+            "v": "D",
+            "gf": 0,
+            "ga": 0,
+            "r": "N"
+          }
+        ],
+        "away_recent": [
+          {
+            "d": "2026-11-25",
+            "opp": "Houston Dynamo",
+            "v": "D",
+            "gf": 2,
+            "ga": 1,
+            "r": "V"
+          },
+          {
+            "d": "2026-11-08",
+            "opp": "Minnesota United",
+            "v": "E",
+            "gf": 1,
+            "ga": 3,
+            "r": "D"
+          },
+          {
+            "d": "2026-10-31",
+            "opp": "Real Salt Lake",
+            "v": "D",
+            "gf": 2,
+            "ga": 1,
+            "r": "V"
+          },
+          {
+            "d": "2026-10-29",
+            "opp": "Colorado Rapids",
+            "v": "D",
+            "gf": 2,
+            "ga": 2,
+            "r": "N"
+          },
+          {
+            "d": "2026-10-25",
+            "opp": "FC Dallas",
+            "v": "E",
+            "gf": 0,
+            "ga": 3,
+            "r": "D"
+          }
+        ],
+        "h2h": [
+          {
+            "d": "2026-11-25",
+            "h": "San Jose Earthquakes",
+            "a": "Houston Dynamo",
+            "hg": 2,
+            "ag": 1
+          },
+          {
+            "d": "2026-09-13",
+            "h": "San Jose Earthquakes",
+            "a": "Houston Dynamo",
+            "hg": 1,
+            "ag": 0
+          },
+          {
+            "d": "2026-08-30",
+            "h": "Houston Dynamo",
+            "a": "San Jose Earthquakes",
+            "hg": 0,
+            "ag": 0
+          },
+          {
+            "d": "2025-08-24",
+            "h": "Houston Dynamo",
+            "a": "San Jose Earthquakes",
+            "hg": 1,
+            "ag": 2
+          },
+          {
+            "d": "2025-05-25",
+            "h": "San Jose Earthquakes",
+            "a": "Houston Dynamo",
+            "hg": 3,
+            "ag": 3
+          }
+        ],
         "intel": {
-          "home_elo": 1650,
+          "home_elo": 1646,
           "away_elo": 1650,
-          "elo_diff": 0,
-          "league_rho": -0.08,
-          "home_ppm": 1.5,
-          "home_adj_ppm": 1.5,
-          "away_ppm": 1.5,
-          "away_adj_ppm": 1.5,
-          "confidence": 35,
-          "conf_label": "Volatile"
+          "elo_diff": -4,
+          "league_rho": -0.039,
+          "home_ppm": 0.8,
+          "home_adj_ppm": 1.2,
+          "away_ppm": 1.4,
+          "away_adj_ppm": 1.43,
+          "confidence": 53,
+          "conf_label": "Modérée"
         },
         "pick": {
-          "pick_status": "BLOCKED_PICK",
+          "pick_status": "WATCH_PICK",
           "recommended_market": "Under 2.5",
           "pick_reasons": [
-            "Historique incomplet (0/5, 0/5)",
-            "Fiabilité faible (35/100)"
+            "Signal modéré (conf. 53/100, écart Elo 4)"
           ]
         }
       },
-      "data_quality": "missing"
+      "data_quality": "full"
     },
     {
       "id": "espn-401878931",
       "league": "Jupiler Pro League",
       "kickoff_utc": "2026-11-28T19:45:00Z",
       "kickoff": "2026-11-28 19:45",
-      "status": "STATUS_FIRST_HALF",
+      "status": "STATUS_HALFTIME",
       "home": "Lommel SK",
       "away": "Zulte-Waregem",
       "home_xg": 1.45,
@@ -1124,7 +1265,7 @@
       "league": "Ligue 1",
       "kickoff_utc": "2026-11-28T19:45:00Z",
       "kickoff": "2026-11-28 19:45",
-      "status": "STATUS_FIRST_HALF",
+      "status": "STATUS_HALFTIME",
       "home": "Paris Saint-Germain",
       "away": "Lorient",
       "home_xg": 2.33,
@@ -2216,79 +2357,220 @@
       "fixture_source": "ESPN Scoreboard",
       "stats_mode": "estimated_from_fd_csv",
       "details": {
-        "home_form": [],
-        "away_form": [],
+        "home_form": [
+          "D",
+          "V",
+          "D",
+          "N",
+          "D"
+        ],
+        "away_form": [
+          "V",
+          "D",
+          "D",
+          "V",
+          "V"
+        ],
         "home_goals": {
-          "gf": 0,
-          "ga": 0,
-          "m": 0
+          "played": 520,
+          "scored": 815,
+          "conceded": 691
         },
         "away_goals": {
-          "gf": 0,
-          "ga": 0,
-          "m": 0
+          "played": 517,
+          "scored": 742,
+          "conceded": 758
         },
         "home_trends": {
-          "n": 0,
-          "over25": 0,
-          "btts": 0
+          "n": 5,
+          "over25": 2,
+          "btts": 2
         },
         "away_trends": {
-          "n": 0,
-          "over25": 0,
-          "btts": 0
+          "n": 5,
+          "over25": 3,
+          "btts": 3
         },
         "home_split": {
-          "form": [],
+          "form": [
+            "V",
+            "D",
+            "N",
+            "V",
+            "V"
+          ],
           "goals": {
-            "gf": 0,
-            "ga": 0,
-            "m": 0
+            "gf": 476,
+            "ga": 278,
+            "m": 262
           },
           "trends": {
-            "n": 0,
-            "over25": 0,
-            "btts": 0
+            "n": 5,
+            "over25": 5,
+            "btts": 5
           }
         },
         "away_split": {
-          "form": [],
+          "form": [
+            "D",
+            "V",
+            "V",
+            "D",
+            "V"
+          ],
           "goals": {
-            "gf": 0,
-            "ga": 0,
-            "m": 0
+            "gf": 343,
+            "ga": 485,
+            "m": 263
           },
           "trends": {
-            "n": 0,
-            "over25": 0,
-            "btts": 0
+            "n": 5,
+            "over25": 4,
+            "btts": 3
           }
         },
-        "home_recent": [],
-        "away_recent": [],
-        "h2h": [],
+        "home_recent": [
+          {
+            "d": "2026-11-21",
+            "opp": "New England Revolution",
+            "v": "E",
+            "gf": 0,
+            "ga": 2,
+            "r": "D"
+          },
+          {
+            "d": "2026-11-07",
+            "opp": "Toronto FC",
+            "v": "D",
+            "gf": 4,
+            "ga": 1,
+            "r": "V"
+          },
+          {
+            "d": "2026-10-31",
+            "opp": "FC Cincinnati",
+            "v": "E",
+            "gf": 0,
+            "ga": 1,
+            "r": "D"
+          },
+          {
+            "d": "2026-10-29",
+            "opp": "Nashville SC",
+            "v": "E",
+            "gf": 0,
+            "ga": 0,
+            "r": "N"
+          },
+          {
+            "d": "2026-10-25",
+            "opp": "New England Revolution",
+            "v": "D",
+            "gf": 1,
+            "ga": 2,
+            "r": "D"
+          }
+        ],
+        "away_recent": [
+          {
+            "d": "2026-11-21",
+            "opp": "Philadelphia Union",
+            "v": "D",
+            "gf": 2,
+            "ga": 0,
+            "r": "V"
+          },
+          {
+            "d": "2026-11-07",
+            "opp": "Orlando City",
+            "v": "E",
+            "gf": 0,
+            "ga": 1,
+            "r": "D"
+          },
+          {
+            "d": "2026-11-02",
+            "opp": "Inter Miami",
+            "v": "D",
+            "gf": 1,
+            "ga": 2,
+            "r": "D"
+          },
+          {
+            "d": "2026-10-28",
+            "opp": "New York Red Bulls",
+            "v": "D",
+            "gf": 3,
+            "ga": 2,
+            "r": "V"
+          },
+          {
+            "d": "2026-10-25",
+            "opp": "Philadelphia Union",
+            "v": "E",
+            "gf": 2,
+            "ga": 1,
+            "r": "V"
+          }
+        ],
+        "h2h": [
+          {
+            "d": "2026-11-21",
+            "h": "New England Revolution",
+            "a": "Philadelphia Union",
+            "hg": 2,
+            "ag": 0
+          },
+          {
+            "d": "2026-10-25",
+            "h": "Philadelphia Union",
+            "a": "New England Revolution",
+            "hg": 1,
+            "ag": 2
+          },
+          {
+            "d": "2026-05-10",
+            "h": "New England Revolution",
+            "a": "Philadelphia Union",
+            "hg": 2,
+            "ag": 1
+          },
+          {
+            "d": "2025-09-20",
+            "h": "Philadelphia Union",
+            "a": "New England Revolution",
+            "hg": 1,
+            "ag": 0
+          },
+          {
+            "d": "2025-03-09",
+            "h": "New England Revolution",
+            "a": "Philadelphia Union",
+            "hg": 0,
+            "ag": 2
+          }
+        ],
         "intel": {
-          "home_elo": 1650,
-          "away_elo": 1650,
-          "elo_diff": 0,
-          "league_rho": -0.08,
-          "home_ppm": 1.5,
-          "home_adj_ppm": 1.5,
-          "away_ppm": 1.5,
-          "away_adj_ppm": 1.5,
-          "confidence": 35,
+          "home_elo": 1706,
+          "away_elo": 1672,
+          "elo_diff": 34,
+          "league_rho": -0.039,
+          "home_ppm": 0.8,
+          "home_adj_ppm": 1.14,
+          "away_ppm": 1.8,
+          "away_adj_ppm": 1.67,
+          "confidence": 40,
           "conf_label": "Volatile"
         },
         "pick": {
-          "pick_status": "BLOCKED_PICK",
+          "pick_status": "WATCH_PICK",
           "recommended_market": "Under 2.5",
           "pick_reasons": [
-            "Historique incomplet (0/5, 0/5)",
-            "Fiabilité faible (35/100)"
+            "Signal modéré (conf. 40/100, écart Elo 34)"
           ]
         }
       },
-      "data_quality": "missing"
+      "data_quality": "full"
     },
     {
       "id": "espn-401936353",
@@ -2307,79 +2589,220 @@
       "fixture_source": "ESPN Scoreboard",
       "stats_mode": "estimated_from_fd_csv",
       "details": {
-        "home_form": [],
-        "away_form": [],
+        "home_form": [
+          "V",
+          "D",
+          "N",
+          "V",
+          "V"
+        ],
+        "away_form": [
+          "V",
+          "V",
+          "N",
+          "D",
+          "N"
+        ],
         "home_goals": {
-          "gf": 0,
-          "ga": 0,
-          "m": 0
+          "played": 492,
+          "scored": 586,
+          "conceded": 495
         },
         "away_goals": {
-          "gf": 0,
-          "ga": 0,
-          "m": 0
+          "played": 454,
+          "scored": 529,
+          "conceded": 434
         },
         "home_trends": {
-          "n": 0,
-          "over25": 0,
-          "btts": 0
+          "n": 5,
+          "over25": 3,
+          "btts": 2
         },
         "away_trends": {
-          "n": 0,
-          "over25": 0,
-          "btts": 0
+          "n": 5,
+          "over25": 2,
+          "btts": 4
         },
         "home_split": {
-          "form": [],
+          "form": [
+            "V",
+            "N",
+            "V",
+            "N",
+            "V"
+          ],
           "goals": {
-            "gf": 0,
-            "ga": 0,
-            "m": 0
+            "gf": 336,
+            "ga": 211,
+            "m": 246
           },
           "trends": {
-            "n": 0,
-            "over25": 0,
-            "btts": 0
+            "n": 5,
+            "over25": 4,
+            "btts": 4
           }
         },
         "away_split": {
-          "form": [],
+          "form": [
+            "V",
+            "N",
+            "N",
+            "N",
+            "V"
+          ],
           "goals": {
-            "gf": 0,
-            "ga": 0,
-            "m": 0
+            "gf": 233,
+            "ga": 232,
+            "m": 227
           },
           "trends": {
-            "n": 0,
-            "over25": 0,
-            "btts": 0
+            "n": 5,
+            "over25": 2,
+            "btts": 4
           }
         },
-        "home_recent": [],
-        "away_recent": [],
-        "h2h": [],
+        "home_recent": [
+          {
+            "d": "2026-11-20",
+            "opp": "Belgrano",
+            "v": "D",
+            "gf": 3,
+            "ga": 2,
+            "r": "V"
+          },
+          {
+            "d": "2026-11-06",
+            "opp": "Union de Santa Fe",
+            "v": "E",
+            "gf": 0,
+            "ga": 2,
+            "r": "D"
+          },
+          {
+            "d": "2026-10-31",
+            "opp": "San Lorenzo",
+            "v": "D",
+            "gf": 2,
+            "ga": 2,
+            "r": "N"
+          },
+          {
+            "d": "2026-10-26",
+            "opp": "Central Cordoba",
+            "v": "E",
+            "gf": 5,
+            "ga": 0,
+            "r": "V"
+          },
+          {
+            "d": "2026-10-18",
+            "opp": "Gimnasia Mendoza",
+            "v": "D",
+            "gf": 1,
+            "ga": 0,
+            "r": "V"
+          }
+        ],
+        "away_recent": [
+          {
+            "d": "2026-11-21",
+            "opp": "Argentinos Jrs",
+            "v": "E",
+            "gf": 2,
+            "ga": 1,
+            "r": "V"
+          },
+          {
+            "d": "2026-11-06",
+            "opp": "Dep. Riestra",
+            "v": "D",
+            "gf": 2,
+            "ga": 1,
+            "r": "V"
+          },
+          {
+            "d": "2026-11-02",
+            "opp": "Defensa y Justicia",
+            "v": "E",
+            "gf": 1,
+            "ga": 1,
+            "r": "N"
+          },
+          {
+            "d": "2026-10-25",
+            "opp": "Boca Juniors",
+            "v": "D",
+            "gf": 0,
+            "ga": 1,
+            "r": "D"
+          },
+          {
+            "d": "2026-10-18",
+            "opp": "Racing Club",
+            "v": "E",
+            "gf": 1,
+            "ga": 1,
+            "r": "N"
+          }
+        ],
+        "h2h": [
+          {
+            "d": "2026-08-03",
+            "h": "Velez Sarsfield",
+            "a": "Independiente",
+            "hg": 1,
+            "ag": 0
+          },
+          {
+            "d": "2026-01-31",
+            "h": "Independiente",
+            "a": "Velez Sarsfield",
+            "hg": 1,
+            "ag": 1
+          },
+          {
+            "d": "2025-08-17",
+            "h": "Velez Sarsfield",
+            "a": "Independiente",
+            "hg": 2,
+            "ag": 1
+          },
+          {
+            "d": "2025-02-12",
+            "h": "Independiente",
+            "a": "Velez Sarsfield",
+            "hg": 3,
+            "ag": 0
+          },
+          {
+            "d": "2024-05-27",
+            "h": "Independiente",
+            "a": "Velez Sarsfield",
+            "hg": 1,
+            "ag": 1
+          }
+        ],
         "intel": {
-          "home_elo": 1650,
-          "away_elo": 1650,
-          "elo_diff": 0,
-          "league_rho": -0.08,
-          "home_ppm": 1.5,
-          "home_adj_ppm": 1.5,
-          "away_ppm": 1.5,
-          "away_adj_ppm": 1.5,
-          "confidence": 35,
+          "home_elo": 1747,
+          "away_elo": 1728,
+          "elo_diff": 19,
+          "league_rho": -0.057,
+          "home_ppm": 2.0,
+          "home_adj_ppm": 1.54,
+          "away_ppm": 1.6,
+          "away_adj_ppm": 1.54,
+          "confidence": 44,
           "conf_label": "Volatile"
         },
         "pick": {
-          "pick_status": "BLOCKED_PICK",
+          "pick_status": "WATCH_PICK",
           "recommended_market": "Under 2.5",
           "pick_reasons": [
-            "Historique incomplet (0/5, 0/5)",
-            "Fiabilité faible (35/100)"
+            "Signal modéré (conf. 44/100, écart Elo 19)"
           ]
         }
       },
-      "data_quality": "missing"
+      "data_quality": "full"
     },
     {
       "id": "espn-401933722",
@@ -2398,79 +2821,220 @@
       "fixture_source": "ESPN Scoreboard",
       "stats_mode": "estimated_from_fd_csv",
       "details": {
-        "home_form": [],
-        "away_form": [],
+        "home_form": [
+          "V",
+          "V",
+          "D",
+          "V",
+          "N"
+        ],
+        "away_form": [
+          "D",
+          "V",
+          "V",
+          "N",
+          "V"
+        ],
         "home_goals": {
-          "gf": 0,
-          "ga": 0,
-          "m": 0
+          "played": 277,
+          "scored": 397,
+          "conceded": 462
         },
         "away_goals": {
-          "gf": 0,
-          "ga": 0,
-          "m": 0
+          "played": 239,
+          "scored": 347,
+          "conceded": 266
         },
         "home_trends": {
-          "n": 0,
-          "over25": 0,
-          "btts": 0
+          "n": 5,
+          "over25": 2,
+          "btts": 2
         },
         "away_trends": {
-          "n": 0,
-          "over25": 0,
-          "btts": 0
+          "n": 5,
+          "over25": 1,
+          "btts": 1
         },
         "home_split": {
-          "form": [],
+          "form": [
+            "D",
+            "V",
+            "V",
+            "D",
+            "D"
+          ],
           "goals": {
-            "gf": 0,
-            "ga": 0,
-            "m": 0
+            "gf": 209,
+            "ga": 195,
+            "m": 138
           },
           "trends": {
-            "n": 0,
-            "over25": 0,
-            "btts": 0
+            "n": 5,
+            "over25": 2,
+            "btts": 2
           }
         },
         "away_split": {
-          "form": [],
+          "form": [
+            "V",
+            "V",
+            "N",
+            "V",
+            "N"
+          ],
           "goals": {
-            "gf": 0,
-            "ga": 0,
-            "m": 0
+            "gf": 127,
+            "ga": 145,
+            "m": 121
           },
           "trends": {
-            "n": 0,
-            "over25": 0,
-            "btts": 0
+            "n": 5,
+            "over25": 2,
+            "btts": 3
           }
         },
-        "home_recent": [],
-        "away_recent": [],
-        "h2h": [],
+        "home_recent": [
+          {
+            "d": "2026-11-22",
+            "opp": "Nashville SC",
+            "v": "E",
+            "gf": 1,
+            "ga": 0,
+            "r": "V"
+          },
+          {
+            "d": "2026-11-20",
+            "opp": "Orlando City",
+            "v": "E",
+            "gf": 3,
+            "ga": 1,
+            "r": "V"
+          },
+          {
+            "d": "2026-11-07",
+            "opp": "Nashville SC",
+            "v": "D",
+            "gf": 0,
+            "ga": 2,
+            "r": "D"
+          },
+          {
+            "d": "2026-10-31",
+            "opp": "Philadelphia Union",
+            "v": "D",
+            "gf": 1,
+            "ga": 0,
+            "r": "V"
+          },
+          {
+            "d": "2026-10-28",
+            "opp": "Inter Miami",
+            "v": "E",
+            "gf": 2,
+            "ga": 2,
+            "r": "N"
+          }
+        ],
+        "away_recent": [
+          {
+            "d": "2026-11-22",
+            "opp": "FC Cincinnati",
+            "v": "D",
+            "gf": 0,
+            "ga": 1,
+            "r": "D"
+          },
+          {
+            "d": "2026-11-07",
+            "opp": "FC Cincinnati",
+            "v": "E",
+            "gf": 2,
+            "ga": 0,
+            "r": "V"
+          },
+          {
+            "d": "2026-11-01",
+            "opp": "New York Red Bulls",
+            "v": "D",
+            "gf": 3,
+            "ga": 2,
+            "r": "V"
+          },
+          {
+            "d": "2026-10-29",
+            "opp": "Philadelphia Union",
+            "v": "D",
+            "gf": 0,
+            "ga": 0,
+            "r": "N"
+          },
+          {
+            "d": "2026-10-24",
+            "opp": "CF Montreal",
+            "v": "E",
+            "gf": 2,
+            "ga": 0,
+            "r": "V"
+          }
+        ],
+        "h2h": [
+          {
+            "d": "2026-11-22",
+            "h": "Nashville SC",
+            "a": "FC Cincinnati",
+            "hg": 0,
+            "ag": 1
+          },
+          {
+            "d": "2026-11-07",
+            "h": "FC Cincinnati",
+            "a": "Nashville SC",
+            "hg": 0,
+            "ag": 2
+          },
+          {
+            "d": "2026-08-30",
+            "h": "Nashville SC",
+            "a": "FC Cincinnati",
+            "hg": 4,
+            "ag": 0
+          },
+          {
+            "d": "2025-09-14",
+            "h": "FC Cincinnati",
+            "a": "Nashville SC",
+            "hg": 2,
+            "ag": 1
+          },
+          {
+            "d": "2025-03-30",
+            "h": "Nashville SC",
+            "a": "FC Cincinnati",
+            "hg": 1,
+            "ag": 2
+          }
+        ],
         "intel": {
-          "home_elo": 1650,
-          "away_elo": 1650,
-          "elo_diff": 0,
-          "league_rho": -0.08,
-          "home_ppm": 1.5,
-          "home_adj_ppm": 1.5,
-          "away_ppm": 1.5,
+          "home_elo": 1720,
+          "away_elo": 1771,
+          "elo_diff": -51,
+          "league_rho": -0.039,
+          "home_ppm": 2.0,
+          "home_adj_ppm": 1.8,
+          "away_ppm": 2.0,
           "away_adj_ppm": 1.5,
-          "confidence": 35,
+          "confidence": 49,
           "conf_label": "Volatile"
         },
         "pick": {
-          "pick_status": "BLOCKED_PICK",
+          "pick_status": "WATCH_PICK",
           "recommended_market": "Under 2.5",
           "pick_reasons": [
-            "Historique incomplet (0/5, 0/5)",
-            "Fiabilité faible (35/100)"
+            "Signal modéré (conf. 49/100, écart Elo 51)"
           ]
         }
       },
-      "data_quality": "missing"
+      "data_quality": "full"
     },
     {
       "id": "espn-401841336",
@@ -2489,79 +3053,220 @@
       "fixture_source": "ESPN Scoreboard",
       "stats_mode": "estimated_from_fd_csv",
       "details": {
-        "home_form": [],
-        "away_form": [],
+        "home_form": [
+          "N",
+          "D",
+          "V",
+          "D",
+          "D"
+        ],
+        "away_form": [
+          "D",
+          "N",
+          "D",
+          "V",
+          "N"
+        ],
         "home_goals": {
-          "gf": 0,
-          "ga": 0,
-          "m": 0
+          "played": 492,
+          "scored": 598,
+          "conceded": 578
         },
         "away_goals": {
-          "gf": 0,
-          "ga": 0,
-          "m": 0
+          "played": 454,
+          "scored": 527,
+          "conceded": 565
         },
         "home_trends": {
-          "n": 0,
-          "over25": 0,
-          "btts": 0
+          "n": 5,
+          "over25": 3,
+          "btts": 2
         },
         "away_trends": {
-          "n": 0,
-          "over25": 0,
-          "btts": 0
+          "n": 5,
+          "over25": 2,
+          "btts": 3
         },
         "home_split": {
-          "form": [],
+          "form": [
+            "N",
+            "V",
+            "V",
+            "D",
+            "V"
+          ],
           "goals": {
-            "gf": 0,
-            "ga": 0,
-            "m": 0
+            "gf": 355,
+            "ga": 254,
+            "m": 246
           },
           "trends": {
-            "n": 0,
-            "over25": 0,
-            "btts": 0
+            "n": 5,
+            "over25": 2,
+            "btts": 3
           }
         },
         "away_split": {
-          "form": [],
+          "form": [
+            "N",
+            "D",
+            "N",
+            "D",
+            "D"
+          ],
           "goals": {
-            "gf": 0,
-            "ga": 0,
-            "m": 0
+            "gf": 225,
+            "ga": 345,
+            "m": 227
           },
           "trends": {
-            "n": 0,
-            "over25": 0,
-            "btts": 0
+            "n": 5,
+            "over25": 2,
+            "btts": 3
           }
         },
-        "home_recent": [],
-        "away_recent": [],
-        "h2h": [],
+        "home_recent": [
+          {
+            "d": "2026-11-23",
+            "opp": "Sao Paulo",
+            "v": "D",
+            "gf": 1,
+            "ga": 1,
+            "r": "N"
+          },
+          {
+            "d": "2026-11-19",
+            "opp": "Corinthians",
+            "v": "E",
+            "gf": 0,
+            "ga": 4,
+            "r": "D"
+          },
+          {
+            "d": "2026-11-05",
+            "opp": "Atletico-MG",
+            "v": "D",
+            "gf": 1,
+            "ga": 0,
+            "r": "V"
+          },
+          {
+            "d": "2026-10-29",
+            "opp": "Remo",
+            "v": "E",
+            "gf": 1,
+            "ga": 2,
+            "r": "D"
+          },
+          {
+            "d": "2026-10-24",
+            "opp": "Internacional",
+            "v": "E",
+            "gf": 0,
+            "ga": 3,
+            "r": "D"
+          }
+        ],
+        "away_recent": [
+          {
+            "d": "2026-11-21",
+            "opp": "Coritiba",
+            "v": "D",
+            "gf": 0,
+            "ga": 1,
+            "r": "D"
+          },
+          {
+            "d": "2026-11-19",
+            "opp": "Gremio",
+            "v": "E",
+            "gf": 0,
+            "ga": 0,
+            "r": "N"
+          },
+          {
+            "d": "2026-11-06",
+            "opp": "Cruzeiro",
+            "v": "E",
+            "gf": 2,
+            "ga": 3,
+            "r": "D"
+          },
+          {
+            "d": "2026-10-29",
+            "opp": "Sao Paulo",
+            "v": "D",
+            "gf": 3,
+            "ga": 2,
+            "r": "V"
+          },
+          {
+            "d": "2026-10-25",
+            "opp": "Santos",
+            "v": "E",
+            "gf": 1,
+            "ga": 1,
+            "r": "N"
+          }
+        ],
+        "h2h": [
+          {
+            "d": "2026-05-30",
+            "h": "Bahia",
+            "a": "Botafogo RJ",
+            "hg": 2,
+            "ag": 1
+          },
+          {
+            "d": "2025-10-02",
+            "h": "Botafogo RJ",
+            "a": "Bahia",
+            "hg": 2,
+            "ag": 1
+          },
+          {
+            "d": "2025-05-04",
+            "h": "Bahia",
+            "a": "Botafogo RJ",
+            "hg": 1,
+            "ag": 0
+          },
+          {
+            "d": "2024-08-25",
+            "h": "Bahia",
+            "a": "Botafogo RJ",
+            "hg": 0,
+            "ag": 0
+          },
+          {
+            "d": "2024-05-05",
+            "h": "Botafogo RJ",
+            "a": "Bahia",
+            "hg": 1,
+            "ag": 2
+          }
+        ],
         "intel": {
-          "home_elo": 1650,
-          "away_elo": 1650,
-          "elo_diff": 0,
-          "league_rho": -0.08,
-          "home_ppm": 1.5,
-          "home_adj_ppm": 1.5,
-          "away_ppm": 1.5,
-          "away_adj_ppm": 1.5,
-          "confidence": 35,
+          "home_elo": 1700,
+          "away_elo": 1721,
+          "elo_diff": -21,
+          "league_rho": -0.049,
+          "home_ppm": 0.8,
+          "home_adj_ppm": 1.1,
+          "away_ppm": 1.0,
+          "away_adj_ppm": 1.23,
+          "confidence": 39,
           "conf_label": "Volatile"
         },
         "pick": {
           "pick_status": "BLOCKED_PICK",
           "recommended_market": "Under 2.5",
           "pick_reasons": [
-            "Historique incomplet (0/5, 0/5)",
-            "Fiabilité faible (35/100)"
+            "Fiabilité faible (39/100)"
           ]
         }
       },
-      "data_quality": "missing"
+      "data_quality": "full"
     },
     {
       "id": "espn-401936413",
@@ -2580,79 +3285,220 @@
       "fixture_source": "ESPN Scoreboard",
       "stats_mode": "estimated_from_fd_csv",
       "details": {
-        "home_form": [],
-        "away_form": [],
+        "home_form": [
+          "V",
+          "N",
+          "N",
+          "V",
+          "V"
+        ],
+        "away_form": [
+          "V",
+          "V",
+          "D",
+          "V",
+          "V"
+        ],
         "home_goals": {
-          "gf": 0,
-          "ga": 0,
-          "m": 0
+          "played": 148,
+          "scored": 156,
+          "conceded": 163
         },
         "away_goals": {
-          "gf": 0,
-          "ga": 0,
-          "m": 0
+          "played": 496,
+          "scored": 785,
+          "conceded": 437
         },
         "home_trends": {
-          "n": 0,
-          "over25": 0,
-          "btts": 0
+          "n": 5,
+          "over25": 3,
+          "btts": 3
         },
         "away_trends": {
-          "n": 0,
-          "over25": 0,
-          "btts": 0
+          "n": 5,
+          "over25": 2,
+          "btts": 1
         },
         "home_split": {
-          "form": [],
+          "form": [
+            "V",
+            "N",
+            "V",
+            "N",
+            "V"
+          ],
           "goals": {
-            "gf": 0,
-            "ga": 0,
-            "m": 0
+            "gf": 88,
+            "ga": 69,
+            "m": 74
           },
           "trends": {
-            "n": 0,
-            "over25": 0,
-            "btts": 0
+            "n": 5,
+            "over25": 4,
+            "btts": 4
           }
         },
         "away_split": {
-          "form": [],
+          "form": [
+            "V",
+            "D",
+            "V",
+            "N",
+            "V"
+          ],
           "goals": {
-            "gf": 0,
-            "ga": 0,
-            "m": 0
+            "gf": 353,
+            "ga": 227,
+            "m": 245
           },
           "trends": {
-            "n": 0,
-            "over25": 0,
-            "btts": 0
+            "n": 5,
+            "over25": 2,
+            "btts": 2
           }
         },
-        "home_recent": [],
-        "away_recent": [],
-        "h2h": [],
+        "home_recent": [
+          {
+            "d": "2026-11-23",
+            "opp": "Huracan",
+            "v": "D",
+            "gf": 2,
+            "ga": 1,
+            "r": "V"
+          },
+          {
+            "d": "2026-11-08",
+            "opp": "Newells Old Boys",
+            "v": "D",
+            "gf": 2,
+            "ga": 2,
+            "r": "N"
+          },
+          {
+            "d": "2026-11-01",
+            "opp": "Estudiantes L.P.",
+            "v": "E",
+            "gf": 3,
+            "ga": 3,
+            "r": "N"
+          },
+          {
+            "d": "2026-10-27",
+            "opp": "Dep. Riestra",
+            "v": "D",
+            "gf": 1,
+            "ga": 0,
+            "r": "V"
+          },
+          {
+            "d": "2026-10-16",
+            "opp": "Defensa y Justicia",
+            "v": "E",
+            "gf": 1,
+            "ga": 0,
+            "r": "V"
+          }
+        ],
+        "away_recent": [
+          {
+            "d": "2026-11-22",
+            "opp": "Lanus",
+            "v": "D",
+            "gf": 3,
+            "ga": 1,
+            "r": "V"
+          },
+          {
+            "d": "2026-11-05",
+            "opp": "Aldosivi",
+            "v": "E",
+            "gf": 2,
+            "ga": 0,
+            "r": "V"
+          },
+          {
+            "d": "2026-11-01",
+            "opp": "Boca Juniors",
+            "v": "E",
+            "gf": 0,
+            "ga": 1,
+            "r": "D"
+          },
+          {
+            "d": "2026-10-25",
+            "opp": "Racing Club",
+            "v": "D",
+            "gf": 1,
+            "ga": 0,
+            "r": "V"
+          },
+          {
+            "d": "2026-10-19",
+            "opp": "Belgrano",
+            "v": "E",
+            "gf": 3,
+            "ga": 0,
+            "r": "V"
+          }
+        ],
+        "h2h": [
+          {
+            "d": "2025-07-20",
+            "h": "Instituto",
+            "a": "River Plate",
+            "hg": 0,
+            "ag": 4
+          },
+          {
+            "d": "2025-01-30",
+            "h": "River Plate",
+            "a": "Instituto",
+            "hg": 1,
+            "ag": 0
+          },
+          {
+            "d": "2024-11-07",
+            "h": "Instituto",
+            "a": "River Plate",
+            "hg": 2,
+            "ag": 3
+          },
+          {
+            "d": "2024-04-16",
+            "h": "Instituto",
+            "a": "River Plate",
+            "hg": 1,
+            "ag": 3
+          },
+          {
+            "d": "2023-11-26",
+            "h": "River Plate",
+            "a": "Instituto",
+            "hg": 0,
+            "ag": 0
+          }
+        ],
         "intel": {
-          "home_elo": 1650,
-          "away_elo": 1650,
-          "elo_diff": 0,
-          "league_rho": -0.08,
-          "home_ppm": 1.5,
-          "home_adj_ppm": 1.5,
-          "away_ppm": 1.5,
-          "away_adj_ppm": 1.5,
-          "confidence": 35,
+          "home_elo": 1726,
+          "away_elo": 1760,
+          "elo_diff": -34,
+          "league_rho": -0.057,
+          "home_ppm": 2.2,
+          "home_adj_ppm": 1.7,
+          "away_ppm": 2.4,
+          "away_adj_ppm": 1.83,
+          "confidence": 39,
           "conf_label": "Volatile"
         },
         "pick": {
           "pick_status": "BLOCKED_PICK",
           "recommended_market": "Under 2.5",
           "pick_reasons": [
-            "Historique incomplet (0/5, 0/5)",
-            "Fiabilité faible (35/100)"
+            "Fiabilité faible (39/100)"
           ]
         }
       },
-      "data_quality": "missing"
+      "data_quality": "full"
     },
     {
       "id": "espn-401933726",
@@ -2672,16 +3518,22 @@
       "stats_mode": "estimated_from_fd_csv",
       "details": {
         "home_form": [],
-        "away_form": [],
+        "away_form": [
+          "V",
+          "V",
+          "D",
+          "D",
+          "D"
+        ],
         "home_goals": {
           "gf": 0,
           "ga": 0,
           "m": 0
         },
         "away_goals": {
-          "gf": 0,
-          "ga": 0,
-          "m": 0
+          "played": 139,
+          "scored": 220,
+          "conceded": 222
         },
         "home_trends": {
           "n": 0,
@@ -2689,9 +3541,9 @@
           "btts": 0
         },
         "away_trends": {
-          "n": 0,
-          "over25": 0,
-          "btts": 0
+          "n": 5,
+          "over25": 3,
+          "btts": 2
         },
         "home_split": {
           "form": [],
@@ -2707,30 +3559,77 @@
           }
         },
         "away_split": {
-          "form": [],
+          "form": [
+            "V",
+            "D",
+            "D",
+            "V",
+            "N"
+          ],
           "goals": {
-            "gf": 0,
-            "ga": 0,
-            "m": 0
+            "gf": 93,
+            "ga": 127,
+            "m": 69
           },
           "trends": {
-            "n": 0,
-            "over25": 0,
-            "btts": 0
+            "n": 5,
+            "over25": 4,
+            "btts": 2
           }
         },
         "home_recent": [],
-        "away_recent": [],
+        "away_recent": [
+          {
+            "d": "2026-11-24",
+            "opp": "Los Angeles FC",
+            "v": "D",
+            "gf": 3,
+            "ga": 2,
+            "r": "V"
+          },
+          {
+            "d": "2026-11-08",
+            "opp": "Houston Dynamo",
+            "v": "E",
+            "gf": 1,
+            "ga": 0,
+            "r": "V"
+          },
+          {
+            "d": "2026-10-31",
+            "opp": "San Diego FC",
+            "v": "D",
+            "gf": 0,
+            "ga": 1,
+            "r": "D"
+          },
+          {
+            "d": "2026-10-29",
+            "opp": "Portland Timbers",
+            "v": "D",
+            "gf": 2,
+            "ga": 3,
+            "r": "D"
+          },
+          {
+            "d": "2026-10-25",
+            "opp": "Real Salt Lake",
+            "v": "E",
+            "gf": 0,
+            "ga": 3,
+            "r": "D"
+          }
+        ],
         "h2h": [],
         "intel": {
           "home_elo": 1650,
-          "away_elo": 1650,
-          "elo_diff": 0,
-          "league_rho": -0.08,
+          "away_elo": 1668,
+          "elo_diff": -18,
+          "league_rho": -0.039,
           "home_ppm": 1.5,
           "home_adj_ppm": 1.5,
-          "away_ppm": 1.5,
-          "away_adj_ppm": 1.5,
+          "away_ppm": 1.2,
+          "away_adj_ppm": 1.29,
           "confidence": 35,
           "conf_label": "Volatile"
         },
@@ -2738,12 +3637,12 @@
           "pick_status": "BLOCKED_PICK",
           "recommended_market": "Under 2.5",
           "pick_reasons": [
-            "Historique incomplet (0/5, 0/5)",
+            "Historique incomplet (0/5, 5/5)",
             "Fiabilité faible (35/100)"
           ]
         }
       },
-      "data_quality": "missing"
+      "data_quality": "partial"
     },
     {
       "id": "espn-401933721",
@@ -2762,79 +3661,218 @@
       "fixture_source": "ESPN Scoreboard",
       "stats_mode": "estimated_from_fd_csv",
       "details": {
-        "home_form": [],
-        "away_form": [],
+        "home_form": [
+          "D",
+          "V",
+          "V",
+          "V",
+          "V"
+        ],
+        "away_form": [
+          "V",
+          "V",
+          "N",
+          "D",
+          "V"
+        ],
         "home_goals": {
-          "gf": 0,
-          "ga": 0,
-          "m": 0
+          "played": 533,
+          "scored": 822,
+          "conceded": 792
         },
         "away_goals": {
-          "gf": 0,
-          "ga": 0,
-          "m": 0
+          "played": 519,
+          "scored": 758,
+          "conceded": 709
         },
         "home_trends": {
-          "n": 0,
-          "over25": 0,
-          "btts": 0
+          "n": 5,
+          "over25": 4,
+          "btts": 3
         },
         "away_trends": {
-          "n": 0,
-          "over25": 0,
-          "btts": 0
+          "n": 5,
+          "over25": 3,
+          "btts": 2
         },
         "home_split": {
-          "form": [],
+          "form": [
+            "V",
+            "V",
+            "N",
+            "D",
+            "N"
+          ],
           "goals": {
-            "gf": 0,
-            "ga": 0,
-            "m": 0
+            "gf": 481,
+            "ga": 321,
+            "m": 266
           },
           "trends": {
-            "n": 0,
-            "over25": 0,
-            "btts": 0
+            "n": 5,
+            "over25": 3,
+            "btts": 3
           }
         },
         "away_split": {
-          "form": [],
+          "form": [
+            "N",
+            "N",
+            "D",
+            "V",
+            "N"
+          ],
           "goals": {
-            "gf": 0,
-            "ga": 0,
-            "m": 0
+            "gf": 300,
+            "ga": 422,
+            "m": 259
           },
           "trends": {
-            "n": 0,
-            "over25": 0,
-            "btts": 0
+            "n": 5,
+            "over25": 4,
+            "btts": 5
           }
         },
-        "home_recent": [],
-        "away_recent": [],
-        "h2h": [],
+        "home_recent": [
+          {
+            "d": "2026-11-21",
+            "opp": "FC Dallas",
+            "v": "E",
+            "gf": 0,
+            "ga": 3,
+            "r": "D"
+          },
+          {
+            "d": "2026-11-08",
+            "opp": "Austin FC",
+            "v": "E",
+            "gf": 2,
+            "ga": 0,
+            "r": "V"
+          },
+          {
+            "d": "2026-11-02",
+            "opp": "Houston Dynamo",
+            "v": "D",
+            "gf": 3,
+            "ga": 1,
+            "r": "V"
+          },
+          {
+            "d": "2026-10-29",
+            "opp": "St. Louis City",
+            "v": "E",
+            "gf": 3,
+            "ga": 2,
+            "r": "V"
+          },
+          {
+            "d": "2026-10-25",
+            "opp": "Charlotte",
+            "v": "D",
+            "gf": 3,
+            "ga": 2,
+            "r": "V"
+          }
+        ],
+        "away_recent": [
+          {
+            "d": "2026-11-21",
+            "opp": "Portland Timbers",
+            "v": "D",
+            "gf": 3,
+            "ga": 0,
+            "r": "V"
+          },
+          {
+            "d": "2026-11-08",
+            "opp": "Colorado Rapids",
+            "v": "D",
+            "gf": 3,
+            "ga": 1,
+            "r": "V"
+          },
+          {
+            "d": "2026-10-31",
+            "opp": "Sporting Kansas City",
+            "v": "E",
+            "gf": 1,
+            "ga": 1,
+            "r": "N"
+          },
+          {
+            "d": "2026-10-29",
+            "opp": "Columbus Crew",
+            "v": "D",
+            "gf": 0,
+            "ga": 2,
+            "r": "D"
+          },
+          {
+            "d": "2026-10-25",
+            "opp": "San Jose Earthquakes",
+            "v": "D",
+            "gf": 3,
+            "ga": 0,
+            "r": "V"
+          }
+        ],
+        "h2h": [
+          {
+            "d": "2026-11-21",
+            "h": "FC Dallas",
+            "a": "Portland Timbers",
+            "hg": 3,
+            "ag": 0
+          },
+          {
+            "d": "2026-09-13",
+            "h": "FC Dallas",
+            "a": "Portland Timbers",
+            "hg": 2,
+            "ag": 1
+          },
+          {
+            "d": "2026-07-23",
+            "h": "Portland Timbers",
+            "a": "FC Dallas",
+            "hg": 2,
+            "ag": 2
+          },
+          {
+            "d": "2025-09-28",
+            "h": "Portland Timbers",
+            "a": "FC Dallas",
+            "hg": 2,
+            "ag": 2
+          },
+          {
+            "d": "2025-08-10",
+            "h": "FC Dallas",
+            "a": "Portland Timbers",
+            "hg": 2,
+            "ag": 0
+          }
+        ],
         "intel": {
-          "home_elo": 1650,
-          "away_elo": 1650,
-          "elo_diff": 0,
-          "league_rho": -0.08,
-          "home_ppm": 1.5,
-          "home_adj_ppm": 1.5,
-          "away_ppm": 1.5,
-          "away_adj_ppm": 1.5,
-          "confidence": 35,
-          "conf_label": "Volatile"
+          "home_elo": 1646,
+          "away_elo": 1711,
+          "elo_diff": -65,
+          "league_rho": -0.039,
+          "home_ppm": 2.4,
+          "home_adj_ppm": 2.01,
+          "away_ppm": 2.0,
+          "away_adj_ppm": 1.51,
+          "confidence": 59,
+          "conf_label": "Modérée"
         },
         "pick": {
-          "pick_status": "BLOCKED_PICK",
+          "pick_status": "LIVE_PICK",
           "recommended_market": "Under 2.5",
-          "pick_reasons": [
-            "Historique incomplet (0/5, 0/5)",
-            "Fiabilité faible (35/100)"
-          ]
+          "pick_reasons": []
         }
       },
-      "data_quality": "missing"
+      "data_quality": "full"
     },
     {
       "id": "espn-401842890",
@@ -2853,79 +3891,192 @@
       "fixture_source": "ESPN Scoreboard",
       "stats_mode": "estimated_from_fd_csv",
       "details": {
-        "home_form": [],
-        "away_form": [],
+        "home_form": [
+          "N",
+          "D",
+          "D",
+          "D",
+          "D"
+        ],
+        "away_form": [
+          "V",
+          "N",
+          "D",
+          "D",
+          "N"
+        ],
         "home_goals": {
-          "gf": 0,
-          "ga": 0,
-          "m": 0
+          "played": 149,
+          "scored": 152,
+          "conceded": 262
         },
         "away_goals": {
-          "gf": 0,
-          "ga": 0,
-          "m": 0
+          "played": 29,
+          "scored": 36,
+          "conceded": 62
         },
         "home_trends": {
-          "n": 0,
-          "over25": 0,
-          "btts": 0
+          "n": 5,
+          "over25": 4,
+          "btts": 2
         },
         "away_trends": {
-          "n": 0,
-          "over25": 0,
-          "btts": 0
+          "n": 5,
+          "over25": 4,
+          "btts": 4
         },
         "home_split": {
-          "form": [],
+          "form": [
+            "D",
+            "D",
+            "D",
+            "D",
+            "V"
+          ],
           "goals": {
-            "gf": 0,
-            "ga": 0,
-            "m": 0
+            "gf": 78,
+            "ga": 108,
+            "m": 74
           },
           "trends": {
-            "n": 0,
-            "over25": 0,
-            "btts": 0
+            "n": 5,
+            "over25": 3,
+            "btts": 2
           }
         },
         "away_split": {
-          "form": [],
+          "form": [
+            "D",
+            "N",
+            "D",
+            "D",
+            "D"
+          ],
           "goals": {
-            "gf": 0,
-            "ga": 0,
-            "m": 0
+            "gf": 11,
+            "ga": 36,
+            "m": 14
           },
           "trends": {
-            "n": 0,
-            "over25": 0,
-            "btts": 0
+            "n": 5,
+            "over25": 4,
+            "btts": 3
           }
         },
-        "home_recent": [],
-        "away_recent": [],
-        "h2h": [],
+        "home_recent": [
+          {
+            "d": "2026-11-21",
+            "opp": "AIK",
+            "v": "E",
+            "gf": 0,
+            "ga": 0,
+            "r": "N"
+          },
+          {
+            "d": "2026-11-07",
+            "opp": "GAIS",
+            "v": "D",
+            "gf": 1,
+            "ga": 2,
+            "r": "D"
+          },
+          {
+            "d": "2026-11-01",
+            "opp": "Djurgarden",
+            "v": "E",
+            "gf": 1,
+            "ga": 2,
+            "r": "D"
+          },
+          {
+            "d": "2026-10-28",
+            "opp": "Vasteras SK",
+            "v": "D",
+            "gf": 0,
+            "ga": 3,
+            "r": "D"
+          },
+          {
+            "d": "2026-10-24",
+            "opp": "Hacken",
+            "v": "E",
+            "gf": 0,
+            "ga": 4,
+            "r": "D"
+          }
+        ],
+        "away_recent": [
+          {
+            "d": "2026-11-23",
+            "opp": "Kalmar",
+            "v": "D",
+            "gf": 3,
+            "ga": 2,
+            "r": "V"
+          },
+          {
+            "d": "2026-11-07",
+            "opp": "Vasteras SK",
+            "v": "D",
+            "gf": 0,
+            "ga": 0,
+            "r": "N"
+          },
+          {
+            "d": "2026-11-01",
+            "opp": "Elfsborg",
+            "v": "E",
+            "gf": 1,
+            "ga": 2,
+            "r": "D"
+          },
+          {
+            "d": "2026-10-29",
+            "opp": "Mjallby",
+            "v": "D",
+            "gf": 1,
+            "ga": 2,
+            "r": "D"
+          },
+          {
+            "d": "2026-10-24",
+            "opp": "Djurgarden",
+            "v": "E",
+            "gf": 2,
+            "ga": 2,
+            "r": "N"
+          }
+        ],
+        "h2h": [
+          {
+            "d": "2026-04-27",
+            "h": "Orgryte",
+            "a": "Degerfors",
+            "hg": 1,
+            "ag": 1
+          }
+        ],
         "intel": {
-          "home_elo": 1650,
-          "away_elo": 1650,
-          "elo_diff": 0,
-          "league_rho": -0.08,
-          "home_ppm": 1.5,
-          "home_adj_ppm": 1.5,
-          "away_ppm": 1.5,
-          "away_adj_ppm": 1.5,
-          "confidence": 35,
+          "home_elo": 1588,
+          "away_elo": 1620,
+          "elo_diff": -32,
+          "league_rho": -0.038,
+          "home_ppm": 0.2,
+          "home_adj_ppm": 1.19,
+          "away_ppm": 1.0,
+          "away_adj_ppm": 1.44,
+          "confidence": 49,
           "conf_label": "Volatile"
         },
         "pick": {
-          "pick_status": "BLOCKED_PICK",
+          "pick_status": "WATCH_PICK",
           "recommended_market": "Under 2.5",
           "pick_reasons": [
-            "Historique incomplet (0/5, 0/5)",
-            "Fiabilité faible (35/100)"
+            "Signal modéré (conf. 49/100, écart Elo 32)"
           ]
         }
       },
-      "data_quality": "missing"
+      "data_quality": "full"
     },
     {
       "id": "espn-401842896",
@@ -2944,79 +4095,220 @@
       "fixture_source": "ESPN Scoreboard",
       "stats_mode": "estimated_from_fd_csv",
       "details": {
-        "home_form": [],
-        "away_form": [],
+        "home_form": [
+          "D",
+          "D",
+          "V",
+          "N",
+          "N"
+        ],
+        "away_form": [
+          "V",
+          "D",
+          "V",
+          "N",
+          "V"
+        ],
         "home_goals": {
-          "gf": 0,
-          "ga": 0,
-          "m": 0
+          "played": 449,
+          "scored": 712,
+          "conceded": 500
         },
         "away_goals": {
-          "gf": 0,
-          "ga": 0,
-          "m": 0
+          "played": 449,
+          "scored": 786,
+          "conceded": 576
         },
         "home_trends": {
-          "n": 0,
-          "over25": 0,
-          "btts": 0
+          "n": 5,
+          "over25": 3,
+          "btts": 4
         },
         "away_trends": {
-          "n": 0,
-          "over25": 0,
-          "btts": 0
+          "n": 5,
+          "over25": 3,
+          "btts": 2
         },
         "home_split": {
-          "form": [],
+          "form": [
+            "V",
+            "N",
+            "D",
+            "V",
+            "V"
+          ],
           "goals": {
-            "gf": 0,
-            "ga": 0,
-            "m": 0
+            "gf": 397,
+            "ga": 240,
+            "m": 224
           },
           "trends": {
-            "n": 0,
-            "over25": 0,
-            "btts": 0
+            "n": 5,
+            "over25": 4,
+            "btts": 3
           }
         },
         "away_split": {
-          "form": [],
+          "form": [
+            "D",
+            "N",
+            "V",
+            "V",
+            "N"
+          ],
           "goals": {
-            "gf": 0,
-            "ga": 0,
-            "m": 0
+            "gf": 305,
+            "ga": 297,
+            "m": 224
           },
           "trends": {
-            "n": 0,
-            "over25": 0,
-            "btts": 0
+            "n": 5,
+            "over25": 2,
+            "btts": 1
           }
         },
-        "home_recent": [],
-        "away_recent": [],
-        "h2h": [],
+        "home_recent": [
+          {
+            "d": "2026-11-22",
+            "opp": "Sirius",
+            "v": "E",
+            "gf": 0,
+            "ga": 1,
+            "r": "D"
+          },
+          {
+            "d": "2026-11-08",
+            "opp": "Halmstad",
+            "v": "E",
+            "gf": 1,
+            "ga": 2,
+            "r": "D"
+          },
+          {
+            "d": "2026-11-01",
+            "opp": "Degerfors",
+            "v": "D",
+            "gf": 2,
+            "ga": 1,
+            "r": "V"
+          },
+          {
+            "d": "2026-10-28",
+            "opp": "Goteborg",
+            "v": "E",
+            "gf": 1,
+            "ga": 1,
+            "r": "N"
+          },
+          {
+            "d": "2026-10-24",
+            "opp": "Orgryte",
+            "v": "D",
+            "gf": 2,
+            "ga": 2,
+            "r": "N"
+          }
+        ],
+        "away_recent": [
+          {
+            "d": "2026-11-22",
+            "opp": "Elfsborg",
+            "v": "D",
+            "gf": 2,
+            "ga": 1,
+            "r": "V"
+          },
+          {
+            "d": "2026-11-08",
+            "opp": "AIK",
+            "v": "E",
+            "gf": 2,
+            "ga": 3,
+            "r": "D"
+          },
+          {
+            "d": "2026-11-01",
+            "opp": "Goteborg",
+            "v": "D",
+            "gf": 1,
+            "ga": 0,
+            "r": "V"
+          },
+          {
+            "d": "2026-10-28",
+            "opp": "Brommapojkarna",
+            "v": "E",
+            "gf": 0,
+            "ga": 0,
+            "r": "N"
+          },
+          {
+            "d": "2026-10-24",
+            "opp": "Degerfors",
+            "v": "D",
+            "gf": 4,
+            "ga": 0,
+            "r": "V"
+          }
+        ],
+        "h2h": [
+          {
+            "d": "2026-07-06",
+            "h": "Hacken",
+            "a": "Djurgarden",
+            "hg": 2,
+            "ag": 4
+          },
+          {
+            "d": "2025-07-27",
+            "h": "Hacken",
+            "a": "Djurgarden",
+            "hg": 1,
+            "ag": 6
+          },
+          {
+            "d": "2025-05-25",
+            "h": "Djurgarden",
+            "a": "Hacken",
+            "hg": 1,
+            "ag": 1
+          },
+          {
+            "d": "2024-09-19",
+            "h": "Hacken",
+            "a": "Djurgarden",
+            "hg": 1,
+            "ag": 2
+          },
+          {
+            "d": "2024-04-08",
+            "h": "Djurgarden",
+            "a": "Hacken",
+            "hg": 3,
+            "ag": 3
+          }
+        ],
         "intel": {
-          "home_elo": 1650,
-          "away_elo": 1650,
-          "elo_diff": 0,
-          "league_rho": -0.08,
-          "home_ppm": 1.5,
-          "home_adj_ppm": 1.5,
-          "away_ppm": 1.5,
-          "away_adj_ppm": 1.5,
-          "confidence": 35,
+          "home_elo": 1805,
+          "away_elo": 1779,
+          "elo_diff": 26,
+          "league_rho": -0.038,
+          "home_ppm": 1.0,
+          "home_adj_ppm": 1.03,
+          "away_ppm": 2.0,
+          "away_adj_ppm": 1.57,
+          "confidence": 42,
           "conf_label": "Volatile"
         },
         "pick": {
-          "pick_status": "BLOCKED_PICK",
+          "pick_status": "WATCH_PICK",
           "recommended_market": "Under 2.5",
           "pick_reasons": [
-            "Historique incomplet (0/5, 0/5)",
-            "Fiabilité faible (35/100)"
+            "Signal modéré (conf. 42/100, écart Elo 26)"
           ]
         }
       },
-      "data_quality": "missing"
+      "data_quality": "full"
     },
     {
       "id": "espn-401842894",
@@ -3035,79 +4327,220 @@
       "fixture_source": "ESPN Scoreboard",
       "stats_mode": "estimated_from_fd_csv",
       "details": {
-        "home_form": [],
-        "away_form": [],
+        "home_form": [
+          "V",
+          "V",
+          "D",
+          "D",
+          "V"
+        ],
+        "away_form": [
+          "N",
+          "N",
+          "N",
+          "V",
+          "D"
+        ],
         "home_goals": {
-          "gf": 0,
-          "ga": 0,
-          "m": 0
+          "played": 277,
+          "scored": 270,
+          "conceded": 418
         },
         "away_goals": {
-          "gf": 0,
-          "ga": 0,
-          "m": 0
+          "played": 299,
+          "scored": 387,
+          "conceded": 368
         },
         "home_trends": {
-          "n": 0,
-          "over25": 0,
-          "btts": 0
+          "n": 5,
+          "over25": 4,
+          "btts": 2
         },
         "away_trends": {
-          "n": 0,
-          "over25": 0,
-          "btts": 0
+          "n": 5,
+          "over25": 1,
+          "btts": 2
         },
         "home_split": {
-          "form": [],
+          "form": [
+            "V",
+            "D",
+            "D",
+            "V",
+            "V"
+          ],
           "goals": {
-            "gf": 0,
-            "ga": 0,
-            "m": 0
+            "gf": 138,
+            "ga": 176,
+            "m": 138
           },
           "trends": {
-            "n": 0,
-            "over25": 0,
-            "btts": 0
+            "n": 5,
+            "over25": 3,
+            "btts": 2
           }
         },
         "away_split": {
-          "form": [],
+          "form": [
+            "N",
+            "V",
+            "D",
+            "N",
+            "N"
+          ],
           "goals": {
-            "gf": 0,
-            "ga": 0,
-            "m": 0
+            "gf": 177,
+            "ga": 193,
+            "m": 149
           },
           "trends": {
-            "n": 0,
-            "over25": 0,
-            "btts": 0
+            "n": 5,
+            "over25": 1,
+            "btts": 3
           }
         },
-        "home_recent": [],
-        "away_recent": [],
-        "h2h": [],
+        "home_recent": [
+          {
+            "d": "2026-11-22",
+            "opp": "Brommapojkarna",
+            "v": "E",
+            "gf": 3,
+            "ga": 0,
+            "r": "V"
+          },
+          {
+            "d": "2026-11-08",
+            "opp": "Djurgarden",
+            "v": "D",
+            "gf": 2,
+            "ga": 1,
+            "r": "V"
+          },
+          {
+            "d": "2026-11-03",
+            "opp": "Sirius",
+            "v": "E",
+            "gf": 0,
+            "ga": 2,
+            "r": "D"
+          },
+          {
+            "d": "2026-10-28",
+            "opp": "Malmo FF",
+            "v": "D",
+            "gf": 0,
+            "ga": 3,
+            "r": "D"
+          },
+          {
+            "d": "2026-10-23",
+            "opp": "Vasteras SK",
+            "v": "E",
+            "gf": 2,
+            "ga": 1,
+            "r": "V"
+          }
+        ],
+        "away_recent": [
+          {
+            "d": "2026-11-21",
+            "opp": "Malmo FF",
+            "v": "D",
+            "gf": 1,
+            "ga": 1,
+            "r": "N"
+          },
+          {
+            "d": "2026-11-08",
+            "opp": "Brommapojkarna",
+            "v": "E",
+            "gf": 0,
+            "ga": 0,
+            "r": "N"
+          },
+          {
+            "d": "2026-11-02",
+            "opp": "Kalmar",
+            "v": "D",
+            "gf": 0,
+            "ga": 0,
+            "r": "N"
+          },
+          {
+            "d": "2026-10-29",
+            "opp": "Orgryte",
+            "v": "E",
+            "gf": 2,
+            "ga": 1,
+            "r": "V"
+          },
+          {
+            "d": "2026-10-25",
+            "opp": "Hammarby",
+            "v": "D",
+            "gf": 0,
+            "ga": 2,
+            "r": "D"
+          }
+        ],
+        "h2h": [
+          {
+            "d": "2026-04-27",
+            "h": "Mjallby",
+            "a": "Halmstad",
+            "hg": 2,
+            "ag": 0
+          },
+          {
+            "d": "2025-08-30",
+            "h": "Mjallby",
+            "a": "Halmstad",
+            "hg": 1,
+            "ag": 0
+          },
+          {
+            "d": "2025-04-23",
+            "h": "Halmstad",
+            "a": "Mjallby",
+            "hg": 1,
+            "ag": 3
+          },
+          {
+            "d": "2024-08-31",
+            "h": "Mjallby",
+            "a": "Halmstad",
+            "hg": 3,
+            "ag": 1
+          },
+          {
+            "d": "2024-05-11",
+            "h": "Halmstad",
+            "a": "Mjallby",
+            "hg": 1,
+            "ag": 3
+          }
+        ],
         "intel": {
-          "home_elo": 1650,
-          "away_elo": 1650,
-          "elo_diff": 0,
-          "league_rho": -0.08,
-          "home_ppm": 1.5,
-          "home_adj_ppm": 1.5,
-          "away_ppm": 1.5,
-          "away_adj_ppm": 1.5,
-          "confidence": 35,
+          "home_elo": 1630,
+          "away_elo": 1754,
+          "elo_diff": -124,
+          "league_rho": -0.038,
+          "home_ppm": 1.8,
+          "home_adj_ppm": 1.9,
+          "away_ppm": 1.2,
+          "away_adj_ppm": 1.24,
+          "confidence": 50,
           "conf_label": "Volatile"
         },
         "pick": {
-          "pick_status": "BLOCKED_PICK",
+          "pick_status": "WATCH_PICK",
           "recommended_market": "Under 2.5",
           "pick_reasons": [
-            "Historique incomplet (0/5, 0/5)",
-            "Fiabilité faible (35/100)"
+            "Signal modéré (conf. 50/100, écart Elo 124)"
           ]
         }
       },
-      "data_quality": "missing"
+      "data_quality": "full"
     },
     {
       "id": "espn-401842895",
@@ -3126,79 +4559,220 @@
       "fixture_source": "ESPN Scoreboard",
       "stats_mode": "estimated_from_fd_csv",
       "details": {
-        "home_form": [],
-        "away_form": [],
+        "home_form": [
+          "D",
+          "D",
+          "V",
+          "N",
+          "N"
+        ],
+        "away_form": [
+          "V",
+          "V",
+          "V",
+          "V",
+          "N"
+        ],
         "home_goals": {
-          "gf": 0,
-          "ga": 0,
-          "m": 0
+          "played": 449,
+          "scored": 734,
+          "conceded": 581
         },
         "away_goals": {
-          "gf": 0,
-          "ga": 0,
-          "m": 0
+          "played": 119,
+          "scored": 144,
+          "conceded": 154
         },
         "home_trends": {
-          "n": 0,
-          "over25": 0,
-          "btts": 0
+          "n": 5,
+          "over25": 4,
+          "btts": 4
         },
         "away_trends": {
-          "n": 0,
-          "over25": 0,
-          "btts": 0
+          "n": 5,
+          "over25": 3,
+          "btts": 4
         },
         "home_split": {
-          "form": [],
+          "form": [
+            "V",
+            "N",
+            "V",
+            "V",
+            "V"
+          ],
           "goals": {
-            "gf": 0,
-            "ga": 0,
-            "m": 0
+            "gf": 415,
+            "ga": 234,
+            "m": 224
           },
           "trends": {
-            "n": 0,
-            "over25": 0,
-            "btts": 0
+            "n": 5,
+            "over25": 2,
+            "btts": 1
           }
         },
         "away_split": {
-          "form": [],
+          "form": [
+            "V",
+            "V",
+            "D",
+            "V",
+            "D"
+          ],
           "goals": {
-            "gf": 0,
-            "ga": 0,
-            "m": 0
+            "gf": 62,
+            "ga": 95,
+            "m": 59
           },
           "trends": {
-            "n": 0,
-            "over25": 0,
-            "btts": 0
+            "n": 5,
+            "over25": 3,
+            "btts": 2
           }
         },
-        "home_recent": [],
-        "away_recent": [],
-        "h2h": [],
+        "home_recent": [
+          {
+            "d": "2026-11-22",
+            "opp": "Hacken",
+            "v": "E",
+            "gf": 1,
+            "ga": 2,
+            "r": "D"
+          },
+          {
+            "d": "2026-11-06",
+            "opp": "Hammarby",
+            "v": "E",
+            "gf": 1,
+            "ga": 4,
+            "r": "D"
+          },
+          {
+            "d": "2026-11-01",
+            "opp": "Orgryte",
+            "v": "D",
+            "gf": 2,
+            "ga": 1,
+            "r": "V"
+          },
+          {
+            "d": "2026-10-27",
+            "opp": "AIK",
+            "v": "E",
+            "gf": 2,
+            "ga": 2,
+            "r": "N"
+          },
+          {
+            "d": "2026-10-23",
+            "opp": "Malmo FF",
+            "v": "D",
+            "gf": 0,
+            "ga": 0,
+            "r": "N"
+          }
+        ],
+        "away_recent": [
+          {
+            "d": "2026-11-21",
+            "opp": "Vasteras SK",
+            "v": "D",
+            "gf": 3,
+            "ga": 1,
+            "r": "V"
+          },
+          {
+            "d": "2026-11-07",
+            "opp": "Degerfors",
+            "v": "E",
+            "gf": 2,
+            "ga": 1,
+            "r": "V"
+          },
+          {
+            "d": "2026-11-02",
+            "opp": "AIK",
+            "v": "D",
+            "gf": 2,
+            "ga": 1,
+            "r": "V"
+          },
+          {
+            "d": "2026-10-29",
+            "opp": "Kalmar",
+            "v": "E",
+            "gf": 1,
+            "ga": 0,
+            "r": "V"
+          },
+          {
+            "d": "2026-10-25",
+            "opp": "Goteborg",
+            "v": "D",
+            "gf": 1,
+            "ga": 1,
+            "r": "N"
+          }
+        ],
+        "h2h": [
+          {
+            "d": "2026-07-12",
+            "h": "GAIS",
+            "a": "Elfsborg",
+            "hg": 1,
+            "ag": 0
+          },
+          {
+            "d": "2025-09-20",
+            "h": "GAIS",
+            "a": "Elfsborg",
+            "hg": 2,
+            "ag": 0
+          },
+          {
+            "d": "2025-05-05",
+            "h": "Elfsborg",
+            "a": "GAIS",
+            "hg": 2,
+            "ag": 0
+          },
+          {
+            "d": "2024-08-11",
+            "h": "Elfsborg",
+            "a": "GAIS",
+            "hg": 2,
+            "ag": 1
+          },
+          {
+            "d": "2024-05-19",
+            "h": "GAIS",
+            "a": "Elfsborg",
+            "hg": 2,
+            "ag": 1
+          }
+        ],
         "intel": {
-          "home_elo": 1650,
-          "away_elo": 1650,
+          "home_elo": 1756,
+          "away_elo": 1756,
           "elo_diff": 0,
-          "league_rho": -0.08,
-          "home_ppm": 1.5,
-          "home_adj_ppm": 1.5,
-          "away_ppm": 1.5,
-          "away_adj_ppm": 1.5,
-          "confidence": 35,
-          "conf_label": "Volatile"
+          "league_rho": -0.038,
+          "home_ppm": 1.0,
+          "home_adj_ppm": 1.29,
+          "away_ppm": 2.6,
+          "away_adj_ppm": 1.87,
+          "confidence": 52,
+          "conf_label": "Modérée"
         },
         "pick": {
-          "pick_status": "BLOCKED_PICK",
+          "pick_status": "WATCH_PICK",
           "recommended_market": "Under 2.5",
           "pick_reasons": [
-            "Historique incomplet (0/5, 0/5)",
-            "Fiabilité faible (35/100)"
+            "Signal modéré (conf. 52/100, écart Elo 0)"
           ]
         }
       },
-      "data_quality": "missing"
+      "data_quality": "full"
     },
     {
       "id": "espn-401842893",
@@ -3217,79 +4791,218 @@
       "fixture_source": "ESPN Scoreboard",
       "stats_mode": "estimated_from_fd_csv",
       "details": {
-        "home_form": [],
-        "away_form": [],
+        "home_form": [
+          "D",
+          "N",
+          "D",
+          "N",
+          "N"
+        ],
+        "away_form": [
+          "V",
+          "D",
+          "V",
+          "D",
+          "D"
+        ],
         "home_goals": {
-          "gf": 0,
-          "ga": 0,
-          "m": 0
+          "played": 449,
+          "scored": 640,
+          "conceded": 580
         },
         "away_goals": {
-          "gf": 0,
-          "ga": 0,
-          "m": 0
+          "played": 301,
+          "scored": 443,
+          "conceded": 488
         },
         "home_trends": {
-          "n": 0,
-          "over25": 0,
-          "btts": 0
+          "n": 5,
+          "over25": 1,
+          "btts": 3
         },
         "away_trends": {
-          "n": 0,
-          "over25": 0,
-          "btts": 0
+          "n": 5,
+          "over25": 1,
+          "btts": 1
         },
         "home_split": {
-          "form": [],
+          "form": [
+            "N",
+            "N",
+            "V",
+            "V",
+            "V"
+          ],
           "goals": {
-            "gf": 0,
-            "ga": 0,
-            "m": 0
+            "gf": 344,
+            "ga": 239,
+            "m": 224
           },
           "trends": {
-            "n": 0,
-            "over25": 0,
-            "btts": 0
+            "n": 5,
+            "over25": 1,
+            "btts": 2
           }
         },
         "away_split": {
-          "form": [],
+          "form": [
+            "D",
+            "D",
+            "V",
+            "V",
+            "V"
+          ],
           "goals": {
-            "gf": 0,
-            "ga": 0,
-            "m": 0
+            "gf": 192,
+            "ga": 251,
+            "m": 150
           },
           "trends": {
-            "n": 0,
-            "over25": 0,
-            "btts": 0
+            "n": 5,
+            "over25": 1,
+            "btts": 1
           }
         },
-        "home_recent": [],
-        "away_recent": [],
-        "h2h": [],
+        "home_recent": [
+          {
+            "d": "2026-11-23",
+            "opp": "Hammarby",
+            "v": "E",
+            "gf": 1,
+            "ga": 3,
+            "r": "D"
+          },
+          {
+            "d": "2026-11-08",
+            "opp": "Malmo FF",
+            "v": "D",
+            "gf": 0,
+            "ga": 0,
+            "r": "N"
+          },
+          {
+            "d": "2026-11-01",
+            "opp": "Hacken",
+            "v": "E",
+            "gf": 0,
+            "ga": 1,
+            "r": "D"
+          },
+          {
+            "d": "2026-10-28",
+            "opp": "Djurgarden",
+            "v": "D",
+            "gf": 1,
+            "ga": 1,
+            "r": "N"
+          },
+          {
+            "d": "2026-10-25",
+            "opp": "GAIS",
+            "v": "E",
+            "gf": 1,
+            "ga": 1,
+            "r": "N"
+          }
+        ],
+        "away_recent": [
+          {
+            "d": "2026-11-22",
+            "opp": "Djurgarden",
+            "v": "D",
+            "gf": 1,
+            "ga": 0,
+            "r": "V"
+          },
+          {
+            "d": "2026-11-08",
+            "opp": "Kalmar",
+            "v": "E",
+            "gf": 0,
+            "ga": 1,
+            "r": "D"
+          },
+          {
+            "d": "2026-11-03",
+            "opp": "Halmstad",
+            "v": "D",
+            "gf": 2,
+            "ga": 0,
+            "r": "V"
+          },
+          {
+            "d": "2026-10-29",
+            "opp": "Hammarby",
+            "v": "E",
+            "gf": 0,
+            "ga": 2,
+            "r": "D"
+          },
+          {
+            "d": "2026-10-24",
+            "opp": "AIK",
+            "v": "D",
+            "gf": 1,
+            "ga": 2,
+            "r": "D"
+          }
+        ],
+        "h2h": [
+          {
+            "d": "2026-07-26",
+            "h": "Sirius",
+            "a": "Goteborg",
+            "hg": 4,
+            "ag": 1
+          },
+          {
+            "d": "2025-07-20",
+            "h": "Sirius",
+            "a": "Goteborg",
+            "hg": 0,
+            "ag": 1
+          },
+          {
+            "d": "2025-07-06",
+            "h": "Goteborg",
+            "a": "Sirius",
+            "hg": 3,
+            "ag": 1
+          },
+          {
+            "d": "2024-08-17",
+            "h": "Goteborg",
+            "a": "Sirius",
+            "hg": 1,
+            "ag": 1
+          },
+          {
+            "d": "2024-05-16",
+            "h": "Sirius",
+            "a": "Goteborg",
+            "hg": 2,
+            "ag": 2
+          }
+        ],
         "intel": {
-          "home_elo": 1650,
-          "away_elo": 1650,
-          "elo_diff": 0,
-          "league_rho": -0.08,
-          "home_ppm": 1.5,
-          "home_adj_ppm": 1.5,
-          "away_ppm": 1.5,
-          "away_adj_ppm": 1.5,
-          "confidence": 35,
-          "conf_label": "Volatile"
+          "home_elo": 1741,
+          "away_elo": 1793,
+          "elo_diff": -52,
+          "league_rho": -0.038,
+          "home_ppm": 0.6,
+          "home_adj_ppm": 1.19,
+          "away_ppm": 1.2,
+          "away_adj_ppm": 1.22,
+          "confidence": 59,
+          "conf_label": "Modérée"
         },
         "pick": {
-          "pick_status": "BLOCKED_PICK",
+          "pick_status": "LIVE_PICK",
           "recommended_market": "Under 2.5",
-          "pick_reasons": [
-            "Historique incomplet (0/5, 0/5)",
-            "Fiabilité faible (35/100)"
-          ]
+          "pick_reasons": []
         }
       },
-      "data_quality": "missing"
+      "data_quality": "full"
     },
     {
       "id": "espn-401842892",
@@ -3308,79 +5021,220 @@
       "fixture_source": "ESPN Scoreboard",
       "stats_mode": "estimated_from_fd_csv",
       "details": {
-        "home_form": [],
-        "away_form": [],
+        "home_form": [
+          "D",
+          "V",
+          "N",
+          "D",
+          "D"
+        ],
+        "away_form": [
+          "N",
+          "V",
+          "D",
+          "N",
+          "V"
+        ],
         "home_goals": {
-          "gf": 0,
-          "ga": 0,
-          "m": 0
+          "played": 423,
+          "scored": 481,
+          "conceded": 590
         },
         "away_goals": {
-          "gf": 0,
-          "ga": 0,
-          "m": 0
+          "played": 449,
+          "scored": 690,
+          "conceded": 478
         },
         "home_trends": {
-          "n": 0,
-          "over25": 0,
-          "btts": 0
+          "n": 5,
+          "over25": 2,
+          "btts": 1
         },
         "away_trends": {
-          "n": 0,
-          "over25": 0,
-          "btts": 0
+          "n": 5,
+          "over25": 4,
+          "btts": 4
         },
         "home_split": {
-          "form": [],
+          "form": [
+            "V",
+            "D",
+            "D",
+            "D",
+            "D"
+          ],
           "goals": {
-            "gf": 0,
-            "ga": 0,
-            "m": 0
+            "gf": 256,
+            "ga": 260,
+            "m": 211
           },
           "trends": {
-            "n": 0,
-            "over25": 0,
+            "n": 5,
+            "over25": 2,
             "btts": 0
           }
         },
         "away_split": {
-          "form": [],
+          "form": [
+            "D",
+            "V",
+            "D",
+            "N",
+            "V"
+          ],
           "goals": {
-            "gf": 0,
-            "ga": 0,
-            "m": 0
+            "gf": 318,
+            "ga": 279,
+            "m": 224
           },
           "trends": {
-            "n": 0,
-            "over25": 0,
-            "btts": 0
+            "n": 5,
+            "over25": 4,
+            "btts": 4
           }
         },
-        "home_recent": [],
-        "away_recent": [],
-        "h2h": [],
+        "home_recent": [
+          {
+            "d": "2026-11-23",
+            "opp": "Orgryte",
+            "v": "E",
+            "gf": 2,
+            "ga": 3,
+            "r": "D"
+          },
+          {
+            "d": "2026-11-08",
+            "opp": "Sirius",
+            "v": "D",
+            "gf": 1,
+            "ga": 0,
+            "r": "V"
+          },
+          {
+            "d": "2026-11-02",
+            "opp": "Mjallby",
+            "v": "E",
+            "gf": 0,
+            "ga": 0,
+            "r": "N"
+          },
+          {
+            "d": "2026-10-29",
+            "opp": "GAIS",
+            "v": "D",
+            "gf": 0,
+            "ga": 1,
+            "r": "D"
+          },
+          {
+            "d": "2026-10-24",
+            "opp": "Brommapojkarna",
+            "v": "D",
+            "gf": 0,
+            "ga": 3,
+            "r": "D"
+          }
+        ],
+        "away_recent": [
+          {
+            "d": "2026-11-21",
+            "opp": "Degerfors",
+            "v": "D",
+            "gf": 0,
+            "ga": 0,
+            "r": "N"
+          },
+          {
+            "d": "2026-11-08",
+            "opp": "Hacken",
+            "v": "D",
+            "gf": 3,
+            "ga": 2,
+            "r": "V"
+          },
+          {
+            "d": "2026-11-02",
+            "opp": "GAIS",
+            "v": "E",
+            "gf": 1,
+            "ga": 2,
+            "r": "D"
+          },
+          {
+            "d": "2026-10-27",
+            "opp": "Elfsborg",
+            "v": "D",
+            "gf": 2,
+            "ga": 2,
+            "r": "N"
+          },
+          {
+            "d": "2026-10-24",
+            "opp": "Sirius",
+            "v": "E",
+            "gf": 2,
+            "ga": 1,
+            "r": "V"
+          }
+        ],
+        "h2h": [
+          {
+            "d": "2026-04-19",
+            "h": "AIK",
+            "a": "Kalmar",
+            "hg": 1,
+            "ag": 0
+          },
+          {
+            "d": "2024-09-21",
+            "h": "Kalmar",
+            "a": "AIK",
+            "hg": 0,
+            "ag": 1
+          },
+          {
+            "d": "2024-07-07",
+            "h": "AIK",
+            "a": "Kalmar",
+            "hg": 1,
+            "ag": 2
+          },
+          {
+            "d": "2023-08-06",
+            "h": "Kalmar",
+            "a": "AIK",
+            "hg": 1,
+            "ag": 1
+          },
+          {
+            "d": "2023-06-04",
+            "h": "AIK",
+            "a": "Kalmar",
+            "hg": 1,
+            "ag": 1
+          }
+        ],
         "intel": {
-          "home_elo": 1650,
-          "away_elo": 1650,
-          "elo_diff": 0,
-          "league_rho": -0.08,
-          "home_ppm": 1.5,
-          "home_adj_ppm": 1.5,
-          "away_ppm": 1.5,
-          "away_adj_ppm": 1.5,
-          "confidence": 35,
+          "home_elo": 1638,
+          "away_elo": 1754,
+          "elo_diff": -116,
+          "league_rho": -0.038,
+          "home_ppm": 0.8,
+          "home_adj_ppm": 1.29,
+          "away_ppm": 1.6,
+          "away_adj_ppm": 1.49,
+          "confidence": 42,
           "conf_label": "Volatile"
         },
         "pick": {
-          "pick_status": "BLOCKED_PICK",
+          "pick_status": "WATCH_PICK",
           "recommended_market": "Under 2.5",
           "pick_reasons": [
-            "Historique incomplet (0/5, 0/5)",
-            "Fiabilité faible (35/100)"
+            "Signal modéré (conf. 42/100, écart Elo 116)"
           ]
         }
       },
-      "data_quality": "missing"
+      "data_quality": "full"
     },
     {
       "id": "espn-401842891",
@@ -3399,79 +5253,220 @@
       "fixture_source": "ESPN Scoreboard",
       "stats_mode": "estimated_from_fd_csv",
       "details": {
-        "home_form": [],
-        "away_form": [],
+        "home_form": [
+          "N",
+          "N",
+          "D",
+          "V",
+          "N"
+        ],
+        "away_form": [
+          "D",
+          "N",
+          "D",
+          "N",
+          "V"
+        ],
         "home_goals": {
-          "gf": 0,
-          "ga": 0,
-          "m": 0
+          "played": 449,
+          "scored": 838,
+          "conceded": 442
         },
         "away_goals": {
-          "gf": 0,
-          "ga": 0,
-          "m": 0
+          "played": 211,
+          "scored": 253,
+          "conceded": 389
         },
         "home_trends": {
-          "n": 0,
-          "over25": 0,
-          "btts": 0
+          "n": 5,
+          "over25": 2,
+          "btts": 2
         },
         "away_trends": {
-          "n": 0,
-          "over25": 0,
+          "n": 5,
+          "over25": 2,
           "btts": 0
         },
         "home_split": {
-          "form": [],
+          "form": [
+            "D",
+            "D",
+            "V",
+            "V",
+            "N"
+          ],
           "goals": {
-            "gf": 0,
-            "ga": 0,
-            "m": 0
+            "gf": 466,
+            "ga": 185,
+            "m": 224
           },
           "trends": {
-            "n": 0,
-            "over25": 0,
-            "btts": 0
+            "n": 5,
+            "over25": 2,
+            "btts": 2
           }
         },
         "away_split": {
-          "form": [],
+          "form": [
+            "D",
+            "V",
+            "V",
+            "D",
+            "D"
+          ],
           "goals": {
-            "gf": 0,
-            "ga": 0,
-            "m": 0
+            "gf": 132,
+            "ga": 215,
+            "m": 105
           },
           "trends": {
-            "n": 0,
-            "over25": 0,
-            "btts": 0
+            "n": 5,
+            "over25": 4,
+            "btts": 2
           }
         },
-        "home_recent": [],
-        "away_recent": [],
-        "h2h": [],
+        "home_recent": [
+          {
+            "d": "2026-11-21",
+            "opp": "Mjallby",
+            "v": "E",
+            "gf": 1,
+            "ga": 1,
+            "r": "N"
+          },
+          {
+            "d": "2026-11-08",
+            "opp": "Goteborg",
+            "v": "E",
+            "gf": 0,
+            "ga": 0,
+            "r": "N"
+          },
+          {
+            "d": "2026-11-01",
+            "opp": "Hammarby",
+            "v": "D",
+            "gf": 1,
+            "ga": 2,
+            "r": "D"
+          },
+          {
+            "d": "2026-10-28",
+            "opp": "Halmstad",
+            "v": "E",
+            "gf": 3,
+            "ga": 0,
+            "r": "V"
+          },
+          {
+            "d": "2026-10-23",
+            "opp": "Elfsborg",
+            "v": "E",
+            "gf": 0,
+            "ga": 0,
+            "r": "N"
+          }
+        ],
+        "away_recent": [
+          {
+            "d": "2026-11-22",
+            "opp": "Halmstad",
+            "v": "D",
+            "gf": 0,
+            "ga": 3,
+            "r": "D"
+          },
+          {
+            "d": "2026-11-08",
+            "opp": "Mjallby",
+            "v": "D",
+            "gf": 0,
+            "ga": 0,
+            "r": "N"
+          },
+          {
+            "d": "2026-11-01",
+            "opp": "Vasteras SK",
+            "v": "E",
+            "gf": 0,
+            "ga": 1,
+            "r": "D"
+          },
+          {
+            "d": "2026-10-28",
+            "opp": "Hacken",
+            "v": "D",
+            "gf": 0,
+            "ga": 0,
+            "r": "N"
+          },
+          {
+            "d": "2026-10-24",
+            "opp": "Kalmar",
+            "v": "E",
+            "gf": 3,
+            "ga": 0,
+            "r": "V"
+          }
+        ],
+        "h2h": [
+          {
+            "d": "2026-08-02",
+            "h": "Brommapojkarna",
+            "a": "Malmo FF",
+            "hg": 1,
+            "ag": 2
+          },
+          {
+            "d": "2025-07-26",
+            "h": "Brommapojkarna",
+            "a": "Malmo FF",
+            "hg": 2,
+            "ag": 3
+          },
+          {
+            "d": "2025-05-05",
+            "h": "Malmo FF",
+            "a": "Brommapojkarna",
+            "hg": 1,
+            "ag": 2
+          },
+          {
+            "d": "2024-11-10",
+            "h": "Malmo FF",
+            "a": "Brommapojkarna",
+            "hg": 2,
+            "ag": 1
+          },
+          {
+            "d": "2024-06-01",
+            "h": "Brommapojkarna",
+            "a": "Malmo FF",
+            "hg": 2,
+            "ag": 2
+          }
+        ],
         "intel": {
-          "home_elo": 1650,
-          "away_elo": 1650,
-          "elo_diff": 0,
-          "league_rho": -0.08,
-          "home_ppm": 1.5,
-          "home_adj_ppm": 1.5,
-          "away_ppm": 1.5,
-          "away_adj_ppm": 1.5,
-          "confidence": 35,
-          "conf_label": "Volatile"
+          "home_elo": 1777,
+          "away_elo": 1652,
+          "elo_diff": 125,
+          "league_rho": -0.038,
+          "home_ppm": 1.2,
+          "home_adj_ppm": 1.37,
+          "away_ppm": 1.0,
+          "away_adj_ppm": 1.33,
+          "confidence": 52,
+          "conf_label": "Modérée"
         },
         "pick": {
-          "pick_status": "BLOCKED_PICK",
+          "pick_status": "WATCH_PICK",
           "recommended_market": "Under 2.5",
           "pick_reasons": [
-            "Historique incomplet (0/5, 0/5)",
-            "Fiabilité faible (35/100)"
+            "Signal modéré (conf. 52/100, écart Elo 125)"
           ]
         }
       },
-      "data_quality": "missing"
+      "data_quality": "full"
     },
     {
       "id": "espn-401842897",
@@ -3490,79 +5485,206 @@
       "fixture_source": "ESPN Scoreboard",
       "stats_mode": "estimated_from_fd_csv",
       "details": {
-        "home_form": [],
-        "away_form": [],
+        "home_form": [
+          "D",
+          "N",
+          "V",
+          "V",
+          "D"
+        ],
+        "away_form": [
+          "V",
+          "V",
+          "V",
+          "V",
+          "V"
+        ],
         "home_goals": {
-          "gf": 0,
-          "ga": 0,
-          "m": 0
+          "played": 59,
+          "scored": 67,
+          "conceded": 84
         },
         "away_goals": {
-          "gf": 0,
-          "ga": 0,
-          "m": 0
+          "played": 359,
+          "scored": 627,
+          "conceded": 436
         },
         "home_trends": {
-          "n": 0,
-          "over25": 0,
-          "btts": 0
+          "n": 5,
+          "over25": 3,
+          "btts": 2
         },
         "away_trends": {
-          "n": 0,
-          "over25": 0,
-          "btts": 0
+          "n": 5,
+          "over25": 3,
+          "btts": 3
         },
         "home_split": {
-          "form": [],
+          "form": [
+            "V",
+            "D",
+            "V",
+            "V",
+            "D"
+          ],
           "goals": {
-            "gf": 0,
-            "ga": 0,
-            "m": 0
+            "gf": 35,
+            "ga": 36,
+            "m": 29
           },
           "trends": {
-            "n": 0,
-            "over25": 0,
-            "btts": 0
+            "n": 5,
+            "over25": 1,
+            "btts": 1
           }
         },
         "away_split": {
-          "form": [],
+          "form": [
+            "V",
+            "V",
+            "V",
+            "V",
+            "N"
+          ],
           "goals": {
-            "gf": 0,
-            "ga": 0,
-            "m": 0
+            "gf": 247,
+            "ga": 242,
+            "m": 179
           },
           "trends": {
-            "n": 0,
-            "over25": 0,
-            "btts": 0
+            "n": 5,
+            "over25": 1,
+            "btts": 2
           }
         },
-        "home_recent": [],
-        "away_recent": [],
-        "h2h": [],
+        "home_recent": [
+          {
+            "d": "2026-11-21",
+            "opp": "GAIS",
+            "v": "E",
+            "gf": 1,
+            "ga": 3,
+            "r": "D"
+          },
+          {
+            "d": "2026-11-07",
+            "opp": "Orgryte",
+            "v": "E",
+            "gf": 0,
+            "ga": 0,
+            "r": "N"
+          },
+          {
+            "d": "2026-11-01",
+            "opp": "Brommapojkarna",
+            "v": "D",
+            "gf": 1,
+            "ga": 0,
+            "r": "V"
+          },
+          {
+            "d": "2026-10-28",
+            "opp": "Degerfors",
+            "v": "E",
+            "gf": 3,
+            "ga": 0,
+            "r": "V"
+          },
+          {
+            "d": "2026-10-23",
+            "opp": "Halmstad",
+            "v": "D",
+            "gf": 1,
+            "ga": 2,
+            "r": "D"
+          }
+        ],
+        "away_recent": [
+          {
+            "d": "2026-11-23",
+            "opp": "Goteborg",
+            "v": "D",
+            "gf": 3,
+            "ga": 1,
+            "r": "V"
+          },
+          {
+            "d": "2026-11-06",
+            "opp": "Elfsborg",
+            "v": "D",
+            "gf": 4,
+            "ga": 1,
+            "r": "V"
+          },
+          {
+            "d": "2026-11-01",
+            "opp": "Malmo FF",
+            "v": "E",
+            "gf": 2,
+            "ga": 1,
+            "r": "V"
+          },
+          {
+            "d": "2026-10-29",
+            "opp": "Sirius",
+            "v": "D",
+            "gf": 2,
+            "ga": 0,
+            "r": "V"
+          },
+          {
+            "d": "2026-10-25",
+            "opp": "Mjallby",
+            "v": "E",
+            "gf": 2,
+            "ga": 0,
+            "r": "V"
+          }
+        ],
+        "h2h": [
+          {
+            "d": "2026-05-03",
+            "h": "Hammarby",
+            "a": "Vasteras SK",
+            "hg": 3,
+            "ag": 0
+          },
+          {
+            "d": "2024-11-10",
+            "h": "Vasteras SK",
+            "a": "Hammarby",
+            "hg": 1,
+            "ag": 0
+          },
+          {
+            "d": "2024-04-29",
+            "h": "Hammarby",
+            "a": "Vasteras SK",
+            "hg": 2,
+            "ag": 1
+          }
+        ],
         "intel": {
-          "home_elo": 1650,
-          "away_elo": 1650,
-          "elo_diff": 0,
-          "league_rho": -0.08,
-          "home_ppm": 1.5,
-          "home_adj_ppm": 1.5,
-          "away_ppm": 1.5,
-          "away_adj_ppm": 1.5,
-          "confidence": 35,
+          "home_elo": 1691,
+          "away_elo": 1879,
+          "elo_diff": -188,
+          "league_rho": -0.038,
+          "home_ppm": 1.4,
+          "home_adj_ppm": 1.38,
+          "away_ppm": 3.0,
+          "away_adj_ppm": 2.0,
+          "confidence": 51,
           "conf_label": "Volatile"
         },
         "pick": {
-          "pick_status": "BLOCKED_PICK",
+          "pick_status": "WATCH_PICK",
           "recommended_market": "Under 2.5",
           "pick_reasons": [
-            "Historique incomplet (0/5, 0/5)",
-            "Fiabilité faible (35/100)"
+            "Signal modéré (conf. 51/100, écart Elo 188)"
           ]
         }
       },
-      "data_quality": "missing"
+      "data_quality": "full"
     }
   ]
 }
