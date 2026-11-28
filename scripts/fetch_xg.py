@@ -52,6 +52,7 @@ ALIASES = {
     "wolves": "wolverhamptonwanderers",
     "newcastle": "newcastleunited",
     "tottenham": "tottenhamhotspur",
+    "lafc": "losangelesfc",
     "spurs": "tottenhamhotspur",
     "brighton": "brightonhovealbion",
     "westham": "westhamunited",
