@@ -449,41 +449,58 @@ def main() -> None:
         "Eliteserien": "NOR",
         "Allsvenskan": "SWE",
     }
+    import csv as _csv, io as _io, datetime as _dt
+    from match_details import norm as _norm, parse_dt as _parse_dt
+
     for lg, code in new_div_codes.items():
+        url = f"https://www.football-data.co.uk/new/{code}.csv"
         try:
-            import csv as _csv, io as _io, datetime as _dt
-            from match_details import norm as _norm, parse_dt as _parse_dt
-            txt = http_get_text(f"https://www.football-data.co.uk/new/{code}.csv", timeout=15)
-            if txt:
-                rows, goals = [], {}
-                for r in _csv.DictReader(_io.StringIO(txt)):
-                    h = (r.get("Home") or r.get("HomeTeam") or "").strip()
-                    a = (r.get("Away") or r.get("AwayTeam") or "").strip()
-                    hg = r.get("HG") if r.get("HG") not in (None, "") else r.get("FTHG")
-                    ag = r.get("AG") if r.get("AG") not in (None, "") else r.get("FTAG")
-                    if not h or not a or hg in (None, "") or ag in (None, ""):
-                        continue
-                    try:
-                        ih, ia = int(float(hg)), int(float(ag))
-                    except ValueError:
-                        continue
-                    nh, na = _norm(h), _norm(a)
-                    for k, s, c in ((nh, ih, ia), (na, ia, ih)):
-                        g = goals.setdefault(k, {"played": 0, "scored": 0, "conceded": 0})
-                        g["played"] += 1; g["scored"] += s; g["conceded"] += c
-                    d_raw = r.get("Date") or r.get("date") or ""
-                    rec = {
-                        "d": _parse_dt(d_raw) if d_raw else _dt.date(1970, 1, 1),
-                        "h": h, "a": a, "nh": nh, "na": na,
-                        "score": f"{ih}-{ia}", "ih": ih, "ia": ia,
-                    }
-                    rec["date"] = rec["d"].isoformat()
-                    goals.setdefault("_records", []).append(rec)
-                recs = sorted(goals.pop("_records", []), key=lambda x: x["d"], reverse=True)
-                if recs:
-                    hist_cache[lg] = (recs, goals)
-        except Exception:
-            pass
+            txt = http_get_text(url, timeout=15)
+            if not txt or not txt.strip():
+                print(f"[WARN] /new/{code}.csv ({lg}): contenu vide")
+                continue
+            reader = _csv.DictReader(_io.StringIO(txt))
+            cols = set(reader.fieldnames or [])
+            has_home = "Home" in cols or "HomeTeam" in cols
+            has_away = "Away" in cols or "AwayTeam" in cols
+            has_hg = "HG" in cols or "FTHG" in cols
+            has_ag = "AG" in cols or "FTAG" in cols
+            if not (has_home and has_away and has_hg and has_ag):
+                print(f"[WARN] /new/{code}.csv ({lg}): colonnes attendues absentes ({sorted(cols)[:8]})")
+                continue
+
+            goals = {}
+            for r in reader:
+                h = (r.get("Home") or r.get("HomeTeam") or "").strip()
+                a = (r.get("Away") or r.get("AwayTeam") or "").strip()
+                hg = r.get("HG") if r.get("HG") not in (None, "") else r.get("FTHG")
+                ag = r.get("AG") if r.get("AG") not in (None, "") else r.get("FTAG")
+                if not h or not a or hg in (None, "") or ag in (None, ""):
+                    continue
+                try:
+                    ih, ia = int(float(hg)), int(float(ag))
+                except ValueError:
+                    continue
+                nh, na = _norm(h), _norm(a)
+                for k, s, c in ((nh, ih, ia), (na, ia, ih)):
+                    g = goals.setdefault(k, {"played": 0, "scored": 0, "conceded": 0})
+                    g["played"] += 1; g["scored"] += s; g["conceded"] += c
+                d_raw = r.get("Date") or r.get("date") or ""
+                rec = {
+                    "d": _parse_dt(d_raw) if d_raw else _dt.date(1970, 1, 1),
+                    "h": h, "a": a, "nh": nh, "na": na,
+                    "score": f"{ih}-{ia}", "ih": ih, "ia": ia,
+                }
+                rec["date"] = rec["d"].isoformat()
+                goals.setdefault("_records", []).append(rec)
+
+            recs = sorted(goals.pop("_records", []), key=lambda x: x["d"], reverse=True)
+            if recs:
+                hist_cache[lg] = (recs, goals)
+            else:
+                print(f"[WARN] /new/{code}.csv ({lg}): aucune ligne valide exploitable")
+        except Exception as exc:
+            print(f"[WARN] /new/{code}.csv ({lg}) indisponible: {exc}")
     _elo_map, _rho_map, _csv_elo = fetch_club_elo(), {}, {}
     q_counts = {"full": 0, "partial": 0, "missing": 0}
     for m in all_matches:
