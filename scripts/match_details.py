@@ -215,7 +215,7 @@ def fetch_club_elo(date_str=None):
     for proto in ("https", "http"):
         try:
             req = urllib.request.Request(f"{proto}://api.clubelo.com/{day}", headers={"User-Agent": "QuantPitch/2.1"})
-            with urllib.request.urlopen(req, timeout=8) as resp:
+            with urllib.request.urlopen(req, timeout=2) as resp:
                 text = resp.read().decode("utf-8", errors="ignore")
             out = {}
             for row in csv.DictReader(io.StringIO(text)):
@@ -328,7 +328,7 @@ def fetch_club_elo(date_str=None):
     for proto in ("https", "http"):
         try:
             req = urllib.request.Request(f"{proto}://api.clubelo.com/{day}", headers={"User-Agent": "QuantPitch/2.1"})
-            with urllib.request.urlopen(req, timeout=8) as resp:
+            with urllib.request.urlopen(req, timeout=2) as resp:
                 text = resp.read().decode("utf-8", errors="ignore")
             out = {}
             for row in csv.DictReader(io.StringIO(text)):
