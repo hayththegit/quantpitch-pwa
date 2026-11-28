@@ -63,6 +63,57 @@ def recent_trends(team_key, recs, pool, limit=5):
             if n >= limit: break
     return {"n": n, "over25": o25, "btts": btts}
 
+def _rec_info(x, pool):
+    h_raw = x.get("h", "")
+    a_raw = x.get("a", "")
+    hk = match_key(h_raw, pool)
+    ak = match_key(a_raw, pool)
+    hg = int(x["hg"] if "hg" in x else x.get("fthg", 0))
+    ag = int(x["ag"] if "ag" in x else x.get("ftag", 0))
+    dt = str(x.get("d") or x.get("date") or "")
+    return hk, ak, h_raw, a_raw, hg, ag, dt
+
+def venue_stats(team_key, recs, pool, side):
+    form = []
+    gf_tot = ga_tot = m_tot = o25 = btts = 0
+    for x in recs:
+        hk, ak, _, _, hg, ag, _ = _rec_info(x, pool)
+        if side == "H" and hk != team_key:
+            continue
+        if side == "A" and ak != team_key:
+            continue
+        gf, ga = (hg, ag) if side == "H" else (ag, hg)
+        gf_tot += gf
+        ga_tot += ga
+        m_tot += 1
+        if len(form) < 5:
+            form.append("V" if gf > ga else ("N" if gf == ga else "D"))
+            if gf + ga > 2:
+                o25 += 1
+            if gf > 0 and ga > 0:
+                btts += 1
+    return {
+        "form": form,
+        "goals": {"gf": gf_tot, "ga": ga_tot, "m": m_tot},
+        "trends": {"n": len(form), "over25": o25, "btts": btts},
+    }
+
+def recent_matches(team_key, recs, pool, limit=5):
+    out = []
+    for x in recs:
+        hk, ak, h_raw, a_raw, hg, ag, dt = _rec_info(x, pool)
+        if hk == team_key:
+            opp, venue, gf, ga = a_raw, "D", hg, ag
+        elif ak == team_key:
+            opp, venue, gf, ga = h_raw, "E", ag, hg
+        else:
+            continue
+        res = "V" if gf > ga else ("N" if gf == ga else "D")
+        out.append({"d": dt, "opp": opp, "v": venue, "gf": gf, "ga": ga, "r": res})
+        if len(out) >= limit:
+            break
+    return out
+
 def build_details(home, away, recs, goals):
     hk, ak = match_key(home, goals), match_key(away, goals)
     hf, af, h2h = [], [], []
@@ -77,4 +128,16 @@ def build_details(home, away, recs, goals):
             h2h.append({"date": x["date"], "home": x["h"], "away": x["a"], "score": x["score"]})
         if len(hf) >= 5 and len(af) >= 5 and len(h2h) >= 5: break
     empty = {"played": 0, "scored": 0, "conceded": 0}
-    return {"home_form": hf, "away_form": af, "home_goals": goals.get(hk, empty), "away_goals": goals.get(ak, empty), "home_trends": recent_trends(hk, recs, goals.keys()), "away_trends": recent_trends(ak, recs, goals.keys()), "h2h": h2h}
+    return {
+        "home_form": hf,
+        "away_form": af,
+        "home_goals": goals.get(hk, empty),
+        "away_goals": goals.get(ak, empty),
+        "home_trends": recent_trends(hk, recs, goals.keys()),
+        "away_trends": recent_trends(ak, recs, goals.keys()),
+        "home_split": venue_stats(hk, recs, goals.keys(), "H"),
+        "away_split": venue_stats(ak, recs, goals.keys(), "A"),
+        "home_recent": recent_matches(hk, recs, goals.keys(), 5),
+        "away_recent": recent_matches(ak, recs, goals.keys(), 5),
+        "h2h": h2h,
+    }
