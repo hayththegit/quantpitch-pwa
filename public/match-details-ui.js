@@ -89,8 +89,139 @@
     });
   }
 
+  let qpSignalsOpen = true;
+
+  function qpDcScan(m) {
+    const lh = m.league_home || 1.45, la = m.league_away || 1.15;
+    const lH = Math.max(0.15, ((m.home_xg || lh) * (m.away_xga || la)) / lh);
+    const lA = Math.max(0.15, ((m.away_xg || la) * (m.home_xga || lh)) / la);
+    const rho = (m.details && m.details.intel && typeof m.details.intel.league_rho === 'number') ? m.details.intel.league_rho : -0.08;
+    const fact = [1, 1, 2, 6, 24, 120, 720];
+    const pH = fact.map((f, k) => Math.exp(-lH) * Math.pow(lH, k) / f);
+    const pA = fact.map((f, k) => Math.exp(-lA) * Math.pow(lA, k) / f);
+    let tot = 0, p1 = 0, p2 = 0, po25 = 0, pbtts = 0;
+    const g = [];
+    for (let x = 0; x < 7; x++) {
+      g[x] = [];
+      for (let y = 0; y < 7; y++) {
+        let tau = 1;
+        if (x === 0 && y === 0) tau = 1 - lH * lA * rho;
+        else if (x === 1 && y === 0) tau = 1 + lA * rho;
+        else if (x === 0 && y === 1) tau = 1 + lH * rho;
+        else if (x === 1 && y === 1) tau = 1 - rho;
+        const v = Math.max(0, pH[x] * pA[y] * tau);
+        g[x][y] = v; tot += v;
+      }
+    }
+    for (let x = 0; x < 7; x++) for (let y = 0; y < 7; y++) {
+      const p = g[x][y] / (tot || 1);
+      if (x > y) p1 += p; else if (y > x) p2 += p;
+      if (x + y > 2) po25 += p;
+      if (x > 0 && y > 0) pbtts += p;
+    }
+    return { p1, p2, po25, pu25: 1 - po25, pbtts };
+  }
+
+  function qpSelectMatch(idx) {
+    const selects = document.querySelectorAll('select');
+    const sel = document.getElementById('matchSelect') || selects[1];
+    if (!sel) return;
+    if (!Array.from(sel.options).some(o => Number(o.value) === idx) && selects[0]) {
+      selects[0].selectedIndex = 0;
+      selects[0].dispatchEvent(new Event('change', { bubbles: true }));
+    }
+    sel.value = String(idx);
+    sel.dispatchEvent(new Event('change', { bubbles: true }));
+    const card = document.getElementById('qp-match-details');
+    if (card) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function renderTopSignals(cur) {
+    if (typeof loadedMatches === 'undefined' || !Array.isArray(loadedMatches) || !loadedMatches.length) return;
+    const dInp = document.querySelector('input[type="date"]');
+    const day = (cur && (cur.kickoff_utc || cur.kickoff) || (dInp && dInp.value) || '').slice(0, 10);
+    if (!day) return;
+    const host = document.getElementById('qp-top-signals') || (() => {
+      const c = document.createElement('div');
+      c.id = 'qp-top-signals';
+      c.className = 'card';
+      c.style.marginBottom = '14px';
+      const det = document.getElementById('qp-match-details');
+      if (det && det.parentNode) det.parentNode.insertBefore(c, det);
+      return c;
+    })();
+    if (!host) return;
+
+    const picks = [];
+    loadedMatches.forEach((m, idx) => {
+      if ((m.kickoff_utc || m.kickoff || '').slice(0, 10) !== day) return;
+      const st = qpDcScan(m);
+      const d = m.details || {}, it = d.intel || {};
+      const conf = it.confidence || 50, ed = it.elo_diff || 0;
+      const ht = (d.home_split && d.home_split.trends) || d.home_trends || {};
+      const at = (d.away_split && d.away_split.trends) || d.away_trends || {};
+      const tn = (ht.n || 0) + (at.n || 0);
+      const rO25 = tn ? ((ht.over25 || 0) + (at.over25 || 0)) / tn : 0.5;
+      const rBtts = tn ? ((ht.btts || 0) + (at.btts || 0)) / tn : 0.5;
+      const cands = [];
+      if (st.p1 >= 0.56) cands.push({ mkt: '1 (' + qpShort(m.home) + ')', p: st.p1, sc: st.p1 * 100 + conf * 0.25 + Math.max(0, ed / 15), tag: ed > 0 ? 'Elo +' + ed : '' });
+      if (st.p2 >= 0.54) cands.push({ mkt: '2 (' + qpShort(m.away) + ')', p: st.p2, sc: st.p2 * 100 + conf * 0.25 + Math.max(0, -ed / 15), tag: ed < 0 ? 'Elo +' + (-ed) : '' });
+      if (st.po25 >= 0.60) cands.push({ mkt: 'Over 2.5', p: st.po25, sc: st.po25 * 100 + conf * 0.25 + rO25 * 16, tag: tn ? 'Réel ' + ((ht.over25||0)+(at.over25||0)) + '/' + tn : '' });
+      if (st.pu25 >= 0.58) cands.push({ mkt: 'Under 2.5', p: st.pu25, sc: st.pu25 * 100 + conf * 0.25 + (1 - rO25) * 16, tag: tn ? 'Réel ' + (tn - (ht.over25||0) - (at.over25||0)) + '/' + tn : '' });
+      if (st.pbtts >= 0.60) cands.push({ mkt: 'BTTS Oui', p: st.pbtts, sc: st.pbtts * 100 + conf * 0.25 + rBtts * 16, tag: tn ? 'Réel ' + ((ht.btts||0)+(at.btts||0)) + '/' + tn : '' });
+      cands.sort((a, b) => b.sc - a.sc);
+      if (cands[0]) picks.push({ idx, m, best: cands[0], conf });
+    });
+
+    picks.sort((a, b) => b.best.sc - a.best.sc);
+    const top = picks.slice(0, 6);
+    if (!top.length) { host.style.display = 'none'; return; }
+    host.style.display = '';
+    const dLab = day.slice(8, 10) + '/' + day.slice(5, 7);
+
+    host.innerHTML = `
+      <div class="card-header" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:${qpSignalsOpen ? '8px' : '0'};">
+        <span class="card-title">TOP SIGNAUX DU JOUR · ${dLab} (${top.length})</span>
+        <button type="button" id="qp-sig-toggle" style="padding:3px 8px;border-radius:6px;border:1px solid #1e293b;background:#0f172a;color:#94a3b8;font-size:11px;font-weight:600;cursor:pointer;">${qpSignalsOpen ? 'Masquer' : 'Afficher'}</button>
+      </div>
+      ${qpSignalsOpen ? top.map(({ idx, m, best, conf }) => {
+        const pct = (best.p * 100).toFixed(0);
+        const odd = (1 / best.p).toFixed(2);
+        const tm = (m.kickoff || m.kickoff_utc || '').slice(11, 16);
+        return `<div data-qp-idx="${idx}" style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 6px;border-bottom:1px solid rgba(30,41,59,0.65);cursor:pointer;">
+          <div style="min-width:0;">
+            <div style="font-size:10px;color:#64748b;">${tm} · ${m.league || ''}</div>
+            <div style="font-size:12px;font-weight:700;color:#f8fafc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${m.home} vs ${m.away}</div>
+          </div>
+          <div style="flex-shrink:0;text-align:right;">
+            <div style="display:inline-block;padding:2px 7px;border-radius:999px;background:rgba(16,185,129,0.16);color:#34d399;font-size:11px;font-weight:800;">${best.mkt} · ${pct}% <span style="color:#94a3b8;font-weight:600;">@${odd}</span></div>
+            <div style="font-size:10px;color:#94a3b8;margin-top:2px;">${best.tag ? best.tag + ' · ' : ''}Conf. ${conf}</div>
+          </div>
+        </div>`;
+      }).join('') : ''}`;
+
+    const tgl = document.getElementById('qp-sig-toggle');
+    if (tgl) tgl.onclick = () => { qpSignalsOpen = !qpSignalsOpen; renderTopSignals(qpCurrentMatch); };
+    host.querySelectorAll('[data-qp-idx]').forEach(el => {
+      el.onclick = () => qpSelectMatch(Number(el.dataset.qpIdx));
+    });
+  }
+
+  function qpSyncRho(m) {
+    const r = m && m.details && m.details.intel && m.details.intel.league_rho;
+    if (typeof r !== 'number' || Number.isNaN(r)) return;
+    if (typeof settings !== 'undefined' && settings.rho !== r) {
+      settings.rho = r;
+      const inp = document.getElementById('set-rho');
+      if (inp) inp.value = r;
+      if (typeof runAnalysis === 'function') runAnalysis();
+    }
+  }
+
   function renderDetails(m) {
     qpCurrentMatch = m;
+    qpSyncRho(m);
+    setTimeout(() => renderTopSignals(m), 20);
     const host = document.getElementById('qp-match-details') || (() => {
       const c = document.createElement('div');
       c.id = 'qp-match-details';
@@ -162,6 +293,19 @@
           <button type="button" data-qp-split="venue" style="${btnStyle(qpSplitMode === 'venue')}">Dom./Ext.</button>
         </div>
       </div>
+      ${(() => {
+        const it = d.intel || {};
+        if (!it.home_elo) return '';
+        const diff = it.elo_diff || 0;
+        const dCol = diff > 25 ? '#34d399' : (diff < -25 ? '#f87171' : '#94a3b8');
+        const cVal = it.confidence ?? 50;
+        const cCol = cVal >= 72 ? '#34d399' : (cVal >= 52 ? '#fbbf24' : '#f87171');
+        return `<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px;padding:7px 8px;border-radius:8px;background:#0b1220;border:1px solid #1e293b;font-size:11px;">
+          <div><div style="color:#64748b;font-size:10px;">ELO</div><div style="color:#f8fafc;font-weight:700;">${it.home_elo} · ${it.away_elo} <span style="color:${dCol};">(${diff >= 0 ? '+' : ''}${diff})</span></div></div>
+          <div><div style="color:#64748b;font-size:10px;">PPM ADJ.</div><div style="color:#e2e8f0;font-weight:700;">${it.home_adj_ppm ?? '-'} vs ${it.away_adj_ppm ?? '-'}</div></div>
+          <div style="text-align:right;"><div style="color:#64748b;font-size:10px;">CONFIANCE</div><div style="color:${cCol};font-weight:800;">${cVal}/100 · ${it.conf_label || ''}</div></div>
+        </div>`;
+      })()}
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;">
         <div>
           <div style="font-weight:700;color:#f8fafc;font-size:13px;margin-bottom:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
