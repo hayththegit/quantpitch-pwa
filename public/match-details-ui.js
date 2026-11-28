@@ -99,34 +99,14 @@
   let qpSignalsOpen = true;
 
   function qpDcScan(m) {
-    const lh = m.league_home || 1.45, la = m.league_away || 1.15;
-    const lH = Math.max(0.15, ((m.home_xg || lh) * (m.away_xga || la)) / lh);
-    const lA = Math.max(0.15, ((m.away_xg || la) * (m.home_xga || lh)) / la);
-    const rho = (m.details && m.details.intel && typeof m.details.intel.league_rho === 'number') ? m.details.intel.league_rho : -0.08;
-    const fact = [1, 1, 2, 6, 24, 120, 720];
-    const pH = fact.map((f, k) => Math.exp(-lH) * Math.pow(lH, k) / f);
-    const pA = fact.map((f, k) => Math.exp(-lA) * Math.pow(lA, k) / f);
-    let tot = 0, p1 = 0, p2 = 0, po25 = 0, pbtts = 0;
-    const g = [];
-    for (let x = 0; x < 7; x++) {
-      g[x] = [];
-      for (let y = 0; y < 7; y++) {
-        let tau = 1;
-        if (x === 0 && y === 0) tau = 1 - lH * lA * rho;
-        else if (x === 1 && y === 0) tau = 1 + lA * rho;
-        else if (x === 0 && y === 1) tau = 1 + lH * rho;
-        else if (x === 1 && y === 1) tau = 1 - rho;
-        const v = Math.max(0, pH[x] * pA[y] * tau);
-        g[x][y] = v; tot += v;
-      }
-    }
-    for (let x = 0; x < 7; x++) for (let y = 0; y < 7; y++) {
-      const p = g[x][y] / (tot || 1);
-      if (x > y) p1 += p; else if (y > x) p2 += p;
-      if (x + y > 2) po25 += p;
-      if (x > 0 && y > 0) pbtts += p;
-    }
-    return { p1, p2, po25, pu25: 1 - po25, pbtts };
+    const rho = m.details?.intel?.league_rho;
+    const model = window.QPModel.computeMatchModel({
+      homeXg: m.home_xg, homeXga: m.home_xga,
+      awayXg: m.away_xg, awayXga: m.away_xga,
+      leagueHome: m.league_home, leagueAway: m.league_away,
+      rho: Number.isFinite(rho) ? rho : -0.08
+    });
+    return { p1: model.p1, p2: model.p2, po25: model.o25, pu25: model.u25, pbtts: model.bttsYes };
   }
 
   function qpSelectMatch(idx) {

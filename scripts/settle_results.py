@@ -1,6 +1,7 @@
 import datetime
 import json
 import os
+import unicodedata
 import urllib.request
 
 MATCHES_PATH = "public/data/matches.json"
@@ -43,6 +44,17 @@ def save_json(path, data):
         json.dump(data, f, indent=2, ensure_ascii=False)
 
 
+def normalize_team_name(name):
+    value = unicodedata.normalize("NFKD", str(name or "")).encode("ascii", "ignore").decode("ascii").lower()
+    value = "".join(ch for ch in value if ch.isalnum())
+    aliases = {
+        "psg": "parissaintgermain", "parissg": "parissaintgermain",
+        "manutd": "manchesterunited", "manunited": "manchesterunited",
+        "mancity": "manchestercity", "internazionale": "inter", "intermilan": "inter",
+    }
+    return aliases.get(value, value)
+
+
 def fetch_final_scores(dates_yyyymmdd):
     results = {}
     for league, code in ESPN_LEAGUES.items():
@@ -67,7 +79,7 @@ def fetch_final_scores(dates_yyyymmdd):
                     h_goals = int(h_obj.get("score", 0))
                     a_goals = int(a_obj.get("score", 0))
                     day = (ev.get("date") or "")[:10]
-                    key = f"{day}|{h_name.lower()}|{a_name.lower()}"
+                    key = "{}|{}|{}".format(day, normalize_team_name(h_name), normalize_team_name(a_name))
                     results[key] = {"home_goals": h_goals, "away_goals": a_goals}
             except Exception:
                 continue
@@ -76,26 +88,34 @@ def fetch_final_scores(dates_yyyymmdd):
 
 def evaluate_market(market, hg, ag):
     tot = hg + ag
-    if market.startswith("1 ("):
+    label = str(market or "").strip().lower()
+    if label.startswith("1 (") or label in ("1", "victoire domicile"):
         return hg > ag
-    if market.startswith("2 ("):
+    if label.startswith("2 (") or label in ("2", "victoire extérieur", "victoire exterieur"):
         return ag > hg
-    if market == "1X":
+    if label in ("1x", "double chance 1x"):
         return hg >= ag
-    if market == "X2":
+    if label in ("x2", "double chance x2"):
         return ag >= hg
-    if market == "Over 2.5":
+    if label in ("over 2.5", "over 2.5 buts"):
         return tot >= 3
-    if market == "Under 2.5":
+    if label in ("under 2.5", "under 2.5 buts"):
         return tot <= 2
-    if market == "BTTS Oui":
+    if label in ("btts oui", "btts oui (gg)"):
         return hg >= 1 and ag >= 1
+    if label in ("btts non", "btts non (ng)"):
+        return hg == 0 or ag == 0
     return None
 
 
 def main():
     current = load_json(MATCHES_PATH, {"matches": []}).get("matches", [])
-    history = load_json(HISTORY_PATH, {"items": {}})["items"]
+    history_payload = load_json(HISTORY_PATH, {"items": {}})
+    history = history_payload.get("items", {}) if isinstance(history_payload, dict) else {}
+    history = {
+        "{}|{}|{}".format(item.get("day", ""), normalize_team_name(item.get("home", "")), normalize_team_name(item.get("away", ""))): item
+        for item in history.values()
+    }
 
     # 1. Enregistrer les picks du jour dans l'historique persistant
     for m in current:
@@ -106,7 +126,7 @@ def main():
             continue
         day = (m.get("kickoff_utc") or "")[:10]
         h, a = m.get("home", ""), m.get("away", "")
-        key = f"{day}|{h.lower()}|{a.lower()}"
+        key = "{}|{}|{}".format(day, normalize_team_name(h), normalize_team_name(a))
         dq = m.get("data_quality")
         if dq not in ("full", "partial", "missing"):
             h_cnt = len(det.get("home_recent") or [])
