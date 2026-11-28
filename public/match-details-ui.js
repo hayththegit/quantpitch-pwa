@@ -239,19 +239,15 @@
 
   let qpHelpOpen = false;
 
-    const origRender = window.qpRenderMatchDetails || null;
-  window.addEventListener('quantpitch:match-cleared', () => {
-    qpCurrentMatch = null;
-    const host = document.getElementById('qp-match-details-card');
-    if (host) {
-      host.innerHTML = '<div class="card-header"><span class="card-title">FORME, BUTS & HISTORIQUE</span></div><div class="qp-empty-state">Aucun match sélectionné. Choisis un match pour afficher la lecture, la forme et l\'historique.</div>';
-    }
+  let qpHasExplicitMatch = false;
+  window.addEventListener('quantpitch:match-selected', () => {
+    qpHasExplicitMatch = true;
   });
-
   window.addEventListener('quantpitch:match-cleared', () => {
+    qpHasExplicitMatch = false;
     qpCurrentMatch = null;
     const host = document.getElementById('qp-match-details-card');
-    if (host) host.innerHTML = '<div class="card-header"><span class="card-title">FORME, BUTS & HISTORIQUE</span></div><div class="qp-empty-state">Aucun match sélectionné. Choisis un match pour afficher la lecture, la forme et l\'historique.</div>';
+    if (host) host.innerHTML = '<div class="card-header"><span class="card-title">FORME, BUTS & HISTORIQUE</span></div><div class="qp-empty-state">Aucun match sélectionné. Choisis un match pour afficher la lecture, la forme et l'historique.</div>';
   });
 
   function qpBuildStory(m, d) {
@@ -378,6 +374,10 @@
       }).join('') : '<div style="font-size:12px;color:#64748b;padding:4px 0;">Aucun match récent</div>';
     }
 
+    if (!qpHasExplicitMatch && !qpCurrentMatch) {
+      host.innerHTML = '<div class="card-header"><span class="card-title">FORME, BUTS & HISTORIQUE</span></div><div class="qp-empty-state">Aucun match sélectionné. Choisis un match pour afficher la lecture, la forme et l'historique.</div>';
+      return;
+    }
     host.innerHTML = `
       <div class="card-header" style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
         <span class="card-title">FORME, BUTS & HISTORIQUE</span>

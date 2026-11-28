@@ -152,8 +152,8 @@ function renderEmptyAnalysisState() {
   setText('txt-p1', '1: --');
   setText('txt-px', 'X: --');
   setText('txt-p2', '2: --');
-  setText('lambda-home', '--');
-  setText('lambda-away', '--');
+  setText('res-lambda-h', '--');
+  setText('res-lambda-a', '--');
   setText('xg-home-out', '--');
   setText('xg-away-out', '--');
   const setW = (id, w) => { const el = document.getElementById(id); if (el) el.style.width = w; };
