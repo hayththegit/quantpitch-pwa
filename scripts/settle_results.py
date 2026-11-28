@@ -107,6 +107,11 @@ def main():
         day = (m.get("kickoff_utc") or "")[:10]
         h, a = m.get("home", ""), m.get("away", "")
         key = f"{day}|{h.lower()}|{a.lower()}"
+        dq = m.get("data_quality")
+        if dq not in ("full", "partial", "missing"):
+            h_cnt = len(det.get("home_recent") or [])
+            a_cnt = len(det.get("away_recent") or [])
+            dq = "full" if (h_cnt > 0 and a_cnt > 0) else ("partial" if (h_cnt > 0 or a_cnt > 0) else "missing")
         if key not in history:
             history[key] = {
                 "day": day,
@@ -116,10 +121,13 @@ def main():
                 "status": status,
                 "market": pk.get("recommended_market", ""),
                 "confidence": (det.get("intel") or {}).get("confidence", 50),
+                "data_quality": dq,
                 "settled": False,
                 "won": None,
                 "score": None,
             }
+        elif not history[key].get("data_quality"):
+            history[key]["data_quality"] = dq
 
     # 2. Récupérer les scores terminés sur les 3 derniers jours
     today = datetime.datetime.now(datetime.timezone.utc).date()
@@ -151,6 +159,8 @@ def main():
         "live_settled": len(settled_live),
         "wins_live": sum(1 for x in settled_live if x["won"]),
         "winrate_live": round(100 * sum(1 for x in settled_live if x["won"]) / len(settled_live), 1) if settled_live else 0.0,
+        "settled_full": sum(1 for x in settled_all if x.get("data_quality") == "full"),
+        "wins_full": sum(1 for x in settled_all if x.get("data_quality") == "full" and x["won"]),
         "recent_settled": settled_all[:20],
     }
 
