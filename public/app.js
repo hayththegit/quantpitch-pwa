@@ -119,6 +119,7 @@ window.selectMatchById = function(matchId) {
     }
     select.value = String(idx);
   }
+  hasUserSelectedMatch = true;
   applyMatchToForm(loadedMatches[idx]);
   return loadedMatches[idx];
 };
@@ -126,6 +127,7 @@ window.selectMatchById = function(matchId) {
 document.getElementById('auto-match-select').addEventListener('change', (e) => {
   const m = loadedMatches[e.target.value];
   if (!m) return;
+  hasUserSelectedMatch = true;
   applyMatchToForm(m);
 });
 
@@ -141,6 +143,8 @@ document.addEventListener('click', (e) => {
   const found = loadedMatches.find(m => m.home && m.away && txt.includes(m.home.toLowerCase().slice(0, 8)) && txt.includes(m.away.toLowerCase().slice(0, 6)));
   if (found) window.selectMatchById(found.id);
 });
+
+let hasUserSelectedMatch = false;
 
 function runAnalysis() {
   const homeName = document.getElementById('home-name').value.trim() || 'Domicile';
@@ -201,8 +205,13 @@ function runAnalysis() {
   scanValueBets();
 }
 
-function scanValueBets() {
+function scanValueBets(force = false) {
   if (!lastModel) runAnalysis();
+  if (!force && !hasUserSelectedMatch) {
+    const vc = document.getElementById('value-results-container');
+    if (vc) vc.innerHTML = '<div class="qp-empty-state">Aucun match sélectionné pour le moment. Choisis un match sur l\'accueil ou saisis tes cotes puis clique sur « Scanner la Value & Calculer Kelly ».</div>';
+    return;
+  }
   const o1 = parseFloat(document.getElementById('odd-1').value) || 0, ox = parseFloat(document.getElementById('odd-x').value) || 0, o2 = parseFloat(document.getElementById('odd-2').value) || 0;
   const o25 = parseFloat(document.getElementById('odd-o25').value) || 0, u25 = parseFloat(document.getElementById('odd-u25').value) || 0;
   const bttsY = parseFloat(document.getElementById('odd-btts-y').value) || 0, bttsN = parseFloat(document.getElementById('odd-btts-n').value) || 0;
@@ -297,7 +306,7 @@ function switchTab(id) {
 }
 document.querySelectorAll('.nav-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.target)));
 document.getElementById('btn-run-model').addEventListener('click', runAnalysis);
-document.getElementById('btn-scan-value').addEventListener('click', scanValueBets);
+document.getElementById('btn-scan-value').addEventListener('click', () => { hasUserSelectedMatch = true; scanValueBets(true); });
 document.getElementById('btn-save-settings').addEventListener('click', () => {
   settings.bankroll = parseFloat(document.getElementById('set-bankroll').value) || 1000;
   settings.currency = document.getElementById('set-currency').value || 'MAD';
