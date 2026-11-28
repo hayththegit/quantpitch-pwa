@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#080c14" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>QuantPitch — Football Quant & Kelly PWA</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
@@ -16,49 +15,124 @@
     <header class="topbar">
       <div class="brand">
         <div class="brand-badge">xG</div>
-        <div>
-          <h1>QuantPitch</h1>
-          <span>Poisson · Dixon-Coles · Kelly</span>
-        </div>
+        <div><h1>QuantPitch</h1><span>Poisson · Dixon-Coles · Kelly</span></div>
       </div>
       <div class="bankroll-pill" id="header-bankroll">1000.00 MAD</div>
     </header>
-
     <main class="content">
       <section id="tab-analyze" class="tab-panel active">
         <div class="card" style="padding:10px 14px;">
           <div class="field" style="margin-bottom:0;">
             <label id="feed-status-label">Matchs du jour (Flux Auto GitHub)</label>
-            <select id="auto-match-select">
-              <option value="">Chargement des matchs...</option>
-            </select>
+            <select id="auto-match-select"><option value="">Chargement des matchs...</option></select>
           </div>
         </div>
-
         <div class="card">
-          <div class="card-header">
-            <span class="card-title">1. Données xG / xGA du Match</span>
-            <span class="badge badge-neutral" id="vig-badge">Vig 1X2: --</span>
-          </div>
-
+          <div class="card-header"><span class="card-title">1. Données xG / xGA du Match</span><span class="badge badge-neutral" id="vig-badge">Vig 1X2: --</span></div>
           <div class="grid-2">
-            <div class="field">
-              <label>Équipe Domicile (1)</label>
-              <input type="text" id="home-name" value="Real Madrid" />
-            </div>
-            <div class="field">
-              <label>Équipe Extérieur (2)</label>
-              <input type="text" id="away-name" value="FC Barcelone" />
-            </div>
+            <div class="field"><label>Équipe Domicile (1)</label><input type="text" id="home-name" value="Real Madrid" /></div>
+            <div class="field"><label>Équipe Extérieur (2)</label><input type="text" id="away-name" value="FC Barcelone" /></div>
           </div>
-
           <div class="grid-2">
-            <div class="field">
-              <label>xG Domicile (Attaque 1)</label>
-              <input type="number" step="0.01" id="home-xg" value="2.15" />
-            </div>
-            <div class="field">
-              <label>xGA Domicile (Défense 1)</label>
-              <input type="number" step="0.01" id="home-xga
-cat << 'EOF' > requirements.txt
-requests>=2.31.0
+            <div class="field"><label>xG Domicile (Attaque 1)</label><input type="number" step="0.01" id="home-xg" value="2.15" /></div>
+            <div class="field"><label>xGA Domicile (Défense 1)</label><input type="number" step="0.01" id="home-xga" value="0.92" /></div>
+          </div>
+          <div class="grid-2">
+            <div class="field"><label>xG Extérieur (Attaque 2)</label><input type="number" step="0.01" id="away-xg" value="1.88" /></div>
+            <div class="field"><label>xGA Extérieur (Défense 2)</label><input type="number" step="0.01" id="away-xga" value="1.10" /></div>
+          </div>
+          <div class="grid-2">
+            <div class="field"><label>Moy. Buts Ligue (Dom)</label><input type="number" step="0.01" id="league-home-avg" value="1.52" /></div>
+            <div class="field"><label>Moy. Buts Ligue (Ext)</label><input type="number" step="0.01" id="league-away-avg" value="1.21" /></div>
+          </div>
+          <button class="btn btn-primary" id="btn-run-model">Calculer les Probabilités</button>
+        </div>
+        <div class="card">
+          <div class="card-header"><span class="card-title">2. Espérance de Buts (λ) & 1X2</span><span class="badge badge-ev" id="dc-indicator">Dixon-Coles ρ = -0.08</span></div>
+          <div class="lambda-box">
+            <div><div class="lambda-val" id="res-lambda-h">1.56</div><div class="lambda-lbl" id="lbl-lambda-h">λ Domicile</div></div>
+            <div class="mono" style="color:var(--muted);font-weight:700;">VS</div>
+            <div><div class="lambda-val" id="res-lambda-a">1.14</div><div class="lambda-lbl" id="lbl-lambda-a">λ Extérieur</div></div>
+          </div>
+          <div class="prob-bar-wrap">
+            <div class="prob-labels"><span style="color:#10b981;" id="txt-p1">1: 47.2%</span><span style="color:#94a3b8;" id="txt-px">X: 25.1%</span><span style="color:#06b6d4;" id="txt-p2">2: 27.7%</span></div>
+            <div class="prob-bar"><div class="seg-1" id="bar-p1" style="width:47.2%"></div><div class="seg-x" id="bar-px" style="width:25.1%"></div><div class="seg-2" id="bar-p2" style="width:27.7%"></div></div>
+          </div>
+          <div id="derived-markets-list"></div>
+        </div>
+        <div class="card">
+          <div class="card-header"><span class="card-title">3. Top Scores Exacts & Matrice</span></div>
+          <div id="top-scores-list" style="margin-bottom:12px;"></div>
+          <div class="matrix-grid" id="score-matrix"></div>
+        </div>
+      </section>
+      <section id="tab-value" class="tab-panel">
+        <div class="card">
+          <div class="card-header"><span class="card-title">Cotes Bookmaker (MDJS / 1xBet)</span><span class="badge badge-neutral" id="kelly-mode-badge">Kelly 0.25x</span></div>
+          <div class="grid-3">
+            <div class="field"><label>Cote 1</label><input type="number" step="0.01" id="odd-1" value="2.25" /></div>
+            <div class="field"><label>Cote X</label><input type="number" step="0.01" id="odd-x" value="3.55" /></div>
+            <div class="field"><label>Cote 2</label><input type="number" step="0.01" id="odd-2" value="3.20" /></div>
+          </div>
+          <div class="grid-2">
+            <div class="field"><label>Over 2.5 Buts</label><input type="number" step="0.01" id="odd-o25" value="1.78" /></div>
+            <div class="field"><label>Under 2.5 Buts</label><input type="number" step="0.01" id="odd-u25" value="2.05" /></div>
+          </div>
+          <div class="grid-2">
+            <div class="field"><label>BTTS Oui (GG)</label><input type="number" step="0.01" id="odd-btts-y" value="1.68" /></div>
+            <div class="field"><label>BTTS Non (NG)</label><input type="number" step="0.01" id="odd-btts-n" value="2.15" /></div>
+          </div>
+          <button class="btn btn-primary" id="btn-scan-value">Scanner la Value & Calculer Kelly</button>
+        </div>
+        <div id="value-results-container"></div>
+      </section>
+      <section id="tab-journal" class="tab-panel">
+        <div class="kpi-grid">
+          <div class="kpi-box"><span>Bankroll Actuelle</span><strong id="kpi-bankroll" style="color:var(--accent);">1000.00 MAD</strong></div>
+          <div class="kpi-box"><span>Profit / Perte Net</span><strong id="kpi-pnl">0.00 MAD</strong></div>
+          <div class="kpi-box"><span>Yield (ROI / Mises)</span><strong id="kpi-yield">0.0%</strong></div>
+          <div class="kpi-box"><span>Taux de Réussite</span><strong id="kpi-winrate">0.0%</strong></div>
+        </div>
+        <div class="card">
+          <div class="card-header"><span class="card-title">Courbe de Bankroll</span><span class="badge badge-neutral" id="chart-delta-badge">0.0%</span></div>
+          <div id="bankroll-chart-wrap"></div>
+        </div>
+        <div class="card">
+          <div class="card-header"><span class="card-title">Historique des Paris</span><button class="btn btn-secondary btn-sm" id="btn-export-json">Exporter JSON</button></div>
+          <div id="bets-list"></div>
+        </div>
+      </section>
+      <section id="tab-settings" class="tab-panel">
+        <div class="card">
+          <div class="card-header"><span class="card-title">Gestion du Risque & Modèle</span></div>
+          <div class="grid-2">
+            <div class="field"><label>Capital Initial</label><input type="number" step="10" id="set-bankroll" value="1000" /></div>
+            <div class="field"><label>Devise</label><select id="set-currency"><option value="MAD" selected>MAD (DH)</option><option value="€">EUR (€)</option><option value="$">USD ($)</option></select></div>
+          </div>
+          <div class="grid-2">
+            <div class="field"><label>Fraction de Kelly</label><select id="set-kelly"><option value="0.25" selected>Quarter Kelly (0.25x)</option><option value="0.5">Half Kelly (0.50x)</option><option value="1">Full Kelly (1.00x)</option></select></div>
+            <div class="field"><label>Plafond Mise Max (%)</label><input type="number" step="0.5" min="0.5" max="20" id="set-max-stake" value="5" /></div>
+          </div>
+          <div class="field"><label>Paramètre Dixon-Coles ρ</label><input type="number" step="0.01" min="-0.20" max="0" id="set-rho" value="-0.08" /></div>
+          <div class="field"><label>URL Cloudflare Worker (Optionnel)</label><input type="text" id="set-worker-url" placeholder="https://quantpitch-api.ton-compte.workers.dev" /></div>
+          <button class="btn btn-primary" id="btn-save-settings">Enregistrer les Paramètres</button>
+        </div>
+        <div class="card">
+          <div class="card-header"><span class="card-title">Sauvegarde & Réinitialisation</span></div>
+          <div class="grid-2">
+            <label class="btn btn-secondary" style="cursor:pointer;">Importer JSON<input type="file" id="input-import-json" accept=".json" style="display:none;" /></label>
+            <button class="btn btn-secondary" id="btn-reset-bets" style="color:var(--danger);">Vider Journal</button>
+          </div>
+        </div>
+      </section>
+    </main>
+    <nav class="bottom-nav">
+      <button class="nav-btn active" data-target="tab-analyze"><span class="nav-icon">📊</span><span>Analyse</span></button>
+      <button class="nav-btn" data-target="tab-value"><span class="nav-icon">🎯</span><span>Value & Kelly</span></button>
+      <button class="nav-btn" data-target="tab-journal"><span class="nav-icon">💼</span><span>Bankroll</span></button>
+      <button class="nav-btn" data-target="tab-settings"><span class="nav-icon">⚙️</span><span>Réglages</span></button>
+    </nav>
+  </div>
+  <script src="./app.js"></script>
+</body>
+</html>

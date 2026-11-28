@@ -1,12 +1,271 @@
-quantpitch-pwa/
-├── README.md
-├── wrangler.toml
-├── worker/
-│   └── worker.js
-└── public/
-    ├── index.html
-    ├── styles.css
-    ├── app.js
-    ├── manifest.json
-    ├── sw.js
-    └── icon.svg
+const STORAGE_SETTINGS = 'quantpitch_settings_v1';
+const STORAGE_BETS = 'quantpitch_bets_v1';
+const DEFAULT_SETTINGS = { bankroll: 1000, currency: 'MAD', kellyFraction: 0.25, maxStakePct: 5, rho: -0.08, workerUrl: '' };
+
+let settings = loadSettings();
+let bets = loadBets();
+let lastModel = null;
+let loadedMatches = [];
+
+function loadSettings() {
+  try { const r = localStorage.getItem(STORAGE_SETTINGS); return r ? { ...DEFAULT_SETTINGS, ...JSON.parse(r) } : { ...DEFAULT_SETTINGS }; }
+  catch { return { ...DEFAULT_SETTINGS }; }
+}
+function saveSettings() { localStorage.setItem(STORAGE_SETTINGS, JSON.stringify(settings)); }
+function loadBets() {
+  try { const r = localStorage.getItem(STORAGE_BETS); return r ? JSON.parse(r) : []; }
+  catch { return []; }
+}
+function saveBets() { localStorage.setItem(STORAGE_BETS, JSON.stringify(bets)); }
+
+function factorial(n) { let r = 1; for (let i = 2; i <= n; i++) r *= i; return r; }
+function poissonPmf(k, lambda) { return lambda <= 0 ? (k === 0 ? 1 : 0) : (Math.pow(lambda, k) * Math.exp(-lambda)) / factorial(k); }
+function dixonColesTau(x, y, lH, lA, rho) {
+  if (x === 0 && y === 0) return 1 - lH * lA * rho;
+  if (x === 1 && y === 0) return 1 + lA * rho;
+  if (x === 0 && y === 1) return 1 + lH * rho;
+  if (x === 1 && y === 1) return 1 - rho;
+  return 1;
+}
+
+function computeMatchModel(p) {
+  const lambdaH = Math.max(0.05, (p.homeXg / Math.max(p.leagueHome, 0.2)) * (p.awayXga / Math.max(p.leagueHome, 0.2)) * p.leagueHome);
+  const lambdaA = Math.max(0.05, (p.awayXg / Math.max(p.leagueAway, 0.2)) * (p.homeXga / Math.max(p.leagueAway, 0.2)) * p.leagueAway);
+  const matrix = [];
+  let sumProb = 0;
+  for (let h = 0; h <= 8; h++) {
+    const row = [], pH = poissonPmf(h, lambdaH);
+    for (let a = 0; a <= 8; a++) {
+      const val = pH * poissonPmf(a, lambdaA) * Math.max(0.01, dixonColesTau(h, a, lambdaH, lambdaA, p.rho));
+      row.push(val); sumProb += val;
+    }
+    matrix.push(row);
+  }
+  let p1 = 0, px = 0, p2 = 0, o15 = 0, o25 = 0, bttsYes = 0;
+  const exactScores = [];
+  for (let h = 0; h <= 8; h++) {
+    for (let a = 0; a <= 8; a++) {
+      matrix[h][a] /= sumProb;
+      const prob = matrix[h][a];
+      if (h > a) p1 += prob; else if (h === a) px += prob; else p2 += prob;
+      if (h + a > 1.5) o15 += prob;
+      if (h + a > 2.5) o25 += prob;
+      if (h > 0 && a > 0) bttsYes += prob;
+      exactScores.push({ score: `${h}-${a}`, prob });
+    }
+  }
+  exactScores.sort((a, b) => b.prob - a.prob);
+  return { lambdaH, lambdaA, p1, px, p2, dc1X: p1 + px, dcX2: px + p2, o15, o25, u25: 1 - o25, bttsYes, bttsNo: 1 - bttsYes, matrix, topScores: exactScores.slice(0, 6) };
+}
+
+function fmtPct(p) { return (p * 100).toFixed(1) + '%'; }
+function fmtOdd(p) { return p > 0.001 ? (1 / p).toFixed(2) : '999'; }
+function getCurrentBankroll() { return Math.max(0, Number(settings.bankroll) + bets.reduce((acc, b) => acc + (Number(b.pnl) || 0), 0)); }
+function updateHeaderBankroll() { document.getElementById('header-bankroll').textContent = `${getCurrentBankroll().toFixed(2)} ${settings.currency}`; }
+
+async function loadDailyMatches() {
+  const select = document.getElementById('auto-match-select');
+  const label = document.getElementById('feed-status-label');
+  try {
+    const res = await fetch('./data/matches.json', { cache: 'no-cache' });
+    if (!res.ok) throw new Error();
+    const payload = await res.json();
+    loadedMatches = payload.matches || [];
+    if (payload.updated_at) label.textContent = `Matchs du jour (MAJ : ${payload.updated_at.slice(0, 10)})`;
+    select.innerHTML = `<option value="">-- Choisir un match préchargé (${loadedMatches.length}) --</option>` +
+      loadedMatches.map((m, i) => `<option value="${i}">[${m.league}] ${m.home} vs ${m.away}</option>`).join('');
+  } catch {
+    select.innerHTML = `<option value="">Mode manuel hors-ligne actif</option>`;
+  }
+}
+
+document.getElementById('auto-match-select').addEventListener('change', (e) => {
+  const m = loadedMatches[e.target.value];
+  if (!m) return;
+  document.getElementById('home-name').value = m.home;
+  document.getElementById('away-name').value = m.away;
+  document.getElementById('home-xg').value = m.home_xg;
+  document.getElementById('home-xga').value = m.home_xga;
+  document.getElementById('away-xg').value = m.away_xg;
+  document.getElementById('away-xga').value = m.away_xga;
+  document.getElementById('league-home-avg').value = m.league_home || 1.50;
+  document.getElementById('league-away-avg').value = m.league_away || 1.20;
+  runAnalysis();
+});
+function runAnalysis() {
+  const homeName = document.getElementById('home-name').value.trim() || 'Domicile';
+  const awayName = document.getElementById('away-name').value.trim() || 'Extérieur';
+  lastModel = {
+    homeName, awayName,
+    ...computeMatchModel({
+      homeXg: parseFloat(document.getElementById('home-xg').value) || 1.4,
+      homeXga: parseFloat(document.getElementById('home-xga').value) || 1.1,
+      awayXg: parseFloat(document.getElementById('away-xg').value) || 1.2,
+      awayXga: parseFloat(document.getElementById('away-xga').value) || 1.3,
+      leagueHome: parseFloat(document.getElementById('league-home-avg').value) || 1.52,
+      leagueAway: parseFloat(document.getElementById('league-away-avg').value) || 1.21,
+      rho: Number(settings.rho)
+    })
+  };
+  document.getElementById('res-lambda-h').textContent = lastModel.lambdaH.toFixed(2);
+  document.getElementById('res-lambda-a').textContent = lastModel.lambdaA.toFixed(2);
+  document.getElementById('lbl-lambda-h').textContent = `λ ${homeName}`;
+  document.getElementById('lbl-lambda-a').textContent = `λ ${awayName}`;
+  document.getElementById('dc-indicator').textContent = `Dixon-Coles ρ = ${settings.rho}`;
+
+  const p1s = (lastModel.p1 * 100).toFixed(1), pxs = (lastModel.px * 100).toFixed(1), p2s = (lastModel.p2 * 100).toFixed(1);
+  document.getElementById('txt-p1').textContent = `1: ${p1s}% (${fmtOdd(lastModel.p1)})`;
+  document.getElementById('txt-px').textContent = `X: ${pxs}% (${fmtOdd(lastModel.px)})`;
+  document.getElementById('txt-p2').textContent = `2: ${p2s}% (${fmtOdd(lastModel.p2)})`;
+  document.getElementById('bar-p1').style.width = `${p1s}%`;
+  document.getElementById('bar-px').style.width = `${pxs}%`;
+  document.getElementById('bar-p2').style.width = `${p2s}%`;
+
+  const rows = [
+    { name: `Double Chance 1X`, prob: lastModel.dc1X },
+    { name: `Double Chance X2`, prob: lastModel.dcX2 },
+    { name: 'Over 1.5 Buts', prob: lastModel.o15 },
+    { name: 'Over 2.5 Buts', prob: lastModel.o25 },
+    { name: 'Under 2.5 Buts', prob: lastModel.u25 },
+    { name: 'BTTS Oui (GG)', prob: lastModel.bttsYes },
+    { name: 'BTTS Non (NG)', prob: lastModel.bttsNo }
+  ];
+  document.getElementById('derived-markets-list').innerHTML = rows.map(r =>
+    `<div class="market-row"><span>${r.name}</span><span class="mono"><strong>${fmtPct(r.prob)}</strong> <span style="color:var(--muted)">@${fmtOdd(r.prob)}</span></span></div>`
+  ).join('');
+
+  document.getElementById('top-scores-list').innerHTML = lastModel.topScores.map(s =>
+    `<div class="market-row"><span>Score Exact <strong>${s.score}</strong></span><span class="badge badge-neutral">${fmtPct(s.prob)} · @${fmtOdd(s.prob)}</span></div>`
+  ).join('');
+
+  let grid = `<div class="matrix-cell matrix-header">D\\E</div>`;
+  for (let a = 0; a <= 4; a++) grid += `<div class="matrix-cell matrix-header">${a}</div>`;
+  for (let h = 0; h <= 4; h++) {
+    grid += `<div class="matrix-cell matrix-header">${h}</div>`;
+    for (let a = 0; a <= 4; a++) {
+      const p = lastModel.matrix[h][a];
+      grid += `<div class="matrix-cell" style="background:rgba(16,185,129,${Math.min(0.45, p * 3.2).toFixed(2)})">${(p * 100).toFixed(1)}%</div>`;
+    }
+  }
+  document.getElementById('score-matrix').innerHTML = grid;
+  scanValueBets();
+}
+
+function scanValueBets() {
+  if (!lastModel) runAnalysis();
+  const o1 = parseFloat(document.getElementById('odd-1').value) || 0, ox = parseFloat(document.getElementById('odd-x').value) || 0, o2 = parseFloat(document.getElementById('odd-2').value) || 0;
+  const o25 = parseFloat(document.getElementById('odd-o25').value) || 0, u25 = parseFloat(document.getElementById('odd-u25').value) || 0;
+  const bttsY = parseFloat(document.getElementById('odd-btts-y').value) || 0, bttsN = parseFloat(document.getElementById('odd-btts-n').value) || 0;
+  if (o1 > 1 && ox > 1 && o2 > 1) document.getElementById('vig-badge').textContent = `Vig 1X2: ${((1/o1 + 1/ox + 1/o2 - 1)*100).toFixed(1)}%`;
+  document.getElementById('kelly-mode-badge').textContent = `Kelly ${settings.kellyFraction}x · Cap ${settings.maxStakePct}%`;
+
+  const list = [
+    { label: `Victoire ${lastModel.homeName} (1)`, prob: lastModel.p1, odd: o1 },
+    { label: 'Match Nul (X)', prob: lastModel.px, odd: ox },
+    { label: `Victoire ${lastModel.awayName} (2)`, prob: lastModel.p2, odd: o2 },
+    { label: 'Over 2.5 Buts', prob: lastModel.o25, odd: o25 },
+    { label: 'Under 2.5 Buts', prob: lastModel.u25, odd: u25 },
+    { label: 'BTTS Oui (GG)', prob: lastModel.bttsYes, odd: bttsY },
+    { label: 'BTTS Non (NG)', prob: lastModel.bttsNo, odd: bttsN }
+  ];
+  const br = getCurrentBankroll();
+  document.getElementById('value-results-container').innerHTML = list.filter(c => c.odd > 1.01).map(c => {
+    const ev = c.prob * c.odd - 1, evPct = ev * 100;
+    const fk = ev > 0 ? ev / (c.odd - 1) : 0;
+    const pct = Math.min(fk * Number(settings.kellyFraction) * 100, Number(settings.maxStakePct));
+    const stake = ev > 0 ? (br * pct) / 100 : 0;
+    const ok = ev > 0.015;
+    return `<div class="value-item ${ok ? 'positive' : ''}">
+      <div class="value-top"><strong>${c.label}</strong><span class="badge ${ok ? 'badge-ev' : 'badge-no'}">${evPct >= 0 ? '+' : ''}${evPct.toFixed(1)}% EV</span></div>
+      <div class="value-metrics">
+        <div><div class="vm-lbl">Prob</div><div class="vm-val">${fmtPct(c.prob)}</div></div>
+        <div><div class="vm-lbl">Book</div><div class="vm-val">@${c.odd.toFixed(2)}</div></div>
+        <div><div class="vm-lbl">Juste</div><div class="vm-val">@${fmtOdd(c.prob)}</div></div>
+        <div><div class="vm-lbl">Kelly</div><div class="vm-val" style="color:${ok ? 'var(--accent)' : 'var(--muted)'}">${stake.toFixed(2)} ${settings.currency}</div></div>
+      </div>
+      ${ok ? `<button class="btn btn-primary btn-sm" style="width:100%;" onclick="logBet('${c.label.replace(/'/g, "\\'")}',${c.odd},${c.prob.toFixed(4)},${evPct.toFixed(2)},${stake.toFixed(2)})">+ Enregistrer (${stake.toFixed(2)} ${settings.currency})</button>` : `<div class="helper-text" style="text-align:center;">No Bet</div>`}
+    </div>`;
+  }).join('');
+}
+
+window.logBet = (market, odd, modelProb, edge, stake) => {
+  bets.unshift({ id: Date.now(), date: new Date().toLocaleDateString('fr-FR'), match: `${lastModel.homeName} vs ${lastModel.awayName}`, market, odd: +odd, modelProb: +modelProb, edge: +edge, stake: +stake, status: 'pending', pnl: 0 });
+  saveBets(); renderJournal(); updateHeaderBankroll(); switchTab('tab-journal');
+};
+window.settleBet = (id, status) => {
+  const b = bets.find(x => x.id === id); if (!b) return;
+  b.status = status; b.pnl = status === 'won' ? +(b.stake * (b.odd - 1)).toFixed(2) : status === 'lost' ? +(-b.stake).toFixed(2) : 0;
+  saveBets(); renderJournal(); updateHeaderBankroll();
+};
+window.deleteBet = (id) => { bets = bets.filter(x => x.id !== id); saveBets(); renderJournal(); updateHeaderBankroll(); };
+
+function renderBankrollChart(chrono) {
+  const wrap = document.getElementById('bankroll-chart-wrap'), badge = document.getElementById('chart-delta-badge');
+  const start = Number(settings.bankroll) || 1000; let run = start; const pts = [run];
+  chrono.forEach(b => { run = Math.max(0, run + (Number(b.pnl) || 0)); pts.push(run); });
+  const delta = start > 0 ? ((run - start) / start) * 100 : 0;
+  badge.textContent = `${delta >= 0 ? '+' : ''}${delta.toFixed(1)}%`;
+  badge.className = `badge ${delta >= 0 ? 'badge-ev' : 'badge-no'}`;
+  if (pts.length < 2) { wrap.innerHTML = `<p class="helper-text">Clôture au moins 1 pari pour afficher la courbe.</p>`; return; }
+  const w = 320, h = 110, pad = 12, minV = Math.min(...pts), maxV = Math.max(...pts), span = Math.max(maxV - minV, 1);
+  const coords = pts.map((v, i) => `${(pad + (i / (pts.length - 1)) * (w - pad * 2)).toFixed(1)},${(h - pad - ((v - minV) / span) * (h - pad * 2)).toFixed(1)}`);
+  const last = coords[coords.length - 1].split(','), col = run >= start ? '#10b981' : '#ef4444';
+  wrap.innerHTML = `<svg viewBox="0 0 ${w} ${h}" style="width:100%;height:110px;display:block;background:var(--bg);border:1px solid var(--border);border-radius:10px;"><polyline fill="none" stroke="${col}" stroke-width="2.5" points="${coords.join(' ')}"/><circle cx="${last[0]}" cy="${last[1]}" r="4" fill="${col}"/></svg>`;
+}
+
+function renderJournal() {
+  const br = getCurrentBankroll(), pnl = bets.reduce((a, b) => a + (Number(b.pnl) || 0), 0);
+  const settled = bets.filter(b => b.status === 'won' || b.status === 'lost');
+  const staked = settled.reduce((a, b) => a + Number(b.stake), 0), wins = settled.filter(b => b.status === 'won').length;
+  document.getElementById('kpi-bankroll').textContent = `${br.toFixed(2)} ${settings.currency}`;
+  const pEl = document.getElementById('kpi-pnl'); pEl.textContent = `${pnl >= 0 ? '+' : ''}${pnl.toFixed(2)} ${settings.currency}`;
+  pEl.style.color = pnl >= 0 ? 'var(--accent)' : 'var(--danger)';
+  document.getElementById('kpi-yield').textContent = `${staked > 0 ? ((pnl / staked) * 100).toFixed(1) : '0.0'}%`;
+  document.getElementById('kpi-winrate').textContent = `${settled.length > 0 ? ((wins / settled.length) * 100).toFixed(1) : '0.0'}% (${wins}/${settled.length})`;
+  renderBankrollChart([...settled].reverse());
+  document.getElementById('bets-list').innerHTML = bets.length ? bets.map(b => `<div class="value-item">
+    <div class="value-top"><div><strong>${b.match}</strong><div class="helper-text">${b.market} · @${b.odd.toFixed(2)} · ${b.stake.toFixed(2)} ${settings.currency}</div></div>
+    <span class="badge ${b.status === 'won' ? 'badge-ev' : b.status === 'lost' ? 'badge-no' : 'badge-neutral'}">${b.status === 'pending' ? 'En cours' : (b.pnl >= 0 ? '+' : '') + b.pnl.toFixed(2)}</span></div>
+    <div style="display:flex;gap:6px;margin-top:8px;">
+      <button class="btn btn-secondary btn-sm" onclick="settleBet(${b.id},'won')" style="color:var(--accent);">✓</button>
+      <button class="btn btn-secondary btn-sm" onclick="settleBet(${b.id},'lost')" style="color:var(--danger);">✕</button>
+      <button class="btn btn-secondary btn-sm" onclick="settleBet(${b.id},'void')">↺</button>
+      <button class="btn btn-secondary btn-sm" onclick="deleteBet(${b.id})" style="margin-left:auto;">🗑</button>
+    </div></div>`).join('') : `<p class="helper-text">Aucun pari enregistré.</p>`;
+}
+
+function switchTab(id) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelector(`.nav-btn[data-target="${id}"]`).classList.add('active');
+}
+document.querySelectorAll('.nav-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.target)));
+document.getElementById('btn-run-model').addEventListener('click', runAnalysis);
+document.getElementById('btn-scan-value').addEventListener('click', scanValueBets);
+document.getElementById('btn-save-settings').addEventListener('click', () => {
+  settings.bankroll = parseFloat(document.getElementById('set-bankroll').value) || 1000;
+  settings.currency = document.getElementById('set-currency').value || 'MAD';
+  settings.kellyFraction = parseFloat(document.getElementById('set-kelly').value) || 0.25;
+  settings.maxStakePct = parseFloat(document.getElementById('set-max-stake').value) || 5;
+  const r = parseFloat(document.getElementById('set-rho').value); settings.rho = isNaN(r) ? -0.08 : r;
+  settings.workerUrl = document.getElementById('set-worker-url').value.trim();
+  saveSettings(); updateHeaderBankroll(); runAnalysis(); renderJournal(); alert('Enregistré.');
+});
+document.getElementById('btn-export-json').addEventListener('click', () => {
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify({ settings, bets }, null, 2)], { type: 'application/json' }));
+  a.download = `quantpitch-${new Date().toISOString().slice(0, 10)}.json`; a.click();
+});
+document.getElementById('input-import-json').addEventListener('change', (e) => {
+  const f = e.target.files[0]; if (!f) return; const r = new FileReader();
+  r.onload = () => { try { const d = JSON.parse(r.result); if (d.settings) settings = { ...DEFAULT_SETTINGS, ...d.settings }; if (Array.isArray(d.bets)) bets = d.bets; saveSettings(); saveBets(); hydrateSettingsForm(); updateHeaderBankroll(); renderJournal(); runAnalysis(); alert('Importé.'); } catch { alert('JSON invalide'); } };
+  r.readAsText(f);
+});
+document.getElementById('btn-reset-bets').addEventListener('click', () => { if (confirm('Vider tout le journal ?')) { bets = []; saveBets(); renderJournal(); updateHeaderBankroll(); } });
+function hydrateSettingsForm() {
+  document.getElementById('set-bankroll').value = settings.bankroll; document.getElementById('set-currency').value = settings.currency;
+  document.getElementById('set-kelly').value = settings.kellyFraction; document.getElementById('set-max-stake').value = settings.maxStakePct;
+  document.getElementById('set-rho').value = settings.rho; document.getElementById('set-worker-url').value = settings.workerUrl || '';
+}
+if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+hydrateSettingsForm(); updateHeaderBankroll(); loadDailyMatches(); runAnalysis(); renderJournal();
