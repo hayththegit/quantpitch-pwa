@@ -286,7 +286,7 @@ function renderJournal() {
       <button class="btn btn-secondary btn-sm" onclick="settleBet(${b.id},'lost')" style="color:var(--danger);">✕</button>
       <button class="btn btn-secondary btn-sm" onclick="settleBet(${b.id},'void')">↺</button>
       <button class="btn btn-secondary btn-sm" onclick="deleteBet(${b.id})" style="margin-left:auto;">🗑</button>
-    </div></div>`).join('') : `<p class="helper-text">Aucun pari enregistré.</p>`;
+    </div></div>`).join('') : `<div class="qp-empty-state">Aucun pari enregistré pour le moment. Lance une analyse ou passe par Value pour enregistrer un ticket.</div>`;
 }
 
 function switchTab(id) {
