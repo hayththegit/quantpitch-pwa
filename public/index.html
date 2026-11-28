@@ -1,12 +1,64 @@
-quantpitch-pwa/
-├── README.md
-├── wrangler.toml
-├── worker/
-│   └── worker.js
-└── public/
-    ├── index.html
-    ├── styles.css
-    ├── app.js
-    ├── manifest.json
-    ├── sw.js
-    └── icon.svg
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#080c14" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>QuantPitch — Football Quant & Kelly PWA</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge">xG</div>
+        <div>
+          <h1>QuantPitch</h1>
+          <span>Poisson · Dixon-Coles · Kelly</span>
+        </div>
+      </div>
+      <div class="bankroll-pill" id="header-bankroll">1000.00 MAD</div>
+    </header>
+
+    <main class="content">
+      <section id="tab-analyze" class="tab-panel active">
+        <div class="card" style="padding:10px 14px;">
+          <div class="field" style="margin-bottom:0;">
+            <label id="feed-status-label">Matchs du jour (Flux Auto GitHub)</label>
+            <select id="auto-match-select">
+              <option value="">Chargement des matchs...</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">1. Données xG / xGA du Match</span>
+            <span class="badge badge-neutral" id="vig-badge">Vig 1X2: --</span>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label>Équipe Domicile (1)</label>
+              <input type="text" id="home-name" value="Real Madrid" />
+            </div>
+            <div class="field">
+              <label>Équipe Extérieur (2)</label>
+              <input type="text" id="away-name" value="FC Barcelone" />
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label>xG Domicile (Attaque 1)</label>
+              <input type="number" step="0.01" id="home-xg" value="2.15" />
+            </div>
+            <div class="field">
+              <label>xGA Domicile (Défense 1)</label>
+              <input type="number" step="0.01" id="home-xga
+cat << 'EOF' > requirements.txt
+requests>=2.31.0
