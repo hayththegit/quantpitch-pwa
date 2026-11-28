@@ -25,7 +25,8 @@ ALIASES = {
 }
 
 def norm(name):
-    s = re.sub(r"[^a-z0-9]", "", (name or "").lower())
+    ascii_name = unicodedata.normalize("NFKD", str(name or "")).encode("ascii", "ignore").decode("ascii").lower()
+    s = re.sub(r"[^a-z0-9]", "", ascii_name)
     return ALIASES.get(s, s)
 
 def parse_dt(raw):

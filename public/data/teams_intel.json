@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-28T19:42:55Z",
+  "updated_at": "2026-11-28T19:56:47Z",
   "clubs": [
     {
       "team": "Internazionale",
@@ -607,24 +607,6 @@
     {
       "team": "Académico de Viseu",
       "league": "Liga Portugal",
-      "elo": 1650,
-      "adj_ppm": 1.5,
-      "form": [],
-      "played": 0,
-      "gf_pg": 0.0,
-      "ga_pg": 0.0,
-      "over25_pct": 0,
-      "btts_pct": 0,
-      "split_goals": {
-        "gf": 0,
-        "ga": 0,
-        "m": 0
-      },
-      "recent": []
-    },
-    {
-      "team": "Alavés",
-      "league": "La Liga",
       "elo": 1650,
       "adj_ppm": 1.5,
       "form": [],
@@ -1520,6 +1502,71 @@
           "gf": 1,
           "ga": 0,
           "r": "V"
+        }
+      ]
+    },
+    {
+      "team": "Alavés",
+      "league": "La Liga",
+      "elo": 1625,
+      "adj_ppm": 1.37,
+      "form": [
+        "V",
+        "N",
+        "D",
+        "N",
+        "D"
+      ],
+      "played": 0,
+      "gf_pg": 0.0,
+      "ga_pg": 0.0,
+      "over25_pct": 60,
+      "btts_pct": 80,
+      "split_goals": {
+        "gf": 47,
+        "ga": 73,
+        "m": 44
+      },
+      "recent": [
+        {
+          "d": "2026-11-21",
+          "opp": "La Coruna",
+          "v": "D",
+          "gf": 3,
+          "ga": 1,
+          "r": "V"
+        },
+        {
+          "d": "2026-11-06",
+          "opp": "Sevilla",
+          "v": "E",
+          "gf": 0,
+          "ga": 0,
+          "r": "N"
+        },
+        {
+          "d": "2026-10-31",
+          "opp": "Barcelona",
+          "v": "E",
+          "gf": 1,
+          "ga": 6,
+          "r": "D"
+        },
+        {
+          "d": "2026-10-23",
+          "opp": "Malaga",
+          "v": "D",
+          "gf": 1,
+          "ga": 1,
+          "r": "N"
+        },
+        {
+          "d": "2026-10-18",
+          "opp": "Celta",
+          "v": "E",
+          "gf": 1,
+          "ga": 2,
+          "r": "D"
         }
       ]
     },

@@ -107,6 +107,18 @@
       "settled": false,
       "won": null,
       "score": null
+    },
+    "2026-11-28|real madrid|alavés": {
+      "day": "2026-11-28",
+      "league": "La Liga",
+      "home": "Real Madrid",
+      "away": "Alavés",
+      "status": "WATCH_PICK",
+      "market": "Under 2.5",
+      "confidence": 52,
+      "settled": false,
+      "won": null,
+      "score": null
     }
   }
 }
