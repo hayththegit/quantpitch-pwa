@@ -126,15 +126,32 @@
           </div>
         </div>
       </section>
+      <section id="tab-clubs" class="tab-panel" style="display:none;">
+        <div class="card">
+          <div class="card-header"><span class="card-title">🛡️ Clubs, Classements & Buteurs</span></div>
+          <div class="field">
+            <label>Championnat</label>
+            <select id="clubs-league-select"></select>
+          </div>
+          <div id="clubs-subtabs" style="display:flex;gap:6px;margin-bottom:10px;">
+            <button type="button" class="btn btn-primary" data-cview="clubs" style="flex:1;padding:7px;font-size:12px;">Profils Clubs</button>
+            <button type="button" class="btn btn-secondary" data-cview="standings" style="flex:1;padding:7px;font-size:12px;">Classement</button>
+            <button type="button" class="btn btn-secondary" data-cview="leaders" style="flex:1;padding:7px;font-size:12px;">Buteurs / Passes</button>
+          </div>
+          <div id="clubs-content"></div>
+        </div>
+      </section>
     </main>
     <nav class="bottom-nav">
       <button class="nav-btn active" data-target="tab-analyze"><span class="nav-icon">📊</span><span>Analyse</span></button>
-      <button class="nav-btn" data-target="tab-value"><span class="nav-icon">🎯</span><span>Value & Kelly</span></button>
+      <button class="nav-btn" data-target="tab-clubs"><span class="nav-icon">🛡️</span><span>Clubs</span></button>
+      <button class="nav-btn" data-target="tab-value"><span class="nav-icon">🎯</span><span>Value</span></button>
       <button class="nav-btn" data-target="tab-journal"><span class="nav-icon">💼</span><span>Bankroll</span></button>
       <button class="nav-btn" data-target="tab-settings"><span class="nav-icon">⚙️</span><span>Réglages</span></button>
     </nav>
   </div>
   <script src="./app.js"></script>
   <script src="./match-details-ui.js"></script>
+  <script src="./clubs-ui.js"></script>
 </body>
 </html>

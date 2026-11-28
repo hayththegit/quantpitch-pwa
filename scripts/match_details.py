@@ -250,7 +250,9 @@ def build_details(home, away, recs, goals, elo_map=None, league_rho=-0.08):
     h_g, a_g = goals.get(hk, empty), goals.get(ak, empty)
     h_t, a_t = recent_trends(hk, recs, goals.keys()), recent_trends(ak, recs, goals.keys())
     h_r, a_r = recent_matches(hk, recs, goals.keys(), 5), recent_matches(ak, recs, goals.keys(), 5)
-    return {"home_form": hf, "away_form": af, "home_goals": h_g, "away_goals": a_g, "home_trends": h_t, "away_trends": a_t, "home_split": venue_stats(hk, recs, goals.keys(), "H"), "away_split": venue_stats(ak, recs, goals.keys(), "A"), "home_recent": h_r, "away_recent": a_r, "h2h": h2h, "intel": compute_intel(home, away, h_g, a_g, h_r, a_r, h_t, a_t, elo_map, league_rho)}
+    intel_obj = compute_intel(home, away, h_g, a_g, h_r, a_r, h_t, a_t, elo_map, league_rho)
+    pick_obj = classify_pick(home, away, intel_obj, h_r, a_r, h_g, a_g)
+    return {"home_form": hf, "away_form": af, "home_goals": h_g, "away_goals": a_g, "home_trends": h_t, "away_trends": a_t, "home_split": venue_stats(hk, recs, goals.keys(), "H"), "away_split": venue_stats(ak, recs, goals.keys(), "A"), "home_recent": h_r, "away_recent": a_r, "h2h": h2h, "intel": intel_obj, "pick": pick_obj}
 
 ELO_ALIASES = {
     "real betis": "Betis", "rayo vallecano": "Rayo Vallecano", "atletico madrid": "Atletico",
@@ -361,7 +363,9 @@ def build_details(home, away, recs, goals, elo_map=None, league_rho=-0.08):
     h_g, a_g = goals.get(hk, empty), goals.get(ak, empty)
     h_t, a_t = recent_trends(hk, recs, goals.keys()), recent_trends(ak, recs, goals.keys())
     h_r, a_r = recent_matches(hk, recs, goals.keys(), 5), recent_matches(ak, recs, goals.keys(), 5)
-    return {"home_form": hf, "away_form": af, "home_goals": h_g, "away_goals": a_g, "home_trends": h_t, "away_trends": a_t, "home_split": venue_stats(hk, recs, goals.keys(), "H"), "away_split": venue_stats(ak, recs, goals.keys(), "A"), "home_recent": h_r, "away_recent": a_r, "h2h": h2h, "intel": compute_intel(home, away, h_g, a_g, h_r, a_r, h_t, a_t, elo_map, league_rho)}
+    intel_obj = compute_intel(home, away, h_g, a_g, h_r, a_r, h_t, a_t, elo_map, league_rho)
+    pick_obj = classify_pick(home, away, intel_obj, h_r, a_r, h_g, a_g)
+    return {"home_form": hf, "away_form": af, "home_goals": h_g, "away_goals": a_g, "home_trends": h_t, "away_trends": a_t, "home_split": venue_stats(hk, recs, goals.keys(), "H"), "away_split": venue_stats(ak, recs, goals.keys(), "A"), "home_recent": h_r, "away_recent": a_r, "h2h": h2h, "intel": intel_obj, "pick": pick_obj}
 
 def compute_csv_elo(recs, base=1650.0, k=20.0):
     elo = {}
@@ -376,3 +380,46 @@ def compute_csv_elo(recs, base=1650.0, k=20.0):
         elo[hk] = round(rh + k * (sh - eh), 1)
         elo[ak] = round(ra + k * ((1.0 - sh) - (1.0 - eh)), 1)
     return elo
+
+
+def classify_pick(home, away, intel, home_recent, away_recent, h_goals, a_goals):
+    conf = intel.get("confidence", 50)
+    ediff = abs(intel.get("elo_diff", 0))
+    n_h, n_a = len(home_recent or []), len(away_recent or [])
+    mh, ma = max(1, h_goals.get("m", 0)), max(1, a_goals.get("m", 0))
+    lh = (h_goals.get("gf", 0) / mh + a_goals.get("ga", 0) / ma) / 2.0
+    la = (a_goals.get("gf", 0) / ma + h_goals.get("ga", 0) / mh) / 2.0
+    tot_l = lh + la
+
+    reasons = []
+    if n_h < 5 or n_a < 5:
+        reasons.append(f"Historique incomplet ({n_h}/5, {n_a}/5)")
+    if conf < 40:
+        reasons.append(f"Fiabilité faible ({conf}/100)")
+
+    if intel.get("elo_diff", 0) >= 85 and lh > la + 0.35:
+        market = f"1 ({home})"
+    elif intel.get("elo_diff", 0) <= -85 and la > lh + 0.35:
+        market = f"2 ({away})"
+    elif tot_l >= 2.85:
+        market = "Over 2.5"
+    elif tot_l <= 2.15:
+        market = "Under 2.5"
+    elif lh >= 1.25 and la >= 1.25:
+        market = "BTTS Oui"
+    else:
+        market = "1X" if intel.get("elo_diff", 0) >= 0 else "X2"
+
+    if reasons:
+        status = "BLOCKED_PICK"
+    elif conf >= 55 and (ediff >= 60 or tot_l >= 2.85 or tot_l <= 2.15):
+        status = "LIVE_PICK"
+    else:
+        status = "WATCH_PICK"
+        reasons.append(f"Signal modéré (conf. {conf}/100, écart Elo {ediff})")
+
+    return {
+        "pick_status": status,
+        "recommended_market": market,
+        "pick_reasons": reasons,
+    }

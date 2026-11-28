@@ -1,0 +1,155 @@
+import datetime
+import json
+import os
+import urllib.request
+
+MATCHES_PATH = "public/data/matches.json"
+HISTORY_PATH = "public/data/picks_history.json"
+SETTLE_PATH = "public/data/settlement.json"
+
+ESPN_LEAGUES = {
+    "Premier League": "eng.1",
+    "La Liga": "esp.1",
+    "Bundesliga": "ger.1",
+    "Serie A": "ita.1",
+    "Ligue 1": "fra.1",
+    "Eredivisie": "ned.1",
+    "Liga Portugal": "por.1",
+    "Jupiler Pro League": "bel.1",
+}
+
+
+def load_json(path, default):
+    if not os.path.exists(path):
+        return default
+    try:
+        with open(path, encoding="utf-8") as f:
+            return json.load(f)
+    except Exception:
+        return default
+
+
+def save_json(path, data):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(data, f, indent=2, ensure_ascii=False)
+
+
+def fetch_final_scores(dates_yyyymmdd):
+    results = {}
+    for league, code in ESPN_LEAGUES.items():
+        for d in dates_yyyymmdd:
+            url = f"https://site.api.espn.com/apis/site/v2/sports/soccer/{code}/scoreboard?dates={d}"
+            try:
+                req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+                with urllib.request.urlopen(req, timeout=10) as resp:
+                    payload = json.loads(resp.read().decode("utf-8"))
+                for ev in payload.get("events", []):
+                    comp = (ev.get("competitions") or [{}])[0]
+                    state = ((comp.get("status") or {}).get("type") or {}).get("state", "")
+                    if state != "post":
+                        continue
+                    teams = comp.get("competitors") or []
+                    h_obj = next((t for t in teams if t.get("homeAway") == "home"), None)
+                    a_obj = next((t for t in teams if t.get("homeAway") == "away"), None)
+                    if not h_obj or not a_obj:
+                        continue
+                    h_name = (h_obj.get("team") or {}).get("displayName", "")
+                    a_name = (a_obj.get("team") or {}).get("displayName", "")
+                    h_goals = int(h_obj.get("score", 0))
+                    a_goals = int(a_obj.get("score", 0))
+                    day = (ev.get("date") or "")[:10]
+                    key = f"{day}|{h_name.lower()}|{a_name.lower()}"
+                    results[key] = {"home_goals": h_goals, "away_goals": a_goals}
+            except Exception:
+                continue
+    return results
+
+
+def evaluate_market(market, hg, ag):
+    tot = hg + ag
+    if market.startswith("1 ("):
+        return hg > ag
+    if market.startswith("2 ("):
+        return ag > hg
+    if market == "1X":
+        return hg >= ag
+    if market == "X2":
+        return ag >= hg
+    if market == "Over 2.5":
+        return tot >= 3
+    if market == "Under 2.5":
+        return tot <= 2
+    if market == "BTTS Oui":
+        return hg >= 1 and ag >= 1
+    return None
+
+
+def main():
+    current = load_json(MATCHES_PATH, {"matches": []}).get("matches", [])
+    history = load_json(HISTORY_PATH, {"items": {}})["items"]
+
+    # 1. Enregistrer les picks du jour dans l'historique persistant
+    for m in current:
+        det = m.get("details") or {}
+        pk = det.get("pick") or {}
+        status = pk.get("pick_status")
+        if status not in ("LIVE_PICK", "WATCH_PICK"):
+            continue
+        day = (m.get("kickoff_utc") or "")[:10]
+        h, a = m.get("home", ""), m.get("away", "")
+        key = f"{day}|{h.lower()}|{a.lower()}"
+        if key not in history:
+            history[key] = {
+                "day": day,
+                "league": m.get("league", ""),
+                "home": h,
+                "away": a,
+                "status": status,
+                "market": pk.get("recommended_market", ""),
+                "confidence": (det.get("intel") or {}).get("confidence", 50),
+                "settled": False,
+                "won": None,
+                "score": None,
+            }
+
+    # 2. Récupérer les scores terminés sur les 3 derniers jours
+    today = datetime.datetime.now(datetime.timezone.utc).date()
+    days_check = [(today - datetime.timedelta(days=offset)).strftime("%Y%m%d") for offset in range(0, 4)]
+    finals = fetch_final_scores(days_check)
+
+    for key, item in history.items():
+        if item.get("settled"):
+            continue
+        sc = finals.get(key)
+        if not sc:
+            continue
+        won = evaluate_market(item["market"], sc["home_goals"], sc["away_goals"])
+        if won is not None:
+            item["settled"] = True
+            item["won"] = won
+            item["score"] = f"{sc['home_goals']}-{sc['away_goals']}"
+
+    items_list = sorted(history.values(), key=lambda x: (x["day"], x["league"], x["home"]), reverse=True)
+    settled_all = [x for x in items_list if x["settled"]]
+    settled_live = [x for x in settled_all if x["status"] == "LIVE_PICK"]
+
+    summary = {
+        "updated_at": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "total_tracked": len(items_list),
+        "total_settled": len(settled_all),
+        "wins_all": sum(1 for x in settled_all if x["won"]),
+        "winrate_all": round(100 * sum(1 for x in settled_all if x["won"]) / len(settled_all), 1) if settled_all else 0.0,
+        "live_settled": len(settled_live),
+        "wins_live": sum(1 for x in settled_live if x["won"]),
+        "winrate_live": round(100 * sum(1 for x in settled_live if x["won"]) / len(settled_live), 1) if settled_live else 0.0,
+        "recent_settled": settled_all[:20],
+    }
+
+    save_json(HISTORY_PATH, {"items": history})
+    save_json(SETTLE_PATH, summary)
+    print(f"[SETTLE] Suivis: {summary['total_tracked']} | Soldés: {summary['total_settled']} | Winrate LIVE: {summary['winrate_live']}%")
+
+
+if __name__ == "__main__":
+    main()

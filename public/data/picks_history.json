@@ -1,0 +1,112 @@
+{
+  "items": {
+    "2026-11-28|torino|lazio": {
+      "day": "2026-11-28",
+      "league": "Serie A",
+      "home": "Torino",
+      "away": "Lazio",
+      "status": "WATCH_PICK",
+      "market": "Under 2.5",
+      "confidence": 40,
+      "settled": false,
+      "won": null,
+      "score": null
+    },
+    "2026-11-28|psv eindhoven|go ahead eagles": {
+      "day": "2026-11-28",
+      "league": "Eredivisie",
+      "home": "PSV Eindhoven",
+      "away": "Go Ahead Eagles",
+      "status": "WATCH_PICK",
+      "market": "Under 2.5",
+      "confidence": 44,
+      "settled": false,
+      "won": null,
+      "score": null
+    },
+    "2026-11-28|lommel sk|zulte-waregem": {
+      "day": "2026-11-28",
+      "league": "Jupiler Pro League",
+      "home": "Lommel SK",
+      "away": "Zulte-Waregem",
+      "status": "LIVE_PICK",
+      "market": "Under 2.5",
+      "confidence": 57,
+      "settled": false,
+      "won": null,
+      "score": null
+    },
+    "2026-11-28|royal charleroi sc|waasland-beveren": {
+      "day": "2026-11-28",
+      "league": "Jupiler Pro League",
+      "home": "Royal Charleroi SC",
+      "away": "Waasland-Beveren",
+      "status": "WATCH_PICK",
+      "market": "Under 2.5",
+      "confidence": 41,
+      "settled": false,
+      "won": null,
+      "score": null
+    },
+    "2026-11-28|le havre ac|strasbourg": {
+      "day": "2026-11-28",
+      "league": "Ligue 1",
+      "home": "Le Havre AC",
+      "away": "Strasbourg",
+      "status": "WATCH_PICK",
+      "market": "Under 2.5",
+      "confidence": 51,
+      "settled": false,
+      "won": null,
+      "score": null
+    },
+    "2026-11-28|le mans|lille": {
+      "day": "2026-11-28",
+      "league": "Ligue 1",
+      "home": "Le Mans",
+      "away": "Lille",
+      "status": "LIVE_PICK",
+      "market": "Under 2.5",
+      "confidence": 66,
+      "settled": false,
+      "won": null,
+      "score": null
+    },
+    "2026-11-28|paris saint-germain|lorient": {
+      "day": "2026-11-28",
+      "league": "Ligue 1",
+      "home": "Paris Saint-Germain",
+      "away": "Lorient",
+      "status": "WATCH_PICK",
+      "market": "Under 2.5",
+      "confidence": 50,
+      "settled": false,
+      "won": null,
+      "score": null
+    },
+    "2026-11-28|sc cambuur|sparta rotterdam": {
+      "day": "2026-11-28",
+      "league": "Eredivisie",
+      "home": "SC Cambuur",
+      "away": "Sparta Rotterdam",
+      "status": "LIVE_PICK",
+      "market": "Under 2.5",
+      "confidence": 55,
+      "settled": false,
+      "won": null,
+      "score": null
+    },
+    "2026-11-28|vitória de guimaraes|estrela": {
+      "day": "2026-11-28",
+      "league": "Liga Portugal",
+      "home": "Vitória de Guimaraes",
+      "away": "Estrela",
+      "status": "WATCH_PICK",
+      "market": "Under 2.5",
+      "confidence": 42,
+      "settled": false,
+      "won": null,
+      "score": null
+    }
+  }
+}
