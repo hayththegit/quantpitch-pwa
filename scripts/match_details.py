@@ -1,3 +1,4 @@
+import re
 import csv, datetime, io, re, urllib.request
 
 ALIASES = {
@@ -79,13 +80,20 @@ def _pick_str(d, keys):
     return ""
 
 def _rec_info(x, pool):
-    h_raw = _pick_str(x, ("h", "home", "HomeTeam"))
-    a_raw = _pick_str(x, ("a", "away", "AwayTeam"))
+    h_raw = _pick_str(x, ("h", "home", "HomeTeam", "t1", "team1"))
+    a_raw = _pick_str(x, ("a", "away", "AwayTeam", "t2", "team2"))
     hk = match_key(h_raw, pool)
     ak = match_key(a_raw, pool)
-    hg = _pick_int(x, ("hg", "fthg", "FTHG", "home_goals", "g1"))
-    ag = _pick_int(x, ("ag", "ftag", "FTAG", "away_goals", "g2"))
     dt = _pick_str(x, ("d", "date", "Date"))
+    hg = _pick_int(x, ("hg", "fthg", "FTHG", "home_goals", "home_score", "gh", "hs", "g1"))
+    ag = _pick_int(x, ("ag", "ftag", "FTAG", "away_goals", "away_score", "ga", "as", "g2"))
+    if hg == 0 and ag == 0:
+        for k in ("s", "score", "res", "ft", "result"):
+            val = str(x.get(k) or "")
+            m = re.match(r"^\s*(\d+)\s*[-:]\s*(\d+)\s*$", val)
+            if m:
+                hg, ag = int(m.group(1)), int(m.group(2))
+                break
     return hk, ak, h_raw, a_raw, hg, ag, dt
 
 

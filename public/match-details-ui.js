@@ -18,7 +18,7 @@
   let qpHistTab = 'h2h';
 
   function qpShort(name) {
-    return (name || '').replace(/^(FC|CF|RC|Real|Sporting|Atletico|AS|AC|US|OGC|OSC|AJ|Stade|Olympique)\s+/i, '').slice(0, 13);
+    return (name || '').replace(/^(FC|CF|RC|Real|Sporting|Atletico|AS|AC|US|OGC|OSC|AJ|Stade|Olympique)\s+/i, '').replace(/^Rayo\s+/i, '').slice(0, 14);
   }
 
   function qpNormRes(r) {
@@ -129,9 +129,9 @@
       const h2h = d.h2h || [];
       rowsHtml = h2h.length ? h2h.map(x => {
         const dt = x.d || x.date || '';
-        const hn = x.h || x.home || '';
-        const an = x.a || x.away || '';
-        const sc = x.score != null ? x.score : `${x.hg ?? x.fthg ?? '?'}-${x.ag ?? x.ftag ?? '?'}`;
+        const hn = x.h || x.home || x.t1 || x.HomeTeam || '';
+        const an = x.a || x.away || x.t2 || x.AwayTeam || '';
+        const sc = (x.score ?? x.s ?? x.res) != null ? (x.score ?? x.s ?? x.res) : `${x.hg ?? x.fthg ?? '?'}-${x.ag ?? x.ftag ?? '?'}`;
         return `
         <div style="display:flex;justify-content:space-between;align-items:center;padding:4px 0;border-bottom:1px solid rgba(30,41,59,0.6);font-size:12px;">
           <span style="color:#94a3b8;">${dt}</span>
