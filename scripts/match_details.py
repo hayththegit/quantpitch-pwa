@@ -1,3 +1,7 @@
+from datetime import datetime, timezone
+import urllib.request
+import math
+import io
 import re
 import csv, datetime, io, re, urllib.request
 
@@ -67,101 +71,271 @@ def recent_trends(team_key, recs, pool, limit=5):
 def _pick_int(d, keys):
     for k in keys:
         if k in d and d[k] not in (None, ""):
-            try:
-                return int(float(d[k]))
-            except (ValueError, TypeError):
-                pass
+            try: return int(float(d[k]))
+            except (ValueError, TypeError): pass
     return 0
 
 def _pick_str(d, keys):
     for k in keys:
-        if d.get(k):
-            return str(d[k])
+        if d.get(k): return str(d[k])
     return ""
 
 def _rec_info(x, pool):
     h_raw = _pick_str(x, ("h", "home", "HomeTeam", "t1", "team1"))
     a_raw = _pick_str(x, ("a", "away", "AwayTeam", "t2", "team2"))
-    hk = match_key(h_raw, pool)
-    ak = match_key(a_raw, pool)
+    hk, ak = match_key(h_raw, pool), match_key(a_raw, pool)
     dt = _pick_str(x, ("d", "date", "Date"))
     hg = _pick_int(x, ("hg", "fthg", "FTHG", "home_goals", "home_score", "gh", "hs", "g1"))
     ag = _pick_int(x, ("ag", "ftag", "FTAG", "away_goals", "away_score", "ga", "as", "g2"))
     if hg == 0 and ag == 0:
         for k in ("s", "score", "res", "ft", "result"):
-            val = str(x.get(k) or "")
-            m = re.match(r"^\s*(\d+)\s*[-:]\s*(\d+)\s*$", val)
+            m = re.match(r"^\s*(\d+)\s*[-:]\s*(\d+)\s*$", str(x.get(k) or ""))
             if m:
                 hg, ag = int(m.group(1)), int(m.group(2))
                 break
     return hk, ak, h_raw, a_raw, hg, ag, dt
 
-
 def venue_stats(team_key, recs, pool, side):
-    form = []
-    gf_tot = ga_tot = m_tot = o25 = btts = 0
+    form, gf_tot, ga_tot, m_tot, o25, btts = [], 0, 0, 0, 0, 0
     for x in recs:
         hk, ak, _, _, hg, ag, _ = _rec_info(x, pool)
-        if side == "H" and hk != team_key:
-            continue
-        if side == "A" and ak != team_key:
-            continue
+        if (side == "H" and hk != team_key) or (side == "A" and ak != team_key): continue
         gf, ga = (hg, ag) if side == "H" else (ag, hg)
-        gf_tot += gf
-        ga_tot += ga
-        m_tot += 1
+        gf_tot += gf; ga_tot += ga; m_tot += 1
         if len(form) < 5:
             form.append("V" if gf > ga else ("N" if gf == ga else "D"))
-            if gf + ga > 2:
-                o25 += 1
-            if gf > 0 and ga > 0:
-                btts += 1
-    return {
-        "form": form,
-        "goals": {"gf": gf_tot, "ga": ga_tot, "m": m_tot},
-        "trends": {"n": len(form), "over25": o25, "btts": btts},
-    }
+            o25 += int(gf + ga > 2); btts += int(gf > 0 and ga > 0)
+    return {"form": form, "goals": {"gf": gf_tot, "ga": ga_tot, "m": m_tot}, "trends": {"n": len(form), "over25": o25, "btts": btts}}
 
 def recent_matches(team_key, recs, pool, limit=5):
     out = []
     for x in recs:
         hk, ak, h_raw, a_raw, hg, ag, dt = _rec_info(x, pool)
-        if hk == team_key:
-            opp, venue, gf, ga = a_raw, "D", hg, ag
-        elif ak == team_key:
-            opp, venue, gf, ga = h_raw, "E", ag, hg
-        else:
-            continue
-        res = "V" if gf > ga else ("N" if gf == ga else "D")
-        out.append({"d": dt, "opp": opp, "v": venue, "gf": gf, "ga": ga, "r": res})
-        if len(out) >= limit:
-            break
+        if hk == team_key: opp, v, gf, ga = a_raw, "D", hg, ag
+        elif ak == team_key: opp, v, gf, ga = h_raw, "E", ag, hg
+        else: continue
+        out.append({"d": dt, "opp": opp, "v": v, "gf": gf, "ga": ga, "r": "V" if gf > ga else ("N" if gf == ga else "D")})
+        if len(out) >= limit: break
     return out
 
-def build_details(home, away, recs, goals):
-    hk, ak = match_key(home, goals), match_key(away, goals)
+ELO_ALIASES = {
+    "real betis": "Betis", "rayo vallecano": "Rayo Vallecano", "atletico madrid": "Atletico",
+    "ath madrid": "Atletico", "ath bilbao": "Bilbao", "athletic bilbao": "Bilbao",
+    "man city": "Man City", "manchester city": "Man City", "man united": "Man United",
+    "manchester united": "Man United", "nott'm forest": "Forest", "nottingham forest": "Forest",
+    "newcastle": "Newcastle", "wolves": "Wolves", "tottenham": "Tottenham",
+    "ein frankfurt": "Frankfurt", "eintracht frankfurt": "Frankfurt", "m'gladbach": "Gladbach",
+    "borussia monchengladbach": "Gladbach", "bayer leverkusen": "Leverkusen",
+    "bayern munich": "Bayern", "rb leipzig": "Leipzig", "paris sg": "Paris SG",
+    "paris saint germain": "Paris SG", "inter": "Inter", "inter milan": "Inter",
+    "ac milan": "Milan", "milan": "Milan", "as roma": "Roma", "sp lisbon": "Sporting",
+    "sporting cp": "Sporting", "fc porto": "Porto", "sl benfica": "Benfica",
+}
+
+def fetch_club_elo(date_str=None):
+    day = date_str or __import__("datetime").datetime.now(__import__("datetime").timezone.utc).strftime("%Y-%m-%d")
+    for proto in ("https", "http"):
+        try:
+            req = urllib.request.Request(f"{proto}://api.clubelo.com/{day}", headers={"User-Agent": "QuantPitch/2.1"})
+            with urllib.request.urlopen(req, timeout=8) as resp:
+                text = resp.read().decode("utf-8", errors="ignore")
+            out = {}
+            for row in csv.DictReader(io.StringIO(text)):
+                c, e = (row.get("Club") or "").strip(), row.get("Elo")
+                if c and e:
+                    try: out[c] = float(e)
+                    except ValueError: pass
+            if len(out) > 100: return out
+        except Exception:
+            continue
+    return {}
+
+def lookup_elo(name, elo_map, default=1650.0):
+    if not name or not elo_map: return default
+    if name in elo_map: return elo_map[name]
+    low = re.sub(r"[^a-z0-9' ]+", " ", name.lower()).strip()
+    al = ELO_ALIASES.get(low)
+    if al and al in elo_map: return elo_map[al]
+    return elo_map.get(match_key(name, elo_map.keys()), default)
+
+def estimate_league_rho(recs, sample_size=450):
+    sub = recs[:sample_size]
+    n = len(sub)
+    if n < 40: return -0.08
+    th = ta = c00 = c10 = c01 = c11 = 0
+    for x in sub:
+        _, _, _, _, hg, ag, _ = _rec_info(x, ())
+        th += hg; ta += ag
+        c00 += int(hg == 0 and ag == 0); c10 += int(hg == 1 and ag == 0)
+        c01 += int(hg == 0 and ag == 1); c11 += int(hg == 1 and ag == 1)
+    lam, mu = max(0.3, th / n), max(0.3, ta / n)
+    p00 = math.exp(-(lam + mu))
+    p10, p01, p11 = lam * p00, mu * p00, lam * mu * p00
+    cells = [(c00/n, p00, -lam*mu), (c10/n, p10, mu), (c01/n, p01, lam), (c11/n, p11, -1.0)]
+    den = sum(e * (c ** 2) for _, e, c in cells)
+    if den <= 1e-9: return -0.08
+    return round(max(-0.18, min(0.02, sum(c * (o - e) for o, e, c in cells) / den)), 3)
+
+def _adj_ppm(recent, team_elo, elo_map):
+    if not recent: return 1.5, 1.5
+    raws, diffs = [], []
+    for x in recent:
+        pts = 3.0 if x["r"] == "V" else (1.0 if x["r"] == "N" else 0.0)
+        raws.append(pts)
+        opp_elo = lookup_elo(x.get("opp", ""), elo_map, 1650.0)
+        adv = 55.0 if x.get("v") == "D" else -55.0
+        s_exp = 1.0 / (1.0 + 10.0 ** (-(team_elo + adv - opp_elo) / 400.0))
+        diffs.append((pts / 3.0) - s_exp)
+    return round(sum(raws)/len(raws), 2), round(max(0.0, min(3.0, 1.5 + 1.5*(sum(diffs)/len(diffs)))), 2)
+
+def compute_intel(home, away, hg, ag, hr, ar, ht, at, elo_map=None, rho=-0.08):
+    he, ae = round(lookup_elo(home, elo_map)), round(lookup_elo(away, elo_map))
+    hp, ha = _adj_ppm(hr, he, elo_map)
+    ap, aa = _adj_ppm(ar, ae, elo_map)
+    depth = min(30.0, (min(hg.get("m", 0), ag.get("m", 0)) / 25.0) * 30.0)
+    tots = [x["gf"] + x["ga"] for x in (hr + ar)]
+    if len(tots) >= 4:
+        mt = sum(tots) / len(tots)
+        std = math.sqrt(sum((t - mt) ** 2 for t in tots) / len(tots))
+        var_p = max(8.0, min(40.0, 40.0 - max(0.0, std - 0.9) * 22.0))
+    else:
+        var_p = 20.0
+    al_p = 15.0
+    if ht.get("n") and at.get("n"):
+        r25 = (ht["over25"] + at["over25"]) / (ht["n"] + at["n"])
+        if r25 >= 0.7 or r25 <= 0.3: al_p += 8.0
+    if abs(he - ae) >= 75 and ((he > ae and ha >= aa) or (ae > he and aa >= ha)): al_p += 7.0
+    conf = int(round(max(25, min(96, depth + var_p + al_p))))
+    lbl = "Élevée" if conf >= 72 else ("Modérée" if conf >= 52 else "Volatile")
+    return {"home_elo": he, "away_elo": ae, "elo_diff": he - ae, "league_rho": rho, "home_ppm": hp, "home_adj_ppm": ha, "away_ppm": ap, "away_adj_ppm": aa, "confidence": conf, "conf_label": lbl}
+
+def build_details(home, away, recs, goals, elo_map=None, league_rho=-0.08):
+    empty = {"gf": 0, "ga": 0, "m": 0}
+    hk, ak = match_key(home, goals.keys()), match_key(away, goals.keys())
     hf, af, h2h = [], [], []
     for x in recs:
-        if len(hf) < 5 and hk in (x["nh"], x["na"]):
-            diff = (x["ih"] - x["ia"]) if x["nh"] == hk else (x["ia"] - x["ih"])
-            hf.append("W" if diff > 0 else ("D" if diff == 0 else "L"))
-        if len(af) < 5 and ak in (x["nh"], x["na"]):
-            diff = (x["ih"] - x["ia"]) if x["nh"] == ak else (x["ia"] - x["ih"])
-            af.append("W" if diff > 0 else ("D" if diff == 0 else "L"))
-        if len(h2h) < 5 and {x["nh"], x["na"]} == {hk, ak}:
-            h2h.append({"date": x["date"], "home": x["h"], "away": x["a"], "score": x["score"]})
+        xh, xa, hr_n, ar_n, hg, ag, dt = _rec_info(x, goals.keys())
+        if len(hf) < 5 and (xh == hk or xa == hk):
+            gf, ga = (hg, ag) if xh == hk else (ag, hg)
+            hf.append("V" if gf > ga else ("N" if gf == ga else "D"))
+        if len(af) < 5 and (xh == ak or xa == ak):
+            gf, ga = (hg, ag) if xh == ak else (ag, hg)
+            af.append("V" if gf > ga else ("N" if gf == ga else "D"))
+        if len(h2h) < 5 and {xh, xa} == {hk, ak}:
+            h2h.append({"d": dt, "h": hr_n, "a": ar_n, "hg": hg, "ag": ag})
         if len(hf) >= 5 and len(af) >= 5 and len(h2h) >= 5: break
-    empty = {"played": 0, "scored": 0, "conceded": 0}
-    return {
-        "home_form": hf,
-        "away_form": af,
-        "home_goals": goals.get(hk, empty),
-        "away_goals": goals.get(ak, empty),
-        "home_trends": recent_trends(hk, recs, goals.keys()),
-        "away_trends": recent_trends(ak, recs, goals.keys()),
-        "home_split": venue_stats(hk, recs, goals.keys(), "H"),
-        "away_split": venue_stats(ak, recs, goals.keys(), "A"),
-        "home_recent": recent_matches(hk, recs, goals.keys(), 5),
-        "away_recent": recent_matches(ak, recs, goals.keys(), 5),
-        "h2h": h2h,
-    }
+    h_g, a_g = goals.get(hk, empty), goals.get(ak, empty)
+    h_t, a_t = recent_trends(hk, recs, goals.keys()), recent_trends(ak, recs, goals.keys())
+    h_r, a_r = recent_matches(hk, recs, goals.keys(), 5), recent_matches(ak, recs, goals.keys(), 5)
+    return {"home_form": hf, "away_form": af, "home_goals": h_g, "away_goals": a_g, "home_trends": h_t, "away_trends": a_t, "home_split": venue_stats(hk, recs, goals.keys(), "H"), "away_split": venue_stats(ak, recs, goals.keys(), "A"), "home_recent": h_r, "away_recent": a_r, "h2h": h2h, "intel": compute_intel(home, away, h_g, a_g, h_r, a_r, h_t, a_t, elo_map, league_rho)}
+
+ELO_ALIASES = {
+    "real betis": "Betis", "rayo vallecano": "Rayo Vallecano", "atletico madrid": "Atletico",
+    "ath madrid": "Atletico", "ath bilbao": "Bilbao", "athletic bilbao": "Bilbao",
+    "man city": "Man City", "manchester city": "Man City", "man united": "Man United",
+    "manchester united": "Man United", "nott'm forest": "Forest", "nottingham forest": "Forest",
+    "newcastle": "Newcastle", "wolves": "Wolves", "tottenham": "Tottenham",
+    "ein frankfurt": "Frankfurt", "eintracht frankfurt": "Frankfurt", "m'gladbach": "Gladbach",
+    "borussia monchengladbach": "Gladbach", "bayer leverkusen": "Leverkusen",
+    "bayern munich": "Bayern", "rb leipzig": "Leipzig", "paris sg": "Paris SG",
+    "paris saint germain": "Paris SG", "inter": "Inter", "inter milan": "Inter",
+    "ac milan": "Milan", "milan": "Milan", "as roma": "Roma", "sp lisbon": "Sporting",
+    "sporting cp": "Sporting", "fc porto": "Porto", "sl benfica": "Benfica",
+}
+
+def fetch_club_elo(date_str=None):
+    day = date_str or __import__("datetime").datetime.now(__import__("datetime").timezone.utc).strftime("%Y-%m-%d")
+    for proto in ("https", "http"):
+        try:
+            req = urllib.request.Request(f"{proto}://api.clubelo.com/{day}", headers={"User-Agent": "QuantPitch/2.1"})
+            with urllib.request.urlopen(req, timeout=8) as resp:
+                text = resp.read().decode("utf-8", errors="ignore")
+            out = {}
+            for row in csv.DictReader(io.StringIO(text)):
+                c, e = (row.get("Club") or "").strip(), row.get("Elo")
+                if c and e:
+                    try: out[c] = float(e)
+                    except ValueError: pass
+            if len(out) > 100: return out
+        except Exception:
+            continue
+    return {}
+
+def lookup_elo(name, elo_map, default=1650.0):
+    if not name or not elo_map: return default
+    if name in elo_map: return elo_map[name]
+    low = re.sub(r"[^a-z0-9' ]+", " ", name.lower()).strip()
+    al = ELO_ALIASES.get(low)
+    if al and al in elo_map: return elo_map[al]
+    return elo_map.get(match_key(name, elo_map.keys()), default)
+
+def estimate_league_rho(recs, sample_size=450):
+    sub = recs[:sample_size]
+    n = len(sub)
+    if n < 40: return -0.08
+    th = ta = c00 = c10 = c01 = c11 = 0
+    for x in sub:
+        _, _, _, _, hg, ag, _ = _rec_info(x, ())
+        th += hg; ta += ag
+        c00 += int(hg == 0 and ag == 0); c10 += int(hg == 1 and ag == 0)
+        c01 += int(hg == 0 and ag == 1); c11 += int(hg == 1 and ag == 1)
+    lam, mu = max(0.3, th / n), max(0.3, ta / n)
+    p00 = math.exp(-(lam + mu))
+    p10, p01, p11 = lam * p00, mu * p00, lam * mu * p00
+    cells = [(c00/n, p00, -lam*mu), (c10/n, p10, mu), (c01/n, p01, lam), (c11/n, p11, -1.0)]
+    den = sum(e * (c ** 2) for _, e, c in cells)
+    if den <= 1e-9: return -0.08
+    return round(max(-0.18, min(0.02, sum(c * (o - e) for o, e, c in cells) / den)), 3)
+
+def _adj_ppm(recent, team_elo, elo_map):
+    if not recent: return 1.5, 1.5
+    raws, diffs = [], []
+    for x in recent:
+        pts = 3.0 if x["r"] == "V" else (1.0 if x["r"] == "N" else 0.0)
+        raws.append(pts)
+        opp_elo = lookup_elo(x.get("opp", ""), elo_map, 1650.0)
+        adv = 55.0 if x.get("v") == "D" else -55.0
+        s_exp = 1.0 / (1.0 + 10.0 ** (-(team_elo + adv - opp_elo) / 400.0))
+        diffs.append((pts / 3.0) - s_exp)
+    return round(sum(raws)/len(raws), 2), round(max(0.0, min(3.0, 1.5 + 1.5*(sum(diffs)/len(diffs)))), 2)
+
+def compute_intel(home, away, hg, ag, hr, ar, ht, at, elo_map=None, rho=-0.08):
+    he, ae = round(lookup_elo(home, elo_map)), round(lookup_elo(away, elo_map))
+    hp, ha = _adj_ppm(hr, he, elo_map)
+    ap, aa = _adj_ppm(ar, ae, elo_map)
+    depth = min(30.0, (min(hg.get("m", 0), ag.get("m", 0)) / 25.0) * 30.0)
+    tots = [x["gf"] + x["ga"] for x in (hr + ar)]
+    if len(tots) >= 4:
+        mt = sum(tots) / len(tots)
+        std = math.sqrt(sum((t - mt) ** 2 for t in tots) / len(tots))
+        var_p = max(8.0, min(40.0, 40.0 - max(0.0, std - 0.9) * 22.0))
+    else:
+        var_p = 20.0
+    al_p = 15.0
+    if ht.get("n") and at.get("n"):
+        r25 = (ht["over25"] + at["over25"]) / (ht["n"] + at["n"])
+        if r25 >= 0.7 or r25 <= 0.3: al_p += 8.0
+    if abs(he - ae) >= 75 and ((he > ae and ha >= aa) or (ae > he and aa >= ha)): al_p += 7.0
+    conf = int(round(max(25, min(96, depth + var_p + al_p))))
+    lbl = "Élevée" if conf >= 72 else ("Modérée" if conf >= 52 else "Volatile")
+    return {"home_elo": he, "away_elo": ae, "elo_diff": he - ae, "league_rho": rho, "home_ppm": hp, "home_adj_ppm": ha, "away_ppm": ap, "away_adj_ppm": aa, "confidence": conf, "conf_label": lbl}
+
+def build_details(home, away, recs, goals, elo_map=None, league_rho=-0.08):
+    empty = {"gf": 0, "ga": 0, "m": 0}
+    hk, ak = match_key(home, goals.keys()), match_key(away, goals.keys())
+    hf, af, h2h = [], [], []
+    for x in recs:
+        xh, xa, hr_n, ar_n, hg, ag, dt = _rec_info(x, goals.keys())
+        if len(hf) < 5 and (xh == hk or xa == hk):
+            gf, ga = (hg, ag) if xh == hk else (ag, hg)
+            hf.append("V" if gf > ga else ("N" if gf == ga else "D"))
+        if len(af) < 5 and (xh == ak or xa == ak):
+            gf, ga = (hg, ag) if xh == ak else (ag, hg)
+            af.append("V" if gf > ga else ("N" if gf == ga else "D"))
+        if len(h2h) < 5 and {xh, xa} == {hk, ak}:
+            h2h.append({"d": dt, "h": hr_n, "a": ar_n, "hg": hg, "ag": ag})
+        if len(hf) >= 5 and len(af) >= 5 and len(h2h) >= 5: break
+    h_g, a_g = goals.get(hk, empty), goals.get(ak, empty)
+    h_t, a_t = recent_trends(hk, recs, goals.keys()), recent_trends(ak, recs, goals.keys())
+    h_r, a_r = recent_matches(hk, recs, goals.keys(), 5), recent_matches(ak, recs, goals.keys(), 5)
+    return {"home_form": hf, "away_form": af, "home_goals": h_g, "away_goals": a_g, "home_trends": h_t, "away_trends": a_t, "home_split": venue_stats(hk, recs, goals.keys(), "H"), "away_split": venue_stats(ak, recs, goals.keys(), "A"), "home_recent": h_r, "away_recent": a_r, "h2h": h2h, "intel": compute_intel(home, away, h_g, a_g, h_r, a_r, h_t, a_t, elo_map, league_rho)}
