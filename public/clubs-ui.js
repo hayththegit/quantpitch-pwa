@@ -107,7 +107,10 @@
       const showZero = Boolean(window.__qpShowZeroClubs);
       const clubs = showZero ? allLeagueClubs : activeClubs;
       if (!clubs.length && !zeroCount) {
-        host.innerHTML = '<div class="helper-text">Aucun club actif sur les matchs du jour pour cette ligue.</div>';
+        const lgName = (lgObj && lgObj.name) || league;
+        host.innerHTML = `<div class="card"><div class="section-title">${lgName}</div>` +
+          `<div class="helper-text">Aucun match de <strong>${lgName}</strong> n'est programmé sur le flux du jour (0 club au programme). ` +
+          `Sélectionne <em>Tous les championnats</em> pour parcourir les clubs actifs du jour ou bascule sur <em>Classement</em> / <em>Buteurs / Passes</em>.</div></div>`;
         return;
       }
       const toggleBtn = zeroCount > 0

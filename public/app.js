@@ -238,6 +238,66 @@ function runAnalysis() {
   scanValueBets();
 }
 
+
+const QP_ODDS_STORAGE_KEY = 'qp_saved_odds_v1';
+window.QPStore = window.QPStore || {
+  getMatchKey() {
+    const mSel = document.getElementById('match-select');
+    const lSel = document.getElementById('league-select');
+    const mVal = mSel ? mSel.value : '';
+    const lVal = lSel ? lSel.value : '';
+    return `${lVal}::${mVal}`;
+  },
+  loadOdds() {
+    try {
+      const all = JSON.parse(localStorage.getItem(QP_ODDS_STORAGE_KEY) || '{}');
+      return all[this.getMatchKey()] || null;
+    } catch (_) { return null; }
+  },
+  saveOdds(obj) {
+    try {
+      const k = this.getMatchKey();
+      if (!k || k === '::') return;
+      const all = JSON.parse(localStorage.getItem(QP_ODDS_STORAGE_KEY) || '{}');
+      all[k] = obj;
+      localStorage.setItem(QP_ODDS_STORAGE_KEY, JSON.stringify(all));
+    } catch (_) {}
+  }
+};
+
+function qpApplySavedOddsForCurrentMatch() {
+  const saved = window.QPStore.loadOdds();
+  const map = {
+    'odd-1': saved ? saved.o1 : '',
+    'odd-x': saved ? saved.ox : '',
+    'odd-2': saved ? saved.o2 : '',
+    'odd-o25': saved ? saved.o25 : '',
+    'odd-u25': saved ? saved.u25 : '',
+    'odd-btts-y': saved ? saved.bttsY : '',
+    'odd-btts-n': saved ? saved.bttsN : '',
+  };
+  Object.entries(map).forEach(([id, val]) => {
+    const el = document.getElementById(id);
+    if (el) el.value = val || '';
+  });
+}
+
+function qpPersistCurrentOdds() {
+  const getV = (id) => {
+    const el = document.getElementById(id);
+    return el ? el.value : '';
+  };
+  window.QPStore.saveOdds({
+    o1: getV('odd-1'),
+    ox: getV('odd-x'),
+    o2: getV('odd-2'),
+    o25: getV('odd-o25'),
+    u25: getV('odd-u25'),
+    bttsY: getV('odd-btts-y'),
+    bttsN: getV('odd-btts-n'),
+  });
+}
+
 function scanValueBets(force = false) {
   if (!lastModel) runAnalysis();
   if (!force && !hasUserSelectedMatch) {
