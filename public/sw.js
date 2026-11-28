@@ -1,8 +1,9 @@
-const CACHE_NAME = 'quantpitch-pwa-v1.3.0';
+const CACHE_NAME = 'quantpitch-pwa-v1.4.0';
 const STATIC_ASSETS = [
   './',
   './index.html',
   './styles.css',
+  './match-details-ui.js',
   './app.js',
   './manifest.json',
   './icon.svg'
