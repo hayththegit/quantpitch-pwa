@@ -1,3 +1,4 @@
+import unicodedata
 from datetime import datetime, timezone
 import urllib.request
 import math
@@ -6,6 +7,18 @@ import re
 import csv, datetime, io, re, urllib.request
 
 ALIASES = {
+    "eintrachtfrankfurt": "einfrankfurt", "atleticomadrid": "athmadrid",
+    "parissaintgermain": "parissg", "alaves": "alaves",
+    "realbetisbalompie": "betis", "realbetis": "betis",
+    "malagacf": "malaga", "malaga": "malaga",
+    "clubatleticodemadrid": "atleticomadrid", "atleticodemadrid": "atleticomadrid", "atleticomadrid": "atletico",
+    "rayovallecanodemadrid": "rayovallecano", "rayovallecano": "rayovallecano",
+    "athleticclub": "athleticbilbao", "athleticbilbao": "bilbao",
+    "rcceltadevigo": "celta", "celtadevigo": "celta",
+    "rcdespanyoldebarcelona": "espanyol", "espanyol": "espanyol",
+    "sevillafc": "sevilla", "valenciacf": "valencia", "villarrealcf": "villarreal",
+    "getafecf": "getafe", "caosasuna": "osasuna", "levanteud": "levante", "elchecf": "elche",
+    "realsociedaddefutbol": "realsociedad", "deportivoalaves": "alaves",
     "manunited": "manchesterunited", "mancity": "manchestercity",
     "spurs": "tottenhamhotspur", "psg": "parissaintgermain",
     "om": "olympiquedemarseille", "inter": "internazionale",
@@ -119,6 +132,16 @@ def recent_matches(team_key, recs, pool, limit=5):
     return out
 
 ELO_ALIASES = {
+    "real betis balompie": "Betis", "real betis": "Betis",
+    "malaga cf": "Malaga", "malaga": "Malaga",
+    "club atletico de madrid": "Atletico", "atletico de madrid": "Atletico",
+    "rayo vallecano de madrid": "Rayo Vallecano",
+    "athletic club": "Bilbao",
+    "rc celta de vigo": "Celta", "celta de vigo": "Celta",
+    "rcd espanyol de barcelona": "Espanyol",
+    "sevilla fc": "Sevilla", "valencia cf": "Valencia", "villarreal cf": "Villarreal",
+    "getafe cf": "Getafe", "ca osasuna": "Osasuna", "levante ud": "Levante", "elche cf": "Elche",
+    "real sociedad de futbol": "Sociedad", "deportivo alaves": "Alaves",
     "real betis": "Betis", "rayo vallecano": "Rayo Vallecano", "atletico madrid": "Atletico",
     "ath madrid": "Atletico", "ath bilbao": "Bilbao", "athletic bilbao": "Bilbao",
     "man city": "Man City", "manchester city": "Man City", "man united": "Man United",
@@ -153,7 +176,7 @@ def fetch_club_elo(date_str=None):
 def lookup_elo(name, elo_map, default=1650.0):
     if not name or not elo_map: return default
     if name in elo_map: return elo_map[name]
-    low = re.sub(r"[^a-z0-9' ]+", " ", name.lower()).strip()
+    low = re.sub(r"[^a-z0-9' ]+", " ", "".join(c for c in unicodedata.normalize("NFKD", str(name)) if not unicodedata.combining(c)).lower()).strip()
     al = ELO_ALIASES.get(low)
     if al and al in elo_map: return elo_map[al]
     return elo_map.get(match_key(name, elo_map.keys()), default)
@@ -264,7 +287,7 @@ def fetch_club_elo(date_str=None):
 def lookup_elo(name, elo_map, default=1650.0):
     if not name or not elo_map: return default
     if name in elo_map: return elo_map[name]
-    low = re.sub(r"[^a-z0-9' ]+", " ", name.lower()).strip()
+    low = re.sub(r"[^a-z0-9' ]+", " ", "".join(c for c in unicodedata.normalize("NFKD", str(name)) if not unicodedata.combining(c)).lower()).strip()
     al = ELO_ALIASES.get(low)
     if al and al in elo_map: return elo_map[al]
     return elo_map.get(match_key(name, elo_map.keys()), default)
@@ -339,3 +362,17 @@ def build_details(home, away, recs, goals, elo_map=None, league_rho=-0.08):
     h_t, a_t = recent_trends(hk, recs, goals.keys()), recent_trends(ak, recs, goals.keys())
     h_r, a_r = recent_matches(hk, recs, goals.keys(), 5), recent_matches(ak, recs, goals.keys(), 5)
     return {"home_form": hf, "away_form": af, "home_goals": h_g, "away_goals": a_g, "home_trends": h_t, "away_trends": a_t, "home_split": venue_stats(hk, recs, goals.keys(), "H"), "away_split": venue_stats(ak, recs, goals.keys(), "A"), "home_recent": h_r, "away_recent": a_r, "h2h": h2h, "intel": compute_intel(home, away, h_g, a_g, h_r, a_r, h_t, a_t, elo_map, league_rho)}
+
+def compute_csv_elo(recs, base=1650.0, k=20.0):
+    elo = {}
+    for x in reversed(recs or []):
+        hk, ak, _, _, hg, ag, _ = _rec_info(x, elo.keys())
+        if not hk or not ak:
+            continue
+        rh = elo.get(hk, base)
+        ra = elo.get(ak, base)
+        eh = 1.0 / (1.0 + 10.0 ** ((ra - rh - 55.0) / 400.0))
+        sh = 1.0 if hg > ag else (0.5 if hg == ag else 0.0)
+        elo[hk] = round(rh + k * (sh - eh), 1)
+        elo[ak] = round(ra + k * ((1.0 - sh) - (1.0 - eh)), 1)
+    return elo

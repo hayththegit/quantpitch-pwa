@@ -391,9 +391,9 @@ def main() -> None:
     }
 
     try:
-        from match_details import load_history, build_details, fetch_club_elo, estimate_league_rho, fetch_club_elo, estimate_league_rho
+        from match_details import load_history, build_details, fetch_club_elo, estimate_league_rho, compute_csv_elo, fetch_club_elo, estimate_league_rho, compute_csv_elo
     except ImportError:
-        from scripts.match_details import load_history, build_details, fetch_club_elo, estimate_league_rho, fetch_club_elo, estimate_league_rho
+        from scripts.match_details import load_history, build_details, fetch_club_elo, estimate_league_rho, compute_csv_elo, fetch_club_elo, estimate_league_rho, compute_csv_elo
 
     div_codes = {
         "Premier League": "E0", "La Liga": "SP1", "Bundesliga": "D1",
@@ -403,8 +403,11 @@ def main() -> None:
     hist_cache = {lg: load_history(c, ["2627", "2526", "2425"]) for lg, c in div_codes.items()}
     for m in all_matches:
         recs, goals = hist_cache.get(m.get("league"), ([], {}))
-        if "_elo_map" not in locals(): _elo_map, _rho_map = fetch_club_elo(), {}
-        m["details"] = build_details(m.get("home", ""), m.get("away", ""), recs, goals, _elo_map, _rho_map.setdefault(m.get("league"), estimate_league_rho(recs)))
+        if "_elo_map" not in locals():
+            _elo_map, _rho_map, _csv_elo = fetch_club_elo(), {}, {}
+        lg = m.get("league")
+        elo_src = _elo_map if _elo_map else _csv_elo.setdefault(lg, compute_csv_elo(recs))
+        m["details"] = build_details(m.get("home", ""), m.get("away", ""), recs, goals, elo_src, _rho_map.setdefault(lg, estimate_league_rho(recs)))
     with open(OUT_PATH, "w", encoding="utf-8") as f:
         json.dump(output_payload, f, indent=2, ensure_ascii=False)
 

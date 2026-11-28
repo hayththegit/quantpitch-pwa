@@ -242,7 +242,7 @@
     else if (diff <= -90) force = `${aN} supérieur sur le papier malgré le déplacement (+${-diff} Elo)`;
     else if (diff <= -35) force = `Léger avantage visiteur pour ${aN} (+${-diff} Elo)`;
 
-    const totG = ((m.home_xg || 1.4) + (m.away_xg || 1.2)).toFixed(1);
+    const totG = ((st.lh != null && st.la != null) ? (st.lh + st.la) : ((m.home_xg || 1.4) + (m.away_xg || 1.2))).toFixed(1);
     let pace = `Rythme modéré (${totG} buts attendus)`;
     if (st.po25 >= 0.65) pace = `Rencontre annoncée ouverte (${totG} buts attendus, Over 2.5 à ${(st.po25 * 100).toFixed(0)}%)`;
     else if (st.pu25 >= 0.62) pace = `Match fermé attendu (${totG} buts estimés, Under 2.5 à ${(st.pu25 * 100).toFixed(0)}%)`;
@@ -439,6 +439,7 @@
     const sel = document.getElementById('auto-match-select');
     if (!sel || !allOptions.length) return;
     const prev = sel.value;
+    if (!selectedDay && sel.options.length === allOptions.length) return;
     sel.innerHTML = '';
     const filtered = selectedDay ? allOptions.filter(o => o.day === selectedDay) : allOptions;
     filtered.forEach(o => {

@@ -1496,7 +1496,7 @@
       "league": "Serie A",
       "kickoff_utc": "2026-11-28T17:00:00Z",
       "kickoff": "2026-11-28 17:00",
-      "status": "STATUS_SCHEDULED",
+      "status": "STATUS_SECOND_HALF",
       "home": "Torino",
       "away": "Lazio",
       "home_xg": 1.52,
@@ -1930,7 +1930,7 @@
       "league": "Jupiler Pro League",
       "kickoff_utc": "2026-11-28T17:15:00Z",
       "kickoff": "2026-11-28 17:15",
-      "status": "STATUS_SCHEDULED",
+      "status": "STATUS_FIRST_HALF",
       "home": "Cercle Brugge KSV",
       "away": "KV Mechelen",
       "home_xg": 1.74,
@@ -2129,9 +2129,9 @@
           }
         ],
         "intel": {
-          "home_elo": 1650,
-          "away_elo": 1650,
-          "elo_diff": 0,
+          "home_elo": 1602,
+          "away_elo": 1618,
+          "elo_diff": -16,
           "league_rho": -0.007,
           "home_ppm": 1.8,
           "home_adj_ppm": 1.63,
@@ -2143,11 +2143,11 @@
       }
     },
     {
-      "id": "fd4-565870",
+      "id": "espn-401884726",
       "league": "Bundesliga",
       "kickoff_utc": "2026-11-28T17:30:00Z",
       "kickoff": "2026-11-28 17:30",
-      "status": "TIMED",
+      "status": "STATUS_FIRST_HALF",
       "home": "VfB Stuttgart",
       "away": "Eintracht Frankfurt",
       "home_xg": 2.06,
@@ -2156,7 +2156,7 @@
       "away_xga": 2.41,
       "league_home": 2.07,
       "league_away": 1.32,
-      "fixture_source": "football-data.org v4",
+      "fixture_source": "ESPN Scoreboard",
       "stats_mode": "estimated_from_fd_csv",
       "details": {
         "home_form": [
@@ -2166,16 +2166,22 @@
           "D",
           "D"
         ],
-        "away_form": [],
+        "away_form": [
+          "V",
+          "N",
+          "V",
+          "D",
+          "V"
+        ],
         "home_goals": {
           "played": 78,
           "scored": 150,
           "conceded": 117
         },
         "away_goals": {
-          "gf": 0,
-          "ga": 0,
-          "m": 0
+          "played": 78,
+          "scored": 145,
+          "conceded": 131
         },
         "home_trends": {
           "n": 5,
@@ -2183,9 +2189,9 @@
           "btts": 2
         },
         "away_trends": {
-          "n": 0,
-          "over25": 0,
-          "btts": 0
+          "n": 5,
+          "over25": 2,
+          "btts": 2
         },
         "home_split": {
           "form": [
@@ -2207,16 +2213,22 @@
           }
         },
         "away_split": {
-          "form": [],
+          "form": [
+            "N",
+            "D",
+            "D",
+            "V",
+            "N"
+          ],
           "goals": {
-            "gf": 0,
-            "ga": 0,
-            "m": 0
+            "gf": 67,
+            "ga": 75,
+            "m": 39
           },
           "trends": {
-            "n": 0,
-            "over25": 0,
-            "btts": 0
+            "n": 5,
+            "over25": 4,
+            "btts": 3
           }
         },
         "home_recent": [
@@ -2261,12 +2273,82 @@
             "r": "D"
           }
         ],
-        "away_recent": [],
-        "h2h": [],
+        "away_recent": [
+          {
+            "d": "2026-11-21",
+            "opp": "Hoffenheim",
+            "v": "D",
+            "gf": 1,
+            "ga": 0,
+            "r": "V"
+          },
+          {
+            "d": "2026-11-07",
+            "opp": "Paderborn",
+            "v": "E",
+            "gf": 2,
+            "ga": 2,
+            "r": "N"
+          },
+          {
+            "d": "2026-11-01",
+            "opp": "Hamburg",
+            "v": "D",
+            "gf": 3,
+            "ga": 1,
+            "r": "V"
+          },
+          {
+            "d": "2026-10-24",
+            "opp": "Dortmund",
+            "v": "E",
+            "gf": 0,
+            "ga": 1,
+            "r": "D"
+          },
+          {
+            "d": "2026-10-16",
+            "opp": "FC Koln",
+            "v": "D",
+            "gf": 1,
+            "ga": 0,
+            "r": "V"
+          }
+        ],
+        "h2h": [
+          {
+            "d": "2026-05-16",
+            "h": "Ein Frankfurt",
+            "a": "Stuttgart",
+            "hg": 2,
+            "ag": 2
+          },
+          {
+            "d": "2026-01-13",
+            "h": "Stuttgart",
+            "a": "Ein Frankfurt",
+            "hg": 3,
+            "ag": 2
+          },
+          {
+            "d": "2025-03-29",
+            "h": "Ein Frankfurt",
+            "a": "Stuttgart",
+            "hg": 1,
+            "ag": 0
+          },
+          {
+            "d": "2024-11-10",
+            "h": "Stuttgart",
+            "a": "Ein Frankfurt",
+            "hg": 2,
+            "ag": 3
+          }
+        ],
         "intel": {
-          "home_elo": 1650,
-          "away_elo": 1650,
-          "elo_diff": 0,
+          "home_elo": 1711,
+          "away_elo": 1671,
+          "elo_diff": 40,
           "league_rho": -0.052,
           "home_ppm": 1.4,
           "home_adj_ppm": 1.47,
@@ -2282,7 +2364,7 @@
       "league": "La Liga",
       "kickoff_utc": "2026-11-28T17:30:00Z",
       "kickoff": "2026-11-28 17:30",
-      "status": "STATUS_SCHEDULED",
+      "status": "STATUS_FIRST_HALF",
       "home": "Elche",
       "away": "Atlético Madrid",
       "home_xg": 1.33,
@@ -2552,7 +2634,7 @@
       "league": "Premier League",
       "kickoff_utc": "2026-11-28T17:30:00Z",
       "kickoff": "2026-11-28 17:30",
-      "status": "STATUS_SCHEDULED",
+      "status": "STATUS_FIRST_HALF",
       "home": "Ipswich Town",
       "away": "Aston Villa",
       "home_xg": 1.44,
@@ -3175,7 +3257,7 @@
       "league": "Eredivisie",
       "kickoff_utc": "2026-11-28T17:45:00Z",
       "kickoff": "2026-11-28 17:45",
-      "status": "STATUS_SCHEDULED",
+      "status": "STATUS_FIRST_HALF",
       "home": "PSV Eindhoven",
       "away": "Go Ahead Eagles",
       "home_xg": 2.78,
@@ -3392,7 +3474,7 @@
       "league": "Liga Portugal",
       "kickoff_utc": "2026-11-28T18:00:00Z",
       "kickoff": "2026-11-28 18:00",
-      "status": "STATUS_SCHEDULED",
+      "status": "STATUS_FIRST_HALF",
       "home": "Académico de Viseu",
       "away": "Alverca",
       "home_xg": 1.27,
@@ -4020,9 +4102,9 @@
         ],
         "h2h": [],
         "intel": {
-          "home_elo": 1650,
-          "away_elo": 1650,
-          "elo_diff": 0,
+          "home_elo": 1705,
+          "away_elo": 1629,
+          "elo_diff": 76,
           "league_rho": -0.007,
           "home_ppm": 2.0,
           "home_adj_ppm": 1.77,
@@ -5507,28 +5589,28 @@
       "stats_mode": "estimated_from_fd_csv",
       "details": {
         "home_form": [
-          "N",
           "V",
-          "D",
+          "V",
+          "V",
           "V",
           "V"
         ],
         "away_form": [
+          "N",
           "V",
           "D",
-          "V",
-          "V",
+          "N",
           "V"
         ],
         "home_goals": {
-          "played": 88,
-          "scored": 200,
-          "conceded": 87
+          "played": 79,
+          "scored": 191,
+          "conceded": 76
         },
         "away_goals": {
-          "played": 88,
-          "scored": 91,
-          "conceded": 116
+          "played": 45,
+          "scored": 58,
+          "conceded": 60
         },
         "home_trends": {
           "n": 5,
@@ -5537,40 +5619,21 @@
         },
         "away_trends": {
           "n": 5,
-          "over25": 2,
-          "btts": 2
+          "over25": 0,
+          "btts": 1
         },
         "home_split": {
           "form": [
             "V",
             "V",
             "V",
-            "V",
+            "D",
             "V"
           ],
           "goals": {
-            "gf": 109,
-            "ga": 44,
-            "m": 44
-          },
-          "trends": {
-            "n": 5,
-            "over25": 4,
-            "btts": 3
-          }
-        },
-        "away_split": {
-          "form": [
-            "V",
-            "V",
-            "D",
-            "D",
-            "D"
-          ],
-          "goals": {
-            "gf": 40,
-            "ga": 55,
-            "m": 43
+            "gf": 93,
+            "ga": 31,
+            "m": 38
           },
           "trends": {
             "n": 5,
@@ -5578,44 +5641,63 @@
             "btts": 2
           }
         },
+        "away_split": {
+          "form": [
+            "V",
+            "N",
+            "D",
+            "V",
+            "N"
+          ],
+          "goals": {
+            "gf": 21,
+            "ga": 28,
+            "m": 22
+          },
+          "trends": {
+            "n": 5,
+            "over25": 1,
+            "btts": 1
+          }
+        },
         "home_recent": [
           {
-            "d": "2026-11-22",
-            "opp": "Atalanta",
+            "d": "2026-11-21",
+            "opp": "Nice",
             "v": "E",
-            "gf": 4,
-            "ga": 4,
-            "r": "N"
-          },
-          {
-            "d": "2026-11-08",
-            "opp": "Como",
-            "v": "D",
-            "gf": 2,
-            "ga": 0,
+            "gf": 3,
+            "ga": 2,
             "r": "V"
           },
           {
-            "d": "2026-10-31",
-            "opp": "Milan",
-            "v": "E",
+            "d": "2026-11-07",
+            "opp": "Troyes",
+            "v": "D",
             "gf": 1,
-            "ga": 3,
-            "r": "D"
+            "ga": 0,
+            "r": "V"
           },
           {
-            "d": "2026-10-28",
-            "opp": "Venezia",
+            "d": "2026-10-30",
+            "opp": "Le Havre",
             "v": "E",
+            "gf": 5,
+            "ga": 1,
+            "r": "V"
+          },
+          {
+            "d": "2026-10-26",
+            "opp": "Lyon",
+            "v": "D",
             "gf": 2,
             "ga": 0,
             "r": "V"
           },
           {
-            "d": "2026-10-25",
-            "opp": "Fiorentina",
-            "v": "D",
-            "gf": 2,
+            "d": "2026-10-17",
+            "opp": "Strasbourg",
+            "v": "E",
+            "gf": 3,
             "ga": 1,
             "r": "V"
           }
@@ -5623,39 +5705,39 @@
         "away_recent": [
           {
             "d": "2026-11-22",
-            "opp": "Sassuolo",
+            "opp": "Rennes",
+            "v": "D",
+            "gf": 1,
+            "ga": 1,
+            "r": "N"
+          },
+          {
+            "d": "2026-11-08",
+            "opp": "Le Havre",
             "v": "E",
             "gf": 2,
             "ga": 0,
             "r": "V"
           },
           {
-            "d": "2026-11-08",
-            "opp": "Milan",
+            "d": "2026-11-02",
+            "opp": "Brest",
             "v": "D",
-            "gf": 1,
+            "gf": 0,
             "ga": 2,
             "r": "D"
           },
           {
-            "d": "2026-11-01",
-            "opp": "Lecce",
-            "v": "E",
-            "gf": 2,
-            "ga": 1,
-            "r": "V"
-          },
-          {
-            "d": "2026-10-28",
-            "opp": "Juventus",
-            "v": "D",
-            "gf": 2,
-            "ga": 0,
-            "r": "V"
-          },
-          {
             "d": "2026-10-25",
-            "opp": "Venezia",
+            "opp": "Angers",
+            "v": "E",
+            "gf": 0,
+            "ga": 0,
+            "r": "N"
+          },
+          {
+            "d": "2026-10-18",
+            "opp": "Monaco",
             "v": "D",
             "gf": 1,
             "ga": 0,
@@ -5664,32 +5746,18 @@
         ],
         "h2h": [
           {
-            "d": "2026-02-28",
-            "h": "Inter",
-            "a": "Genoa",
-            "hg": 2,
-            "ag": 0
-          },
-          {
-            "d": "2025-12-14",
-            "h": "Genoa",
-            "a": "Inter",
-            "hg": 1,
-            "ag": 2
-          },
-          {
-            "d": "2025-02-22",
-            "h": "Inter",
-            "a": "Genoa",
-            "hg": 1,
-            "ag": 0
-          },
-          {
-            "d": "2024-08-17",
-            "h": "Genoa",
-            "a": "Inter",
+            "d": "2026-05-02",
+            "h": "Paris SG",
+            "a": "Lorient",
             "hg": 2,
             "ag": 2
+          },
+          {
+            "d": "2025-10-29",
+            "h": "Lorient",
+            "a": "Paris SG",
+            "hg": 1,
+            "ag": 1
           }
         ],
         "intel": {
