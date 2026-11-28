@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-28T18:54:15Z",
+  "updated_at": "2026-11-28T19:20:57Z",
   "clubs": [
     {
       "team": "PSV Eindhoven",
@@ -256,71 +256,6 @@
           "opp": "Strasbourg",
           "v": "E",
           "gf": 3,
-          "ga": 1,
-          "r": "V"
-        }
-      ]
-    },
-    {
-      "team": "Lazio",
-      "league": "Serie A",
-      "elo": 1767,
-      "adj_ppm": 1.76,
-      "form": [
-        "V",
-        "N",
-        "V",
-        "V",
-        "V"
-      ],
-      "played": 0,
-      "gf_pg": 0.0,
-      "ga_pg": 0.0,
-      "over25_pct": 80,
-      "btts_pct": 80,
-      "split_goals": {
-        "gf": 57,
-        "ga": 42,
-        "m": 44
-      },
-      "recent": [
-        {
-          "d": "2026-11-21",
-          "opp": "Lecce",
-          "v": "D",
-          "gf": 3,
-          "ga": 0,
-          "r": "V"
-        },
-        {
-          "d": "2026-11-08",
-          "opp": "Napoli",
-          "v": "E",
-          "gf": 1,
-          "ga": 1,
-          "r": "N"
-        },
-        {
-          "d": "2026-11-01",
-          "opp": "Cagliari",
-          "v": "D",
-          "gf": 2,
-          "ga": 1,
-          "r": "V"
-        },
-        {
-          "d": "2026-10-27",
-          "opp": "Sassuolo",
-          "v": "E",
-          "gf": 6,
-          "ga": 2,
-          "r": "V"
-        },
-        {
-          "d": "2026-10-24",
-          "opp": "Parma",
-          "v": "D",
-          "gf": 2,
           "ga": 1,
           "r": "V"
         }
@@ -1486,71 +1421,6 @@
       ]
     },
     {
-      "team": "KV Mechelen",
-      "league": "Jupiler Pro League",
-      "elo": 1618,
-      "adj_ppm": 1.74,
-      "form": [
-        "D",
-        "D",
-        "V",
-        "V",
-        "V"
-      ],
-      "played": 0,
-      "gf_pg": 0.0,
-      "ga_pg": 0.0,
-      "over25_pct": 60,
-      "btts_pct": 60,
-      "split_goals": {
-        "gf": 51,
-        "ga": 75,
-        "m": 46
-      },
-      "recent": [
-        {
-          "d": "2026-11-21",
-          "opp": "Club Brugge",
-          "v": "D",
-          "gf": 1,
-          "ga": 5,
-          "r": "D"
-        },
-        {
-          "d": "2026-11-07",
-          "opp": "Oud-Heverlee Leuven",
-          "v": "E",
-          "gf": 0,
-          "ga": 2,
-          "r": "D"
-        },
-        {
-          "d": "2026-11-04",
-          "opp": "Kortrijk",
-          "v": "E",
-          "gf": 3,
-          "ga": 1,
-          "r": "V"
-        },
-        {
-          "d": "2026-10-31",
-          "opp": "Genk",
-          "v": "D",
-          "gf": 1,
-          "ga": 0,
-          "r": "V"
-        },
-        {
-          "d": "2026-10-11",
-          "opp": "St Truiden",
-          "v": "D",
-          "gf": 4,
-          "ga": 3,
-          "r": "V"
-        }
-      ]
-    },
-    {
       "team": "Vitória de Guimaraes",
       "league": "Liga Portugal",
       "elo": 1615,
@@ -1677,136 +1547,6 @@
           "gf": 0,
           "ga": 0,
           "r": "N"
-        }
-      ]
-    },
-    {
-      "team": "Torino",
-      "league": "Serie A",
-      "elo": 1614,
-      "adj_ppm": 1.21,
-      "form": [
-        "D",
-        "N",
-        "D",
-        "D",
-        "V"
-      ],
-      "played": 0,
-      "gf_pg": 0.0,
-      "ga_pg": 0.0,
-      "over25_pct": 40,
-      "btts_pct": 60,
-      "split_goals": {
-        "gf": 52,
-        "ga": 58,
-        "m": 44
-      },
-      "recent": [
-        {
-          "d": "2026-11-21",
-          "opp": "Napoli",
-          "v": "E",
-          "gf": 0,
-          "ga": 1,
-          "r": "D"
-        },
-        {
-          "d": "2026-11-07",
-          "opp": "Lecce",
-          "v": "D",
-          "gf": 1,
-          "ga": 1,
-          "r": "N"
-        },
-        {
-          "d": "2026-11-01",
-          "opp": "Frosinone",
-          "v": "E",
-          "gf": 0,
-          "ga": 2,
-          "r": "D"
-        },
-        {
-          "d": "2026-10-27",
-          "opp": "Como",
-          "v": "D",
-          "gf": 1,
-          "ga": 3,
-          "r": "D"
-        },
-        {
-          "d": "2026-10-23",
-          "opp": "Monza",
-          "v": "D",
-          "gf": 3,
-          "ga": 2,
-          "r": "V"
-        }
-      ]
-    },
-    {
-      "team": "Cercle Brugge KSV",
-      "league": "Jupiler Pro League",
-      "elo": 1602,
-      "adj_ppm": 1.75,
-      "form": [
-        "V",
-        "V",
-        "V",
-        "D",
-        "D"
-      ],
-      "played": 0,
-      "gf_pg": 0.0,
-      "ga_pg": 0.0,
-      "over25_pct": 60,
-      "btts_pct": 60,
-      "split_goals": {
-        "gf": 55,
-        "ga": 67,
-        "m": 42
-      },
-      "recent": [
-        {
-          "d": "2026-11-20",
-          "opp": "Westerlo",
-          "v": "D",
-          "gf": 1,
-          "ga": 0,
-          "r": "V"
-        },
-        {
-          "d": "2026-11-07",
-          "opp": "RAAL La Louviere",
-          "v": "E",
-          "gf": 1,
-          "ga": 0,
-          "r": "V"
-        },
-        {
-          "d": "2026-11-01",
-          "opp": "Antwerp",
-          "v": "D",
-          "gf": 2,
-          "ga": 1,
-          "r": "V"
-        },
-        {
-          "d": "2026-10-25",
-          "opp": "St. Gilloise",
-          "v": "E",
-          "gf": 2,
-          "ga": 5,
-          "r": "D"
-        },
-        {
-          "d": "2026-10-10",
-          "opp": "Anderlecht",
-          "v": "D",
-          "gf": 1,
-          "ga": 2,
-          "r": "D"
         }
       ]
     },
@@ -2747,9 +2487,9 @@
         {
           "rank": 1,
           "team": "Lazio",
-          "played": 12,
-          "points": 32,
-          "gd": 19
+          "played": 13,
+          "points": 35,
+          "gd": 20
         },
         {
           "rank": 2,
@@ -2831,9 +2571,9 @@
         {
           "rank": 13,
           "team": "Torino",
-          "played": 12,
+          "played": 13,
           "points": 14,
-          "gd": -3
+          "gd": -4
         },
         {
           "rank": 14,
@@ -3672,45 +3412,45 @@
         },
         {
           "rank": 9,
+          "team": "Cercle Brugge KSV",
+          "played": 13,
+          "points": 15,
+          "gd": -5
+        },
+        {
+          "rank": 10,
           "team": "KVC Westerlo",
           "played": 13,
           "points": 14,
           "gd": -7
         },
         {
-          "rank": 10,
+          "rank": 11,
           "team": "Waasland-Beveren",
           "played": 12,
           "points": 13,
           "gd": -9
         },
         {
-          "rank": 11,
+          "rank": 12,
           "team": "Oud-Heverlee Leuven",
           "played": 13,
           "points": 13,
           "gd": -6
         },
         {
-          "rank": 12,
+          "rank": 13,
           "team": "Sint-Truidense",
           "played": 12,
           "points": 12,
           "gd": 0
         },
         {
-          "rank": 13,
+          "rank": 14,
           "team": "Antwerp",
           "played": 12,
           "points": 12,
           "gd": -6
-        },
-        {
-          "rank": 14,
-          "team": "Cercle Brugge KSV",
-          "played": 12,
-          "points": 12,
-          "gd": -7
         },
         {
           "rank": 15,
@@ -3722,9 +3462,9 @@
         {
           "rank": 16,
           "team": "KV Mechelen",
-          "played": 12,
+          "played": 13,
           "points": 12,
-          "gd": -11
+          "gd": -13
         },
         {
           "rank": 17,

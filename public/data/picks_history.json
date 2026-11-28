@@ -8,9 +8,9 @@
       "status": "WATCH_PICK",
       "market": "Under 2.5",
       "confidence": 40,
-      "settled": false,
-      "won": null,
-      "score": null
+      "settled": true,
+      "won": false,
+      "score": "1-2"
     },
     "2026-11-28|psv eindhoven|go ahead eagles": {
       "day": "2026-11-28",

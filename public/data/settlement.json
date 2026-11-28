@@ -1,11 +1,24 @@
 {
-  "updated_at": "2026-11-28T18:50:41Z",
+  "updated_at": "2026-11-28T19:21:01Z",
   "total_tracked": 9,
-  "total_settled": 0,
+  "total_settled": 1,
   "wins_all": 0,
   "winrate_all": 0.0,
   "live_settled": 0,
   "wins_live": 0,
   "winrate_live": 0.0,
-  "recent_settled": []
+  "recent_settled": [
+    {
+      "day": "2026-11-28",
+      "league": "Serie A",
+      "home": "Torino",
+      "away": "Lazio",
+      "status": "WATCH_PICK",
+      "market": "Under 2.5",
+      "confidence": 40,
+      "settled": true,
+      "won": false,
+      "score": "1-2"
+    }
+  ]
 }
