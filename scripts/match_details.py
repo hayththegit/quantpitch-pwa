@@ -68,7 +68,10 @@ def load_history(div_code, seasons):
                 rows.extend(csv.DictReader(io.StringIO(txt)))
         except Exception:
             continue
+    cutoff_dt = datetime.date(2024, 1, 1)
     for r in rows:
+        if parse_dt(r.get("Date")) < cutoff_dt:
+            continue
         h, a, hg, ag = (r.get("HomeTeam") or r.get("Home") or "").strip(), (r.get("AwayTeam") or r.get("Away") or "").strip(), r.get("FTHG") if r.get("FTHG") not in (None, "") else r.get("HG"), r.get("FTAG") if r.get("FTAG") not in (None, "") else r.get("AG")
         if not h or not a or hg in (None, "") or ag in (None, ""): continue
         try: ih, ia = int(float(hg)), int(float(ag))
@@ -438,9 +441,14 @@ def classify_pick(home, away, intel, home_recent, away_recent, h_goals, a_goals)
     conf = intel.get("confidence", 50)
     ediff = abs(intel.get("elo_diff", 0))
     n_h, n_a = len(home_recent or []), len(away_recent or [])
-    mh, ma = max(1, h_goals.get("m", 0)), max(1, a_goals.get("m", 0))
-    lh = (h_goals.get("gf", 0) / mh + a_goals.get("ga", 0) / ma) / 2.0
-    la = (a_goals.get("gf", 0) / ma + h_goals.get("ga", 0) / mh) / 2.0
+    mh = max(1, h_goals.get("played") or h_goals.get("m") or 0)
+    ma = max(1, a_goals.get("played") or a_goals.get("m") or 0)
+    hgf = h_goals.get("scored") if h_goals.get("scored") is not None else h_goals.get("gf", 0)
+    hga = h_goals.get("conceded") if h_goals.get("conceded") is not None else h_goals.get("ga", 0)
+    agf = a_goals.get("scored") if a_goals.get("scored") is not None else a_goals.get("gf", 0)
+    aga = a_goals.get("conceded") if a_goals.get("conceded") is not None else a_goals.get("ga", 0)
+    lh = (hgf / mh + aga / ma) / 2.0
+    la = (agf / ma + hga / mh) / 2.0
     tot_l = lh + la
 
     reasons = []
