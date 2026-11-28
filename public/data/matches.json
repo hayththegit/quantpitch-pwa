@@ -1,16 +1,16 @@
 {
-  "updated_at": "2026-11-28T20:53:50Z",
+  "updated_at": "2026-11-28T22:25:32Z",
   "source": "ESPN Scoreboard + Football-Data.co.uk CSV",
   "stats_disclaimer": "Indicateurs estimes (buts/tirs), pas des donnees xG officielles.",
   "competitions_summary": {
     "Premier League": 0,
-    "La Liga": 1,
+    "La Liga": 0,
     "Bundesliga": 0,
-    "Serie A": 1,
-    "Ligue 1": 4,
-    "Eredivisie": 1,
+    "Serie A": 0,
+    "Ligue 1": 0,
+    "Eredivisie": 0,
     "Liga Portugal": 1,
-    "Jupiler Pro League": 2,
+    "Jupiler Pro League": 0,
     "Champions League": 0,
     "Europa League": 0,
     "Championship": 0,
@@ -18,2114 +18,22 @@
     "Super Lig": 0,
     "Brasileirao Serie A": 1,
     "Liga Profesional": 2,
-    "MLS": 5,
+    "MLS": 4,
     "Eliteserien": 0,
     "Allsvenskan": 8
   },
   "matches": [
     {
-      "id": "espn-401933724",
-      "league": "MLS",
-      "kickoff_utc": "2026-11-28T19:30:00Z",
-      "kickoff": "2026-11-28 19:30",
-      "status": "STATUS_SECOND_HALF",
-      "home": "Houston Dynamo FC",
-      "away": "San Jose Earthquakes",
-      "home_xg": 1.46,
-      "home_xga": 1.18,
-      "away_xg": 1.38,
-      "away_xga": 1.61,
-      "league_home": 1.83,
-      "league_away": 1.42,
-      "fixture_source": "ESPN Scoreboard",
-      "stats_mode": "estimated_from_fd_csv",
-      "details": {
-        "home_form": [
-          "D",
-          "D",
-          "D",
-          "V",
-          "N"
-        ],
-        "away_form": [
-          "V",
-          "D",
-          "V",
-          "N",
-          "D"
-        ],
-        "home_goals": {
-          "played": 523,
-          "scored": 691,
-          "conceded": 748
-        },
-        "away_goals": {
-          "played": 507,
-          "scored": 698,
-          "conceded": 827
-        },
-        "home_trends": {
-          "n": 5,
-          "over25": 2,
-          "btts": 2
-        },
-        "away_trends": {
-          "n": 5,
-          "over25": 5,
-          "btts": 4
-        },
-        "home_split": {
-          "form": [
-            "D",
-            "N",
-            "N",
-            "D",
-            "N"
-          ],
-          "goals": {
-            "gf": 416,
-            "ga": 291,
-            "m": 260
-          },
-          "trends": {
-            "n": 5,
-            "over25": 2,
-            "btts": 2
-          }
-        },
-        "away_split": {
-          "form": [
-            "D",
-            "D",
-            "N",
-            "N",
-            "V"
-          ],
-          "goals": {
-            "gf": 297,
-            "ga": 483,
-            "m": 254
-          },
-          "trends": {
-            "n": 5,
-            "over25": 3,
-            "btts": 4
-          }
-        },
-        "home_recent": [
-          {
-            "d": "2026-11-25",
-            "opp": "San Jose Earthquakes",
-            "v": "E",
-            "gf": 1,
-            "ga": 2,
-            "r": "D"
-          },
-          {
-            "d": "2026-11-08",
-            "opp": "St. Louis City",
-            "v": "D",
-            "gf": 0,
-            "ga": 1,
-            "r": "D"
-          },
-          {
-            "d": "2026-11-02",
-            "opp": "Portland Timbers",
-            "v": "E",
-            "gf": 1,
-            "ga": 3,
-            "r": "D"
-          },
-          {
-            "d": "2026-10-29",
-            "opp": "Seattle Sounders",
-            "v": "E",
-            "gf": 1,
-            "ga": 0,
-            "r": "V"
-          },
-          {
-            "d": "2026-10-25",
-            "opp": "Minnesota United",
-            "v": "D",
-            "gf": 0,
-            "ga": 0,
-            "r": "N"
-          }
-        ],
-        "away_recent": [
-          {
-            "d": "2026-11-25",
-            "opp": "Houston Dynamo",
-            "v": "D",
-            "gf": 2,
-            "ga": 1,
-            "r": "V"
-          },
-          {
-            "d": "2026-11-08",
-            "opp": "Minnesota United",
-            "v": "E",
-            "gf": 1,
-            "ga": 3,
-            "r": "D"
-          },
-          {
-            "d": "2026-10-31",
-            "opp": "Real Salt Lake",
-            "v": "D",
-            "gf": 2,
-            "ga": 1,
-            "r": "V"
-          },
-          {
-            "d": "2026-10-29",
-            "opp": "Colorado Rapids",
-            "v": "D",
-            "gf": 2,
-            "ga": 2,
-            "r": "N"
-          },
-          {
-            "d": "2026-10-25",
-            "opp": "FC Dallas",
-            "v": "E",
-            "gf": 0,
-            "ga": 3,
-            "r": "D"
-          }
-        ],
-        "h2h": [
-          {
-            "d": "2026-11-25",
-            "h": "San Jose Earthquakes",
-            "a": "Houston Dynamo",
-            "hg": 2,
-            "ag": 1
-          },
-          {
-            "d": "2026-09-13",
-            "h": "San Jose Earthquakes",
-            "a": "Houston Dynamo",
-            "hg": 1,
-            "ag": 0
-          },
-          {
-            "d": "2026-08-30",
-            "h": "Houston Dynamo",
-            "a": "San Jose Earthquakes",
-            "hg": 0,
-            "ag": 0
-          },
-          {
-            "d": "2025-08-24",
-            "h": "Houston Dynamo",
-            "a": "San Jose Earthquakes",
-            "hg": 1,
-            "ag": 2
-          },
-          {
-            "d": "2025-05-25",
-            "h": "San Jose Earthquakes",
-            "a": "Houston Dynamo",
-            "hg": 3,
-            "ag": 3
-          }
-        ],
-        "intel": {
-          "home_elo": 1645,
-          "away_elo": 1648,
-          "elo_diff": -3,
-          "league_rho": -0.039,
-          "home_ppm": 0.8,
-          "home_adj_ppm": 1.2,
-          "away_ppm": 1.4,
-          "away_adj_ppm": 1.43,
-          "confidence": 53,
-          "conf_label": "Modérée"
-        },
-        "pick": {
-          "pick_status": "WATCH_PICK",
-          "recommended_market": "Under 2.5",
-          "pick_reasons": [
-            "Signal modéré (conf. 53/100, écart Elo 3)"
-          ]
-        }
-      },
-      "data_quality": "full"
-    },
-    {
-      "id": "espn-401878931",
-      "league": "Jupiler Pro League",
-      "kickoff_utc": "2026-11-28T19:45:00Z",
-      "kickoff": "2026-11-28 19:45",
-      "status": "STATUS_SECOND_HALF",
-      "home": "Lommel SK",
-      "away": "Zulte-Waregem",
-      "home_xg": 1.45,
-      "home_xga": 1.39,
-      "away_xg": 1.34,
-      "away_xga": 2.06,
-      "league_home": 1.81,
-      "league_away": 1.33,
-      "fixture_source": "ESPN Scoreboard",
-      "stats_mode": "estimated_from_fd_csv",
-      "details": {
-        "home_form": [
-          "D",
-          "N",
-          "V",
-          "N",
-          "V"
-        ],
-        "away_form": [
-          "N",
-          "D",
-          "D",
-          "D",
-          "D"
-        ],
-        "home_goals": {
-          "played": 12,
-          "scored": 16,
-          "conceded": 15
-        },
-        "away_goals": {
-          "played": 48,
-          "scored": 68,
-          "conceded": 75
-        },
-        "home_trends": {
-          "n": 5,
-          "over25": 4,
-          "btts": 4
-        },
-        "away_trends": {
-          "n": 5,
-          "over25": 4,
-          "btts": 3
-        },
-        "home_split": {
-          "form": [
-            "D",
-            "V",
-            "N",
-            "D",
-            "V"
-          ],
-          "goals": {
-            "gf": 7,
-            "ga": 4,
-            "m": 6
-          },
-          "trends": {
-            "n": 5,
-            "over25": 2,
-            "btts": 1
-          }
-        },
-        "away_split": {
-          "form": [
-            "D",
-            "D",
-            "D",
-            "V",
-            "N"
-          ],
-          "goals": {
-            "gf": 31,
-            "ga": 43,
-            "m": 24
-          },
-          "trends": {
-            "n": 5,
-            "over25": 4,
-            "btts": 2
-          }
-        },
-        "home_recent": [
-          {
-            "d": "2026-11-22",
-            "opp": "Standard",
-            "v": "D",
-            "gf": 1,
-            "ga": 2,
-            "r": "D"
-          },
-          {
-            "d": "2026-11-07",
-            "opp": "Antwerp",
-            "v": "E",
-            "gf": 2,
-            "ga": 2,
-            "r": "N"
-          },
-          {
-            "d": "2026-11-01",
-            "opp": "Gent",
-            "v": "D",
-            "gf": 2,
-            "ga": 0,
-            "r": "V"
-          },
-          {
-            "d": "2026-10-24",
-            "opp": "Oud-Heverlee Leuven",
-            "v": "E",
-            "gf": 2,
-            "ga": 2,
-            "r": "N"
-          },
-          {
-            "d": "2026-10-09",
-            "opp": "Beveren",
-            "v": "E",
-            "gf": 3,
-            "ga": 1,
-            "r": "V"
-          }
-        ],
-        "away_recent": [
-          {
-            "d": "2026-11-21",
-            "opp": "Antwerp",
-            "v": "D",
-            "gf": 2,
-            "ga": 2,
-            "r": "N"
-          },
-          {
-            "d": "2026-11-08",
-            "opp": "St Truiden",
-            "v": "E",
-            "gf": 1,
-            "ga": 4,
-            "r": "D"
-          },
-          {
-            "d": "2026-10-30",
-            "opp": "Club Brugge",
-            "v": "D",
-            "gf": 2,
-            "ga": 4,
-            "r": "D"
-          },
-          {
-            "d": "2026-10-24",
-            "opp": "RAAL La Louviere",
-            "v": "E",
-            "gf": 0,
-            "ga": 3,
-            "r": "D"
-          },
-          {
-            "d": "2026-10-10",
-            "opp": "Gent",
-            "v": "D",
-            "gf": 0,
-            "ga": 2,
-            "r": "D"
-          }
-        ],
-        "h2h": [],
-        "intel": {
-          "home_elo": 1655,
-          "away_elo": 1624,
-          "elo_diff": 31,
-          "league_rho": -0.007,
-          "home_ppm": 1.6,
-          "home_adj_ppm": 1.54,
-          "away_ppm": 0.2,
-          "away_adj_ppm": 0.94,
-          "confidence": 57,
-          "conf_label": "Modérée"
-        },
-        "pick": {
-          "pick_status": "LIVE_PICK",
-          "recommended_market": "Under 2.5",
-          "pick_reasons": []
-        }
-      },
-      "data_quality": "full"
-    },
-    {
-      "id": "espn-401878933",
-      "league": "Jupiler Pro League",
-      "kickoff_utc": "2026-11-28T19:45:00Z",
-      "kickoff": "2026-11-28 19:45",
-      "status": "STATUS_SECOND_HALF",
-      "home": "Royal Charleroi SC",
-      "away": "Waasland-Beveren",
-      "home_xg": 2.32,
-      "home_xga": 1.61,
-      "away_xg": 1.21,
-      "away_xga": 2.39,
-      "league_home": 1.81,
-      "league_away": 1.33,
-      "fixture_source": "ESPN Scoreboard",
-      "stats_mode": "estimated_from_fd_csv",
-      "details": {
-        "home_form": [
-          "N",
-          "V",
-          "V",
-          "D",
-          "V"
-        ],
-        "away_form": [
-          "V",
-          "D",
-          "D",
-          "N",
-          "D"
-        ],
-        "home_goals": {
-          "played": 92,
-          "scored": 133,
-          "conceded": 111
-        },
-        "away_goals": {
-          "played": 12,
-          "scored": 14,
-          "conceded": 23
-        },
-        "home_trends": {
-          "n": 5,
-          "over25": 4,
-          "btts": 3
-        },
-        "away_trends": {
-          "n": 5,
-          "over25": 4,
-          "btts": 3
-        },
-        "home_split": {
-          "form": [
-            "N",
-            "V",
-            "V",
-            "D",
-            "V"
-          ],
-          "goals": {
-            "gf": 75,
-            "ga": 53,
-            "m": 46
-          },
-          "trends": {
-            "n": 5,
-            "over25": 4,
-            "btts": 4
-          }
-        },
-        "away_split": {
-          "form": [
-            "D",
-            "N",
-            "D",
-            "D",
-            "D"
-          ],
-          "goals": {
-            "gf": 5,
-            "ga": 18,
-            "m": 6
-          },
-          "trends": {
-            "n": 5,
-            "over25": 4,
-            "btts": 1
-          }
-        },
-        "home_recent": [
-          {
-            "d": "2026-11-21",
-            "opp": "St Truiden",
-            "v": "D",
-            "gf": 2,
-            "ga": 2,
-            "r": "N"
-          },
-          {
-            "d": "2026-11-07",
-            "opp": "Westerlo",
-            "v": "E",
-            "gf": 5,
-            "ga": 1,
-            "r": "V"
-          },
-          {
-            "d": "2026-11-01",
-            "opp": "RAAL La Louviere",
-            "v": "D",
-            "gf": 5,
-            "ga": 2,
-            "r": "V"
-          },
-          {
-            "d": "2026-10-24",
-            "opp": "Antwerp",
-            "v": "E",
-            "gf": 0,
-            "ga": 3,
-            "r": "D"
-          },
-          {
-            "d": "2026-10-11",
-            "opp": "Standard",
-            "v": "E",
-            "gf": 1,
-            "ga": 0,
-            "r": "V"
-          }
-        ],
-        "away_recent": [
-          {
-            "d": "2026-11-22",
-            "opp": "Gent",
-            "v": "D",
-            "gf": 1,
-            "ga": 0,
-            "r": "V"
-          },
-          {
-            "d": "2026-11-06",
-            "opp": "Standard",
-            "v": "E",
-            "gf": 0,
-            "ga": 3,
-            "r": "D"
-          },
-          {
-            "d": "2026-10-31",
-            "opp": "St. Gilloise",
-            "v": "D",
-            "gf": 1,
-            "ga": 2,
-            "r": "D"
-          },
-          {
-            "d": "2026-10-24",
-            "opp": "Westerlo",
-            "v": "E",
-            "gf": 4,
-            "ga": 4,
-            "r": "N"
-          },
-          {
-            "d": "2026-10-09",
-            "opp": "Lommel SK",
-            "v": "D",
-            "gf": 1,
-            "ga": 3,
-            "r": "D"
-          }
-        ],
-        "h2h": [],
-        "intel": {
-          "home_elo": 1705,
-          "away_elo": 1629,
-          "elo_diff": 76,
-          "league_rho": -0.007,
-          "home_ppm": 2.0,
-          "home_adj_ppm": 1.61,
-          "away_ppm": 0.8,
-          "away_adj_ppm": 1.28,
-          "confidence": 41,
-          "conf_label": "Volatile"
-        },
-        "pick": {
-          "pick_status": "WATCH_PICK",
-          "recommended_market": "Under 2.5",
-          "pick_reasons": [
-            "Signal modéré (conf. 41/100, écart Elo 76)"
-          ]
-        }
-      },
-      "data_quality": "full"
-    },
-    {
-      "id": "espn-401876391",
-      "league": "Ligue 1",
-      "kickoff_utc": "2026-11-28T19:45:00Z",
-      "kickoff": "2026-11-28 19:45",
-      "status": "STATUS_HALFTIME",
-      "home": "Le Havre AC",
-      "away": "Strasbourg",
-      "home_xg": 1.49,
-      "home_xga": 1.91,
-      "away_xg": 1.5,
-      "away_xga": 2.23,
-      "league_home": 1.63,
-      "league_away": 1.32,
-      "fixture_source": "ESPN Scoreboard",
-      "stats_mode": "estimated_from_fd_csv",
-      "details": {
-        "home_form": [
-          "D",
-          "D",
-          "D",
-          "D",
-          "D"
-        ],
-        "away_form": [
-          "D",
-          "D",
-          "V",
-          "D",
-          "D"
-        ],
-        "home_goals": {
-          "played": 79,
-          "scored": 82,
-          "conceded": 140
-        },
-        "away_goals": {
-          "played": 79,
-          "scored": 132,
-          "conceded": 114
-        },
-        "home_trends": {
-          "n": 5,
-          "over25": 4,
-          "btts": 4
-        },
-        "away_trends": {
-          "n": 5,
-          "over25": 4,
-          "btts": 3
-        },
-        "home_split": {
-          "form": [
-            "D",
-            "D",
-            "D",
-            "N",
-            "D"
-          ],
-          "goals": {
-            "gf": 38,
-            "ga": 72,
-            "m": 40
-          },
-          "trends": {
-            "n": 5,
-            "over25": 3,
-            "btts": 3
-          }
-        },
-        "away_split": {
-          "form": [
-            "D",
-            "D",
-            "D",
-            "D",
-            "V"
-          ],
-          "goals": {
-            "gf": 60,
-            "ga": 68,
-            "m": 40
-          },
-          "trends": {
-            "n": 5,
-            "over25": 5,
-            "btts": 4
-          }
-        },
-        "home_recent": [
-          {
-            "d": "2026-11-20",
-            "opp": "Troyes",
-            "v": "E",
-            "gf": 1,
-            "ga": 3,
-            "r": "D"
-          },
-          {
-            "d": "2026-11-08",
-            "opp": "Lorient",
-            "v": "D",
-            "gf": 0,
-            "ga": 2,
-            "r": "D"
-          },
-          {
-            "d": "2026-10-30",
-            "opp": "Paris SG",
-            "v": "D",
-            "gf": 1,
-            "ga": 5,
-            "r": "D"
-          },
-          {
-            "d": "2026-10-25",
-            "opp": "Marseille",
-            "v": "E",
-            "gf": 3,
-            "ga": 4,
-            "r": "D"
-          },
-          {
-            "d": "2026-10-18",
-            "opp": "Auxerre",
-            "v": "D",
-            "gf": 1,
-            "ga": 3,
-            "r": "D"
-          }
-        ],
-        "away_recent": [
-          {
-            "d": "2026-11-21",
-            "opp": "Brest",
-            "v": "D",
-            "gf": 0,
-            "ga": 1,
-            "r": "D"
-          },
-          {
-            "d": "2026-11-06",
-            "opp": "Toulouse",
-            "v": "E",
-            "gf": 1,
-            "ga": 3,
-            "r": "D"
-          },
-          {
-            "d": "2026-11-01",
-            "opp": "Auxerre",
-            "v": "D",
-            "gf": 5,
-            "ga": 1,
-            "r": "V"
-          },
-          {
-            "d": "2026-10-25",
-            "opp": "Rennes",
-            "v": "E",
-            "gf": 0,
-            "ga": 3,
-            "r": "D"
-          },
-          {
-            "d": "2026-10-17",
-            "opp": "Paris SG",
-            "v": "D",
-            "gf": 1,
-            "ga": 3,
-            "r": "D"
-          }
-        ],
-        "h2h": [
-          {
-            "d": "2026-02-08",
-            "h": "Le Havre",
-            "a": "Strasbourg",
-            "hg": 2,
-            "ag": 1
-          },
-          {
-            "d": "2025-09-14",
-            "h": "Strasbourg",
-            "a": "Le Havre",
-            "hg": 1,
-            "ag": 0
-          },
-          {
-            "d": "2025-05-17",
-            "h": "Strasbourg",
-            "a": "Le Havre",
-            "hg": 2,
-            "ag": 3
-          },
-          {
-            "d": "2024-12-15",
-            "h": "Le Havre",
-            "a": "Strasbourg",
-            "hg": 0,
-            "ag": 3
-          }
-        ],
-        "intel": {
-          "home_elo": 1541,
-          "away_elo": 1668,
-          "elo_diff": -127,
-          "league_rho": -0.006,
-          "home_ppm": 0.0,
-          "home_adj_ppm": 1.03,
-          "away_ppm": 0.6,
-          "away_adj_ppm": 1.09,
-          "confidence": 51,
-          "conf_label": "Volatile"
-        },
-        "pick": {
-          "pick_status": "WATCH_PICK",
-          "recommended_market": "Under 2.5",
-          "pick_reasons": [
-            "Signal modéré (conf. 51/100, écart Elo 127)"
-          ]
-        }
-      },
-      "data_quality": "full"
-    },
-    {
-      "id": "espn-401876390",
-      "league": "Ligue 1",
-      "kickoff_utc": "2026-11-28T19:45:00Z",
-      "kickoff": "2026-11-28 19:45",
-      "status": "STATUS_SECOND_HALF",
-      "home": "Le Mans",
-      "away": "Lille",
-      "home_xg": 1.64,
-      "home_xga": 1.67,
-      "away_xg": 1.56,
-      "away_xga": 1.59,
-      "league_home": 1.63,
-      "league_away": 1.32,
-      "fixture_source": "ESPN Scoreboard",
-      "stats_mode": "estimated_from_fd_csv",
-      "details": {
-        "home_form": [
-          "V",
-          "N",
-          "D",
-          "N",
-          "D"
-        ],
-        "away_form": [
-          "D",
-          "V",
-          "V",
-          "N",
-          "N"
-        ],
-        "home_goals": {
-          "played": 11,
-          "scored": 15,
-          "conceded": 21
-        },
-        "away_goals": {
-          "played": 79,
-          "scored": 118,
-          "conceded": 81
-        },
-        "home_trends": {
-          "n": 5,
-          "over25": 2,
-          "btts": 3
-        },
-        "away_trends": {
-          "n": 5,
-          "over25": 1,
-          "btts": 3
-        },
-        "home_split": {
-          "form": [
-            "N",
-            "D",
-            "V",
-            "N",
-            "N"
-          ],
-          "goals": {
-            "gf": 7,
-            "ga": 9,
-            "m": 5
-          },
-          "trends": {
-            "n": 5,
-            "over25": 4,
-            "btts": 4
-          }
-        },
-        "away_split": {
-          "form": [
-            "V",
-            "N",
-            "D",
-            "V",
-            "V"
-          ],
-          "goals": {
-            "gf": 56,
-            "ga": 42,
-            "m": 39
-          },
-          "trends": {
-            "n": 5,
-            "over25": 2,
-            "btts": 3
-          }
-        },
-        "home_recent": [
-          {
-            "d": "2026-11-22",
-            "opp": "Marseille",
-            "v": "E",
-            "gf": 3,
-            "ga": 2,
-            "r": "V"
-          },
-          {
-            "d": "2026-11-08",
-            "opp": "Monaco",
-            "v": "D",
-            "gf": 1,
-            "ga": 1,
-            "r": "N"
-          },
-          {
-            "d": "2026-10-31",
-            "opp": "Troyes",
-            "v": "E",
-            "gf": 0,
-            "ga": 2,
-            "r": "D"
-          },
-          {
-            "d": "2026-10-25",
-            "opp": "Auxerre",
-            "v": "E",
-            "gf": 1,
-            "ga": 1,
-            "r": "N"
-          },
-          {
-            "d": "2026-10-16",
-            "opp": "Toulouse",
-            "v": "D",
-            "gf": 0,
-            "ga": 3,
-            "r": "D"
-          }
-        ],
-        "away_recent": [
-          {
-            "d": "2026-11-21",
-            "opp": "Lyon",
-            "v": "D",
-            "gf": 0,
-            "ga": 1,
-            "r": "D"
-          },
-          {
-            "d": "2026-11-08",
-            "opp": "Rennes",
-            "v": "E",
-            "gf": 2,
-            "ga": 1,
-            "r": "V"
-          },
-          {
-            "d": "2026-10-30",
-            "opp": "Lens",
-            "v": "D",
-            "gf": 1,
-            "ga": 0,
-            "r": "V"
-          },
-          {
-            "d": "2026-10-25",
-            "opp": "Monaco",
-            "v": "E",
-            "gf": 1,
-            "ga": 1,
-            "r": "N"
-          },
-          {
-            "d": "2026-10-17",
-            "opp": "Brest",
-            "v": "D",
-            "gf": 1,
-            "ga": 1,
-            "r": "N"
-          }
-        ],
-        "h2h": [],
-        "intel": {
-          "home_elo": 1644,
-          "away_elo": 1760,
-          "elo_diff": -116,
-          "league_rho": -0.006,
-          "home_ppm": 1.0,
-          "home_adj_ppm": 1.32,
-          "away_ppm": 1.6,
-          "away_adj_ppm": 1.42,
-          "confidence": 66,
-          "conf_label": "Modérée"
-        },
-        "pick": {
-          "pick_status": "LIVE_PICK",
-          "recommended_market": "Under 2.5",
-          "pick_reasons": []
-        }
-      },
-      "data_quality": "full"
-    },
-    {
-      "id": "espn-401876388",
-      "league": "Ligue 1",
-      "kickoff_utc": "2026-11-28T19:45:00Z",
-      "kickoff": "2026-11-28 19:45",
-      "status": "STATUS_SECOND_HALF",
-      "home": "Nice",
-      "away": "Troyes",
-      "home_xg": 1.73,
-      "home_xga": 1.58,
-      "away_xg": 0.97,
-      "away_xga": 1.62,
-      "league_home": 1.63,
-      "league_away": 1.32,
-      "fixture_source": "ESPN Scoreboard",
-      "stats_mode": "estimated_from_fd_csv",
-      "details": {
-        "home_form": [
-          "D",
-          "V",
-          "V",
-          "V",
-          "D"
-        ],
-        "away_form": [
-          "V",
-          "D",
-          "V",
-          "N",
-          "D"
-        ],
-        "home_goals": {
-          "played": 79,
-          "scored": 120,
-          "conceded": 116
-        },
-        "away_goals": {
-          "played": 11,
-          "scored": 10,
-          "conceded": 18
-        },
-        "home_trends": {
-          "n": 5,
-          "over25": 4,
-          "btts": 4
-        },
-        "away_trends": {
-          "n": 5,
-          "over25": 2,
-          "btts": 2
-        },
-        "home_split": {
-          "form": [
-            "D",
-            "V",
-            "V",
-            "V",
-            "N"
-          ],
-          "goals": {
-            "gf": 69,
-            "ga": 50,
-            "m": 40
-          },
-          "trends": {
-            "n": 5,
-            "over25": 4,
-            "btts": 5
-          }
-        },
-        "away_split": {
-          "form": [
-            "D",
-            "N",
-            "D",
-            "D",
-            "V"
-          ],
-          "goals": {
-            "gf": 2,
-            "ga": 6,
-            "m": 5
-          },
-          "trends": {
-            "n": 5,
-            "over25": 1,
-            "btts": 1
-          }
-        },
-        "home_recent": [
-          {
-            "d": "2026-11-21",
-            "opp": "Paris SG",
-            "v": "D",
-            "gf": 2,
-            "ga": 3,
-            "r": "D"
-          },
-          {
-            "d": "2026-11-08",
-            "opp": "Angers",
-            "v": "E",
-            "gf": 2,
-            "ga": 0,
-            "r": "V"
-          },
-          {
-            "d": "2026-10-30",
-            "opp": "Rennes",
-            "v": "D",
-            "gf": 5,
-            "ga": 2,
-            "r": "V"
-          },
-          {
-            "d": "2026-10-23",
-            "opp": "Brest",
-            "v": "E",
-            "gf": 2,
-            "ga": 1,
-            "r": "V"
-          },
-          {
-            "d": "2026-10-18",
-            "opp": "Lyon",
-            "v": "E",
-            "gf": 1,
-            "ga": 2,
-            "r": "D"
-          }
-        ],
-        "away_recent": [
-          {
-            "d": "2026-11-20",
-            "opp": "Le Havre",
-            "v": "D",
-            "gf": 3,
-            "ga": 1,
-            "r": "V"
-          },
-          {
-            "d": "2026-11-07",
-            "opp": "Paris SG",
-            "v": "E",
-            "gf": 0,
-            "ga": 1,
-            "r": "D"
-          },
-          {
-            "d": "2026-10-31",
-            "opp": "Le Mans",
-            "v": "D",
-            "gf": 2,
-            "ga": 0,
-            "r": "V"
-          },
-          {
-            "d": "2026-10-25",
-            "opp": "Toulouse",
-            "v": "E",
-            "gf": 0,
-            "ga": 0,
-            "r": "N"
-          },
-          {
-            "d": "2026-10-17",
-            "opp": "Lens",
-            "v": "D",
-            "gf": 1,
-            "ga": 3,
-            "r": "D"
-          }
-        ],
-        "h2h": [],
-        "intel": {
-          "home_elo": 1648,
-          "away_elo": 1631,
-          "elo_diff": 17,
-          "league_rho": -0.006,
-          "home_ppm": 1.8,
-          "home_adj_ppm": 1.79,
-          "away_ppm": 1.4,
-          "away_adj_ppm": 1.53,
-          "confidence": 33,
-          "conf_label": "Volatile"
-        },
-        "pick": {
-          "pick_status": "BLOCKED_PICK",
-          "recommended_market": "Under 2.5",
-          "pick_reasons": [
-            "Fiabilité faible (33/100)"
-          ]
-        }
-      },
-      "data_quality": "full"
-    },
-    {
-      "id": "espn-401876387",
-      "league": "Ligue 1",
-      "kickoff_utc": "2026-11-28T19:45:00Z",
-      "kickoff": "2026-11-28 19:45",
-      "status": "STATUS_SECOND_HALF",
-      "home": "Paris Saint-Germain",
-      "away": "Lorient",
-      "home_xg": 2.33,
-      "home_xga": 1.12,
-      "away_xg": 1.07,
-      "away_xga": 1.41,
-      "league_home": 1.63,
-      "league_away": 1.32,
-      "fixture_source": "ESPN Scoreboard",
-      "stats_mode": "estimated_from_fd_csv",
-      "details": {
-        "home_form": [
-          "V",
-          "V",
-          "V",
-          "V",
-          "V"
-        ],
-        "away_form": [
-          "N",
-          "V",
-          "D",
-          "N",
-          "V"
-        ],
-        "home_goals": {
-          "played": 79,
-          "scored": 191,
-          "conceded": 76
-        },
-        "away_goals": {
-          "played": 45,
-          "scored": 58,
-          "conceded": 60
-        },
-        "home_trends": {
-          "n": 5,
-          "over25": 3,
-          "btts": 3
-        },
-        "away_trends": {
-          "n": 5,
-          "over25": 0,
-          "btts": 1
-        },
-        "home_split": {
-          "form": [
-            "V",
-            "V",
-            "V",
-            "D",
-            "V"
-          ],
-          "goals": {
-            "gf": 93,
-            "ga": 31,
-            "m": 38
-          },
-          "trends": {
-            "n": 5,
-            "over25": 2,
-            "btts": 2
-          }
-        },
-        "away_split": {
-          "form": [
-            "V",
-            "N",
-            "D",
-            "V",
-            "N"
-          ],
-          "goals": {
-            "gf": 21,
-            "ga": 28,
-            "m": 22
-          },
-          "trends": {
-            "n": 5,
-            "over25": 1,
-            "btts": 1
-          }
-        },
-        "home_recent": [
-          {
-            "d": "2026-11-21",
-            "opp": "Nice",
-            "v": "E",
-            "gf": 3,
-            "ga": 2,
-            "r": "V"
-          },
-          {
-            "d": "2026-11-07",
-            "opp": "Troyes",
-            "v": "D",
-            "gf": 1,
-            "ga": 0,
-            "r": "V"
-          },
-          {
-            "d": "2026-10-30",
-            "opp": "Le Havre",
-            "v": "E",
-            "gf": 5,
-            "ga": 1,
-            "r": "V"
-          },
-          {
-            "d": "2026-10-26",
-            "opp": "Lyon",
-            "v": "D",
-            "gf": 2,
-            "ga": 0,
-            "r": "V"
-          },
-          {
-            "d": "2026-10-17",
-            "opp": "Strasbourg",
-            "v": "E",
-            "gf": 3,
-            "ga": 1,
-            "r": "V"
-          }
-        ],
-        "away_recent": [
-          {
-            "d": "2026-11-22",
-            "opp": "Rennes",
-            "v": "D",
-            "gf": 1,
-            "ga": 1,
-            "r": "N"
-          },
-          {
-            "d": "2026-11-08",
-            "opp": "Le Havre",
-            "v": "E",
-            "gf": 2,
-            "ga": 0,
-            "r": "V"
-          },
-          {
-            "d": "2026-11-02",
-            "opp": "Brest",
-            "v": "D",
-            "gf": 0,
-            "ga": 2,
-            "r": "D"
-          },
-          {
-            "d": "2026-10-25",
-            "opp": "Angers",
-            "v": "E",
-            "gf": 0,
-            "ga": 0,
-            "r": "N"
-          },
-          {
-            "d": "2026-10-18",
-            "opp": "Monaco",
-            "v": "D",
-            "gf": 1,
-            "ga": 0,
-            "r": "V"
-          }
-        ],
-        "h2h": [
-          {
-            "d": "2026-05-02",
-            "h": "Paris SG",
-            "a": "Lorient",
-            "hg": 2,
-            "ag": 2
-          },
-          {
-            "d": "2025-10-29",
-            "h": "Lorient",
-            "a": "Paris SG",
-            "hg": 1,
-            "ag": 1
-          }
-        ],
-        "intel": {
-          "home_elo": 1860,
-          "away_elo": 1667,
-          "elo_diff": 193,
-          "league_rho": -0.006,
-          "home_ppm": 3.0,
-          "home_adj_ppm": 1.86,
-          "away_ppm": 1.6,
-          "away_adj_ppm": 1.46,
-          "confidence": 50,
-          "conf_label": "Volatile"
-        },
-        "pick": {
-          "pick_status": "WATCH_PICK",
-          "recommended_market": "Under 2.5",
-          "pick_reasons": [
-            "Signal modéré (conf. 50/100, écart Elo 193)"
-          ]
-        }
-      },
-      "data_quality": "full"
-    },
-    {
-      "id": "espn-401874977",
-      "league": "Serie A",
-      "kickoff_utc": "2026-11-28T19:45:00Z",
-      "kickoff": "2026-11-28 19:45",
-      "status": "STATUS_SECOND_HALF",
-      "home": "Internazionale",
-      "away": "Genoa",
-      "home_xg": 2.67,
-      "home_xga": 1.32,
-      "away_xg": 1.3,
-      "away_xga": 1.66,
-      "league_home": 1.67,
-      "league_away": 1.49,
-      "fixture_source": "ESPN Scoreboard",
-      "stats_mode": "estimated_from_fd_csv",
-      "details": {
-        "home_form": [
-          "N",
-          "V",
-          "D",
-          "V",
-          "V"
-        ],
-        "away_form": [
-          "V",
-          "D",
-          "V",
-          "V",
-          "V"
-        ],
-        "home_goals": {
-          "played": 88,
-          "scored": 200,
-          "conceded": 87
-        },
-        "away_goals": {
-          "played": 88,
-          "scored": 91,
-          "conceded": 116
-        },
-        "home_trends": {
-          "n": 5,
-          "over25": 3,
-          "btts": 3
-        },
-        "away_trends": {
-          "n": 5,
-          "over25": 2,
-          "btts": 2
-        },
-        "home_split": {
-          "form": [
-            "V",
-            "V",
-            "V",
-            "V",
-            "V"
-          ],
-          "goals": {
-            "gf": 109,
-            "ga": 44,
-            "m": 44
-          },
-          "trends": {
-            "n": 5,
-            "over25": 4,
-            "btts": 3
-          }
-        },
-        "away_split": {
-          "form": [
-            "V",
-            "V",
-            "D",
-            "D",
-            "D"
-          ],
-          "goals": {
-            "gf": 40,
-            "ga": 55,
-            "m": 43
-          },
-          "trends": {
-            "n": 5,
-            "over25": 2,
-            "btts": 2
-          }
-        },
-        "home_recent": [
-          {
-            "d": "2026-11-22",
-            "opp": "Atalanta",
-            "v": "E",
-            "gf": 4,
-            "ga": 4,
-            "r": "N"
-          },
-          {
-            "d": "2026-11-08",
-            "opp": "Como",
-            "v": "D",
-            "gf": 2,
-            "ga": 0,
-            "r": "V"
-          },
-          {
-            "d": "2026-10-31",
-            "opp": "Milan",
-            "v": "E",
-            "gf": 1,
-            "ga": 3,
-            "r": "D"
-          },
-          {
-            "d": "2026-10-28",
-            "opp": "Venezia",
-            "v": "E",
-            "gf": 2,
-            "ga": 0,
-            "r": "V"
-          },
-          {
-            "d": "2026-10-25",
-            "opp": "Fiorentina",
-            "v": "D",
-            "gf": 2,
-            "ga": 1,
-            "r": "V"
-          }
-        ],
-        "away_recent": [
-          {
-            "d": "2026-11-22",
-            "opp": "Sassuolo",
-            "v": "E",
-            "gf": 2,
-            "ga": 0,
-            "r": "V"
-          },
-          {
-            "d": "2026-11-08",
-            "opp": "Milan",
-            "v": "D",
-            "gf": 1,
-            "ga": 2,
-            "r": "D"
-          },
-          {
-            "d": "2026-11-01",
-            "opp": "Lecce",
-            "v": "E",
-            "gf": 2,
-            "ga": 1,
-            "r": "V"
-          },
-          {
-            "d": "2026-10-28",
-            "opp": "Juventus",
-            "v": "D",
-            "gf": 2,
-            "ga": 0,
-            "r": "V"
-          },
-          {
-            "d": "2026-10-25",
-            "opp": "Venezia",
-            "v": "D",
-            "gf": 1,
-            "ga": 0,
-            "r": "V"
-          }
-        ],
-        "h2h": [
-          {
-            "d": "2026-02-28",
-            "h": "Inter",
-            "a": "Genoa",
-            "hg": 2,
-            "ag": 0
-          },
-          {
-            "d": "2025-12-14",
-            "h": "Genoa",
-            "a": "Inter",
-            "hg": 1,
-            "ag": 2
-          },
-          {
-            "d": "2025-02-22",
-            "h": "Inter",
-            "a": "Genoa",
-            "hg": 1,
-            "ag": 0
-          },
-          {
-            "d": "2024-08-17",
-            "h": "Genoa",
-            "a": "Inter",
-            "hg": 2,
-            "ag": 2
-          }
-        ],
-        "intel": {
-          "home_elo": 1869,
-          "away_elo": 1626,
-          "elo_diff": 243,
-          "league_rho": 0.02,
-          "home_ppm": 2.0,
-          "home_adj_ppm": 1.42,
-          "away_ppm": 2.4,
-          "away_adj_ppm": 1.97,
-          "confidence": 34,
-          "conf_label": "Volatile"
-        },
-        "pick": {
-          "pick_status": "BLOCKED_PICK",
-          "recommended_market": "Under 2.5",
-          "pick_reasons": [
-            "Fiabilité faible (34/100)"
-          ]
-        }
-      },
-      "data_quality": "full"
-    },
-    {
-      "id": "espn-401875530",
-      "league": "Eredivisie",
-      "kickoff_utc": "2026-11-28T20:00:00Z",
-      "kickoff": "2026-11-28 20:00",
-      "status": "STATUS_HALFTIME",
-      "home": "SC Cambuur",
-      "away": "Sparta Rotterdam",
-      "home_xg": 1.88,
-      "home_xga": 2.36,
-      "away_xg": 2.1,
-      "away_xga": 2.3,
-      "league_home": 1.82,
-      "league_away": 2.08,
-      "fixture_source": "ESPN Scoreboard",
-      "stats_mode": "estimated_from_fd_csv",
-      "details": {
-        "home_form": [
-          "V",
-          "D",
-          "V",
-          "V",
-          "N"
-        ],
-        "away_form": [
-          "D",
-          "D",
-          "V",
-          "D",
-          "V"
-        ],
-        "home_goals": {
-          "played": 13,
-          "scored": 28,
-          "conceded": 29
-        },
-        "away_goals": {
-          "played": 81,
-          "scored": 101,
-          "conceded": 139
-        },
-        "home_trends": {
-          "n": 5,
-          "over25": 5,
-          "btts": 4
-        },
-        "away_trends": {
-          "n": 5,
-          "over25": 5,
-          "btts": 5
-        },
-        "home_split": {
-          "form": [
-            "D",
-            "V",
-            "N",
-            "V",
-            "D"
-          ],
-          "goals": {
-            "gf": 14,
-            "ga": 20,
-            "m": 7
-          },
-          "trends": {
-            "n": 5,
-            "over25": 5,
-            "btts": 3
-          }
-        },
-        "away_split": {
-          "form": [
-            "D",
-            "V",
-            "N",
-            "D",
-            "D"
-          ],
-          "goals": {
-            "gf": 50,
-            "ga": 69,
-            "m": 40
-          },
-          "trends": {
-            "n": 5,
-            "over25": 5,
-            "btts": 5
-          }
-        },
-        "home_recent": [
-          {
-            "d": "2026-11-21",
-            "opp": "Utrecht",
-            "v": "E",
-            "gf": 3,
-            "ga": 2,
-            "r": "V"
-          },
-          {
-            "d": "2026-11-08",
-            "opp": "PSV Eindhoven",
-            "v": "D",
-            "gf": 2,
-            "ga": 5,
-            "r": "D"
-          },
-          {
-            "d": "2026-10-31",
-            "opp": "Go Ahead Eagles",
-            "v": "D",
-            "gf": 4,
-            "ga": 0,
-            "r": "V"
-          },
-          {
-            "d": "2026-10-24",
-            "opp": "Willem II",
-            "v": "E",
-            "gf": 6,
-            "ga": 1,
-            "r": "V"
-          },
-          {
-            "d": "2026-10-18",
-            "opp": "AZ Alkmaar",
-            "v": "D",
-            "gf": 2,
-            "ga": 2,
-            "r": "N"
-          }
-        ],
-        "away_recent": [
-          {
-            "d": "2026-11-22",
-            "opp": "AZ Alkmaar",
-            "v": "D",
-            "gf": 1,
-            "ga": 5,
-            "r": "D"
-          },
-          {
-            "d": "2026-11-07",
-            "opp": "Den Haag",
-            "v": "E",
-            "gf": 1,
-            "ga": 3,
-            "r": "D"
-          },
-          {
-            "d": "2026-11-01",
-            "opp": "Groningen",
-            "v": "E",
-            "gf": 3,
-            "ga": 2,
-            "r": "V"
-          },
-          {
-            "d": "2026-10-25",
-            "opp": "Ajax",
-            "v": "D",
-            "gf": 1,
-            "ga": 2,
-            "r": "D"
-          },
-          {
-            "d": "2026-10-17",
-            "opp": "Willem II",
-            "v": "D",
-            "gf": 3,
-            "ga": 2,
-            "r": "V"
-          }
-        ],
-        "h2h": [],
-        "intel": {
-          "home_elo": 1662,
-          "away_elo": 1602,
-          "elo_diff": 60,
-          "league_rho": -0.026,
-          "home_ppm": 2.0,
-          "home_adj_ppm": 1.77,
-          "away_ppm": 1.2,
-          "away_adj_ppm": 1.44,
-          "confidence": 55,
-          "conf_label": "Modérée"
-        },
-        "pick": {
-          "pick_status": "LIVE_PICK",
-          "recommended_market": "Under 2.5",
-          "pick_reasons": []
-        }
-      },
-      "data_quality": "full"
-    },
-    {
-      "id": "espn-401882789",
-      "league": "La Liga",
-      "kickoff_utc": "2026-11-28T20:00:00Z",
-      "kickoff": "2026-11-28 20:00",
-      "status": "STATUS_HALFTIME",
-      "home": "Real Madrid",
-      "away": "Alavés",
-      "home_xg": 2.62,
-      "home_xga": 1.25,
-      "away_xg": 1.25,
-      "away_xga": 1.74,
-      "league_home": 1.6,
-      "league_away": 1.28,
-      "fixture_source": "ESPN Scoreboard",
-      "stats_mode": "estimated_from_fd_csv",
-      "details": {
-        "home_form": [
-          "V",
-          "V",
-          "V",
-          "V",
-          "V"
-        ],
-        "away_form": [
-          "V",
-          "N",
-          "D",
-          "N",
-          "D"
-        ],
-        "home_goals": {
-          "played": 89,
-          "scored": 188,
-          "conceded": 84
-        },
-        "away_goals": {
-          "played": 89,
-          "scored": 100,
-          "conceded": 122
-        },
-        "home_trends": {
-          "n": 5,
-          "over25": 5,
-          "btts": 3
-        },
-        "away_trends": {
-          "n": 5,
-          "over25": 3,
-          "btts": 4
-        },
-        "home_split": {
-          "form": [
-            "V",
-            "V",
-            "V",
-            "V",
-            "V"
-          ],
-          "goals": {
-            "gf": 109,
-            "ga": 39,
-            "m": 44
-          },
-          "trends": {
-            "n": 5,
-            "over25": 4,
-            "btts": 3
-          }
-        },
-        "away_split": {
-          "form": [
-            "N",
-            "D",
-            "D",
-            "N",
-            "D"
-          ],
-          "goals": {
-            "gf": 47,
-            "ga": 73,
-            "m": 44
-          },
-          "trends": {
-            "n": 5,
-            "over25": 3,
-            "btts": 3
-          }
-        },
-        "home_recent": [
-          {
-            "d": "2026-11-21",
-            "opp": "Celta",
-            "v": "D",
-            "gf": 2,
-            "ga": 1,
-            "r": "V"
-          },
-          {
-            "d": "2026-11-07",
-            "opp": "Valencia",
-            "v": "E",
-            "gf": 3,
-            "ga": 0,
-            "r": "V"
-          },
-          {
-            "d": "2026-11-01",
-            "opp": "Santander",
-            "v": "E",
-            "gf": 3,
-            "ga": 0,
-            "r": "V"
-          },
-          {
-            "d": "2026-10-25",
-            "opp": "Barcelona",
-            "v": "E",
-            "gf": 2,
-            "ga": 1,
-            "r": "V"
-          },
-          {
-            "d": "2026-10-18",
-            "opp": "Sevilla",
-            "v": "D",
-            "gf": 4,
-            "ga": 1,
-            "r": "V"
-          }
-        ],
-        "away_recent": [
-          {
-            "d": "2026-11-21",
-            "opp": "La Coruna",
-            "v": "D",
-            "gf": 3,
-            "ga": 1,
-            "r": "V"
-          },
-          {
-            "d": "2026-11-06",
-            "opp": "Sevilla",
-            "v": "E",
-            "gf": 0,
-            "ga": 0,
-            "r": "N"
-          },
-          {
-            "d": "2026-10-31",
-            "opp": "Barcelona",
-            "v": "E",
-            "gf": 1,
-            "ga": 6,
-            "r": "D"
-          },
-          {
-            "d": "2026-10-23",
-            "opp": "Malaga",
-            "v": "D",
-            "gf": 1,
-            "ga": 1,
-            "r": "N"
-          },
-          {
-            "d": "2026-10-18",
-            "opp": "Celta",
-            "v": "E",
-            "gf": 1,
-            "ga": 2,
-            "r": "D"
-          }
-        ],
-        "h2h": [
-          {
-            "d": "2026-04-21",
-            "h": "Real Madrid",
-            "a": "Alaves",
-            "hg": 2,
-            "ag": 1
-          },
-          {
-            "d": "2025-12-14",
-            "h": "Alaves",
-            "a": "Real Madrid",
-            "hg": 1,
-            "ag": 2
-          },
-          {
-            "d": "2025-04-13",
-            "h": "Alaves",
-            "a": "Real Madrid",
-            "hg": 0,
-            "ag": 1
-          },
-          {
-            "d": "2024-09-24",
-            "h": "Real Madrid",
-            "a": "Alaves",
-            "hg": 3,
-            "ag": 2
-          }
-        ],
-        "intel": {
-          "home_elo": 1868,
-          "away_elo": 1625,
-          "elo_diff": 243,
-          "league_rho": -0.023,
-          "home_ppm": 3.0,
-          "home_adj_ppm": 1.96,
-          "away_ppm": 1.0,
-          "away_adj_ppm": 1.37,
-          "confidence": 52,
-          "conf_label": "Modérée"
-        },
-        "pick": {
-          "pick_status": "WATCH_PICK",
-          "recommended_market": "Under 2.5",
-          "pick_reasons": [
-            "Signal modéré (conf. 52/100, écart Elo 243)"
-          ]
-        }
-      },
-      "data_quality": "full"
-    },
-    {
       "id": "espn-401885385",
       "league": "Liga Portugal",
       "kickoff_utc": "2026-11-28T20:30:00Z",
       "kickoff": "2026-11-28 20:30",
-      "status": "STATUS_FIRST_HALF",
+      "status": "STATUS_SECOND_HALF",
       "home": "Vitória de Guimaraes",
       "away": "Estrela",
-      "home_xg": 1.78,
+      "home_xg": 1.96,
       "home_xga": 1.03,
-      "away_xg": 1.62,
+      "away_xg": 1.49,
       "away_xga": 1.62,
       "league_home": 1.27,
       "league_away": 1.37,
@@ -2332,7 +240,7 @@
         },
         "pick": {
           "pick_status": "WATCH_PICK",
-          "recommended_market": "Under 2.5",
+          "recommended_market": "1X",
           "pick_reasons": [
             "Signal modéré (conf. 42/100, écart Elo 63)"
           ]
@@ -2345,12 +253,12 @@
       "league": "MLS",
       "kickoff_utc": "2026-11-28T21:30:00Z",
       "kickoff": "2026-11-28 21:30",
-      "status": "STATUS_SCHEDULED",
+      "status": "STATUS_FIRST_HALF",
       "home": "Philadelphia Union",
       "away": "New England Revolution",
-      "home_xg": 1.68,
+      "home_xg": 1.76,
       "home_xga": 1.19,
-      "away_xg": 1.31,
+      "away_xg": 1.25,
       "away_xga": 1.7,
       "league_home": 1.83,
       "league_away": 1.42,
@@ -2400,9 +308,9 @@
             "V"
           ],
           "goals": {
-            "gf": 476,
-            "ga": 278,
-            "m": 262
+            "gf": 97,
+            "ga": 60,
+            "m": 53
           },
           "trends": {
             "n": 5,
@@ -2419,9 +327,9 @@
             "V"
           ],
           "goals": {
-            "gf": 343,
-            "ga": 485,
-            "m": 263
+            "gf": 66,
+            "ga": 97,
+            "m": 51
           },
           "trends": {
             "n": 5,
@@ -2551,22 +459,22 @@
           }
         ],
         "intel": {
-          "home_elo": 1705,
-          "away_elo": 1669,
-          "elo_diff": 36,
+          "home_elo": 1700,
+          "away_elo": 1667,
+          "elo_diff": 33,
           "league_rho": -0.039,
           "home_ppm": 0.8,
-          "home_adj_ppm": 1.13,
+          "home_adj_ppm": 1.14,
           "away_ppm": 1.8,
-          "away_adj_ppm": 1.68,
+          "away_adj_ppm": 1.67,
           "confidence": 40,
           "conf_label": "Volatile"
         },
         "pick": {
           "pick_status": "WATCH_PICK",
-          "recommended_market": "Under 2.5",
+          "recommended_market": "Over 2.5",
           "pick_reasons": [
-            "Signal modéré (conf. 40/100, écart Elo 36)"
+            "Signal modéré (conf. 40/100, écart Elo 33)"
           ]
         }
       },
@@ -2580,9 +488,9 @@
       "status": "STATUS_SCHEDULED",
       "home": "Vélez Sarsfield",
       "away": "Independiente",
-      "home_xg": 1.41,
+      "home_xg": 1.45,
       "home_xga": 1.1,
-      "away_xg": 1.15,
+      "away_xg": 1.11,
       "away_xga": 1.32,
       "league_home": 1.18,
       "league_away": 0.94,
@@ -2632,9 +540,9 @@
             "V"
           ],
           "goals": {
-            "gf": 336,
-            "ga": 211,
-            "m": 246
+            "gf": 66,
+            "ga": 37,
+            "m": 55
           },
           "trends": {
             "n": 5,
@@ -2651,9 +559,9 @@
             "V"
           ],
           "goals": {
-            "gf": 233,
-            "ga": 232,
-            "m": 227
+            "gf": 50,
+            "ga": 49,
+            "m": 55
           },
           "trends": {
             "n": 5,
@@ -2783,9 +691,9 @@
           }
         ],
         "intel": {
-          "home_elo": 1745,
-          "away_elo": 1726,
-          "elo_diff": 19,
+          "home_elo": 1716,
+          "away_elo": 1696,
+          "elo_diff": 20,
           "league_rho": -0.057,
           "home_ppm": 2.0,
           "home_adj_ppm": 1.57,
@@ -2796,9 +704,9 @@
         },
         "pick": {
           "pick_status": "WATCH_PICK",
-          "recommended_market": "Under 2.5",
+          "recommended_market": "1X",
           "pick_reasons": [
-            "Signal modéré (conf. 44/100, écart Elo 19)"
+            "Signal modéré (conf. 44/100, écart Elo 20)"
           ]
         }
       },
@@ -2812,9 +720,9 @@
       "status": "STATUS_SCHEDULED",
       "home": "FC Cincinnati",
       "away": "Nashville SC",
-      "home_xg": 1.83,
+      "home_xg": 1.71,
       "home_xga": 1.45,
-      "away_xg": 1.28,
+      "away_xg": 1.38,
       "away_xga": 1.43,
       "league_home": 1.83,
       "league_away": 1.42,
@@ -2864,9 +772,9 @@
             "D"
           ],
           "goals": {
-            "gf": 209,
-            "ga": 195,
-            "m": 138
+            "gf": 96,
+            "ga": 78,
+            "m": 56
           },
           "trends": {
             "n": 5,
@@ -2883,9 +791,9 @@
             "N"
           ],
           "goals": {
-            "gf": 127,
-            "ga": 145,
-            "m": 121
+            "gf": 60,
+            "ga": 75,
+            "m": 53
           },
           "trends": {
             "n": 5,
@@ -3015,9 +923,9 @@
           }
         ],
         "intel": {
-          "home_elo": 1719,
-          "away_elo": 1768,
-          "elo_diff": -49,
+          "home_elo": 1714,
+          "away_elo": 1766,
+          "elo_diff": -52,
           "league_rho": -0.039,
           "home_ppm": 2.0,
           "home_adj_ppm": 1.8,
@@ -3028,9 +936,9 @@
         },
         "pick": {
           "pick_status": "WATCH_PICK",
-          "recommended_market": "Under 2.5",
+          "recommended_market": "BTTS Oui",
           "pick_reasons": [
-            "Signal modéré (conf. 49/100, écart Elo 49)"
+            "Signal modéré (conf. 49/100, écart Elo 52)"
           ]
         }
       },
@@ -3044,9 +952,9 @@
       "status": "STATUS_SCHEDULED",
       "home": "Botafogo",
       "away": "Bahia",
-      "home_xg": 1.69,
+      "home_xg": 1.63,
       "home_xga": 1.3,
-      "away_xg": 1.19,
+      "away_xg": 1.23,
       "away_xga": 1.62,
       "league_home": 1.57,
       "league_away": 1.08,
@@ -3096,9 +1004,9 @@
             "V"
           ],
           "goals": {
-            "gf": 355,
-            "ga": 254,
-            "m": 246
+            "gf": 98,
+            "ga": 60,
+            "m": 56
           },
           "trends": {
             "n": 5,
@@ -3115,9 +1023,9 @@
             "D"
           ],
           "goals": {
-            "gf": 225,
-            "ga": 345,
-            "m": 227
+            "gf": 65,
+            "ga": 92,
+            "m": 56
           },
           "trends": {
             "n": 5,
@@ -3247,20 +1155,20 @@
           }
         ],
         "intel": {
-          "home_elo": 1697,
-          "away_elo": 1719,
-          "elo_diff": -22,
+          "home_elo": 1660,
+          "away_elo": 1684,
+          "elo_diff": -24,
           "league_rho": -0.049,
           "home_ppm": 0.8,
-          "home_adj_ppm": 1.09,
+          "home_adj_ppm": 1.1,
           "away_ppm": 1.0,
-          "away_adj_ppm": 1.23,
+          "away_adj_ppm": 1.25,
           "confidence": 39,
           "conf_label": "Volatile"
         },
         "pick": {
           "pick_status": "BLOCKED_PICK",
-          "recommended_market": "Under 2.5",
+          "recommended_market": "X2",
           "pick_reasons": [
             "Fiabilité faible (39/100)"
           ]
@@ -3276,9 +1184,9 @@
       "status": "STATUS_SCHEDULED",
       "home": "Instituto (Córdoba)",
       "away": "River Plate",
-      "home_xg": 1.5,
+      "home_xg": 1.44,
       "home_xga": 1.06,
-      "away_xg": 1.17,
+      "away_xg": 1.23,
       "away_xga": 1.29,
       "league_home": 1.18,
       "league_away": 0.94,
@@ -3328,9 +1236,9 @@
             "V"
           ],
           "goals": {
-            "gf": 88,
-            "ga": 69,
-            "m": 74
+            "gf": 73,
+            "ga": 54,
+            "m": 54
           },
           "trends": {
             "n": 5,
@@ -3347,9 +1255,9 @@
             "V"
           ],
           "goals": {
-            "gf": 353,
-            "ga": 227,
-            "m": 245
+            "gf": 58,
+            "ga": 41,
+            "m": 53
           },
           "trends": {
             "n": 5,
@@ -3469,30 +1377,23 @@
             "a": "River Plate",
             "hg": 1,
             "ag": 3
-          },
-          {
-            "d": "2023-11-26",
-            "h": "River Plate",
-            "a": "Instituto",
-            "hg": 0,
-            "ag": 0
           }
         ],
         "intel": {
-          "home_elo": 1725,
-          "away_elo": 1763,
-          "elo_diff": -38,
+          "home_elo": 1697,
+          "away_elo": 1728,
+          "elo_diff": -31,
           "league_rho": -0.057,
           "home_ppm": 2.2,
           "home_adj_ppm": 1.66,
           "away_ppm": 2.4,
-          "away_adj_ppm": 1.83,
+          "away_adj_ppm": 1.85,
           "confidence": 39,
           "conf_label": "Volatile"
         },
         "pick": {
           "pick_status": "BLOCKED_PICK",
-          "recommended_market": "Under 2.5",
+          "recommended_market": "X2",
           "pick_reasons": [
             "Fiabilité faible (39/100)"
           ]
@@ -3508,9 +1409,9 @@
       "status": "STATUS_SCHEDULED",
       "home": "LAFC",
       "away": "St. Louis CITY SC",
-      "home_xg": 1.78,
+      "home_xg": 1.72,
       "home_xga": 1.16,
-      "away_xg": 1.39,
+      "away_xg": 1.45,
       "away_xga": 1.54,
       "league_home": 1.83,
       "league_away": 1.42,
@@ -3560,9 +1461,9 @@
             "V"
           ],
           "goals": {
-            "gf": 357,
-            "ga": 178,
-            "m": 162
+            "gf": 105,
+            "ga": 52,
+            "m": 55
           },
           "trends": {
             "n": 5,
@@ -3579,9 +1480,9 @@
             "N"
           ],
           "goals": {
-            "gf": 93,
-            "ga": 127,
-            "m": 69
+            "gf": 71,
+            "ga": 97,
+            "m": 51
           },
           "trends": {
             "n": 5,
@@ -3711,8 +1612,8 @@
           }
         ],
         "intel": {
-          "home_elo": 1639,
-          "away_elo": 1665,
+          "home_elo": 1641,
+          "away_elo": 1667,
           "elo_diff": -26,
           "league_rho": -0.039,
           "home_ppm": 0.4,
@@ -3724,7 +1625,7 @@
         },
         "pick": {
           "pick_status": "WATCH_PICK",
-          "recommended_market": "Under 2.5",
+          "recommended_market": "Over 2.5",
           "pick_reasons": [
             "Signal modéré (conf. 50/100, écart Elo 26)"
           ]
@@ -3740,9 +1641,9 @@
       "status": "STATUS_SCHEDULED",
       "home": "Portland Timbers",
       "away": "FC Dallas",
-      "home_xg": 1.83,
+      "home_xg": 1.67,
       "home_xga": 1.46,
-      "away_xg": 1.43,
+      "away_xg": 1.59,
       "away_xga": 1.67,
       "league_home": 1.83,
       "league_away": 1.42,
@@ -3792,9 +1693,9 @@
             "N"
           ],
           "goals": {
-            "gf": 481,
-            "ga": 321,
-            "m": 266
+            "gf": 106,
+            "ga": 82,
+            "m": 53
           },
           "trends": {
             "n": 5,
@@ -3811,9 +1712,9 @@
             "N"
           ],
           "goals": {
-            "gf": 300,
-            "ga": 422,
-            "m": 259
+            "gf": 77,
+            "ga": 92,
+            "m": 52
           },
           "trends": {
             "n": 5,
@@ -3943,20 +1844,20 @@
           }
         ],
         "intel": {
-          "home_elo": 1644,
-          "away_elo": 1710,
-          "elo_diff": -66,
+          "home_elo": 1645,
+          "away_elo": 1712,
+          "elo_diff": -67,
           "league_rho": -0.039,
           "home_ppm": 2.4,
           "home_adj_ppm": 2.01,
           "away_ppm": 2.0,
-          "away_adj_ppm": 1.51,
+          "away_adj_ppm": 1.5,
           "confidence": 59,
           "conf_label": "Modérée"
         },
         "pick": {
           "pick_status": "LIVE_PICK",
-          "recommended_market": "Under 2.5",
+          "recommended_market": "Over 2.5",
           "pick_reasons": []
         }
       },
@@ -3970,9 +1871,9 @@
       "status": "STATUS_SCHEDULED",
       "home": "Degerfors IF",
       "away": "Örgryte IS",
-      "home_xg": 1.31,
+      "home_xg": 1.24,
       "home_xga": 1.34,
-      "away_xg": 1.09,
+      "away_xg": 1.15,
       "away_xga": 1.96,
       "league_home": 1.57,
       "league_away": 1.31,
@@ -4022,9 +1923,9 @@
             "V"
           ],
           "goals": {
-            "gf": 78,
-            "ga": 108,
-            "m": 74
+            "gf": 20,
+            "ga": 44,
+            "m": 29
           },
           "trends": {
             "n": 5,
@@ -4145,22 +2046,22 @@
           }
         ],
         "intel": {
-          "home_elo": 1588,
-          "away_elo": 1620,
-          "elo_diff": -32,
+          "home_elo": 1547,
+          "away_elo": 1587,
+          "elo_diff": -40,
           "league_rho": -0.038,
           "home_ppm": 0.2,
-          "home_adj_ppm": 1.19,
+          "home_adj_ppm": 1.16,
           "away_ppm": 1.0,
-          "away_adj_ppm": 1.44,
+          "away_adj_ppm": 1.38,
           "confidence": 49,
           "conf_label": "Volatile"
         },
         "pick": {
           "pick_status": "WATCH_PICK",
-          "recommended_market": "Under 2.5",
+          "recommended_market": "Over 2.5",
           "pick_reasons": [
-            "Signal modéré (conf. 49/100, écart Elo 32)"
+            "Signal modéré (conf. 49/100, écart Elo 40)"
           ]
         }
       },
@@ -4174,9 +2075,9 @@
       "status": "STATUS_SCHEDULED",
       "home": "Djurgården",
       "away": "BK Häcken",
-      "home_xg": 2.08,
+      "home_xg": 2.16,
       "home_xga": 1.29,
-      "away_xg": 1.4,
+      "away_xg": 1.34,
       "away_xga": 1.48,
       "league_home": 1.57,
       "league_away": 1.31,
@@ -4226,9 +2127,9 @@
             "V"
           ],
           "goals": {
-            "gf": 397,
-            "ga": 240,
-            "m": 224
+            "gf": 85,
+            "ga": 48,
+            "m": 44
           },
           "trends": {
             "n": 5,
@@ -4245,9 +2146,9 @@
             "N"
           ],
           "goals": {
-            "gf": 305,
-            "ga": 297,
-            "m": 224
+            "gf": 66,
+            "ga": 62,
+            "m": 44
           },
           "trends": {
             "n": 5,
@@ -4377,22 +2278,22 @@
           }
         ],
         "intel": {
-          "home_elo": 1805,
-          "away_elo": 1779,
-          "elo_diff": 26,
+          "home_elo": 1737,
+          "away_elo": 1709,
+          "elo_diff": 28,
           "league_rho": -0.038,
           "home_ppm": 1.0,
-          "home_adj_ppm": 1.03,
+          "home_adj_ppm": 1.06,
           "away_ppm": 2.0,
-          "away_adj_ppm": 1.57,
+          "away_adj_ppm": 1.59,
           "confidence": 42,
           "conf_label": "Volatile"
         },
         "pick": {
           "pick_status": "WATCH_PICK",
-          "recommended_market": "Under 2.5",
+          "recommended_market": "Over 2.5",
           "pick_reasons": [
-            "Signal modéré (conf. 42/100, écart Elo 26)"
+            "Signal modéré (conf. 42/100, écart Elo 28)"
           ]
         }
       },
@@ -4406,9 +2307,9 @@
       "status": "STATUS_SCHEDULED",
       "home": "Halmstads BK",
       "away": "Mjällby AIF",
-      "home_xg": 1.27,
+      "home_xg": 1.13,
       "home_xga": 1.36,
-      "away_xg": 1.36,
+      "away_xg": 1.56,
       "away_xga": 1.46,
       "league_home": 1.57,
       "league_away": 1.31,
@@ -4458,9 +2359,9 @@
             "V"
           ],
           "goals": {
-            "gf": 138,
-            "ga": 176,
-            "m": 138
+            "gf": 43,
+            "ga": 63,
+            "m": 44
           },
           "trends": {
             "n": 5,
@@ -4477,9 +2378,9 @@
             "N"
           ],
           "goals": {
-            "gf": 177,
-            "ga": 193,
-            "m": 149
+            "gf": 66,
+            "ga": 51,
+            "m": 44
           },
           "trends": {
             "n": 5,
@@ -4609,22 +2510,22 @@
           }
         ],
         "intel": {
-          "home_elo": 1630,
-          "away_elo": 1754,
-          "elo_diff": -124,
+          "home_elo": 1575,
+          "away_elo": 1690,
+          "elo_diff": -115,
           "league_rho": -0.038,
           "home_ppm": 1.8,
-          "home_adj_ppm": 1.9,
+          "home_adj_ppm": 1.89,
           "away_ppm": 1.2,
-          "away_adj_ppm": 1.24,
+          "away_adj_ppm": 1.25,
           "confidence": 50,
           "conf_label": "Volatile"
         },
         "pick": {
           "pick_status": "WATCH_PICK",
-          "recommended_market": "Under 2.5",
+          "recommended_market": "X2",
           "pick_reasons": [
-            "Signal modéré (conf. 50/100, écart Elo 124)"
+            "Signal modéré (conf. 50/100, écart Elo 115)"
           ]
         }
       },
@@ -4638,9 +2539,9 @@
       "status": "STATUS_SCHEDULED",
       "home": "IF Elfsborg",
       "away": "GAIS",
-      "home_xg": 1.65,
+      "home_xg": 1.59,
       "home_xga": 1.16,
-      "away_xg": 1.23,
+      "away_xg": 1.29,
       "away_xga": 1.57,
       "league_home": 1.57,
       "league_away": 1.31,
@@ -4690,9 +2591,9 @@
             "V"
           ],
           "goals": {
-            "gf": 415,
-            "ga": 234,
-            "m": 224
+            "gf": 88,
+            "ga": 53,
+            "m": 44
           },
           "trends": {
             "n": 5,
@@ -4709,9 +2610,9 @@
             "D"
           ],
           "goals": {
-            "gf": 62,
-            "ga": 95,
-            "m": 59
+            "gf": 54,
+            "ga": 60,
+            "m": 44
           },
           "trends": {
             "n": 5,
@@ -4841,22 +2742,22 @@
           }
         ],
         "intel": {
-          "home_elo": 1756,
-          "away_elo": 1756,
-          "elo_diff": 0,
+          "home_elo": 1683,
+          "away_elo": 1711,
+          "elo_diff": -28,
           "league_rho": -0.038,
           "home_ppm": 1.0,
-          "home_adj_ppm": 1.29,
+          "home_adj_ppm": 1.31,
           "away_ppm": 2.6,
-          "away_adj_ppm": 1.87,
+          "away_adj_ppm": 1.85,
           "confidence": 52,
           "conf_label": "Modérée"
         },
         "pick": {
           "pick_status": "WATCH_PICK",
-          "recommended_market": "Under 2.5",
+          "recommended_market": "BTTS Oui",
           "pick_reasons": [
-            "Signal modéré (conf. 52/100, écart Elo 0)"
+            "Signal modéré (conf. 52/100, écart Elo 28)"
           ]
         }
       },
@@ -4870,9 +2771,9 @@
       "status": "STATUS_SCHEDULED",
       "home": "IFK Göteborg",
       "away": "IK Sirius",
-      "home_xg": 1.42,
+      "home_xg": 1.32,
       "home_xga": 1.19,
-      "away_xg": 1.53,
+      "away_xg": 1.65,
       "away_xga": 1.58,
       "league_home": 1.57,
       "league_away": 1.31,
@@ -4922,9 +2823,9 @@
             "V"
           ],
           "goals": {
-            "gf": 344,
-            "ga": 239,
-            "m": 224
+            "gf": 50,
+            "ga": 50,
+            "m": 44
           },
           "trends": {
             "n": 5,
@@ -4941,9 +2842,9 @@
             "V"
           ],
           "goals": {
-            "gf": 192,
-            "ga": 251,
-            "m": 150
+            "gf": 73,
+            "ga": 73,
+            "m": 44
           },
           "trends": {
             "n": 5,
@@ -5073,20 +2974,20 @@
           }
         ],
         "intel": {
-          "home_elo": 1741,
-          "away_elo": 1793,
+          "home_elo": 1680,
+          "away_elo": 1732,
           "elo_diff": -52,
           "league_rho": -0.038,
           "home_ppm": 0.6,
-          "home_adj_ppm": 1.19,
+          "home_adj_ppm": 1.18,
           "away_ppm": 1.2,
-          "away_adj_ppm": 1.22,
+          "away_adj_ppm": 1.21,
           "confidence": 59,
           "conf_label": "Modérée"
         },
         "pick": {
           "pick_status": "LIVE_PICK",
-          "recommended_market": "Under 2.5",
+          "recommended_market": "Over 2.5",
           "pick_reasons": []
         }
       },
@@ -5100,9 +3001,9 @@
       "status": "STATUS_SCHEDULED",
       "home": "Kalmar FF",
       "away": "AIK",
-      "home_xg": 1.41,
+      "home_xg": 1.26,
       "home_xga": 1.36,
-      "away_xg": 1.39,
+      "away_xg": 1.6,
       "away_xga": 1.51,
       "league_home": 1.57,
       "league_away": 1.31,
@@ -5152,9 +3053,9 @@
             "D"
           ],
           "goals": {
-            "gf": 256,
-            "ga": 260,
-            "m": 211
+            "gf": 34,
+            "ga": 50,
+            "m": 29
           },
           "trends": {
             "n": 5,
@@ -5171,9 +3072,9 @@
             "V"
           ],
           "goals": {
-            "gf": 318,
-            "ga": 279,
-            "m": 224
+            "gf": 56,
+            "ga": 63,
+            "m": 44
           },
           "trends": {
             "n": 5,
@@ -5286,39 +3187,25 @@
             "a": "Kalmar",
             "hg": 1,
             "ag": 2
-          },
-          {
-            "d": "2023-08-06",
-            "h": "Kalmar",
-            "a": "AIK",
-            "hg": 1,
-            "ag": 1
-          },
-          {
-            "d": "2023-06-04",
-            "h": "AIK",
-            "a": "Kalmar",
-            "hg": 1,
-            "ag": 1
           }
         ],
         "intel": {
-          "home_elo": 1638,
-          "away_elo": 1754,
-          "elo_diff": -116,
+          "home_elo": 1567,
+          "away_elo": 1690,
+          "elo_diff": -123,
           "league_rho": -0.038,
           "home_ppm": 0.8,
-          "home_adj_ppm": 1.29,
+          "home_adj_ppm": 1.33,
           "away_ppm": 1.6,
-          "away_adj_ppm": 1.49,
+          "away_adj_ppm": 1.5,
           "confidence": 42,
           "conf_label": "Volatile"
         },
         "pick": {
           "pick_status": "WATCH_PICK",
-          "recommended_market": "Under 2.5",
+          "recommended_market": "2 (AIK)",
           "pick_reasons": [
-            "Signal modéré (conf. 42/100, écart Elo 116)"
+            "Signal modéré (conf. 42/100, écart Elo 123)"
           ]
         }
       },
@@ -5332,9 +3219,9 @@
       "status": "STATUS_SCHEDULED",
       "home": "Malmö FF",
       "away": "IF Brommapojkarna",
-      "home_xg": 1.67,
+      "home_xg": 1.92,
       "home_xga": 1.42,
-      "away_xg": 1.36,
+      "away_xg": 1.22,
       "away_xga": 1.67,
       "league_home": 1.57,
       "league_away": 1.31,
@@ -5384,9 +3271,9 @@
             "N"
           ],
           "goals": {
-            "gf": 466,
-            "ga": 185,
-            "m": 224
+            "gf": 87,
+            "ga": 46,
+            "m": 44
           },
           "trends": {
             "n": 5,
@@ -5403,9 +3290,9 @@
             "D"
           ],
           "goals": {
-            "gf": 132,
-            "ga": 215,
-            "m": 105
+            "gf": 69,
+            "ga": 72,
+            "m": 44
           },
           "trends": {
             "n": 5,
@@ -5535,22 +3422,22 @@
           }
         ],
         "intel": {
-          "home_elo": 1777,
-          "away_elo": 1652,
-          "elo_diff": 125,
+          "home_elo": 1703,
+          "away_elo": 1602,
+          "elo_diff": 101,
           "league_rho": -0.038,
           "home_ppm": 1.2,
-          "home_adj_ppm": 1.37,
+          "home_adj_ppm": 1.39,
           "away_ppm": 1.0,
-          "away_adj_ppm": 1.33,
+          "away_adj_ppm": 1.3,
           "confidence": 52,
           "conf_label": "Modérée"
         },
         "pick": {
           "pick_status": "WATCH_PICK",
-          "recommended_market": "Under 2.5",
+          "recommended_market": "1 (Malmö FF)",
           "pick_reasons": [
-            "Signal modéré (conf. 52/100, écart Elo 125)"
+            "Signal modéré (conf. 52/100, écart Elo 101)"
           ]
         }
       },
@@ -5564,9 +3451,9 @@
       "status": "STATUS_SCHEDULED",
       "home": "Västerås SK",
       "away": "Hammarby IF",
-      "home_xg": 1.54,
+      "home_xg": 1.38,
       "home_xga": 1.2,
-      "away_xg": 1.37,
+      "away_xg": 1.57,
       "away_xga": 1.43,
       "league_home": 1.57,
       "league_away": 1.31,
@@ -5635,9 +3522,9 @@
             "N"
           ],
           "goals": {
-            "gf": 247,
-            "ga": 242,
-            "m": 179
+            "gf": 66,
+            "ga": 47,
+            "m": 44
           },
           "trends": {
             "n": 5,
@@ -5753,12 +3640,12 @@
           }
         ],
         "intel": {
-          "home_elo": 1691,
-          "away_elo": 1879,
-          "elo_diff": -188,
+          "home_elo": 1640,
+          "away_elo": 1810,
+          "elo_diff": -170,
           "league_rho": -0.038,
           "home_ppm": 1.4,
-          "home_adj_ppm": 1.38,
+          "home_adj_ppm": 1.4,
           "away_ppm": 3.0,
           "away_adj_ppm": 2.0,
           "confidence": 51,
@@ -5766,9 +3653,9 @@
         },
         "pick": {
           "pick_status": "WATCH_PICK",
-          "recommended_market": "Under 2.5",
+          "recommended_market": "2 (Hammarby IF)",
           "pick_reasons": [
-            "Signal modéré (conf. 51/100, écart Elo 188)"
+            "Signal modéré (conf. 51/100, écart Elo 170)"
           ]
         }
       },

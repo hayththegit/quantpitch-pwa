@@ -596,6 +596,11 @@ def main() -> None:
                 elo_factor = max(0.78, min(1.28, 10.0 ** (ediff / 800.0)))
                 m["home_xg"] = round(max(0.25, float(m["home_xg"]) * (0.75 + 0.25 * elo_factor)), 2)
                 m["away_xg"] = round(max(0.25, float(m["away_xg"]) * (0.75 + 0.25 / elo_factor)), 2)
+            ediff = ((det or {}).get("intel") or {}).get("elo_diff")
+            if isinstance(ediff, (int, float)) and ediff != 0:
+                elo_factor = max(0.78, min(1.28, 10.0 ** (ediff / 800.0)))
+                m["home_xg"] = round(max(0.25, float(m["home_xg"]) * (0.75 + 0.25 * elo_factor)), 2)
+                m["away_xg"] = round(max(0.25, float(m["away_xg"]) * (0.75 + 0.25 / elo_factor)), 2)
             h_cnt = len((det or {}).get("home_recent") or [])
             a_cnt = len((det or {}).get("away_recent") or [])
             if h_cnt > 0 and a_cnt > 0:

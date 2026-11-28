@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-11-28T22:18:13Z",
+  "updated_at": "2026-11-28T22:26:02Z",
   "clubs": [
     {
       "team": "Hammarby IF",
       "league": "Allsvenskan",
-      "elo": 1879,
+      "elo": 1810,
       "adj_ppm": 2.0,
       "form": [
         "V",
@@ -19,9 +19,9 @@
       "over25_pct": 60,
       "btts_pct": 60,
       "split_goals": {
-        "gf": 247,
-        "ga": 242,
-        "m": 179
+        "gf": 66,
+        "ga": 47,
+        "m": 44
       },
       "recent": [
         {
@@ -67,196 +67,66 @@
       ]
     },
     {
-      "team": "Internazionale",
-      "league": "Serie A",
-      "elo": 1869,
-      "adj_ppm": 1.42,
+      "team": "Nashville SC",
+      "league": "MLS",
+      "elo": 1766,
+      "adj_ppm": 1.51,
       "form": [
-        "N",
-        "V",
         "D",
         "V",
+        "V",
+        "N",
         "V"
       ],
-      "played": 88,
-      "gf_pg": 2.27,
-      "ga_pg": 0.99,
-      "over25_pct": 60,
-      "btts_pct": 60,
+      "played": 239,
+      "gf_pg": 1.45,
+      "ga_pg": 1.11,
+      "over25_pct": 20,
+      "btts_pct": 20,
       "split_goals": {
-        "gf": 109,
-        "ga": 44,
-        "m": 44
+        "gf": 60,
+        "ga": 75,
+        "m": 53
       },
       "recent": [
         {
           "d": "2026-11-22",
-          "opp": "Atalanta",
-          "v": "E",
-          "gf": 4,
-          "ga": 4,
-          "r": "N"
-        },
-        {
-          "d": "2026-11-08",
-          "opp": "Como",
+          "opp": "FC Cincinnati",
           "v": "D",
-          "gf": 2,
-          "ga": 0,
-          "r": "V"
-        },
-        {
-          "d": "2026-10-31",
-          "opp": "Milan",
-          "v": "E",
-          "gf": 1,
-          "ga": 3,
+          "gf": 0,
+          "ga": 1,
           "r": "D"
         },
         {
-          "d": "2026-10-28",
-          "opp": "Venezia",
-          "v": "E",
-          "gf": 2,
-          "ga": 0,
-          "r": "V"
-        },
-        {
-          "d": "2026-10-25",
-          "opp": "Fiorentina",
-          "v": "D",
-          "gf": 2,
-          "ga": 1,
-          "r": "V"
-        }
-      ]
-    },
-    {
-      "team": "Real Madrid",
-      "league": "La Liga",
-      "elo": 1868,
-      "adj_ppm": 1.96,
-      "form": [
-        "V",
-        "V",
-        "V",
-        "V",
-        "V"
-      ],
-      "played": 89,
-      "gf_pg": 2.11,
-      "ga_pg": 0.94,
-      "over25_pct": 100,
-      "btts_pct": 60,
-      "split_goals": {
-        "gf": 109,
-        "ga": 39,
-        "m": 44
-      },
-      "recent": [
-        {
-          "d": "2026-11-21",
-          "opp": "Celta",
-          "v": "D",
-          "gf": 2,
-          "ga": 1,
-          "r": "V"
-        },
-        {
           "d": "2026-11-07",
-          "opp": "Valencia",
+          "opp": "FC Cincinnati",
           "v": "E",
-          "gf": 3,
+          "gf": 2,
           "ga": 0,
           "r": "V"
         },
         {
           "d": "2026-11-01",
-          "opp": "Santander",
-          "v": "E",
-          "gf": 3,
-          "ga": 0,
-          "r": "V"
-        },
-        {
-          "d": "2026-10-25",
-          "opp": "Barcelona",
-          "v": "E",
-          "gf": 2,
-          "ga": 1,
-          "r": "V"
-        },
-        {
-          "d": "2026-10-18",
-          "opp": "Sevilla",
+          "opp": "New York Red Bulls",
           "v": "D",
-          "gf": 4,
-          "ga": 1,
-          "r": "V"
-        }
-      ]
-    },
-    {
-      "team": "Paris Saint-Germain",
-      "league": "Ligue 1",
-      "elo": 1860,
-      "adj_ppm": 1.86,
-      "form": [
-        "V",
-        "V",
-        "V",
-        "V",
-        "V"
-      ],
-      "played": 79,
-      "gf_pg": 2.42,
-      "ga_pg": 0.96,
-      "over25_pct": 60,
-      "btts_pct": 60,
-      "split_goals": {
-        "gf": 93,
-        "ga": 31,
-        "m": 38
-      },
-      "recent": [
-        {
-          "d": "2026-11-21",
-          "opp": "Nice",
-          "v": "E",
           "gf": 3,
           "ga": 2,
           "r": "V"
         },
         {
-          "d": "2026-11-07",
-          "opp": "Troyes",
+          "d": "2026-10-29",
+          "opp": "Philadelphia Union",
           "v": "D",
-          "gf": 1,
+          "gf": 0,
           "ga": 0,
-          "r": "V"
+          "r": "N"
         },
         {
-          "d": "2026-10-30",
-          "opp": "Le Havre",
+          "d": "2026-10-24",
+          "opp": "CF Montreal",
           "v": "E",
-          "gf": 5,
-          "ga": 1,
-          "r": "V"
-        },
-        {
-          "d": "2026-10-26",
-          "opp": "Lyon",
-          "v": "D",
           "gf": 2,
           "ga": 0,
-          "r": "V"
-        },
-        {
-          "d": "2026-10-17",
-          "opp": "Strasbourg",
-          "v": "E",
-          "gf": 3,
-          "ga": 1,
           "r": "V"
         }
       ]
@@ -264,8 +134,8 @@
     {
       "team": "Djurgården",
       "league": "Allsvenskan",
-      "elo": 1805,
-      "adj_ppm": 1.03,
+      "elo": 1737,
+      "adj_ppm": 1.06,
       "form": [
         "D",
         "D",
@@ -279,9 +149,9 @@
       "over25_pct": 60,
       "btts_pct": 80,
       "split_goals": {
-        "gf": 397,
-        "ga": 240,
-        "m": 224
+        "gf": 85,
+        "ga": 48,
+        "m": 44
       },
       "recent": [
         {
@@ -329,8 +199,8 @@
     {
       "team": "IK Sirius",
       "league": "Allsvenskan",
-      "elo": 1793,
-      "adj_ppm": 1.22,
+      "elo": 1732,
+      "adj_ppm": 1.21,
       "form": [
         "V",
         "D",
@@ -344,9 +214,9 @@
       "over25_pct": 20,
       "btts_pct": 20,
       "split_goals": {
-        "gf": 192,
-        "ga": 251,
-        "m": 150
+        "gf": 73,
+        "ga": 73,
+        "m": 44
       },
       "recent": [
         {
@@ -392,205 +262,10 @@
       ]
     },
     {
-      "team": "BK Häcken",
-      "league": "Allsvenskan",
-      "elo": 1779,
-      "adj_ppm": 1.57,
-      "form": [
-        "V",
-        "D",
-        "V",
-        "N",
-        "V"
-      ],
-      "played": 449,
-      "gf_pg": 1.75,
-      "ga_pg": 1.28,
-      "over25_pct": 60,
-      "btts_pct": 40,
-      "split_goals": {
-        "gf": 305,
-        "ga": 297,
-        "m": 224
-      },
-      "recent": [
-        {
-          "d": "2026-11-22",
-          "opp": "Elfsborg",
-          "v": "D",
-          "gf": 2,
-          "ga": 1,
-          "r": "V"
-        },
-        {
-          "d": "2026-11-08",
-          "opp": "AIK",
-          "v": "E",
-          "gf": 2,
-          "ga": 3,
-          "r": "D"
-        },
-        {
-          "d": "2026-11-01",
-          "opp": "Goteborg",
-          "v": "D",
-          "gf": 1,
-          "ga": 0,
-          "r": "V"
-        },
-        {
-          "d": "2026-10-28",
-          "opp": "Brommapojkarna",
-          "v": "E",
-          "gf": 0,
-          "ga": 0,
-          "r": "N"
-        },
-        {
-          "d": "2026-10-24",
-          "opp": "Degerfors",
-          "v": "D",
-          "gf": 4,
-          "ga": 0,
-          "r": "V"
-        }
-      ]
-    },
-    {
-      "team": "Malmö FF",
-      "league": "Allsvenskan",
-      "elo": 1777,
-      "adj_ppm": 1.37,
-      "form": [
-        "N",
-        "N",
-        "D",
-        "V",
-        "N"
-      ],
-      "played": 449,
-      "gf_pg": 1.87,
-      "ga_pg": 0.98,
-      "over25_pct": 40,
-      "btts_pct": 40,
-      "split_goals": {
-        "gf": 466,
-        "ga": 185,
-        "m": 224
-      },
-      "recent": [
-        {
-          "d": "2026-11-21",
-          "opp": "Mjallby",
-          "v": "E",
-          "gf": 1,
-          "ga": 1,
-          "r": "N"
-        },
-        {
-          "d": "2026-11-08",
-          "opp": "Goteborg",
-          "v": "E",
-          "gf": 0,
-          "ga": 0,
-          "r": "N"
-        },
-        {
-          "d": "2026-11-01",
-          "opp": "Hammarby",
-          "v": "D",
-          "gf": 1,
-          "ga": 2,
-          "r": "D"
-        },
-        {
-          "d": "2026-10-28",
-          "opp": "Halmstad",
-          "v": "E",
-          "gf": 3,
-          "ga": 0,
-          "r": "V"
-        },
-        {
-          "d": "2026-10-23",
-          "opp": "Elfsborg",
-          "v": "E",
-          "gf": 0,
-          "ga": 0,
-          "r": "N"
-        }
-      ]
-    },
-    {
-      "team": "Nashville SC",
-      "league": "MLS",
-      "elo": 1768,
-      "adj_ppm": 1.51,
-      "form": [
-        "D",
-        "V",
-        "V",
-        "N",
-        "V"
-      ],
-      "played": 239,
-      "gf_pg": 1.45,
-      "ga_pg": 1.11,
-      "over25_pct": 20,
-      "btts_pct": 20,
-      "split_goals": {
-        "gf": 127,
-        "ga": 145,
-        "m": 121
-      },
-      "recent": [
-        {
-          "d": "2026-11-22",
-          "opp": "FC Cincinnati",
-          "v": "D",
-          "gf": 0,
-          "ga": 1,
-          "r": "D"
-        },
-        {
-          "d": "2026-11-07",
-          "opp": "FC Cincinnati",
-          "v": "E",
-          "gf": 2,
-          "ga": 0,
-          "r": "V"
-        },
-        {
-          "d": "2026-11-01",
-          "opp": "New York Red Bulls",
-          "v": "D",
-          "gf": 3,
-          "ga": 2,
-          "r": "V"
-        },
-        {
-          "d": "2026-10-29",
-          "opp": "Philadelphia Union",
-          "v": "D",
-          "gf": 0,
-          "ga": 0,
-          "r": "N"
-        },
-        {
-          "d": "2026-10-24",
-          "opp": "CF Montreal",
-          "v": "E",
-          "gf": 2,
-          "ga": 0,
-          "r": "V"
-        }
-      ]
-    },
-    {
       "team": "River Plate",
       "league": "Liga Profesional",
-      "elo": 1763,
-      "adj_ppm": 1.83,
+      "elo": 1728,
+      "adj_ppm": 1.85,
       "form": [
         "V",
         "V",
@@ -604,9 +279,9 @@
       "over25_pct": 40,
       "btts_pct": 20,
       "split_goals": {
-        "gf": 353,
-        "ga": 227,
-        "m": 245
+        "gf": 58,
+        "ga": 41,
+        "m": 53
       },
       "recent": [
         {
@@ -652,334 +327,9 @@
       ]
     },
     {
-      "team": "Lille",
-      "league": "Ligue 1",
-      "elo": 1760,
-      "adj_ppm": 1.42,
-      "form": [
-        "D",
-        "V",
-        "V",
-        "N",
-        "N"
-      ],
-      "played": 79,
-      "gf_pg": 1.49,
-      "ga_pg": 1.03,
-      "over25_pct": 20,
-      "btts_pct": 60,
-      "split_goals": {
-        "gf": 56,
-        "ga": 42,
-        "m": 39
-      },
-      "recent": [
-        {
-          "d": "2026-11-21",
-          "opp": "Lyon",
-          "v": "D",
-          "gf": 0,
-          "ga": 1,
-          "r": "D"
-        },
-        {
-          "d": "2026-11-08",
-          "opp": "Rennes",
-          "v": "E",
-          "gf": 2,
-          "ga": 1,
-          "r": "V"
-        },
-        {
-          "d": "2026-10-30",
-          "opp": "Lens",
-          "v": "D",
-          "gf": 1,
-          "ga": 0,
-          "r": "V"
-        },
-        {
-          "d": "2026-10-25",
-          "opp": "Monaco",
-          "v": "E",
-          "gf": 1,
-          "ga": 1,
-          "r": "N"
-        },
-        {
-          "d": "2026-10-17",
-          "opp": "Brest",
-          "v": "D",
-          "gf": 1,
-          "ga": 1,
-          "r": "N"
-        }
-      ]
-    },
-    {
-      "team": "GAIS",
-      "league": "Allsvenskan",
-      "elo": 1756,
-      "adj_ppm": 1.87,
-      "form": [
-        "V",
-        "V",
-        "V",
-        "V",
-        "N"
-      ],
-      "played": 119,
-      "gf_pg": 1.21,
-      "ga_pg": 1.29,
-      "over25_pct": 60,
-      "btts_pct": 80,
-      "split_goals": {
-        "gf": 62,
-        "ga": 95,
-        "m": 59
-      },
-      "recent": [
-        {
-          "d": "2026-11-21",
-          "opp": "Vasteras SK",
-          "v": "D",
-          "gf": 3,
-          "ga": 1,
-          "r": "V"
-        },
-        {
-          "d": "2026-11-07",
-          "opp": "Degerfors",
-          "v": "E",
-          "gf": 2,
-          "ga": 1,
-          "r": "V"
-        },
-        {
-          "d": "2026-11-02",
-          "opp": "AIK",
-          "v": "D",
-          "gf": 2,
-          "ga": 1,
-          "r": "V"
-        },
-        {
-          "d": "2026-10-29",
-          "opp": "Kalmar",
-          "v": "E",
-          "gf": 1,
-          "ga": 0,
-          "r": "V"
-        },
-        {
-          "d": "2026-10-25",
-          "opp": "Goteborg",
-          "v": "D",
-          "gf": 1,
-          "ga": 1,
-          "r": "N"
-        }
-      ]
-    },
-    {
-      "team": "IF Elfsborg",
-      "league": "Allsvenskan",
-      "elo": 1756,
-      "adj_ppm": 1.29,
-      "form": [
-        "D",
-        "D",
-        "V",
-        "N",
-        "N"
-      ],
-      "played": 449,
-      "gf_pg": 1.63,
-      "ga_pg": 1.29,
-      "over25_pct": 80,
-      "btts_pct": 80,
-      "split_goals": {
-        "gf": 415,
-        "ga": 234,
-        "m": 224
-      },
-      "recent": [
-        {
-          "d": "2026-11-22",
-          "opp": "Hacken",
-          "v": "E",
-          "gf": 1,
-          "ga": 2,
-          "r": "D"
-        },
-        {
-          "d": "2026-11-06",
-          "opp": "Hammarby",
-          "v": "E",
-          "gf": 1,
-          "ga": 4,
-          "r": "D"
-        },
-        {
-          "d": "2026-11-01",
-          "opp": "Orgryte",
-          "v": "D",
-          "gf": 2,
-          "ga": 1,
-          "r": "V"
-        },
-        {
-          "d": "2026-10-27",
-          "opp": "AIK",
-          "v": "E",
-          "gf": 2,
-          "ga": 2,
-          "r": "N"
-        },
-        {
-          "d": "2026-10-23",
-          "opp": "Malmo FF",
-          "v": "D",
-          "gf": 0,
-          "ga": 0,
-          "r": "N"
-        }
-      ]
-    },
-    {
-      "team": "AIK",
-      "league": "Allsvenskan",
-      "elo": 1754,
-      "adj_ppm": 1.49,
-      "form": [
-        "N",
-        "V",
-        "D",
-        "N",
-        "V"
-      ],
-      "played": 449,
-      "gf_pg": 1.54,
-      "ga_pg": 1.06,
-      "over25_pct": 80,
-      "btts_pct": 80,
-      "split_goals": {
-        "gf": 318,
-        "ga": 279,
-        "m": 224
-      },
-      "recent": [
-        {
-          "d": "2026-11-21",
-          "opp": "Degerfors",
-          "v": "D",
-          "gf": 0,
-          "ga": 0,
-          "r": "N"
-        },
-        {
-          "d": "2026-11-08",
-          "opp": "Hacken",
-          "v": "D",
-          "gf": 3,
-          "ga": 2,
-          "r": "V"
-        },
-        {
-          "d": "2026-11-02",
-          "opp": "GAIS",
-          "v": "E",
-          "gf": 1,
-          "ga": 2,
-          "r": "D"
-        },
-        {
-          "d": "2026-10-27",
-          "opp": "Elfsborg",
-          "v": "D",
-          "gf": 2,
-          "ga": 2,
-          "r": "N"
-        },
-        {
-          "d": "2026-10-24",
-          "opp": "Sirius",
-          "v": "E",
-          "gf": 2,
-          "ga": 1,
-          "r": "V"
-        }
-      ]
-    },
-    {
-      "team": "Mjällby AIF",
-      "league": "Allsvenskan",
-      "elo": 1754,
-      "adj_ppm": 1.24,
-      "form": [
-        "N",
-        "N",
-        "N",
-        "V",
-        "D"
-      ],
-      "played": 299,
-      "gf_pg": 1.29,
-      "ga_pg": 1.23,
-      "over25_pct": 20,
-      "btts_pct": 40,
-      "split_goals": {
-        "gf": 177,
-        "ga": 193,
-        "m": 149
-      },
-      "recent": [
-        {
-          "d": "2026-11-21",
-          "opp": "Malmo FF",
-          "v": "D",
-          "gf": 1,
-          "ga": 1,
-          "r": "N"
-        },
-        {
-          "d": "2026-11-08",
-          "opp": "Brommapojkarna",
-          "v": "E",
-          "gf": 0,
-          "ga": 0,
-          "r": "N"
-        },
-        {
-          "d": "2026-11-02",
-          "opp": "Kalmar",
-          "v": "D",
-          "gf": 0,
-          "ga": 0,
-          "r": "N"
-        },
-        {
-          "d": "2026-10-29",
-          "opp": "Orgryte",
-          "v": "E",
-          "gf": 2,
-          "ga": 1,
-          "r": "V"
-        },
-        {
-          "d": "2026-10-25",
-          "opp": "Hammarby",
-          "v": "D",
-          "gf": 0,
-          "ga": 2,
-          "r": "D"
-        }
-      ]
-    },
-    {
       "team": "Vélez Sarsfield",
       "league": "Liga Profesional",
-      "elo": 1745,
+      "elo": 1716,
       "adj_ppm": 1.57,
       "form": [
         "V",
@@ -994,9 +344,9 @@
       "over25_pct": 60,
       "btts_pct": 40,
       "split_goals": {
-        "gf": 336,
-        "ga": 211,
-        "m": 246
+        "gf": 66,
+        "ga": 37,
+        "m": 55
       },
       "recent": [
         {
@@ -1042,269 +392,9 @@
       ]
     },
     {
-      "team": "IFK Göteborg",
-      "league": "Allsvenskan",
-      "elo": 1741,
-      "adj_ppm": 1.19,
-      "form": [
-        "D",
-        "N",
-        "D",
-        "N",
-        "N"
-      ],
-      "played": 449,
-      "gf_pg": 1.43,
-      "ga_pg": 1.29,
-      "over25_pct": 20,
-      "btts_pct": 60,
-      "split_goals": {
-        "gf": 344,
-        "ga": 239,
-        "m": 224
-      },
-      "recent": [
-        {
-          "d": "2026-11-23",
-          "opp": "Hammarby",
-          "v": "E",
-          "gf": 1,
-          "ga": 3,
-          "r": "D"
-        },
-        {
-          "d": "2026-11-08",
-          "opp": "Malmo FF",
-          "v": "D",
-          "gf": 0,
-          "ga": 0,
-          "r": "N"
-        },
-        {
-          "d": "2026-11-01",
-          "opp": "Hacken",
-          "v": "E",
-          "gf": 0,
-          "ga": 1,
-          "r": "D"
-        },
-        {
-          "d": "2026-10-28",
-          "opp": "Djurgarden",
-          "v": "D",
-          "gf": 1,
-          "ga": 1,
-          "r": "N"
-        },
-        {
-          "d": "2026-10-25",
-          "opp": "GAIS",
-          "v": "E",
-          "gf": 1,
-          "ga": 1,
-          "r": "N"
-        }
-      ]
-    },
-    {
-      "team": "Independiente",
-      "league": "Liga Profesional",
-      "elo": 1726,
-      "adj_ppm": 1.55,
-      "form": [
-        "V",
-        "V",
-        "N",
-        "D",
-        "N"
-      ],
-      "played": 454,
-      "gf_pg": 1.17,
-      "ga_pg": 0.96,
-      "over25_pct": 40,
-      "btts_pct": 80,
-      "split_goals": {
-        "gf": 233,
-        "ga": 232,
-        "m": 227
-      },
-      "recent": [
-        {
-          "d": "2026-11-21",
-          "opp": "Argentinos Jrs",
-          "v": "E",
-          "gf": 2,
-          "ga": 1,
-          "r": "V"
-        },
-        {
-          "d": "2026-11-06",
-          "opp": "Dep. Riestra",
-          "v": "D",
-          "gf": 2,
-          "ga": 1,
-          "r": "V"
-        },
-        {
-          "d": "2026-11-02",
-          "opp": "Defensa y Justicia",
-          "v": "E",
-          "gf": 1,
-          "ga": 1,
-          "r": "N"
-        },
-        {
-          "d": "2026-10-25",
-          "opp": "Boca Juniors",
-          "v": "D",
-          "gf": 0,
-          "ga": 1,
-          "r": "D"
-        },
-        {
-          "d": "2026-10-18",
-          "opp": "Racing Club",
-          "v": "E",
-          "gf": 1,
-          "ga": 1,
-          "r": "N"
-        }
-      ]
-    },
-    {
-      "team": "Instituto (Córdoba)",
-      "league": "Liga Profesional",
-      "elo": 1725,
-      "adj_ppm": 1.66,
-      "form": [
-        "V",
-        "N",
-        "N",
-        "V",
-        "V"
-      ],
-      "played": 148,
-      "gf_pg": 1.05,
-      "ga_pg": 1.1,
-      "over25_pct": 60,
-      "btts_pct": 60,
-      "split_goals": {
-        "gf": 88,
-        "ga": 69,
-        "m": 74
-      },
-      "recent": [
-        {
-          "d": "2026-11-23",
-          "opp": "Huracan",
-          "v": "D",
-          "gf": 2,
-          "ga": 1,
-          "r": "V"
-        },
-        {
-          "d": "2026-11-08",
-          "opp": "Newells Old Boys",
-          "v": "D",
-          "gf": 2,
-          "ga": 2,
-          "r": "N"
-        },
-        {
-          "d": "2026-11-01",
-          "opp": "Estudiantes L.P.",
-          "v": "E",
-          "gf": 3,
-          "ga": 3,
-          "r": "N"
-        },
-        {
-          "d": "2026-10-27",
-          "opp": "Dep. Riestra",
-          "v": "D",
-          "gf": 1,
-          "ga": 0,
-          "r": "V"
-        },
-        {
-          "d": "2026-10-16",
-          "opp": "Defensa y Justicia",
-          "v": "E",
-          "gf": 1,
-          "ga": 0,
-          "r": "V"
-        }
-      ]
-    },
-    {
-      "team": "Bahia",
-      "league": "Brasileirao Serie A",
-      "elo": 1719,
-      "adj_ppm": 1.23,
-      "form": [
-        "D",
-        "N",
-        "D",
-        "V",
-        "N"
-      ],
-      "played": 454,
-      "gf_pg": 1.16,
-      "ga_pg": 1.24,
-      "over25_pct": 40,
-      "btts_pct": 60,
-      "split_goals": {
-        "gf": 225,
-        "ga": 345,
-        "m": 227
-      },
-      "recent": [
-        {
-          "d": "2026-11-21",
-          "opp": "Coritiba",
-          "v": "D",
-          "gf": 0,
-          "ga": 1,
-          "r": "D"
-        },
-        {
-          "d": "2026-11-19",
-          "opp": "Gremio",
-          "v": "E",
-          "gf": 0,
-          "ga": 0,
-          "r": "N"
-        },
-        {
-          "d": "2026-11-06",
-          "opp": "Cruzeiro",
-          "v": "E",
-          "gf": 2,
-          "ga": 3,
-          "r": "D"
-        },
-        {
-          "d": "2026-10-29",
-          "opp": "Sao Paulo",
-          "v": "D",
-          "gf": 3,
-          "ga": 2,
-          "r": "V"
-        },
-        {
-          "d": "2026-10-25",
-          "opp": "Santos",
-          "v": "E",
-          "gf": 1,
-          "ga": 1,
-          "r": "N"
-        }
-      ]
-    },
-    {
       "team": "FC Cincinnati",
       "league": "MLS",
-      "elo": 1719,
+      "elo": 1714,
       "adj_ppm": 1.8,
       "form": [
         "V",
@@ -1319,9 +409,9 @@
       "over25_pct": 40,
       "btts_pct": 40,
       "split_goals": {
-        "gf": 209,
-        "ga": 195,
-        "m": 138
+        "gf": 96,
+        "ga": 78,
+        "m": 56
       },
       "recent": [
         {
@@ -1369,8 +459,8 @@
     {
       "team": "FC Dallas",
       "league": "MLS",
-      "elo": 1710,
-      "adj_ppm": 1.51,
+      "elo": 1712,
+      "adj_ppm": 1.5,
       "form": [
         "V",
         "V",
@@ -1384,9 +474,9 @@
       "over25_pct": 60,
       "btts_pct": 40,
       "split_goals": {
-        "gf": 300,
-        "ga": 422,
-        "m": 259
+        "gf": 77,
+        "ga": 92,
+        "m": 52
       },
       "recent": [
         {
@@ -1432,10 +522,205 @@
       ]
     },
     {
+      "team": "GAIS",
+      "league": "Allsvenskan",
+      "elo": 1711,
+      "adj_ppm": 1.85,
+      "form": [
+        "V",
+        "V",
+        "V",
+        "V",
+        "N"
+      ],
+      "played": 119,
+      "gf_pg": 1.21,
+      "ga_pg": 1.29,
+      "over25_pct": 60,
+      "btts_pct": 80,
+      "split_goals": {
+        "gf": 54,
+        "ga": 60,
+        "m": 44
+      },
+      "recent": [
+        {
+          "d": "2026-11-21",
+          "opp": "Vasteras SK",
+          "v": "D",
+          "gf": 3,
+          "ga": 1,
+          "r": "V"
+        },
+        {
+          "d": "2026-11-07",
+          "opp": "Degerfors",
+          "v": "E",
+          "gf": 2,
+          "ga": 1,
+          "r": "V"
+        },
+        {
+          "d": "2026-11-02",
+          "opp": "AIK",
+          "v": "D",
+          "gf": 2,
+          "ga": 1,
+          "r": "V"
+        },
+        {
+          "d": "2026-10-29",
+          "opp": "Kalmar",
+          "v": "E",
+          "gf": 1,
+          "ga": 0,
+          "r": "V"
+        },
+        {
+          "d": "2026-10-25",
+          "opp": "Goteborg",
+          "v": "D",
+          "gf": 1,
+          "ga": 1,
+          "r": "N"
+        }
+      ]
+    },
+    {
+      "team": "BK Häcken",
+      "league": "Allsvenskan",
+      "elo": 1709,
+      "adj_ppm": 1.59,
+      "form": [
+        "V",
+        "D",
+        "V",
+        "N",
+        "V"
+      ],
+      "played": 449,
+      "gf_pg": 1.75,
+      "ga_pg": 1.28,
+      "over25_pct": 60,
+      "btts_pct": 40,
+      "split_goals": {
+        "gf": 66,
+        "ga": 62,
+        "m": 44
+      },
+      "recent": [
+        {
+          "d": "2026-11-22",
+          "opp": "Elfsborg",
+          "v": "D",
+          "gf": 2,
+          "ga": 1,
+          "r": "V"
+        },
+        {
+          "d": "2026-11-08",
+          "opp": "AIK",
+          "v": "E",
+          "gf": 2,
+          "ga": 3,
+          "r": "D"
+        },
+        {
+          "d": "2026-11-01",
+          "opp": "Goteborg",
+          "v": "D",
+          "gf": 1,
+          "ga": 0,
+          "r": "V"
+        },
+        {
+          "d": "2026-10-28",
+          "opp": "Brommapojkarna",
+          "v": "E",
+          "gf": 0,
+          "ga": 0,
+          "r": "N"
+        },
+        {
+          "d": "2026-10-24",
+          "opp": "Degerfors",
+          "v": "D",
+          "gf": 4,
+          "ga": 0,
+          "r": "V"
+        }
+      ]
+    },
+    {
+      "team": "Malmö FF",
+      "league": "Allsvenskan",
+      "elo": 1703,
+      "adj_ppm": 1.39,
+      "form": [
+        "N",
+        "N",
+        "D",
+        "V",
+        "N"
+      ],
+      "played": 449,
+      "gf_pg": 1.87,
+      "ga_pg": 0.98,
+      "over25_pct": 40,
+      "btts_pct": 40,
+      "split_goals": {
+        "gf": 87,
+        "ga": 46,
+        "m": 44
+      },
+      "recent": [
+        {
+          "d": "2026-11-21",
+          "opp": "Mjallby",
+          "v": "E",
+          "gf": 1,
+          "ga": 1,
+          "r": "N"
+        },
+        {
+          "d": "2026-11-08",
+          "opp": "Goteborg",
+          "v": "E",
+          "gf": 0,
+          "ga": 0,
+          "r": "N"
+        },
+        {
+          "d": "2026-11-01",
+          "opp": "Hammarby",
+          "v": "D",
+          "gf": 1,
+          "ga": 2,
+          "r": "D"
+        },
+        {
+          "d": "2026-10-28",
+          "opp": "Halmstad",
+          "v": "E",
+          "gf": 3,
+          "ga": 0,
+          "r": "V"
+        },
+        {
+          "d": "2026-10-23",
+          "opp": "Elfsborg",
+          "v": "E",
+          "gf": 0,
+          "ga": 0,
+          "r": "N"
+        }
+      ]
+    },
+    {
       "team": "Philadelphia Union",
       "league": "MLS",
-      "elo": 1705,
-      "adj_ppm": 1.13,
+      "elo": 1700,
+      "adj_ppm": 1.14,
       "form": [
         "D",
         "V",
@@ -1449,9 +734,9 @@
       "over25_pct": 40,
       "btts_pct": 40,
       "split_goals": {
-        "gf": 476,
-        "ga": 278,
-        "m": 262
+        "gf": 97,
+        "ga": 60,
+        "m": 53
       },
       "recent": [
         {
@@ -1497,63 +782,63 @@
       ]
     },
     {
-      "team": "Royal Charleroi SC",
-      "league": "Jupiler Pro League",
-      "elo": 1705,
-      "adj_ppm": 1.61,
+      "team": "Instituto (Córdoba)",
+      "league": "Liga Profesional",
+      "elo": 1697,
+      "adj_ppm": 1.66,
       "form": [
+        "V",
+        "N",
         "N",
         "V",
-        "V",
-        "D",
         "V"
       ],
-      "played": 92,
-      "gf_pg": 1.45,
-      "ga_pg": 1.21,
-      "over25_pct": 80,
+      "played": 148,
+      "gf_pg": 1.05,
+      "ga_pg": 1.1,
+      "over25_pct": 60,
       "btts_pct": 60,
       "split_goals": {
-        "gf": 75,
-        "ga": 53,
-        "m": 46
+        "gf": 73,
+        "ga": 54,
+        "m": 54
       },
       "recent": [
         {
-          "d": "2026-11-21",
-          "opp": "St Truiden",
+          "d": "2026-11-23",
+          "opp": "Huracan",
+          "v": "D",
+          "gf": 2,
+          "ga": 1,
+          "r": "V"
+        },
+        {
+          "d": "2026-11-08",
+          "opp": "Newells Old Boys",
           "v": "D",
           "gf": 2,
           "ga": 2,
           "r": "N"
         },
         {
-          "d": "2026-11-07",
-          "opp": "Westerlo",
-          "v": "E",
-          "gf": 5,
-          "ga": 1,
-          "r": "V"
-        },
-        {
           "d": "2026-11-01",
-          "opp": "RAAL La Louviere",
+          "opp": "Estudiantes L.P.",
+          "v": "E",
+          "gf": 3,
+          "ga": 3,
+          "r": "N"
+        },
+        {
+          "d": "2026-10-27",
+          "opp": "Dep. Riestra",
           "v": "D",
-          "gf": 5,
-          "ga": 2,
+          "gf": 1,
+          "ga": 0,
           "r": "V"
         },
         {
-          "d": "2026-10-24",
-          "opp": "Antwerp",
-          "v": "E",
-          "gf": 0,
-          "ga": 3,
-          "r": "D"
-        },
-        {
-          "d": "2026-10-11",
-          "opp": "Standard",
+          "d": "2026-10-16",
+          "opp": "Defensa y Justicia",
           "v": "E",
           "gf": 1,
           "ga": 0,
@@ -1562,10 +847,530 @@
       ]
     },
     {
+      "team": "Independiente",
+      "league": "Liga Profesional",
+      "elo": 1696,
+      "adj_ppm": 1.55,
+      "form": [
+        "V",
+        "V",
+        "N",
+        "D",
+        "N"
+      ],
+      "played": 454,
+      "gf_pg": 1.17,
+      "ga_pg": 0.96,
+      "over25_pct": 40,
+      "btts_pct": 80,
+      "split_goals": {
+        "gf": 50,
+        "ga": 49,
+        "m": 55
+      },
+      "recent": [
+        {
+          "d": "2026-11-21",
+          "opp": "Argentinos Jrs",
+          "v": "E",
+          "gf": 2,
+          "ga": 1,
+          "r": "V"
+        },
+        {
+          "d": "2026-11-06",
+          "opp": "Dep. Riestra",
+          "v": "D",
+          "gf": 2,
+          "ga": 1,
+          "r": "V"
+        },
+        {
+          "d": "2026-11-02",
+          "opp": "Defensa y Justicia",
+          "v": "E",
+          "gf": 1,
+          "ga": 1,
+          "r": "N"
+        },
+        {
+          "d": "2026-10-25",
+          "opp": "Boca Juniors",
+          "v": "D",
+          "gf": 0,
+          "ga": 1,
+          "r": "D"
+        },
+        {
+          "d": "2026-10-18",
+          "opp": "Racing Club",
+          "v": "E",
+          "gf": 1,
+          "ga": 1,
+          "r": "N"
+        }
+      ]
+    },
+    {
+      "team": "AIK",
+      "league": "Allsvenskan",
+      "elo": 1690,
+      "adj_ppm": 1.5,
+      "form": [
+        "N",
+        "V",
+        "D",
+        "N",
+        "V"
+      ],
+      "played": 449,
+      "gf_pg": 1.54,
+      "ga_pg": 1.06,
+      "over25_pct": 80,
+      "btts_pct": 80,
+      "split_goals": {
+        "gf": 56,
+        "ga": 63,
+        "m": 44
+      },
+      "recent": [
+        {
+          "d": "2026-11-21",
+          "opp": "Degerfors",
+          "v": "D",
+          "gf": 0,
+          "ga": 0,
+          "r": "N"
+        },
+        {
+          "d": "2026-11-08",
+          "opp": "Hacken",
+          "v": "D",
+          "gf": 3,
+          "ga": 2,
+          "r": "V"
+        },
+        {
+          "d": "2026-11-02",
+          "opp": "GAIS",
+          "v": "E",
+          "gf": 1,
+          "ga": 2,
+          "r": "D"
+        },
+        {
+          "d": "2026-10-27",
+          "opp": "Elfsborg",
+          "v": "D",
+          "gf": 2,
+          "ga": 2,
+          "r": "N"
+        },
+        {
+          "d": "2026-10-24",
+          "opp": "Sirius",
+          "v": "E",
+          "gf": 2,
+          "ga": 1,
+          "r": "V"
+        }
+      ]
+    },
+    {
+      "team": "Mjällby AIF",
+      "league": "Allsvenskan",
+      "elo": 1690,
+      "adj_ppm": 1.25,
+      "form": [
+        "N",
+        "N",
+        "N",
+        "V",
+        "D"
+      ],
+      "played": 299,
+      "gf_pg": 1.29,
+      "ga_pg": 1.23,
+      "over25_pct": 20,
+      "btts_pct": 40,
+      "split_goals": {
+        "gf": 66,
+        "ga": 51,
+        "m": 44
+      },
+      "recent": [
+        {
+          "d": "2026-11-21",
+          "opp": "Malmo FF",
+          "v": "D",
+          "gf": 1,
+          "ga": 1,
+          "r": "N"
+        },
+        {
+          "d": "2026-11-08",
+          "opp": "Brommapojkarna",
+          "v": "E",
+          "gf": 0,
+          "ga": 0,
+          "r": "N"
+        },
+        {
+          "d": "2026-11-02",
+          "opp": "Kalmar",
+          "v": "D",
+          "gf": 0,
+          "ga": 0,
+          "r": "N"
+        },
+        {
+          "d": "2026-10-29",
+          "opp": "Orgryte",
+          "v": "E",
+          "gf": 2,
+          "ga": 1,
+          "r": "V"
+        },
+        {
+          "d": "2026-10-25",
+          "opp": "Hammarby",
+          "v": "D",
+          "gf": 0,
+          "ga": 2,
+          "r": "D"
+        }
+      ]
+    },
+    {
+      "team": "Bahia",
+      "league": "Brasileirao Serie A",
+      "elo": 1684,
+      "adj_ppm": 1.25,
+      "form": [
+        "D",
+        "N",
+        "D",
+        "V",
+        "N"
+      ],
+      "played": 454,
+      "gf_pg": 1.16,
+      "ga_pg": 1.24,
+      "over25_pct": 40,
+      "btts_pct": 60,
+      "split_goals": {
+        "gf": 65,
+        "ga": 92,
+        "m": 56
+      },
+      "recent": [
+        {
+          "d": "2026-11-21",
+          "opp": "Coritiba",
+          "v": "D",
+          "gf": 0,
+          "ga": 1,
+          "r": "D"
+        },
+        {
+          "d": "2026-11-19",
+          "opp": "Gremio",
+          "v": "E",
+          "gf": 0,
+          "ga": 0,
+          "r": "N"
+        },
+        {
+          "d": "2026-11-06",
+          "opp": "Cruzeiro",
+          "v": "E",
+          "gf": 2,
+          "ga": 3,
+          "r": "D"
+        },
+        {
+          "d": "2026-10-29",
+          "opp": "Sao Paulo",
+          "v": "D",
+          "gf": 3,
+          "ga": 2,
+          "r": "V"
+        },
+        {
+          "d": "2026-10-25",
+          "opp": "Santos",
+          "v": "E",
+          "gf": 1,
+          "ga": 1,
+          "r": "N"
+        }
+      ]
+    },
+    {
+      "team": "IF Elfsborg",
+      "league": "Allsvenskan",
+      "elo": 1683,
+      "adj_ppm": 1.31,
+      "form": [
+        "D",
+        "D",
+        "V",
+        "N",
+        "N"
+      ],
+      "played": 449,
+      "gf_pg": 1.63,
+      "ga_pg": 1.29,
+      "over25_pct": 80,
+      "btts_pct": 80,
+      "split_goals": {
+        "gf": 88,
+        "ga": 53,
+        "m": 44
+      },
+      "recent": [
+        {
+          "d": "2026-11-22",
+          "opp": "Hacken",
+          "v": "E",
+          "gf": 1,
+          "ga": 2,
+          "r": "D"
+        },
+        {
+          "d": "2026-11-06",
+          "opp": "Hammarby",
+          "v": "E",
+          "gf": 1,
+          "ga": 4,
+          "r": "D"
+        },
+        {
+          "d": "2026-11-01",
+          "opp": "Orgryte",
+          "v": "D",
+          "gf": 2,
+          "ga": 1,
+          "r": "V"
+        },
+        {
+          "d": "2026-10-27",
+          "opp": "AIK",
+          "v": "E",
+          "gf": 2,
+          "ga": 2,
+          "r": "N"
+        },
+        {
+          "d": "2026-10-23",
+          "opp": "Malmo FF",
+          "v": "D",
+          "gf": 0,
+          "ga": 0,
+          "r": "N"
+        }
+      ]
+    },
+    {
+      "team": "IFK Göteborg",
+      "league": "Allsvenskan",
+      "elo": 1680,
+      "adj_ppm": 1.18,
+      "form": [
+        "D",
+        "N",
+        "D",
+        "N",
+        "N"
+      ],
+      "played": 449,
+      "gf_pg": 1.43,
+      "ga_pg": 1.29,
+      "over25_pct": 20,
+      "btts_pct": 60,
+      "split_goals": {
+        "gf": 50,
+        "ga": 50,
+        "m": 44
+      },
+      "recent": [
+        {
+          "d": "2026-11-23",
+          "opp": "Hammarby",
+          "v": "E",
+          "gf": 1,
+          "ga": 3,
+          "r": "D"
+        },
+        {
+          "d": "2026-11-08",
+          "opp": "Malmo FF",
+          "v": "D",
+          "gf": 0,
+          "ga": 0,
+          "r": "N"
+        },
+        {
+          "d": "2026-11-01",
+          "opp": "Hacken",
+          "v": "E",
+          "gf": 0,
+          "ga": 1,
+          "r": "D"
+        },
+        {
+          "d": "2026-10-28",
+          "opp": "Djurgarden",
+          "v": "D",
+          "gf": 1,
+          "ga": 1,
+          "r": "N"
+        },
+        {
+          "d": "2026-10-25",
+          "opp": "GAIS",
+          "v": "E",
+          "gf": 1,
+          "ga": 1,
+          "r": "N"
+        }
+      ]
+    },
+    {
+      "team": "New England Revolution",
+      "league": "MLS",
+      "elo": 1667,
+      "adj_ppm": 1.67,
+      "form": [
+        "V",
+        "D",
+        "D",
+        "V",
+        "V"
+      ],
+      "played": 517,
+      "gf_pg": 1.44,
+      "ga_pg": 1.47,
+      "over25_pct": 60,
+      "btts_pct": 60,
+      "split_goals": {
+        "gf": 66,
+        "ga": 97,
+        "m": 51
+      },
+      "recent": [
+        {
+          "d": "2026-11-21",
+          "opp": "Philadelphia Union",
+          "v": "D",
+          "gf": 2,
+          "ga": 0,
+          "r": "V"
+        },
+        {
+          "d": "2026-11-07",
+          "opp": "Orlando City",
+          "v": "E",
+          "gf": 0,
+          "ga": 1,
+          "r": "D"
+        },
+        {
+          "d": "2026-11-02",
+          "opp": "Inter Miami",
+          "v": "D",
+          "gf": 1,
+          "ga": 2,
+          "r": "D"
+        },
+        {
+          "d": "2026-10-28",
+          "opp": "New York Red Bulls",
+          "v": "D",
+          "gf": 3,
+          "ga": 2,
+          "r": "V"
+        },
+        {
+          "d": "2026-10-25",
+          "opp": "Philadelphia Union",
+          "v": "E",
+          "gf": 2,
+          "ga": 1,
+          "r": "V"
+        }
+      ]
+    },
+    {
+      "team": "St. Louis CITY SC",
+      "league": "MLS",
+      "elo": 1667,
+      "adj_ppm": 1.27,
+      "form": [
+        "V",
+        "V",
+        "D",
+        "D",
+        "D"
+      ],
+      "played": 139,
+      "gf_pg": 1.58,
+      "ga_pg": 1.6,
+      "over25_pct": 60,
+      "btts_pct": 40,
+      "split_goals": {
+        "gf": 71,
+        "ga": 97,
+        "m": 51
+      },
+      "recent": [
+        {
+          "d": "2026-11-24",
+          "opp": "Los Angeles FC",
+          "v": "D",
+          "gf": 3,
+          "ga": 2,
+          "r": "V"
+        },
+        {
+          "d": "2026-11-08",
+          "opp": "Houston Dynamo",
+          "v": "E",
+          "gf": 1,
+          "ga": 0,
+          "r": "V"
+        },
+        {
+          "d": "2026-10-31",
+          "opp": "San Diego FC",
+          "v": "D",
+          "gf": 0,
+          "ga": 1,
+          "r": "D"
+        },
+        {
+          "d": "2026-10-29",
+          "opp": "Portland Timbers",
+          "v": "D",
+          "gf": 2,
+          "ga": 3,
+          "r": "D"
+        },
+        {
+          "d": "2026-10-25",
+          "opp": "Real Salt Lake",
+          "v": "E",
+          "gf": 0,
+          "ga": 3,
+          "r": "D"
+        }
+      ]
+    },
+    {
       "team": "Botafogo",
       "league": "Brasileirao Serie A",
-      "elo": 1697,
-      "adj_ppm": 1.09,
+      "elo": 1660,
+      "adj_ppm": 1.1,
       "form": [
         "N",
         "D",
@@ -1579,9 +1384,9 @@
       "over25_pct": 60,
       "btts_pct": 40,
       "split_goals": {
-        "gf": 355,
-        "ga": 254,
-        "m": 246
+        "gf": 98,
+        "ga": 60,
+        "m": 56
       },
       "recent": [
         {
@@ -1627,10 +1432,140 @@
       ]
     },
     {
+      "team": "Portland Timbers",
+      "league": "MLS",
+      "elo": 1645,
+      "adj_ppm": 2.01,
+      "form": [
+        "D",
+        "V",
+        "V",
+        "V",
+        "V"
+      ],
+      "played": 533,
+      "gf_pg": 1.54,
+      "ga_pg": 1.49,
+      "over25_pct": 80,
+      "btts_pct": 60,
+      "split_goals": {
+        "gf": 106,
+        "ga": 82,
+        "m": 53
+      },
+      "recent": [
+        {
+          "d": "2026-11-21",
+          "opp": "FC Dallas",
+          "v": "E",
+          "gf": 0,
+          "ga": 3,
+          "r": "D"
+        },
+        {
+          "d": "2026-11-08",
+          "opp": "Austin FC",
+          "v": "E",
+          "gf": 2,
+          "ga": 0,
+          "r": "V"
+        },
+        {
+          "d": "2026-11-02",
+          "opp": "Houston Dynamo",
+          "v": "D",
+          "gf": 3,
+          "ga": 1,
+          "r": "V"
+        },
+        {
+          "d": "2026-10-29",
+          "opp": "St. Louis City",
+          "v": "E",
+          "gf": 3,
+          "ga": 2,
+          "r": "V"
+        },
+        {
+          "d": "2026-10-25",
+          "opp": "Charlotte",
+          "v": "D",
+          "gf": 3,
+          "ga": 2,
+          "r": "V"
+        }
+      ]
+    },
+    {
+      "team": "LAFC",
+      "league": "MLS",
+      "elo": 1641,
+      "adj_ppm": 1.0,
+      "form": [
+        "D",
+        "D",
+        "D",
+        "N",
+        "N"
+      ],
+      "played": 316,
+      "gf_pg": 1.9,
+      "ga_pg": 1.31,
+      "over25_pct": 80,
+      "btts_pct": 100,
+      "split_goals": {
+        "gf": 105,
+        "ga": 52,
+        "m": 55
+      },
+      "recent": [
+        {
+          "d": "2026-11-24",
+          "opp": "St. Louis City",
+          "v": "E",
+          "gf": 2,
+          "ga": 3,
+          "r": "D"
+        },
+        {
+          "d": "2026-11-08",
+          "opp": "Seattle Sounders",
+          "v": "E",
+          "gf": 1,
+          "ga": 2,
+          "r": "D"
+        },
+        {
+          "d": "2026-11-02",
+          "opp": "Minnesota United",
+          "v": "D",
+          "gf": 1,
+          "ga": 3,
+          "r": "D"
+        },
+        {
+          "d": "2026-10-26",
+          "opp": "Los Angeles Galaxy",
+          "v": "D",
+          "gf": 2,
+          "ga": 2,
+          "r": "N"
+        },
+        {
+          "d": "2026-10-18",
+          "opp": "New York City",
+          "v": "E",
+          "gf": 1,
+          "ga": 1,
+          "r": "N"
+        }
+      ]
+    },
+    {
       "team": "Västerås SK",
       "league": "Allsvenskan",
-      "elo": 1691,
-      "adj_ppm": 1.38,
+      "elo": 1640,
+      "adj_ppm": 1.4,
       "form": [
         "D",
         "N",
@@ -1688,1371 +1623,6 @@
           "gf": 1,
           "ga": 2,
           "r": "D"
-        }
-      ]
-    },
-    {
-      "team": "New England Revolution",
-      "league": "MLS",
-      "elo": 1669,
-      "adj_ppm": 1.68,
-      "form": [
-        "V",
-        "D",
-        "D",
-        "V",
-        "V"
-      ],
-      "played": 517,
-      "gf_pg": 1.44,
-      "ga_pg": 1.47,
-      "over25_pct": 60,
-      "btts_pct": 60,
-      "split_goals": {
-        "gf": 343,
-        "ga": 485,
-        "m": 263
-      },
-      "recent": [
-        {
-          "d": "2026-11-21",
-          "opp": "Philadelphia Union",
-          "v": "D",
-          "gf": 2,
-          "ga": 0,
-          "r": "V"
-        },
-        {
-          "d": "2026-11-07",
-          "opp": "Orlando City",
-          "v": "E",
-          "gf": 0,
-          "ga": 1,
-          "r": "D"
-        },
-        {
-          "d": "2026-11-02",
-          "opp": "Inter Miami",
-          "v": "D",
-          "gf": 1,
-          "ga": 2,
-          "r": "D"
-        },
-        {
-          "d": "2026-10-28",
-          "opp": "New York Red Bulls",
-          "v": "D",
-          "gf": 3,
-          "ga": 2,
-          "r": "V"
-        },
-        {
-          "d": "2026-10-25",
-          "opp": "Philadelphia Union",
-          "v": "E",
-          "gf": 2,
-          "ga": 1,
-          "r": "V"
-        }
-      ]
-    },
-    {
-      "team": "Strasbourg",
-      "league": "Ligue 1",
-      "elo": 1668,
-      "adj_ppm": 1.09,
-      "form": [
-        "D",
-        "D",
-        "V",
-        "D",
-        "D"
-      ],
-      "played": 79,
-      "gf_pg": 1.67,
-      "ga_pg": 1.44,
-      "over25_pct": 80,
-      "btts_pct": 60,
-      "split_goals": {
-        "gf": 60,
-        "ga": 68,
-        "m": 40
-      },
-      "recent": [
-        {
-          "d": "2026-11-21",
-          "opp": "Brest",
-          "v": "D",
-          "gf": 0,
-          "ga": 1,
-          "r": "D"
-        },
-        {
-          "d": "2026-11-06",
-          "opp": "Toulouse",
-          "v": "E",
-          "gf": 1,
-          "ga": 3,
-          "r": "D"
-        },
-        {
-          "d": "2026-11-01",
-          "opp": "Auxerre",
-          "v": "D",
-          "gf": 5,
-          "ga": 1,
-          "r": "V"
-        },
-        {
-          "d": "2026-10-25",
-          "opp": "Rennes",
-          "v": "E",
-          "gf": 0,
-          "ga": 3,
-          "r": "D"
-        },
-        {
-          "d": "2026-10-17",
-          "opp": "Paris SG",
-          "v": "D",
-          "gf": 1,
-          "ga": 3,
-          "r": "D"
-        }
-      ]
-    },
-    {
-      "team": "Lorient",
-      "league": "Ligue 1",
-      "elo": 1667,
-      "adj_ppm": 1.46,
-      "form": [
-        "N",
-        "V",
-        "D",
-        "N",
-        "V"
-      ],
-      "played": 45,
-      "gf_pg": 1.29,
-      "ga_pg": 1.33,
-      "over25_pct": 0,
-      "btts_pct": 20,
-      "split_goals": {
-        "gf": 21,
-        "ga": 28,
-        "m": 22
-      },
-      "recent": [
-        {
-          "d": "2026-11-22",
-          "opp": "Rennes",
-          "v": "D",
-          "gf": 1,
-          "ga": 1,
-          "r": "N"
-        },
-        {
-          "d": "2026-11-08",
-          "opp": "Le Havre",
-          "v": "E",
-          "gf": 2,
-          "ga": 0,
-          "r": "V"
-        },
-        {
-          "d": "2026-11-02",
-          "opp": "Brest",
-          "v": "D",
-          "gf": 0,
-          "ga": 2,
-          "r": "D"
-        },
-        {
-          "d": "2026-10-25",
-          "opp": "Angers",
-          "v": "E",
-          "gf": 0,
-          "ga": 0,
-          "r": "N"
-        },
-        {
-          "d": "2026-10-18",
-          "opp": "Monaco",
-          "v": "D",
-          "gf": 1,
-          "ga": 0,
-          "r": "V"
-        }
-      ]
-    },
-    {
-      "team": "St. Louis CITY SC",
-      "league": "MLS",
-      "elo": 1665,
-      "adj_ppm": 1.27,
-      "form": [
-        "V",
-        "V",
-        "D",
-        "D",
-        "D"
-      ],
-      "played": 139,
-      "gf_pg": 1.58,
-      "ga_pg": 1.6,
-      "over25_pct": 60,
-      "btts_pct": 40,
-      "split_goals": {
-        "gf": 93,
-        "ga": 127,
-        "m": 69
-      },
-      "recent": [
-        {
-          "d": "2026-11-24",
-          "opp": "Los Angeles FC",
-          "v": "D",
-          "gf": 3,
-          "ga": 2,
-          "r": "V"
-        },
-        {
-          "d": "2026-11-08",
-          "opp": "Houston Dynamo",
-          "v": "E",
-          "gf": 1,
-          "ga": 0,
-          "r": "V"
-        },
-        {
-          "d": "2026-10-31",
-          "opp": "San Diego FC",
-          "v": "D",
-          "gf": 0,
-          "ga": 1,
-          "r": "D"
-        },
-        {
-          "d": "2026-10-29",
-          "opp": "Portland Timbers",
-          "v": "D",
-          "gf": 2,
-          "ga": 3,
-          "r": "D"
-        },
-        {
-          "d": "2026-10-25",
-          "opp": "Real Salt Lake",
-          "v": "E",
-          "gf": 0,
-          "ga": 3,
-          "r": "D"
-        }
-      ]
-    },
-    {
-      "team": "SC Cambuur",
-      "league": "Eredivisie",
-      "elo": 1662,
-      "adj_ppm": 1.77,
-      "form": [
-        "V",
-        "D",
-        "V",
-        "V",
-        "N"
-      ],
-      "played": 13,
-      "gf_pg": 2.15,
-      "ga_pg": 2.23,
-      "over25_pct": 100,
-      "btts_pct": 80,
-      "split_goals": {
-        "gf": 14,
-        "ga": 20,
-        "m": 7
-      },
-      "recent": [
-        {
-          "d": "2026-11-21",
-          "opp": "Utrecht",
-          "v": "E",
-          "gf": 3,
-          "ga": 2,
-          "r": "V"
-        },
-        {
-          "d": "2026-11-08",
-          "opp": "PSV Eindhoven",
-          "v": "D",
-          "gf": 2,
-          "ga": 5,
-          "r": "D"
-        },
-        {
-          "d": "2026-10-31",
-          "opp": "Go Ahead Eagles",
-          "v": "D",
-          "gf": 4,
-          "ga": 0,
-          "r": "V"
-        },
-        {
-          "d": "2026-10-24",
-          "opp": "Willem II",
-          "v": "E",
-          "gf": 6,
-          "ga": 1,
-          "r": "V"
-        },
-        {
-          "d": "2026-10-18",
-          "opp": "AZ Alkmaar",
-          "v": "D",
-          "gf": 2,
-          "ga": 2,
-          "r": "N"
-        }
-      ]
-    },
-    {
-      "team": "Lommel SK",
-      "league": "Jupiler Pro League",
-      "elo": 1655,
-      "adj_ppm": 1.54,
-      "form": [
-        "D",
-        "N",
-        "V",
-        "N",
-        "V"
-      ],
-      "played": 12,
-      "gf_pg": 1.33,
-      "ga_pg": 1.25,
-      "over25_pct": 80,
-      "btts_pct": 80,
-      "split_goals": {
-        "gf": 7,
-        "ga": 4,
-        "m": 6
-      },
-      "recent": [
-        {
-          "d": "2026-11-22",
-          "opp": "Standard",
-          "v": "D",
-          "gf": 1,
-          "ga": 2,
-          "r": "D"
-        },
-        {
-          "d": "2026-11-07",
-          "opp": "Antwerp",
-          "v": "E",
-          "gf": 2,
-          "ga": 2,
-          "r": "N"
-        },
-        {
-          "d": "2026-11-01",
-          "opp": "Gent",
-          "v": "D",
-          "gf": 2,
-          "ga": 0,
-          "r": "V"
-        },
-        {
-          "d": "2026-10-24",
-          "opp": "Oud-Heverlee Leuven",
-          "v": "E",
-          "gf": 2,
-          "ga": 2,
-          "r": "N"
-        },
-        {
-          "d": "2026-10-09",
-          "opp": "Beveren",
-          "v": "E",
-          "gf": 3,
-          "ga": 1,
-          "r": "V"
-        }
-      ]
-    },
-    {
-      "team": "IF Brommapojkarna",
-      "league": "Allsvenskan",
-      "elo": 1652,
-      "adj_ppm": 1.33,
-      "form": [
-        "D",
-        "N",
-        "D",
-        "N",
-        "V"
-      ],
-      "played": 211,
-      "gf_pg": 1.2,
-      "ga_pg": 1.84,
-      "over25_pct": 40,
-      "btts_pct": 0,
-      "split_goals": {
-        "gf": 132,
-        "ga": 215,
-        "m": 105
-      },
-      "recent": [
-        {
-          "d": "2026-11-22",
-          "opp": "Halmstad",
-          "v": "D",
-          "gf": 0,
-          "ga": 3,
-          "r": "D"
-        },
-        {
-          "d": "2026-11-08",
-          "opp": "Mjallby",
-          "v": "D",
-          "gf": 0,
-          "ga": 0,
-          "r": "N"
-        },
-        {
-          "d": "2026-11-01",
-          "opp": "Vasteras SK",
-          "v": "E",
-          "gf": 0,
-          "ga": 1,
-          "r": "D"
-        },
-        {
-          "d": "2026-10-28",
-          "opp": "Hacken",
-          "v": "D",
-          "gf": 0,
-          "ga": 0,
-          "r": "N"
-        },
-        {
-          "d": "2026-10-24",
-          "opp": "Kalmar",
-          "v": "E",
-          "gf": 3,
-          "ga": 0,
-          "r": "V"
-        }
-      ]
-    },
-    {
-      "team": "Nice",
-      "league": "Ligue 1",
-      "elo": 1648,
-      "adj_ppm": 1.79,
-      "form": [
-        "D",
-        "V",
-        "V",
-        "V",
-        "D"
-      ],
-      "played": 79,
-      "gf_pg": 1.52,
-      "ga_pg": 1.47,
-      "over25_pct": 80,
-      "btts_pct": 80,
-      "split_goals": {
-        "gf": 69,
-        "ga": 50,
-        "m": 40
-      },
-      "recent": [
-        {
-          "d": "2026-11-21",
-          "opp": "Paris SG",
-          "v": "D",
-          "gf": 2,
-          "ga": 3,
-          "r": "D"
-        },
-        {
-          "d": "2026-11-08",
-          "opp": "Angers",
-          "v": "E",
-          "gf": 2,
-          "ga": 0,
-          "r": "V"
-        },
-        {
-          "d": "2026-10-30",
-          "opp": "Rennes",
-          "v": "D",
-          "gf": 5,
-          "ga": 2,
-          "r": "V"
-        },
-        {
-          "d": "2026-10-23",
-          "opp": "Brest",
-          "v": "E",
-          "gf": 2,
-          "ga": 1,
-          "r": "V"
-        },
-        {
-          "d": "2026-10-18",
-          "opp": "Lyon",
-          "v": "E",
-          "gf": 1,
-          "ga": 2,
-          "r": "D"
-        }
-      ]
-    },
-    {
-      "team": "San Jose Earthquakes",
-      "league": "MLS",
-      "elo": 1648,
-      "adj_ppm": 1.43,
-      "form": [
-        "V",
-        "D",
-        "V",
-        "N",
-        "D"
-      ],
-      "played": 507,
-      "gf_pg": 1.38,
-      "ga_pg": 1.63,
-      "over25_pct": 100,
-      "btts_pct": 80,
-      "split_goals": {
-        "gf": 297,
-        "ga": 483,
-        "m": 254
-      },
-      "recent": [
-        {
-          "d": "2026-11-25",
-          "opp": "Houston Dynamo",
-          "v": "D",
-          "gf": 2,
-          "ga": 1,
-          "r": "V"
-        },
-        {
-          "d": "2026-11-08",
-          "opp": "Minnesota United",
-          "v": "E",
-          "gf": 1,
-          "ga": 3,
-          "r": "D"
-        },
-        {
-          "d": "2026-10-31",
-          "opp": "Real Salt Lake",
-          "v": "D",
-          "gf": 2,
-          "ga": 1,
-          "r": "V"
-        },
-        {
-          "d": "2026-10-29",
-          "opp": "Colorado Rapids",
-          "v": "D",
-          "gf": 2,
-          "ga": 2,
-          "r": "N"
-        },
-        {
-          "d": "2026-10-25",
-          "opp": "FC Dallas",
-          "v": "E",
-          "gf": 0,
-          "ga": 3,
-          "r": "D"
-        }
-      ]
-    },
-    {
-      "team": "Houston Dynamo FC",
-      "league": "MLS",
-      "elo": 1645,
-      "adj_ppm": 1.2,
-      "form": [
-        "D",
-        "D",
-        "D",
-        "V",
-        "N"
-      ],
-      "played": 523,
-      "gf_pg": 1.32,
-      "ga_pg": 1.43,
-      "over25_pct": 40,
-      "btts_pct": 40,
-      "split_goals": {
-        "gf": 416,
-        "ga": 291,
-        "m": 260
-      },
-      "recent": [
-        {
-          "d": "2026-11-25",
-          "opp": "San Jose Earthquakes",
-          "v": "E",
-          "gf": 1,
-          "ga": 2,
-          "r": "D"
-        },
-        {
-          "d": "2026-11-08",
-          "opp": "St. Louis City",
-          "v": "D",
-          "gf": 0,
-          "ga": 1,
-          "r": "D"
-        },
-        {
-          "d": "2026-11-02",
-          "opp": "Portland Timbers",
-          "v": "E",
-          "gf": 1,
-          "ga": 3,
-          "r": "D"
-        },
-        {
-          "d": "2026-10-29",
-          "opp": "Seattle Sounders",
-          "v": "E",
-          "gf": 1,
-          "ga": 0,
-          "r": "V"
-        },
-        {
-          "d": "2026-10-25",
-          "opp": "Minnesota United",
-          "v": "D",
-          "gf": 0,
-          "ga": 0,
-          "r": "N"
-        }
-      ]
-    },
-    {
-      "team": "Le Mans",
-      "league": "Ligue 1",
-      "elo": 1644,
-      "adj_ppm": 1.32,
-      "form": [
-        "V",
-        "N",
-        "D",
-        "N",
-        "D"
-      ],
-      "played": 11,
-      "gf_pg": 1.36,
-      "ga_pg": 1.91,
-      "over25_pct": 40,
-      "btts_pct": 60,
-      "split_goals": {
-        "gf": 7,
-        "ga": 9,
-        "m": 5
-      },
-      "recent": [
-        {
-          "d": "2026-11-22",
-          "opp": "Marseille",
-          "v": "E",
-          "gf": 3,
-          "ga": 2,
-          "r": "V"
-        },
-        {
-          "d": "2026-11-08",
-          "opp": "Monaco",
-          "v": "D",
-          "gf": 1,
-          "ga": 1,
-          "r": "N"
-        },
-        {
-          "d": "2026-10-31",
-          "opp": "Troyes",
-          "v": "E",
-          "gf": 0,
-          "ga": 2,
-          "r": "D"
-        },
-        {
-          "d": "2026-10-25",
-          "opp": "Auxerre",
-          "v": "E",
-          "gf": 1,
-          "ga": 1,
-          "r": "N"
-        },
-        {
-          "d": "2026-10-16",
-          "opp": "Toulouse",
-          "v": "D",
-          "gf": 0,
-          "ga": 3,
-          "r": "D"
-        }
-      ]
-    },
-    {
-      "team": "Portland Timbers",
-      "league": "MLS",
-      "elo": 1644,
-      "adj_ppm": 2.01,
-      "form": [
-        "D",
-        "V",
-        "V",
-        "V",
-        "V"
-      ],
-      "played": 533,
-      "gf_pg": 1.54,
-      "ga_pg": 1.49,
-      "over25_pct": 80,
-      "btts_pct": 60,
-      "split_goals": {
-        "gf": 481,
-        "ga": 321,
-        "m": 266
-      },
-      "recent": [
-        {
-          "d": "2026-11-21",
-          "opp": "FC Dallas",
-          "v": "E",
-          "gf": 0,
-          "ga": 3,
-          "r": "D"
-        },
-        {
-          "d": "2026-11-08",
-          "opp": "Austin FC",
-          "v": "E",
-          "gf": 2,
-          "ga": 0,
-          "r": "V"
-        },
-        {
-          "d": "2026-11-02",
-          "opp": "Houston Dynamo",
-          "v": "D",
-          "gf": 3,
-          "ga": 1,
-          "r": "V"
-        },
-        {
-          "d": "2026-10-29",
-          "opp": "St. Louis City",
-          "v": "E",
-          "gf": 3,
-          "ga": 2,
-          "r": "V"
-        },
-        {
-          "d": "2026-10-25",
-          "opp": "Charlotte",
-          "v": "D",
-          "gf": 3,
-          "ga": 2,
-          "r": "V"
-        }
-      ]
-    },
-    {
-      "team": "LAFC",
-      "league": "MLS",
-      "elo": 1639,
-      "adj_ppm": 1.0,
-      "form": [
-        "D",
-        "D",
-        "D",
-        "N",
-        "N"
-      ],
-      "played": 316,
-      "gf_pg": 1.9,
-      "ga_pg": 1.31,
-      "over25_pct": 80,
-      "btts_pct": 100,
-      "split_goals": {
-        "gf": 357,
-        "ga": 178,
-        "m": 162
-      },
-      "recent": [
-        {
-          "d": "2026-11-24",
-          "opp": "St. Louis City",
-          "v": "E",
-          "gf": 2,
-          "ga": 3,
-          "r": "D"
-        },
-        {
-          "d": "2026-11-08",
-          "opp": "Seattle Sounders",
-          "v": "E",
-          "gf": 1,
-          "ga": 2,
-          "r": "D"
-        },
-        {
-          "d": "2026-11-02",
-          "opp": "Minnesota United",
-          "v": "D",
-          "gf": 1,
-          "ga": 3,
-          "r": "D"
-        },
-        {
-          "d": "2026-10-26",
-          "opp": "Los Angeles Galaxy",
-          "v": "D",
-          "gf": 2,
-          "ga": 2,
-          "r": "N"
-        },
-        {
-          "d": "2026-10-18",
-          "opp": "New York City",
-          "v": "E",
-          "gf": 1,
-          "ga": 1,
-          "r": "N"
-        }
-      ]
-    },
-    {
-      "team": "Kalmar FF",
-      "league": "Allsvenskan",
-      "elo": 1638,
-      "adj_ppm": 1.29,
-      "form": [
-        "D",
-        "V",
-        "N",
-        "D",
-        "D"
-      ],
-      "played": 423,
-      "gf_pg": 1.14,
-      "ga_pg": 1.39,
-      "over25_pct": 40,
-      "btts_pct": 20,
-      "split_goals": {
-        "gf": 256,
-        "ga": 260,
-        "m": 211
-      },
-      "recent": [
-        {
-          "d": "2026-11-23",
-          "opp": "Orgryte",
-          "v": "E",
-          "gf": 2,
-          "ga": 3,
-          "r": "D"
-        },
-        {
-          "d": "2026-11-08",
-          "opp": "Sirius",
-          "v": "D",
-          "gf": 1,
-          "ga": 0,
-          "r": "V"
-        },
-        {
-          "d": "2026-11-02",
-          "opp": "Mjallby",
-          "v": "E",
-          "gf": 0,
-          "ga": 0,
-          "r": "N"
-        },
-        {
-          "d": "2026-10-29",
-          "opp": "GAIS",
-          "v": "D",
-          "gf": 0,
-          "ga": 1,
-          "r": "D"
-        },
-        {
-          "d": "2026-10-24",
-          "opp": "Brommapojkarna",
-          "v": "D",
-          "gf": 0,
-          "ga": 3,
-          "r": "D"
-        }
-      ]
-    },
-    {
-      "team": "Troyes",
-      "league": "Ligue 1",
-      "elo": 1631,
-      "adj_ppm": 1.53,
-      "form": [
-        "V",
-        "D",
-        "V",
-        "N",
-        "D"
-      ],
-      "played": 11,
-      "gf_pg": 0.91,
-      "ga_pg": 1.64,
-      "over25_pct": 40,
-      "btts_pct": 40,
-      "split_goals": {
-        "gf": 2,
-        "ga": 6,
-        "m": 5
-      },
-      "recent": [
-        {
-          "d": "2026-11-20",
-          "opp": "Le Havre",
-          "v": "D",
-          "gf": 3,
-          "ga": 1,
-          "r": "V"
-        },
-        {
-          "d": "2026-11-07",
-          "opp": "Paris SG",
-          "v": "E",
-          "gf": 0,
-          "ga": 1,
-          "r": "D"
-        },
-        {
-          "d": "2026-10-31",
-          "opp": "Le Mans",
-          "v": "D",
-          "gf": 2,
-          "ga": 0,
-          "r": "V"
-        },
-        {
-          "d": "2026-10-25",
-          "opp": "Toulouse",
-          "v": "E",
-          "gf": 0,
-          "ga": 0,
-          "r": "N"
-        },
-        {
-          "d": "2026-10-17",
-          "opp": "Lens",
-          "v": "D",
-          "gf": 1,
-          "ga": 3,
-          "r": "D"
-        }
-      ]
-    },
-    {
-      "team": "Halmstads BK",
-      "league": "Allsvenskan",
-      "elo": 1630,
-      "adj_ppm": 1.9,
-      "form": [
-        "V",
-        "V",
-        "D",
-        "D",
-        "V"
-      ],
-      "played": 277,
-      "gf_pg": 0.97,
-      "ga_pg": 1.51,
-      "over25_pct": 80,
-      "btts_pct": 40,
-      "split_goals": {
-        "gf": 138,
-        "ga": 176,
-        "m": 138
-      },
-      "recent": [
-        {
-          "d": "2026-11-22",
-          "opp": "Brommapojkarna",
-          "v": "E",
-          "gf": 3,
-          "ga": 0,
-          "r": "V"
-        },
-        {
-          "d": "2026-11-08",
-          "opp": "Djurgarden",
-          "v": "D",
-          "gf": 2,
-          "ga": 1,
-          "r": "V"
-        },
-        {
-          "d": "2026-11-03",
-          "opp": "Sirius",
-          "v": "E",
-          "gf": 0,
-          "ga": 2,
-          "r": "D"
-        },
-        {
-          "d": "2026-10-28",
-          "opp": "Malmo FF",
-          "v": "D",
-          "gf": 0,
-          "ga": 3,
-          "r": "D"
-        },
-        {
-          "d": "2026-10-23",
-          "opp": "Vasteras SK",
-          "v": "E",
-          "gf": 2,
-          "ga": 1,
-          "r": "V"
-        }
-      ]
-    },
-    {
-      "team": "Waasland-Beveren",
-      "league": "Jupiler Pro League",
-      "elo": 1629,
-      "adj_ppm": 1.28,
-      "form": [
-        "V",
-        "D",
-        "D",
-        "N",
-        "D"
-      ],
-      "played": 12,
-      "gf_pg": 1.17,
-      "ga_pg": 1.92,
-      "over25_pct": 80,
-      "btts_pct": 60,
-      "split_goals": {
-        "gf": 5,
-        "ga": 18,
-        "m": 6
-      },
-      "recent": [
-        {
-          "d": "2026-11-22",
-          "opp": "Gent",
-          "v": "D",
-          "gf": 1,
-          "ga": 0,
-          "r": "V"
-        },
-        {
-          "d": "2026-11-06",
-          "opp": "Standard",
-          "v": "E",
-          "gf": 0,
-          "ga": 3,
-          "r": "D"
-        },
-        {
-          "d": "2026-10-31",
-          "opp": "St. Gilloise",
-          "v": "D",
-          "gf": 1,
-          "ga": 2,
-          "r": "D"
-        },
-        {
-          "d": "2026-10-24",
-          "opp": "Westerlo",
-          "v": "E",
-          "gf": 4,
-          "ga": 4,
-          "r": "N"
-        },
-        {
-          "d": "2026-10-09",
-          "opp": "Lommel SK",
-          "v": "D",
-          "gf": 1,
-          "ga": 3,
-          "r": "D"
-        }
-      ]
-    },
-    {
-      "team": "Genoa",
-      "league": "Serie A",
-      "elo": 1626,
-      "adj_ppm": 1.97,
-      "form": [
-        "V",
-        "D",
-        "V",
-        "V",
-        "V"
-      ],
-      "played": 88,
-      "gf_pg": 1.03,
-      "ga_pg": 1.32,
-      "over25_pct": 40,
-      "btts_pct": 40,
-      "split_goals": {
-        "gf": 40,
-        "ga": 55,
-        "m": 43
-      },
-      "recent": [
-        {
-          "d": "2026-11-22",
-          "opp": "Sassuolo",
-          "v": "E",
-          "gf": 2,
-          "ga": 0,
-          "r": "V"
-        },
-        {
-          "d": "2026-11-08",
-          "opp": "Milan",
-          "v": "D",
-          "gf": 1,
-          "ga": 2,
-          "r": "D"
-        },
-        {
-          "d": "2026-11-01",
-          "opp": "Lecce",
-          "v": "E",
-          "gf": 2,
-          "ga": 1,
-          "r": "V"
-        },
-        {
-          "d": "2026-10-28",
-          "opp": "Juventus",
-          "v": "D",
-          "gf": 2,
-          "ga": 0,
-          "r": "V"
-        },
-        {
-          "d": "2026-10-25",
-          "opp": "Venezia",
-          "v": "D",
-          "gf": 1,
-          "ga": 0,
-          "r": "V"
-        }
-      ]
-    },
-    {
-      "team": "Alavés",
-      "league": "La Liga",
-      "elo": 1625,
-      "adj_ppm": 1.37,
-      "form": [
-        "V",
-        "N",
-        "D",
-        "N",
-        "D"
-      ],
-      "played": 89,
-      "gf_pg": 1.12,
-      "ga_pg": 1.37,
-      "over25_pct": 60,
-      "btts_pct": 80,
-      "split_goals": {
-        "gf": 47,
-        "ga": 73,
-        "m": 44
-      },
-      "recent": [
-        {
-          "d": "2026-11-21",
-          "opp": "La Coruna",
-          "v": "D",
-          "gf": 3,
-          "ga": 1,
-          "r": "V"
-        },
-        {
-          "d": "2026-11-06",
-          "opp": "Sevilla",
-          "v": "E",
-          "gf": 0,
-          "ga": 0,
-          "r": "N"
-        },
-        {
-          "d": "2026-10-31",
-          "opp": "Barcelona",
-          "v": "E",
-          "gf": 1,
-          "ga": 6,
-          "r": "D"
-        },
-        {
-          "d": "2026-10-23",
-          "opp": "Malaga",
-          "v": "D",
-          "gf": 1,
-          "ga": 1,
-          "r": "N"
-        },
-        {
-          "d": "2026-10-18",
-          "opp": "Celta",
-          "v": "E",
-          "gf": 1,
-          "ga": 2,
-          "r": "D"
-        }
-      ]
-    },
-    {
-      "team": "Zulte-Waregem",
-      "league": "Jupiler Pro League",
-      "elo": 1624,
-      "adj_ppm": 0.94,
-      "form": [
-        "N",
-        "D",
-        "D",
-        "D",
-        "D"
-      ],
-      "played": 48,
-      "gf_pg": 1.42,
-      "ga_pg": 1.56,
-      "over25_pct": 80,
-      "btts_pct": 60,
-      "split_goals": {
-        "gf": 31,
-        "ga": 43,
-        "m": 24
-      },
-      "recent": [
-        {
-          "d": "2026-11-21",
-          "opp": "Antwerp",
-          "v": "D",
-          "gf": 2,
-          "ga": 2,
-          "r": "N"
-        },
-        {
-          "d": "2026-11-08",
-          "opp": "St Truiden",
-          "v": "E",
-          "gf": 1,
-          "ga": 4,
-          "r": "D"
-        },
-        {
-          "d": "2026-10-30",
-          "opp": "Club Brugge",
-          "v": "D",
-          "gf": 2,
-          "ga": 4,
-          "r": "D"
-        },
-        {
-          "d": "2026-10-24",
-          "opp": "RAAL La Louviere",
-          "v": "E",
-          "gf": 0,
-          "ga": 3,
-          "r": "D"
-        },
-        {
-          "d": "2026-10-10",
-          "opp": "Gent",
-          "v": "D",
-          "gf": 0,
-          "ga": 2,
-          "r": "D"
-        }
-      ]
-    },
-    {
-      "team": "Örgryte IS",
-      "league": "Allsvenskan",
-      "elo": 1620,
-      "adj_ppm": 1.44,
-      "form": [
-        "V",
-        "N",
-        "D",
-        "D",
-        "N"
-      ],
-      "played": 29,
-      "gf_pg": 1.24,
-      "ga_pg": 2.14,
-      "over25_pct": 80,
-      "btts_pct": 80,
-      "split_goals": {
-        "gf": 11,
-        "ga": 36,
-        "m": 14
-      },
-      "recent": [
-        {
-          "d": "2026-11-23",
-          "opp": "Kalmar",
-          "v": "D",
-          "gf": 3,
-          "ga": 2,
-          "r": "V"
-        },
-        {
-          "d": "2026-11-07",
-          "opp": "Vasteras SK",
-          "v": "D",
-          "gf": 0,
-          "ga": 0,
-          "r": "N"
-        },
-        {
-          "d": "2026-11-01",
-          "opp": "Elfsborg",
-          "v": "E",
-          "gf": 1,
-          "ga": 2,
-          "r": "D"
-        },
-        {
-          "d": "2026-10-29",
-          "opp": "Mjallby",
-          "v": "D",
-          "gf": 1,
-          "ga": 2,
-          "r": "D"
-        },
-        {
-          "d": "2026-10-24",
-          "opp": "Djurgarden",
-          "v": "E",
-          "gf": 2,
-          "ga": 2,
-          "r": "N"
         }
       ]
     },
@@ -3122,131 +1692,261 @@
       ]
     },
     {
-      "team": "Sparta Rotterdam",
-      "league": "Eredivisie",
+      "team": "IF Brommapojkarna",
+      "league": "Allsvenskan",
       "elo": 1602,
-      "adj_ppm": 1.44,
+      "adj_ppm": 1.3,
       "form": [
         "D",
+        "N",
         "D",
-        "V",
-        "D",
+        "N",
         "V"
       ],
-      "played": 81,
-      "gf_pg": 1.25,
-      "ga_pg": 1.72,
-      "over25_pct": 100,
-      "btts_pct": 100,
+      "played": 211,
+      "gf_pg": 1.2,
+      "ga_pg": 1.84,
+      "over25_pct": 40,
+      "btts_pct": 0,
       "split_goals": {
-        "gf": 50,
-        "ga": 69,
-        "m": 40
+        "gf": 69,
+        "ga": 72,
+        "m": 44
       },
       "recent": [
         {
           "d": "2026-11-22",
-          "opp": "AZ Alkmaar",
+          "opp": "Halmstad",
           "v": "D",
-          "gf": 1,
-          "ga": 5,
-          "r": "D"
-        },
-        {
-          "d": "2026-11-07",
-          "opp": "Den Haag",
-          "v": "E",
-          "gf": 1,
+          "gf": 0,
           "ga": 3,
           "r": "D"
         },
         {
-          "d": "2026-11-01",
-          "opp": "Groningen",
-          "v": "E",
-          "gf": 3,
-          "ga": 2,
-          "r": "V"
+          "d": "2026-11-08",
+          "opp": "Mjallby",
+          "v": "D",
+          "gf": 0,
+          "ga": 0,
+          "r": "N"
         },
         {
-          "d": "2026-10-25",
-          "opp": "Ajax",
-          "v": "D",
-          "gf": 1,
-          "ga": 2,
+          "d": "2026-11-01",
+          "opp": "Vasteras SK",
+          "v": "E",
+          "gf": 0,
+          "ga": 1,
           "r": "D"
         },
         {
-          "d": "2026-10-17",
-          "opp": "Willem II",
+          "d": "2026-10-28",
+          "opp": "Hacken",
           "v": "D",
+          "gf": 0,
+          "ga": 0,
+          "r": "N"
+        },
+        {
+          "d": "2026-10-24",
+          "opp": "Kalmar",
+          "v": "E",
           "gf": 3,
-          "ga": 2,
+          "ga": 0,
           "r": "V"
         }
       ]
     },
     {
-      "team": "Degerfors IF",
+      "team": "Örgryte IS",
       "league": "Allsvenskan",
-      "elo": 1588,
-      "adj_ppm": 1.19,
+      "elo": 1587,
+      "adj_ppm": 1.38,
       "form": [
+        "V",
         "N",
         "D",
         "D",
-        "D",
-        "D"
+        "N"
       ],
-      "played": 149,
-      "gf_pg": 1.02,
-      "ga_pg": 1.76,
+      "played": 29,
+      "gf_pg": 1.24,
+      "ga_pg": 2.14,
       "over25_pct": 80,
-      "btts_pct": 40,
+      "btts_pct": 80,
       "split_goals": {
-        "gf": 78,
-        "ga": 108,
-        "m": 74
+        "gf": 11,
+        "ga": 36,
+        "m": 14
       },
       "recent": [
         {
-          "d": "2026-11-21",
-          "opp": "AIK",
+          "d": "2026-11-23",
+          "opp": "Kalmar",
+          "v": "D",
+          "gf": 3,
+          "ga": 2,
+          "r": "V"
+        },
+        {
+          "d": "2026-11-07",
+          "opp": "Vasteras SK",
+          "v": "D",
+          "gf": 0,
+          "ga": 0,
+          "r": "N"
+        },
+        {
+          "d": "2026-11-01",
+          "opp": "Elfsborg",
+          "v": "E",
+          "gf": 1,
+          "ga": 2,
+          "r": "D"
+        },
+        {
+          "d": "2026-10-29",
+          "opp": "Mjallby",
+          "v": "D",
+          "gf": 1,
+          "ga": 2,
+          "r": "D"
+        },
+        {
+          "d": "2026-10-24",
+          "opp": "Djurgarden",
+          "v": "E",
+          "gf": 2,
+          "ga": 2,
+          "r": "N"
+        }
+      ]
+    },
+    {
+      "team": "Halmstads BK",
+      "league": "Allsvenskan",
+      "elo": 1575,
+      "adj_ppm": 1.89,
+      "form": [
+        "V",
+        "V",
+        "D",
+        "D",
+        "V"
+      ],
+      "played": 277,
+      "gf_pg": 0.97,
+      "ga_pg": 1.51,
+      "over25_pct": 80,
+      "btts_pct": 40,
+      "split_goals": {
+        "gf": 43,
+        "ga": 63,
+        "m": 44
+      },
+      "recent": [
+        {
+          "d": "2026-11-22",
+          "opp": "Brommapojkarna",
+          "v": "E",
+          "gf": 3,
+          "ga": 0,
+          "r": "V"
+        },
+        {
+          "d": "2026-11-08",
+          "opp": "Djurgarden",
+          "v": "D",
+          "gf": 2,
+          "ga": 1,
+          "r": "V"
+        },
+        {
+          "d": "2026-11-03",
+          "opp": "Sirius",
+          "v": "E",
+          "gf": 0,
+          "ga": 2,
+          "r": "D"
+        },
+        {
+          "d": "2026-10-28",
+          "opp": "Malmo FF",
+          "v": "D",
+          "gf": 0,
+          "ga": 3,
+          "r": "D"
+        },
+        {
+          "d": "2026-10-23",
+          "opp": "Vasteras SK",
+          "v": "E",
+          "gf": 2,
+          "ga": 1,
+          "r": "V"
+        }
+      ]
+    },
+    {
+      "team": "Kalmar FF",
+      "league": "Allsvenskan",
+      "elo": 1567,
+      "adj_ppm": 1.33,
+      "form": [
+        "D",
+        "V",
+        "N",
+        "D",
+        "D"
+      ],
+      "played": 423,
+      "gf_pg": 1.14,
+      "ga_pg": 1.39,
+      "over25_pct": 40,
+      "btts_pct": 20,
+      "split_goals": {
+        "gf": 34,
+        "ga": 50,
+        "m": 29
+      },
+      "recent": [
+        {
+          "d": "2026-11-23",
+          "opp": "Orgryte",
+          "v": "E",
+          "gf": 2,
+          "ga": 3,
+          "r": "D"
+        },
+        {
+          "d": "2026-11-08",
+          "opp": "Sirius",
+          "v": "D",
+          "gf": 1,
+          "ga": 0,
+          "r": "V"
+        },
+        {
+          "d": "2026-11-02",
+          "opp": "Mjallby",
           "v": "E",
           "gf": 0,
           "ga": 0,
           "r": "N"
         },
         {
-          "d": "2026-11-07",
+          "d": "2026-10-29",
           "opp": "GAIS",
           "v": "D",
-          "gf": 1,
-          "ga": 2,
-          "r": "D"
-        },
-        {
-          "d": "2026-11-01",
-          "opp": "Djurgarden",
-          "v": "E",
-          "gf": 1,
-          "ga": 2,
-          "r": "D"
-        },
-        {
-          "d": "2026-10-28",
-          "opp": "Vasteras SK",
-          "v": "D",
           "gf": 0,
-          "ga": 3,
+          "ga": 1,
           "r": "D"
         },
         {
           "d": "2026-10-24",
-          "opp": "Hacken",
-          "v": "E",
+          "opp": "Brommapojkarna",
+          "v": "D",
           "gf": 0,
-          "ga": 4,
+          "ga": 3,
           "r": "D"
         }
       ]
@@ -3317,66 +2017,66 @@
       ]
     },
     {
-      "team": "Le Havre AC",
-      "league": "Ligue 1",
-      "elo": 1541,
-      "adj_ppm": 1.03,
+      "team": "Degerfors IF",
+      "league": "Allsvenskan",
+      "elo": 1547,
+      "adj_ppm": 1.16,
       "form": [
-        "D",
+        "N",
         "D",
         "D",
         "D",
         "D"
       ],
-      "played": 79,
-      "gf_pg": 1.04,
-      "ga_pg": 1.77,
+      "played": 149,
+      "gf_pg": 1.02,
+      "ga_pg": 1.76,
       "over25_pct": 80,
-      "btts_pct": 80,
+      "btts_pct": 40,
       "split_goals": {
-        "gf": 38,
-        "ga": 72,
-        "m": 40
+        "gf": 20,
+        "ga": 44,
+        "m": 29
       },
       "recent": [
         {
-          "d": "2026-11-20",
-          "opp": "Troyes",
+          "d": "2026-11-21",
+          "opp": "AIK",
           "v": "E",
-          "gf": 1,
-          "ga": 3,
-          "r": "D"
+          "gf": 0,
+          "ga": 0,
+          "r": "N"
         },
         {
-          "d": "2026-11-08",
-          "opp": "Lorient",
+          "d": "2026-11-07",
+          "opp": "GAIS",
           "v": "D",
-          "gf": 0,
+          "gf": 1,
           "ga": 2,
           "r": "D"
         },
         {
-          "d": "2026-10-30",
-          "opp": "Paris SG",
-          "v": "D",
-          "gf": 1,
-          "ga": 5,
-          "r": "D"
-        },
-        {
-          "d": "2026-10-25",
-          "opp": "Marseille",
+          "d": "2026-11-01",
+          "opp": "Djurgarden",
           "v": "E",
-          "gf": 3,
-          "ga": 4,
+          "gf": 1,
+          "ga": 2,
           "r": "D"
         },
         {
-          "d": "2026-10-18",
-          "opp": "Auxerre",
+          "d": "2026-10-28",
+          "opp": "Vasteras SK",
           "v": "D",
-          "gf": 1,
+          "gf": 0,
           "ga": 3,
+          "r": "D"
+        },
+        {
+          "d": "2026-10-24",
+          "opp": "Hacken",
+          "v": "E",
+          "gf": 0,
+          "ga": 4,
           "r": "D"
         }
       ]
