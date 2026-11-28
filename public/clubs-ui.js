@@ -238,7 +238,13 @@
         intelData = await r1.json();
         const lSel = document.getElementById('clubs-league-select');
         if (lSel) {
-          const leagues = Object.keys(intelData.leagues || {});
+          const ALL_LEAGUES = [
+            'Premier League', 'La Liga', 'Bundesliga', 'Serie A', 'Ligue 1',
+            'Eredivisie', 'Liga Portugal', 'Jupiler Pro League', 'Championship',
+            'Scottish Premiership', 'Super Lig', 'Champions League', 'Europa League',
+            'Brasileirao Serie A', 'Liga Profesional', 'MLS', 'Eliteserien', 'Allsvenskan'
+          ];
+          const leagues = Array.from(new Set([...ALL_LEAGUES, ...Object.keys(intelData.leagues || {})]));
           lSel.innerHTML = `<option value="ALL">Tous les championnats (${(intelData.clubs || []).length} clubs au programme)</option>` +
             leagues.map(l => `<option value="${l}">${l}</option>`).join('');
           lSel.onchange = renderClubsView;

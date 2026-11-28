@@ -1,4 +1,4 @@
-const CACHE_NAME = 'quantpitch-v5';
+const CACHE_NAME = 'quantpitch-v6';
 const ASSETS = ['./', './index.html', './styles.css', './app.js', './match-details-ui.js', './clubs-ui.js', './manifest.json'];
 
 self.addEventListener('install', (e) => {

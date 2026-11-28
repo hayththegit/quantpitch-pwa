@@ -300,7 +300,7 @@ function qpPersistCurrentOdds() {
 
 function scanValueBets(force = false) {
   if (!lastModel) runAnalysis();
-  if (!force && !hasUserSelectedMatch) {
+  if (!force && !hasUserSelectedMatch && !lastModel) {
     const vc = document.getElementById('value-results-container');
     if (vc) vc.innerHTML = '<div class="qp-empty-state">Aucun match sélectionné pour le moment. Choisis un match sur l\'accueil ou saisis tes cotes puis clique sur « Scanner la Value & Calculer Kelly ».</div>';
     return;
@@ -395,6 +395,11 @@ function switchTab(id) {
   document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
   document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
   document.getElementById(id).classList.add('active');
+  if (id === 'tab-value') {
+    qpApplySavedOddsForCurrentMatch();
+    if (!lastModel && hasUserSelectedMatch) runAnalysis();
+    scanValueBets(true);
+  }
   document.querySelector(`.nav-btn[data-target="${id}"]`).classList.add('active');
 }
 document.querySelectorAll('.nav-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.target)));
