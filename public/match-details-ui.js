@@ -1,5 +1,6 @@
 (function () {
-  let selectedDate = '';
+  let allOptions = [];
+  let selectedDay = '';
 
   const badge = (r) => {
     const c = r === 'W' ? '#16a34a' : r === 'D' ? '#d97706' : '#dc2626';
@@ -7,89 +8,9 @@
     return `<span style="display:inline-block;width:20px;height:20px;line-height:20px;text-align:center;border-radius:4px;background:${c};color:#fff;font-size:11px;font-weight:700;margin-right:3px;">${l}</span>`;
   };
 
-  function dayKey(m) {
-    return (m.kickoff_utc || m.kickoff || '').slice(0, 10);
-  }
-
-  function formatDayLabel(isoDay) {
-    const today = new Date().toISOString().slice(0, 10);
-    const tomorrow = new Date(Date.now() + 86400000).toISOString().slice(0, 10);
-    if (isoDay === today) return "Aujourd'hui";
-    if (isoDay === tomorrow) return 'Demain';
-    const [y, mo, d] = isoDay.split('-');
-    return d && mo ? `${d}/${mo}` : isoDay;
-  }
-
-  function applyDateFilter() {
-    const sel = document.getElementById('auto-match-select');
-    const lgSel = document.getElementById('league-filter-select');
-    if (!sel || typeof loadedMatches === 'undefined' || !loadedMatches.length) return;
-
-    const league = lgSel ? lgSel.value : 'ALL';
-    const prevVal = sel.value;
-    sel.innerHTML = '';
-
-    loadedMatches.forEach((m, idx) => {
-      if (league !== 'ALL' && m.league !== league) return;
-      if (selectedDate && dayKey(m) !== selectedDate) return;
-      const opt = document.createElement('option');
-      opt.value = String(idx);
-      const hm = (m.kickoff_utc || m.kickoff || '').slice(11, 16);
-      opt.textContent = `${hm ? hm + ' · ' : ''}${m.home} vs ${m.away}`;
-      sel.appendChild(opt);
-    });
-
-    if (sel.options.length > 0) {
-      const keep = [...sel.options].some(o => o.value === prevVal);
-      sel.value = keep ? prevVal : sel.options[0].value;
-      sel.dispatchEvent(new Event('change'));
-    } else {
-      renderDetails(null);
-    }
-  }
-
-  function buildDateBar() {
-    const sel = document.getElementById('auto-match-select');
-    const card = sel?.closest('.card');
-    if (!card || typeof loadedMatches === 'undefined' || !loadedMatches.length) return;
-
-    const counts = {};
-    loadedMatches.forEach(m => {
-      const d = dayKey(m);
-      if (d) counts[d] = (counts[d] || 0) + 1;
-    });
-    const days = Object.keys(counts).sort();
-    if (!days.length) return;
-    if (!selectedDate) {
-      const today = new Date().toISOString().slice(0, 10);
-      selectedDate = counts[today] ? today : days[0];
-    }
-
-    let bar = document.getElementById('qp-date-bar');
-    if (!bar) {
-      bar = document.createElement('div');
-      bar.id = 'qp-date-bar';
-      bar.style.cssText = 'display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin-bottom:8px;scrollbar-width:none;';
-      const grid = sel.closest('.grid-2') || sel.parentElement;
-      card.insertBefore(bar, grid);
-    }
-
-    const items = [{ key: '', label: `Tous (${loadedMatches.length})` }].concat(
-      days.slice(0, 14).map(d => ({ key: d, label: `${formatDayLabel(d)} (${counts[d]})` }))
-    );
-
-    bar.innerHTML = items.map(it => {
-      const active = selectedDate === it.key;
-      return `<button type="button" data-day="${it.key}" style="flex:0 0 auto;padding:6px 10px;border-radius:999px;border:1px solid ${active ? '#22c55e' : 'rgba(255,255,255,.15)'};background:${active ? 'rgba(34,197,94,.2)' : 'rgba(255,255,255,.04)'};color:${active ? '#4ade80' : '#e2e8f0'};font-size:12px;font-weight:600;cursor:pointer;">${it.label}</button>`;
-    }).join('');
-
-    bar.querySelectorAll('button').forEach(btn => {
-      btn.onclick = () => {
-        selectedDate = btn.dataset.day;
-        buildDateBar();
-        applyDateFilter();
-      };
-    });
+  function extractDay(text) {
+    const m = (text || '').match(/(\d{2}-\d{2})/);
+    return m ? `2026-${m[1]}` : '';
   }
 
   function renderDetails(m) {
@@ -102,19 +23,19 @@
       box.className = 'card';
       target.insertAdjacentElement('afterend', box);
     }
-    if (!m) { box.style.display = 'none'; return; }
+    if (!m || !m.details) { box.style.display = 'none'; return; }
     box.style.display = 'block';
-    const d = m.details || {};
+    const d = m.details;
     const hg = d.home_goals || { played: 0, scored: 0, conceded: 0 };
     const ag = d.away_goals || { played: 0, scored: 0, conceded: 0 };
-    const hf = (d.home_form && d.home_form.length) ? d.home_form.map(badge).join('') : '<span style="opacity:.6">N/D</span>';
-    const af = (d.away_form && d.away_form.length) ? d.away_form.map(badge).join('') : '<span style="opacity:.6">N/D</span>';
+    const hf = (d.home_form || []).map(badge).join('') || '<span style="opacity:.6">N/D</span>';
+    const af = (d.away_form || []).map(badge).join('') || '<span style="opacity:.6">N/D</span>';
     const h2hHtml = (d.h2h && d.h2h.length)
       ? d.h2h.map(x => `<div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid rgba(255,255,255,.07);font-size:12px;"><span>${x.date}</span><span>${x.home} <b>${x.score}</b> ${x.away}</span></div>`).join('')
       : '<div style="font-size:12px;opacity:.7;">Aucune confrontation récente trouvée dans l’historique CSV.</div>';
 
     box.innerHTML = `
-      <div class="card-header"><span class="card-title">Forme, Buts & H2H</span><span class="badge badge-neutral">CSV Hist.</span></div>
+      <div class="card-header"><span class="card-title">FORME, BUTS & H2H</span><span class="badge badge-neutral">CSV Hist.</span></div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;font-size:13px;">
         <div><b>${m.home}</b><div style="margin:4px 0;">${hf}</div><div style="font-size:12px;opacity:.85;">Buts : <b>${hg.scored}</b> marqués / <b>${hg.conceded}</b> encaissés (${hg.played} m.)</div></div>
         <div><b>${m.away}</b><div style="margin:4px 0;">${af}</div><div style="font-size:12px;opacity:.85;">Buts : <b>${ag.scored}</b> marqués / <b>${ag.conceded}</b> encaissés (${ag.played} m.)</div></div>
@@ -123,20 +44,100 @@
       ${h2hHtml}`;
   }
 
+  function snapshotOptions() {
+    const sel = document.getElementById('auto-match-select');
+    if (!sel) return;
+    allOptions = [...sel.options].map(o => ({
+      value: o.value,
+      text: o.textContent,
+      day: extractDay(o.textContent)
+    }));
+  }
+
+  function filterByDay() {
+    const sel = document.getElementById('auto-match-select');
+    if (!sel || !allOptions.length) return;
+    const prev = sel.value;
+    sel.innerHTML = '';
+    const filtered = selectedDay ? allOptions.filter(o => o.day === selectedDay) : allOptions;
+    filtered.forEach(o => {
+      const opt = document.createElement('option');
+      opt.value = o.value;
+      opt.textContent = o.text;
+      sel.appendChild(opt);
+    });
+    if (sel.options.length > 0) {
+      sel.value = [...sel.options].some(o => o.value === prev) ? prev : sel.options[0].value;
+      sel.dispatchEvent(new Event('change'));
+    }
+  }
+
+  function injectCalendarBar() {
+    const sel = document.getElementById('auto-match-select');
+    const card = sel?.closest('.card');
+    if (!card || !allOptions.length) return;
+
+    const counts = {};
+    allOptions.forEach(o => { if (o.day) counts[o.day] = (counts[o.day] || 0) + 1; });
+    const days = Object.keys(counts).sort();
+
+    let wrap = document.getElementById('qp-calendar-wrap');
+    if (!wrap) {
+      wrap = document.createElement('div');
+      wrap.id = 'qp-calendar-wrap';
+      wrap.style.cssText = 'margin:8px 0 10px 0;';
+      const header = card.querySelector('.card-header') || card.firstElementChild;
+      header.insertAdjacentElement('afterend', wrap);
+    }
+
+    const pills = [{ day: '', label: `Toutes (${allOptions.length})` }].concat(
+      days.slice(0, 10).map(d => ({ day: d, label: `${d.slice(8, 10)}/${d.slice(5, 7)} (${counts[d]})` }))
+    );
+
+    wrap.innerHTML = `
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+        <span style="font-size:12px;opacity:.8;white-space:nowrap;">📅 Date :</span>
+        <input type="date" id="qp-date-picker" value="${selectedDay}" style="flex:1;padding:6px 10px;border-radius:8px;border:1px solid rgba(255,255,255,.18);background:#0f172a;color:#f8fafc;font-size:13px;">
+        ${selectedDay ? '<button type="button" id="qp-date-clear" style="padding:6px 10px;border-radius:8px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#f8fafc;font-size:12px;">Tout</button>' : ''}
+      </div>
+      <div style="display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none;">
+        ${pills.map(p => {
+          const act = selectedDay === p.day;
+          return `<button type="button" class="qp-day-pill" data-day="${p.day}" style="flex:0 0 auto;padding:5px 10px;border-radius:999px;border:1px solid ${act ? '#22c55e' : 'rgba(255,255,255,.16)'};background:${act ? 'rgba(34,197,94,.22)' : 'rgba(255,255,255,.04)'};color:${act ? '#4ade80' : '#e2e8f0'};font-size:12px;font-weight:600;cursor:pointer;">${p.label}</button>`;
+        }).join('')}
+      </div>`;
+
+    const picker = document.getElementById('qp-date-picker');
+    if (picker) {
+      picker.onchange = () => { selectedDay = picker.value; injectCalendarBar(); filterByDay(); };
+    }
+    const clr = document.getElementById('qp-date-clear');
+    if (clr) {
+      clr.onclick = () => { selectedDay = ''; injectCalendarBar(); filterByDay(); };
+    }
+    wrap.querySelectorAll('.qp-day-pill').forEach(b => {
+      b.onclick = () => { selectedDay = b.dataset.day; injectCalendarBar(); filterByDay(); };
+    });
+  }
+
   document.addEventListener('change', (e) => {
-    if (!e.target || typeof loadedMatches === 'undefined') return;
+    if (!e.target) return;
     if (e.target.id === 'league-filter-select') {
-      setTimeout(applyDateFilter, 10);
-    } else if (e.target.id === 'auto-match-select') {
+      setTimeout(() => { snapshotOptions(); injectCalendarBar(); filterByDay(); }, 30);
+    } else if (e.target.id === 'auto-match-select' && typeof loadedMatches !== 'undefined') {
       renderDetails(loadedMatches[Number(e.target.value)]);
     }
   });
 
   const boot = setInterval(() => {
-    if (typeof loadedMatches !== 'undefined' && loadedMatches.length > 0 && document.getElementById('auto-match-select')) {
+    const sel = document.getElementById('auto-match-select');
+    if (sel && sel.options.length > 1) {
       clearInterval(boot);
-      buildDateBar();
-      applyDateFilter();
+      snapshotOptions();
+      injectCalendarBar();
+      if (typeof loadedMatches !== 'undefined') {
+        renderDetails(loadedMatches[Number(sel.value)]);
+      }
     }
-  }, 300);
+  }, 250);
 })();
