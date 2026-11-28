@@ -240,6 +240,15 @@
   let qpHelpOpen = false;
 
   let qpHasExplicitMatch = false;
+  window.addEventListener('quantpitch:manual-run', (ev) => {
+    qpHasExplicitMatch = false;
+    qpCurrentMatch = null;
+    const d = (ev && ev.detail) || {};
+    const host = document.getElementById('qp-match-details-card');
+    if (host) {
+      host.innerHTML = `<div class="card-header"><span class="card-title">FORME, BUTS & HISTORIQUE</span></div><div class="qp-empty-state">Analyse manuelle (${d.home || 'Domicile'} vs ${d.away || 'Extérieur'}) — sélectionne un match du calendrier pour afficher l'historique complet et la forme.</div>`;
+    }
+  });
   window.addEventListener('quantpitch:match-selected', () => {
     qpHasExplicitMatch = true;
   });
@@ -374,7 +383,7 @@
       }).join('') : '<div style="font-size:12px;color:#64748b;padding:4px 0;">Aucun match récent</div>';
     }
 
-    if (!qpHasExplicitMatch && !qpCurrentMatch) {
+    if (!qpHasExplicitMatch || !m) {
       host.innerHTML = `<div class="card-header"><span class="card-title">FORME, BUTS & HISTORIQUE</span></div><div class="qp-empty-state">Aucun match sélectionné. Choisis un match pour afficher la lecture, la forme et l\'historique.</div>`;
       return;
     }
@@ -531,7 +540,15 @@
     if (e.target.id === 'league-filter-select') {
       setTimeout(() => { snapshotOptions(); injectCalendarBar(); filterByDay(); }, 30);
     } else if (e.target.id === 'auto-match-select' && typeof loadedMatches !== 'undefined') {
-      renderDetails(loadedMatches[Number(e.target.value)]);
+      if (e.target.value === '') {
+        qpHasExplicitMatch = false;
+        qpCurrentMatch = null;
+        const host = document.getElementById('qp-match-details-card');
+        if (host) host.innerHTML = `<div class="card-header"><span class="card-title">FORME, BUTS & HISTORIQUE</span></div><div class="qp-empty-state">Aucun match sélectionné. Choisis un match pour afficher la lecture, la forme et l'historique.</div>`;
+      } else {
+        qpHasExplicitMatch = true;
+        renderDetails(loadedMatches[Number(e.target.value)]);
+      }
     }
   });
 
@@ -541,8 +558,11 @@
       clearInterval(boot);
       snapshotOptions();
       injectCalendarBar();
-      if (typeof loadedMatches !== 'undefined') {
+      if (qpHasExplicitMatch && sel.value !== '' && typeof loadedMatches !== 'undefined') {
         renderDetails(loadedMatches[Number(sel.value)]);
+      } else {
+        const host = document.getElementById('qp-match-details-card');
+        if (host) host.innerHTML = `<div class="card-header"><span class="card-title">FORME, BUTS & HISTORIQUE</span></div><div class="qp-empty-state">Aucun match sélectionné. Choisis un match pour afficher la lecture, la forme et l'historique.</div>`;
       }
     }
   }, 250);

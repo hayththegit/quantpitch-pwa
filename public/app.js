@@ -149,6 +149,7 @@ let hasUserSelectedMatch = false;
 function renderEmptyAnalysisState() {
   lastModel = null;
   const setText = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+  setText('dc-indicator', 'Dixon-Coles : --');
   setText('txt-p1', '1: --');
   setText('txt-px', 'X: --');
   setText('txt-p2', '2: --');
@@ -336,7 +337,19 @@ function switchTab(id) {
   document.querySelector(`.nav-btn[data-target="${id}"]`).classList.add('active');
 }
 document.querySelectorAll('.nav-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.target)));
-document.getElementById('btn-run-model').addEventListener('click', () => { hasUserSelectedMatch = true; runAnalysis(); });
+document.getElementById('btn-run-model').addEventListener('click', () => {
+  hasUserSelectedMatch = true;
+  runAnalysis();
+  const sel = document.getElementById('auto-match-select');
+  if (!sel || sel.value === '') {
+    window.dispatchEvent(new CustomEvent('quantpitch:manual-run', {
+      detail: {
+        home: document.getElementById('home-name').value.trim(),
+        away: document.getElementById('away-name').value.trim()
+      }
+    }));
+  }
+});
 document.getElementById('btn-scan-value').addEventListener('click', () => { hasUserSelectedMatch = true; scanValueBets(true); });
 document.getElementById('btn-save-settings').addEventListener('click', () => {
   settings.bankroll = parseFloat(document.getElementById('set-bankroll').value) || 1000;
