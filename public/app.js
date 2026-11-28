@@ -487,7 +487,7 @@ document.getElementById('btn-run-model').addEventListener('click', () => {
     }));
   }
 });
-document.getElementById('btn-scan-value').addEventListener('click', () => { hasUserSelectedMatch = true; scanValueBets(true); });
+document.getElementById('btn-scan-value').addEventListener('click', () => scanValueBets(true));
 document.getElementById('btn-save-settings').addEventListener('click', () => {
   const bankrollLocked = bets.length > 0;
   if (!bankrollLocked) settings.bankroll = finiteInput(document.getElementById('set-bankroll').value, 1000, 0, 1e9);

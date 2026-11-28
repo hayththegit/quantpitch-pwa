@@ -229,7 +229,7 @@
     const settled = tracked.filter(([, item]) => item.settled);
     const wins = settled.filter(([, item]) => item.won === true).length;
     const accuracy = settled.length ? (100 * wins / settled.length).toFixed(1) : '—';
-    const signalRows = entries.slice(0, 40).map(([key, item]) => {
+    const signalRows = entries.filter(([key], index) => index < 40 || trackedSignalKeys.has(String(key))).map(([key, item]) => {
       const isTracked = trackedSignalKeys.has(String(key));
       const state = item.settled
         ? ((item.score || 'Terminé') + ' · ' + (item.won === true ? 'prédiction correcte' : 'prédiction incorrecte'))
