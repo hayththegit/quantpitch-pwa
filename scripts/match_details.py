@@ -63,15 +63,31 @@ def recent_trends(team_key, recs, pool, limit=5):
             if n >= limit: break
     return {"n": n, "over25": o25, "btts": btts}
 
+def _pick_int(d, keys):
+    for k in keys:
+        if k in d and d[k] not in (None, ""):
+            try:
+                return int(float(d[k]))
+            except (ValueError, TypeError):
+                pass
+    return 0
+
+def _pick_str(d, keys):
+    for k in keys:
+        if d.get(k):
+            return str(d[k])
+    return ""
+
 def _rec_info(x, pool):
-    h_raw = x.get("h", "")
-    a_raw = x.get("a", "")
+    h_raw = _pick_str(x, ("h", "home", "HomeTeam"))
+    a_raw = _pick_str(x, ("a", "away", "AwayTeam"))
     hk = match_key(h_raw, pool)
     ak = match_key(a_raw, pool)
-    hg = int(x["hg"] if "hg" in x else x.get("fthg", 0))
-    ag = int(x["ag"] if "ag" in x else x.get("ftag", 0))
-    dt = str(x.get("d") or x.get("date") or "")
+    hg = _pick_int(x, ("hg", "fthg", "FTHG", "home_goals", "g1"))
+    ag = _pick_int(x, ("ag", "ftag", "FTAG", "away_goals", "g2"))
+    dt = _pick_str(x, ("d", "date", "Date"))
     return hk, ak, h_raw, a_raw, hg, ag, dt
+
 
 def venue_stats(team_key, recs, pool, side):
     form = []

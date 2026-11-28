@@ -21,9 +21,16 @@
     return (name || '').replace(/^(FC|CF|RC|Real|Sporting|Atletico|AS|AC|US|OGC|OSC|AJ|Stade|Olympique)\s+/i, '').slice(0, 13);
   }
 
+  function qpNormRes(r) {
+    if (r === 'W' || r === 'V') return 'V';
+    if (r === 'D' || r === 'N') return 'N';
+    return 'D';
+  }
+
   function qpBadge(r) {
-    const bg = r === 'V' ? '#10b981' : (r === 'N' ? '#f59e0b' : '#ef4444');
-    return `<span style="display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:4px;background:${bg};color:#0b1120;font-weight:800;font-size:11px;">${r}</span>`;
+    const code = qpNormRes(r);
+    const bg = code === 'V' ? '#10b981' : (code === 'N' ? '#f59e0b' : '#ef4444');
+    return `<span style="display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:4px;background:${bg};color:#0b1120;font-weight:800;font-size:11px;">${code}</span>`;
   }
 
   function qpTrendsText(t) {
@@ -32,8 +39,12 @@
   }
 
   function qpGoalsText(g) {
-    if (!g || !g.m) return 'Buts : N/D';
-    return `Buts : ${g.gf} / ${g.ga} (${g.m} m. · ${(g.gf / g.m).toFixed(2)} / ${(g.ga / g.m).toFixed(2)})`;
+    if (!g) return 'Buts : N/D';
+    const m = g.m ?? g.played ?? g.n ?? 0;
+    const gf = g.gf ?? g.scored ?? g.f ?? 0;
+    const ga = g.ga ?? g.conceded ?? g.a ?? 0;
+    if (!m) return 'Buts : N/D';
+    return `Buts : ${gf} / ${ga} (${m} m. · ${(gf / m).toFixed(2)} / ${(ga / m).toFixed(2)})`;
   }
 
   function decorateMarkets() {
@@ -44,16 +55,14 @@
     if (!ht || !at || !ht.n || !at.n) return;
 
     const root = document.body;
-    root.querySelectorAll('div, li, tr').forEach(el => {
-      if (el.children.length > 4) return;
-      const txt = el.textContent || '';
-      const isO25 = txt.includes('Over 2.5 Buts');
-      const isBtts = txt.includes('BTTS Oui (GG)');
+    root.querySelectorAll('*').forEach(labelEl => {
+      if (labelEl.children.length > 0 && !labelEl.querySelector('.qp-real-badge')) return;
+      const ownTxt = Array.from(labelEl.childNodes).filter(n => n.nodeType === 3).map(n => n.textContent).join('');
+      const isO25 = ownTxt.includes('Over 2.5 Buts');
+      const isBtts = ownTxt.includes('BTTS Oui (GG)');
       if (!isO25 && !isBtts) return;
-      const labelEl = Array.from(el.querySelectorAll('span, div')).find(c =>
-        c.children.length === 0 && (c.textContent.includes('Over 2.5 Buts') || c.textContent.includes('BTTS Oui (GG)'))
-      );
-      if (!labelEl) return;
+      const row = labelEl.parentElement || labelEl;
+      const txt = row.textContent || '';
 
       const hVal = isO25 ? ht.over25 : ht.btts;
       const aVal = isO25 ? at.over25 : at.btts;
@@ -118,11 +127,17 @@
     let rowsHtml = '';
     if (qpHistTab === 'h2h') {
       const h2h = d.h2h || [];
-      rowsHtml = h2h.length ? h2h.map(x => `
+      rowsHtml = h2h.length ? h2h.map(x => {
+        const dt = x.d || x.date || '';
+        const hn = x.h || x.home || '';
+        const an = x.a || x.away || '';
+        const sc = x.score != null ? x.score : `${x.hg ?? x.fthg ?? '?'}-${x.ag ?? x.ftag ?? '?'}`;
+        return `
         <div style="display:flex;justify-content:space-between;align-items:center;padding:4px 0;border-bottom:1px solid rgba(30,41,59,0.6);font-size:12px;">
-          <span style="color:#94a3b8;">${x.d || ''}</span>
-          <span style="color:#e2e8f0;font-weight:600;">${x.h} ${x.hg}-${x.ag} ${x.a}</span>
-        </div>`).join('') : '<div style="font-size:12px;color:#64748b;padding:4px 0;">Aucun historique H2H</div>';
+          <span style="color:#94a3b8;">${dt}</span>
+          <span style="color:#e2e8f0;font-weight:600;">${hn} ${sc} ${an}</span>
+        </div>`;
+      }).join('') : '<div style="font-size:12px;color:#64748b;padding:4px 0;">Aucun historique H2H</div>';
     } else {
       const list = qpHistTab === 'home' ? (d.home_recent || []) : (d.away_recent || []);
       rowsHtml = list.length ? list.map(x => {
@@ -278,3 +293,5 @@
     }
   }, 250);
 })();
+
+setInterval(() => { try { if (typeof decorateMarkets === 'function') decorateMarkets(); } catch (e) {} }, 600);
