@@ -107,10 +107,18 @@
       const showZero = Boolean(window.__qpShowZeroClubs);
       const clubs = showZero ? allLeagueClubs : activeClubs;
       if (!clubs.length && !zeroCount) {
-        const lgName = (lgObj && lgObj.name) || league;
-        host.innerHTML = `<div class="card"><div class="section-title">${lgName}</div>` +
-          `<div class="helper-text">Aucun match de <strong>${lgName}</strong> n'est programmé sur le flux du jour (0 club au programme). ` +
-          `Sélectionne <em>Tous les championnats</em> pour parcourir les clubs actifs du jour ou bascule sur <em>Classement</em> / <em>Buteurs / Passes</em>.</div></div>`;
+        const standings = Array.isArray(lgObj.standings) ? lgObj.standings : [];
+        const scorers = Array.isArray(lgObj.scorers) ? lgObj.scorers : [];
+        let extraHtml = '';
+        if (standings.length) {
+          extraHtml += `<div class="section-title" style="margin-top:10px;">CLASSEMENT · ${league}</div>` +
+            standings.slice(0, 10).map((r, i) => `<div class="market-row"><span><strong>${r.rank || (i+1)}. ${r.team || r.name || 'Club'}</strong></span><span>${r.pts ?? r.points ?? '—'} pts</span></div>`).join('');
+        } else if (scorers.length) {
+          extraHtml += `<div class="section-title" style="margin-top:10px;">BUTEURS · ${league}</div>` +
+            scorers.slice(0, 8).map((s, i) => `<div class="market-row"><span><strong>${i+1}. ${s.player || s.name || 'Joueur'}</strong> <span class="helper-text">(${s.team || ''})</span></span><span>${s.goals ?? s.value ?? 0} buts</span></div>`).join('');
+        }
+        host.innerHTML = `<div class="card"><div class="section-title">${league}</div>` +
+          `<div class="helper-text">Aucun match de <strong>${league}</strong> n'est au programme aujourd'hui (0 club actif sur le flux du jour).</div>${extraHtml}</div>`;
         return;
       }
       const toggleBtn = zeroCount > 0

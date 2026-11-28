@@ -235,7 +235,9 @@ function runAnalysis() {
     }
   }
   document.getElementById('score-matrix').innerHTML = grid;
-  scanValueBets();
+  hasUserSelectedMatch = true;
+  qpApplySavedOddsForCurrentMatch();
+  scanValueBets(true);
 }
 
 
@@ -300,11 +302,7 @@ function qpPersistCurrentOdds() {
 
 function scanValueBets(force = false) {
   if (!lastModel) runAnalysis();
-  if (!force && !hasUserSelectedMatch && !lastModel) {
-    const vc = document.getElementById('value-results-container');
-    if (vc) vc.innerHTML = '<div class="qp-empty-state">Aucun match sélectionné pour le moment. Choisis un match sur l\'accueil ou saisis tes cotes puis clique sur « Scanner la Value & Calculer Kelly ».</div>';
-    return;
-  }
+
   const o1 = parseFloat(document.getElementById('odd-1').value) || 0, ox = parseFloat(document.getElementById('odd-x').value) || 0, o2 = parseFloat(document.getElementById('odd-2').value) || 0;
   const o25 = parseFloat(document.getElementById('odd-o25').value) || 0, u25 = parseFloat(document.getElementById('odd-u25').value) || 0;
   const bttsY = parseFloat(document.getElementById('odd-btts-y').value) || 0, bttsN = parseFloat(document.getElementById('odd-btts-n').value) || 0;
