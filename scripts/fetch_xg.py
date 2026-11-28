@@ -390,6 +390,21 @@ def main() -> None:
         "matches": all_matches,
     }
 
+    try:
+        from match_details import load_history, build_details
+    except ImportError:
+        from scripts.match_details import load_history, build_details
+
+    div_codes = {
+        "Premier League": "E0", "La Liga": "SP1", "Bundesliga": "D1",
+        "Serie A": "I1", "Ligue 1": "F1", "Eredivisie": "N1",
+        "Liga Portugal": "P1", "Jupiler Pro League": "B1",
+    }
+    hist_cache = {lg: load_history(c, ["2627", "2526", "2425"]) for lg, c in div_codes.items()}
+    for m in all_matches:
+        recs, goals = hist_cache.get(m.get("league"), ([], {}))
+        m["details"] = build_details(m.get("home", ""), m.get("away", ""), recs, goals)
+
     with open(OUT_PATH, "w", encoding="utf-8") as f:
         json.dump(output_payload, f, indent=2, ensure_ascii=False)
 
