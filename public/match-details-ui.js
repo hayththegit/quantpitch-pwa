@@ -459,9 +459,11 @@
     const prev = sel.value;
     if (!selectedDay && sel.options.length === allOptions.length) return;
     sel.innerHTML = '';
-    const filtered = selectedDay
-      ? [allOptions.find(o => o.value === ''), ...allOptions.filter(o => o.value !== '' && o.day === selectedDay)].filter(Boolean)
-      : allOptions;
+    const emptyOption = allOptions.find(o => o.value === '') || { value: '', text: '-- Sélectionner un match --', day: '' };
+    const matchesForDay = selectedDay
+      ? allOptions.filter(o => o.value !== '' && o.day === selectedDay)
+      : allOptions.filter(o => o.value !== '');
+    const filtered = [emptyOption, ...matchesForDay];
     filtered.forEach(o => {
       const opt = document.createElement('option');
       opt.value = o.value;
@@ -469,7 +471,7 @@
       sel.appendChild(opt);
     });
     if (sel.options.length > 0) {
-      sel.value = [...sel.options].some(o => o.value === prev) ? prev : sel.options[0].value;
+      sel.value = filtered.some(o => o.value === prev) ? prev : '';
       sel.dispatchEvent(new Event('change'));
     }
   }
