@@ -2,29 +2,8 @@
   "updated_at": "2026-11-29T03:28:38Z",
   "clubs": [
     {
-      "team": "Barcelona",
-      "league": "La Liga",
-      "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
-      "rank": 1,
-      "table_played": 13,
-      "points": 36,
-      "gd": 36,
-      "elo": 1911.7,
-      "elo_source": "csv_history"
-    },
-    {
       "team": "FC Barcelona",
       "league": "La Liga",
-      "elo": 1911.7,
       "adj_ppm": 1.63,
       "form": [
         "V",
@@ -86,6 +65,11 @@
           "r": "V"
         }
       ],
+      "rank": 1,
+      "table_played": 13,
+      "points": 36,
+      "gd": 36,
+      "elo": 1911.7,
       "elo_source": "csv_history"
     },
     {
@@ -102,7 +86,7 @@
       ],
       "played": 79,
       "has_history": true,
-      "gf_pg": 2.0,
+      "gf_pg": 2,
       "ga_pg": 0.67,
       "over25_pct": 80,
       "btts_pct": 60,
@@ -196,13 +180,13 @@
       "table_played": 11,
       "points": 28,
       "gd": 20,
-      "elo": 1890.0,
+      "elo": 1890,
       "elo_source": "csv_history"
     },
     {
       "team": "Sport Lisboa e Benfica",
       "league": "Liga Portugal",
-      "elo": 1890.0,
+      "elo": 1890,
       "adj_ppm": 1.59,
       "form": [
         "V",
@@ -430,33 +414,12 @@
       "table_played": 13,
       "points": 32,
       "gd": 19,
-      "elo": 1869.0,
-      "elo_source": "csv_history"
-    },
-    {
-      "team": "Real Madrid",
-      "league": "La Liga",
-      "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
-      "rank": 3,
-      "table_played": 14,
-      "points": 33,
-      "gd": 21,
-      "elo": 1868.5,
+      "elo": 1869,
       "elo_source": "csv_history"
     },
     {
       "team": "Real Madrid CF",
       "league": "La Liga",
-      "elo": 1868.5,
       "adj_ppm": 1.96,
       "form": [
         "V",
@@ -518,6 +481,11 @@
           "r": "V"
         }
       ],
+      "rank": 3,
+      "table_played": 14,
+      "points": 33,
+      "gd": 21,
+      "elo": 1868.5,
       "elo_source": "csv_history"
     },
     {
@@ -541,29 +509,8 @@
       "elo_source": "csv_history"
     },
     {
-      "team": "Arsenal",
-      "league": "Premier League",
-      "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
-      "rank": 1,
-      "table_played": 11,
-      "points": 28,
-      "gd": 10,
-      "elo": 1863.9,
-      "elo_source": "csv_history"
-    },
-    {
       "team": "Arsenal FC",
       "league": "Premier League",
-      "elo": 1863.9,
       "adj_ppm": 1.71,
       "form": [
         "N",
@@ -625,32 +572,16 @@
           "r": "V"
         }
       ],
-      "elo_source": "csv_history"
-    },
-    {
-      "team": "Paris Saint-Germain",
-      "league": "Ligue 1",
-      "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
       "rank": 1,
-      "table_played": 12,
-      "points": 29,
-      "gd": 15,
-      "elo": 1859.5,
+      "table_played": 11,
+      "points": 28,
+      "gd": 10,
+      "elo": 1863.9,
       "elo_source": "csv_history"
     },
     {
       "team": "Paris Saint-Germain FC",
       "league": "Ligue 1",
-      "elo": 1859.5,
       "adj_ppm": 1.86,
       "form": [
         "V",
@@ -712,12 +643,17 @@
           "r": "V"
         }
       ],
+      "rank": 1,
+      "table_played": 12,
+      "points": 29,
+      "gd": 15,
+      "elo": 1859.5,
       "elo_source": "csv_history"
     },
     {
       "team": "CR Flamengo",
       "league": "Brasileirao Serie A",
-      "elo": 1855.0,
+      "elo": 1855,
       "adj_ppm": 1.76,
       "form": [
         "N",
@@ -779,27 +715,11 @@
           "r": "V"
         }
       ],
-      "elo_source": "csv_history"
-    },
-    {
-      "team": "Flamengo",
-      "league": "Brasileirao Serie A",
-      "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
+      "elo_source": "csv_history",
       "rank": 1,
       "table_played": 36,
       "points": 80,
-      "gd": 43,
-      "elo": 1855.0,
-      "elo_source": "csv_history"
+      "gd": 43
     },
     {
       "team": "Viking FK",
@@ -1135,29 +1055,8 @@
       "elo_source": "csv_history"
     },
     {
-      "team": "Palmeiras",
-      "league": "Brasileirao Serie A",
-      "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
-      "rank": 2,
-      "table_played": 37,
-      "points": 74,
-      "gd": 35,
-      "elo": 1795.8,
-      "elo_source": "csv_history"
-    },
-    {
       "team": "SE Palmeiras",
       "league": "Brasileirao Serie A",
-      "elo": 1795.8,
       "adj_ppm": 1.11,
       "form": [
         "D",
@@ -1219,6 +1118,11 @@
           "r": "N"
         }
       ],
+      "rank": 2,
+      "table_played": 37,
+      "points": 74,
+      "gd": 35,
+      "elo": 1795.8,
       "elo_source": "csv_history"
     },
     {
@@ -1783,29 +1687,8 @@
       "elo_source": "csv_history"
     },
     {
-      "team": "Napoli",
-      "league": "Serie A",
-      "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
-      "rank": 9,
-      "table_played": 12,
-      "points": 18,
-      "gd": 5,
-      "elo": 1767.6,
-      "elo_source": "csv_history"
-    },
-    {
       "team": "SSC Napoli",
       "league": "Serie A",
-      "elo": 1767.6,
       "adj_ppm": 1.38,
       "form": [
         "V",
@@ -1867,6 +1750,11 @@
           "r": "N"
         }
       ],
+      "rank": 9,
+      "table_played": 12,
+      "points": 18,
+      "gd": 5,
+      "elo": 1767.6,
       "elo_source": "csv_history"
     },
     {
@@ -2084,29 +1972,8 @@
       "elo_source": "csv_history"
     },
     {
-      "team": "Juventus",
-      "league": "Serie A",
-      "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
-      "rank": 7,
-      "table_played": 12,
-      "points": 21,
-      "gd": 7,
-      "elo": 1758.9,
-      "elo_source": "csv_history"
-    },
-    {
       "team": "Juventus FC",
       "league": "Serie A",
-      "elo": 1758.9,
       "adj_ppm": 1.51,
       "form": [
         "V",
@@ -2168,6 +2035,11 @@
           "r": "V"
         }
       ],
+      "rank": 7,
+      "table_played": 12,
+      "points": 21,
+      "gd": 7,
+      "elo": 1758.9,
       "elo_source": "csv_history"
     },
     {
@@ -2242,29 +2114,8 @@
       "elo_source": "csv_history"
     },
     {
-      "team": "Liverpool",
-      "league": "Premier League",
-      "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
-      "rank": 4,
-      "table_played": 11,
-      "points": 21,
-      "gd": 8,
-      "elo": 1755.3,
-      "elo_source": "csv_history"
-    },
-    {
       "team": "Liverpool FC",
       "league": "Premier League",
-      "elo": 1755.3,
       "adj_ppm": 1.87,
       "form": [
         "V",
@@ -2326,32 +2177,16 @@
           "r": "V"
         }
       ],
-      "elo_source": "csv_history"
-    },
-    {
-      "team": "Manchester City",
-      "league": "Premier League",
-      "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
-      "rank": 3,
+      "rank": 4,
       "table_played": 11,
-      "points": 22,
+      "points": 21,
       "gd": 8,
-      "elo": 1752.4,
+      "elo": 1755.3,
       "elo_source": "csv_history"
     },
     {
       "team": "Manchester City FC",
       "league": "Premier League",
-      "elo": 1752.4,
       "adj_ppm": 0.94,
       "form": [
         "N",
@@ -2413,32 +2248,16 @@
           "r": "V"
         }
       ],
-      "elo_source": "csv_history"
-    },
-    {
-      "team": "Manchester United",
-      "league": "Premier League",
-      "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
-      "rank": 19,
-      "table_played": 12,
-      "points": 8,
-      "gd": -13,
+      "rank": 3,
+      "table_played": 11,
+      "points": 22,
+      "gd": 8,
       "elo": 1752.4,
       "elo_source": "csv_history"
     },
     {
       "team": "Manchester United FC",
       "league": "Premier League",
-      "elo": 1752.4,
       "adj_ppm": 0.9,
       "form": [
         "D",
@@ -2500,6 +2319,11 @@
           "r": "N"
         }
       ],
+      "rank": 19,
+      "table_played": 12,
+      "points": 8,
+      "gd": -13,
+      "elo": 1752.4,
       "elo_source": "csv_history"
     },
     {
@@ -2681,29 +2505,8 @@
       "elo_source": "csv_history"
     },
     {
-      "team": "Southampton",
-      "league": "Championship",
-      "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
-      "rank": 6,
-      "table_played": 18,
-      "points": 31,
-      "gd": 18,
-      "elo": 1748.9,
-      "elo_source": "csv_history"
-    },
-    {
       "team": "Southampton FC",
       "league": "Championship",
-      "elo": 1748.9,
       "adj_ppm": 1.3,
       "form": [
         "N",
@@ -2765,6 +2568,11 @@
           "r": "V"
         }
       ],
+      "rank": 6,
+      "table_played": 18,
+      "points": 31,
+      "gd": 18,
+      "elo": 1748.9,
       "elo_source": "csv_history"
     },
     {
@@ -2784,7 +2592,7 @@
       "table_played": 34,
       "points": 64,
       "gd": 40,
-      "elo": 1748.0,
+      "elo": 1748,
       "elo_source": "csv_history"
     },
     {
@@ -2930,29 +2738,8 @@
       "elo_source": "csv_history"
     },
     {
-      "team": "Middlesbrough",
-      "league": "Championship",
-      "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
-      "rank": 1,
-      "table_played": 18,
-      "points": 35,
-      "gd": 12,
-      "elo": 1736.9,
-      "elo_source": "csv_history"
-    },
-    {
       "team": "Middlesbrough FC",
       "league": "Championship",
-      "elo": 1736.9,
       "adj_ppm": 1.49,
       "form": [
         "V",
@@ -3014,6 +2801,11 @@
           "r": "V"
         }
       ],
+      "rank": 1,
+      "table_played": 18,
+      "points": 35,
+      "gd": 12,
+      "elo": 1736.9,
       "elo_source": "csv_history"
     },
     {
@@ -3413,29 +3205,8 @@
       "elo_source": "csv_history"
     },
     {
-      "team": "Brighton & Hove Albion",
-      "league": "Premier League",
-      "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
-      "rank": 2,
-      "table_played": 11,
-      "points": 22,
-      "gd": 17,
-      "elo": 1727.3,
-      "elo_source": "csv_history"
-    },
-    {
       "team": "Brighton & Hove Albion FC",
       "league": "Premier League",
-      "elo": 1727.3,
       "adj_ppm": 1.6,
       "form": [
         "D",
@@ -3497,32 +3268,16 @@
           "r": "V"
         }
       ],
-      "elo_source": "csv_history"
-    },
-    {
-      "team": "Aston Villa",
-      "league": "Premier League",
-      "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
-      "rank": 11,
-      "table_played": 12,
-      "points": 15,
-      "gd": -3,
-      "elo": 1724.2,
+      "rank": 2,
+      "table_played": 11,
+      "points": 22,
+      "gd": 17,
+      "elo": 1727.3,
       "elo_source": "csv_history"
     },
     {
       "team": "Aston Villa FC",
       "league": "Premier League",
-      "elo": 1724.2,
       "adj_ppm": 1.56,
       "form": [
         "N",
@@ -3584,6 +3339,11 @@
           "r": "V"
         }
       ],
+      "rank": 11,
+      "table_played": 12,
+      "points": 15,
+      "gd": -3,
+      "elo": 1724.2,
       "elo_source": "csv_history"
     },
     {
@@ -3690,13 +3450,13 @@
       "table_played": 11,
       "points": 18,
       "gd": 7,
-      "elo": 1719.0,
+      "elo": 1719,
       "elo_source": "csv_history"
     },
     {
       "team": "Olympique de Marseille",
       "league": "Ligue 1",
-      "elo": 1719.0,
+      "elo": 1719,
       "adj_ppm": 1.74,
       "form": [
         "D",
@@ -3761,29 +3521,8 @@
       "elo_source": "csv_history"
     },
     {
-      "team": "Heerenveen",
-      "league": "Eredivisie",
-      "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
-      "rank": 6,
-      "table_played": 13,
-      "points": 24,
-      "gd": 10,
-      "elo": 1718.1,
-      "elo_source": "csv_history"
-    },
-    {
       "team": "SC Heerenveen",
       "league": "Eredivisie",
-      "elo": 1718.1,
       "adj_ppm": 2.12,
       "form": [
         "V",
@@ -3845,32 +3584,16 @@
           "r": "V"
         }
       ],
-      "elo_source": "csv_history"
-    },
-    {
-      "team": "AS Monaco",
-      "league": "Ligue 1",
-      "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
-      "rank": 9,
-      "table_played": 11,
-      "points": 17,
-      "gd": 2,
+      "rank": 6,
+      "table_played": 13,
+      "points": 24,
+      "gd": 10,
       "elo": 1718.1,
       "elo_source": "csv_history"
     },
     {
       "team": "AS Monaco FC",
       "league": "Ligue 1",
-      "elo": 1718.1,
       "adj_ppm": 0.99,
       "form": [
         "N",
@@ -3932,6 +3655,11 @@
           "r": "D"
         }
       ],
+      "rank": 9,
+      "table_played": 11,
+      "points": 17,
+      "gd": 2,
+      "elo": 1718.1,
       "elo_source": "csv_history"
     },
     {
@@ -4734,29 +4462,8 @@
       "elo_source": "csv_history"
     },
     {
-      "team": "Birmingham City",
-      "league": "Championship",
-      "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
-      "rank": 5,
-      "table_played": 18,
-      "points": 32,
-      "gd": 13,
-      "elo": 1699.9,
-      "elo_source": "csv_history"
-    },
-    {
       "team": "Birmingham City FC",
       "league": "Championship",
-      "elo": 1699.9,
       "adj_ppm": 1.88,
       "form": [
         "V",
@@ -4818,6 +4525,11 @@
           "r": "V"
         }
       ],
+      "rank": 5,
+      "table_played": 18,
+      "points": 32,
+      "gd": 13,
+      "elo": 1699.9,
       "elo_source": "csv_history"
     },
     {
@@ -4968,29 +4680,8 @@
       "elo_source": "csv_history"
     },
     {
-      "team": "Brentford",
-      "league": "Premier League",
-      "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
-      "rank": 5,
-      "table_played": 12,
-      "points": 20,
-      "gd": 13,
-      "elo": 1697.7,
-      "elo_source": "csv_history"
-    },
-    {
       "team": "Brentford FC",
       "league": "Premier League",
-      "elo": 1697.7,
       "adj_ppm": 1.41,
       "form": [
         "V",
@@ -5052,6 +4743,11 @@
           "r": "D"
         }
       ],
+      "rank": 5,
+      "table_played": 12,
+      "points": 20,
+      "gd": 13,
+      "elo": 1697.7,
       "elo_source": "csv_history"
     },
     {
@@ -5166,29 +4862,8 @@
       "elo_source": "csv_history"
     },
     {
-      "team": "Leeds United",
-      "league": "Premier League",
-      "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
-      "rank": 6,
-      "table_played": 12,
-      "points": 20,
-      "gd": 8,
-      "elo": 1695.0,
-      "elo_source": "csv_history"
-    },
-    {
       "team": "Leeds United FC",
       "league": "Premier League",
-      "elo": 1695.0,
       "adj_ppm": 1.55,
       "form": [
         "V",
@@ -5250,6 +4925,11 @@
           "r": "N"
         }
       ],
+      "rank": 6,
+      "table_played": 12,
+      "points": 20,
+      "gd": 8,
+      "elo": 1695,
       "elo_source": "csv_history"
     },
     {
@@ -5380,29 +5060,8 @@
       "elo_source": "csv_history"
     },
     {
-      "team": "Burnley",
-      "league": "Championship",
-      "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
-      "rank": 22,
-      "table_played": 18,
-      "points": 14,
-      "gd": -10,
-      "elo": 1691.3,
-      "elo_source": "csv_history"
-    },
-    {
       "team": "Burnley FC",
       "league": "Championship",
-      "elo": 1691.3,
       "adj_ppm": 0.92,
       "form": [
         "D",
@@ -5464,6 +5123,11 @@
           "r": "N"
         }
       ],
+      "rank": 22,
+      "table_played": 18,
+      "points": 14,
+      "gd": -10,
+      "elo": 1691.3,
       "elo_source": "csv_history"
     },
     {
@@ -5740,29 +5404,8 @@
       "elo_source": "csv_history"
     },
     {
-      "team": "Académico de Viseu",
-      "league": "Liga Portugal",
-      "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
-      "rank": 6,
-      "table_played": 12,
-      "points": 20,
-      "gd": 1,
-      "elo": 1685.2,
-      "elo_source": "csv_history"
-    },
-    {
       "team": "Académico de Viseu FC",
       "league": "Liga Portugal",
-      "elo": 1685.2,
       "adj_ppm": 1.84,
       "form": [
         "D",
@@ -5824,6 +5467,11 @@
           "r": "V"
         }
       ],
+      "rank": 6,
+      "table_played": 12,
+      "points": 20,
+      "gd": 1,
+      "elo": 1685.2,
       "elo_source": "csv_history"
     },
     {
@@ -5989,29 +5637,8 @@
       "elo_source": "csv_history"
     },
     {
-      "team": "West Bromwich Albion",
-      "league": "Championship",
-      "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
-      "rank": 3,
-      "table_played": 18,
-      "points": 35,
-      "gd": 11,
-      "elo": 1682.6,
-      "elo_source": "csv_history"
-    },
-    {
       "team": "West Bromwich Albion FC",
       "league": "Championship",
-      "elo": 1682.6,
       "adj_ppm": 1.84,
       "form": [
         "V",
@@ -6073,6 +5700,11 @@
           "r": "V"
         }
       ],
+      "rank": 3,
+      "table_played": 18,
+      "points": 35,
+      "gd": 11,
+      "elo": 1682.6,
       "elo_source": "csv_history"
     },
     {
@@ -6278,29 +5910,8 @@
       "elo_source": "csv_history"
     },
     {
-      "team": "Chelsea",
-      "league": "Premier League",
-      "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
-      "rank": 8,
-      "table_played": 12,
-      "points": 16,
-      "gd": -1,
-      "elo": 1674.7,
-      "elo_source": "csv_history"
-    },
-    {
       "team": "Chelsea FC",
       "league": "Premier League",
-      "elo": 1674.7,
       "adj_ppm": 1.33,
       "form": [
         "D",
@@ -6362,6 +5973,11 @@
           "r": "V"
         }
       ],
+      "rank": 8,
+      "table_played": 12,
+      "points": 16,
+      "gd": -1,
+      "elo": 1674.7,
       "elo_source": "csv_history"
     },
     {
@@ -6449,32 +6065,16 @@
           "r": "N"
         }
       ],
-      "elo_source": "csv_history"
-    },
-    {
-      "team": "Santa Clara",
-      "league": "Liga Portugal",
-      "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
+      "elo_source": "csv_history",
       "rank": 4,
       "table_played": 12,
       "points": 24,
-      "gd": 10,
-      "elo": 1673.2,
-      "elo_source": "csv_history"
+      "gd": 10
     },
     {
       "team": "FC Utrecht",
       "league": "Eredivisie",
-      "elo": 1672.0,
+      "elo": 1672,
       "adj_ppm": 1.11,
       "form": [
         "D",
@@ -6559,13 +6159,13 @@
       "table_played": 13,
       "points": 23,
       "gd": 8,
-      "elo": 1672.0,
+      "elo": 1672,
       "elo_source": "csv_history"
     },
     {
       "team": "Frosinone Calcio",
       "league": "Serie A",
-      "elo": 1672.0,
+      "elo": 1672,
       "adj_ppm": 1.44,
       "form": [
         "D",
@@ -6630,29 +6230,8 @@
       "elo_source": "csv_history"
     },
     {
-      "team": "Wrexham",
-      "league": "Championship",
-      "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
-      "rank": 14,
-      "table_played": 18,
-      "points": 25,
-      "gd": 0,
-      "elo": 1671.4,
-      "elo_source": "csv_history"
-    },
-    {
       "team": "Wrexham AFC",
       "league": "Championship",
-      "elo": 1671.4,
       "adj_ppm": 1.52,
       "form": [
         "N",
@@ -6714,6 +6293,11 @@
           "r": "D"
         }
       ],
+      "rank": 14,
+      "table_played": 18,
+      "points": 25,
+      "gd": 0,
+      "elo": 1671.4,
       "elo_source": "csv_history"
     },
     {
@@ -6788,29 +6372,8 @@
       "elo_source": "csv_history"
     },
     {
-      "team": "Swansea City",
-      "league": "Championship",
-      "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
-      "rank": 11,
-      "table_played": 17,
-      "points": 27,
-      "gd": 3,
-      "elo": 1669.5,
-      "elo_source": "csv_history"
-    },
-    {
       "team": "Swansea City AFC",
       "league": "Championship",
-      "elo": 1669.5,
       "adj_ppm": 1.19,
       "form": [
         "D",
@@ -6872,6 +6435,11 @@
           "r": "V"
         }
       ],
+      "rank": 11,
+      "table_played": 17,
+      "points": 27,
+      "gd": 3,
+      "elo": 1669.5,
       "elo_source": "csv_history"
     },
     {
@@ -6982,29 +6550,8 @@
       "elo_source": "csv_history"
     },
     {
-      "team": "Arouca",
-      "league": "Liga Portugal",
-      "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
-      "rank": 5,
-      "table_played": 12,
-      "points": 21,
-      "gd": 5,
-      "elo": 1667.5,
-      "elo_source": "csv_history"
-    },
-    {
       "team": "FC Arouca",
       "league": "Liga Portugal",
-      "elo": 1667.5,
       "adj_ppm": 1.75,
       "form": [
         "D",
@@ -7066,32 +6613,16 @@
           "r": "N"
         }
       ],
-      "elo_source": "csv_history"
-    },
-    {
-      "team": "Everton",
-      "league": "Premier League",
-      "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
-      "rank": 9,
-      "table_played": 11,
-      "points": 16,
-      "gd": -2,
-      "elo": 1667.2,
+      "rank": 5,
+      "table_played": 12,
+      "points": 21,
+      "gd": 5,
+      "elo": 1667.5,
       "elo_source": "csv_history"
     },
     {
       "team": "Everton FC",
       "league": "Premier League",
-      "elo": 1667.2,
       "adj_ppm": 1.44,
       "form": [
         "D",
@@ -7153,6 +6684,11 @@
           "r": "D"
         }
       ],
+      "rank": 9,
+      "table_played": 11,
+      "points": 16,
+      "gd": -2,
+      "elo": 1667.2,
       "elo_source": "csv_history"
     },
     {
@@ -7331,52 +6867,15 @@
           "r": "V"
         }
       ],
-      "elo_source": "csv_history"
-    },
-    {
-      "team": "Lorient",
-      "league": "Ligue 1",
-      "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
+      "elo_source": "csv_history",
       "rank": 11,
       "table_played": 12,
       "points": 16,
-      "gd": -1,
-      "elo": 1666.6,
-      "elo_source": "csv_history"
-    },
-    {
-      "team": "Gil Vicente",
-      "league": "Liga Portugal",
-      "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
-      "rank": 7,
-      "table_played": 11,
-      "points": 18,
-      "gd": 2,
-      "elo": 1665.5,
-      "elo_source": "csv_history"
+      "gd": -1
     },
     {
       "team": "Gil Vicente FC",
       "league": "Liga Portugal",
-      "elo": 1665.5,
       "adj_ppm": 1.86,
       "form": [
         "V",
@@ -7438,6 +6937,11 @@
           "r": "V"
         }
       ],
+      "rank": 7,
+      "table_played": 11,
+      "points": 18,
+      "gd": 2,
+      "elo": 1665.5,
       "elo_source": "csv_history"
     },
     {
@@ -7481,29 +6985,8 @@
       "elo_source": "csv_history"
     },
     {
-      "team": "Mirassol",
-      "league": "Brasileirao Serie A",
-      "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
-      "rank": 17,
-      "table_played": 36,
-      "points": 41,
-      "gd": -10,
-      "elo": 1664.8,
-      "elo_source": "csv_history"
-    },
-    {
       "team": "Mirassol FC",
       "league": "Brasileirao Serie A",
-      "elo": 1664.8,
       "adj_ppm": 1.26,
       "form": [
         "D",
@@ -7565,6 +7048,11 @@
           "r": "N"
         }
       ],
+      "rank": 17,
+      "table_played": 36,
+      "points": 41,
+      "gd": -10,
+      "elo": 1664.8,
       "elo_source": "csv_history"
     },
     {
@@ -7675,29 +7163,8 @@
       "elo_source": "csv_history"
     },
     {
-      "team": "Millwall",
-      "league": "Championship",
-      "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
-      "rank": 19,
-      "table_played": 18,
-      "points": 18,
-      "gd": -7,
-      "elo": 1663.4,
-      "elo_source": "csv_history"
-    },
-    {
       "team": "Millwall FC",
       "league": "Championship",
-      "elo": 1663.4,
       "adj_ppm": 1.06,
       "form": [
         "D",
@@ -7759,6 +7226,11 @@
           "r": "V"
         }
       ],
+      "rank": 19,
+      "table_played": 18,
+      "points": 18,
+      "gd": -7,
+      "elo": 1663.4,
       "elo_source": "csv_history"
     },
     {
@@ -7822,29 +7294,8 @@
       "elo_source": "csv_history"
     },
     {
-      "team": "Toulouse",
-      "league": "Ligue 1",
-      "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
-      "rank": 12,
-      "table_played": 11,
-      "points": 14,
-      "gd": 1,
-      "elo": 1661.7,
-      "elo_source": "csv_history"
-    },
-    {
       "team": "Toulouse FC",
       "league": "Ligue 1",
-      "elo": 1661.7,
       "adj_ppm": 1.6,
       "form": [
         "N",
@@ -7906,6 +7357,11 @@
           "r": "V"
         }
       ],
+      "rank": 12,
+      "table_played": 11,
+      "points": 14,
+      "gd": 1,
+      "elo": 1661.7,
       "elo_source": "csv_history"
     },
     {
@@ -8083,29 +7539,8 @@
       "elo_source": "csv_history"
     },
     {
-      "team": "Norwich City",
-      "league": "Championship",
-      "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
-      "rank": 12,
-      "table_played": 18,
-      "points": 26,
-      "gd": 9,
-      "elo": 1659.7,
-      "elo_source": "csv_history"
-    },
-    {
       "team": "Norwich City FC",
       "league": "Championship",
-      "elo": 1659.7,
       "adj_ppm": 1.89,
       "form": [
         "N",
@@ -8167,32 +7602,16 @@
           "r": "V"
         }
       ],
-      "elo_source": "csv_history"
-    },
-    {
-      "team": "Stoke City",
-      "league": "Championship",
-      "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
-      "rank": 4,
+      "rank": 12,
       "table_played": 18,
-      "points": 35,
-      "gd": 7,
-      "elo": 1659.6,
+      "points": 26,
+      "gd": 9,
+      "elo": 1659.7,
       "elo_source": "csv_history"
     },
     {
       "team": "Stoke City FC",
       "league": "Championship",
-      "elo": 1659.6,
       "adj_ppm": 2.19,
       "form": [
         "V",
@@ -8254,6 +7673,11 @@
           "r": "V"
         }
       ],
+      "rank": 4,
+      "table_played": 18,
+      "points": 35,
+      "gd": 7,
+      "elo": 1659.6,
       "elo_source": "csv_history"
     },
     {
@@ -8384,29 +7808,8 @@
       "elo_source": "csv_history"
     },
     {
-      "team": "Hull City",
-      "league": "Premier League",
-      "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
-      "rank": 12,
-      "table_played": 11,
-      "points": 14,
-      "gd": 2,
-      "elo": 1658.3,
-      "elo_source": "csv_history"
-    },
-    {
       "team": "Hull City AFC",
       "league": "Premier League",
-      "elo": 1658.3,
       "adj_ppm": 1.3,
       "form": [
         "V",
@@ -8418,7 +7821,7 @@
       "played": 11,
       "has_history": true,
       "gf_pg": 1.18,
-      "ga_pg": 1.0,
+      "ga_pg": 1,
       "over25_pct": 20,
       "btts_pct": 40,
       "split_goals": {
@@ -8468,32 +7871,16 @@
           "r": "D"
         }
       ],
-      "elo_source": "csv_history"
-    },
-    {
-      "team": "Newcastle United",
-      "league": "Premier League",
-      "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
-      "rank": 13,
+      "rank": 12,
       "table_played": 11,
-      "points": 13,
-      "gd": -3,
-      "elo": 1658.0,
+      "points": 14,
+      "gd": 2,
+      "elo": 1658.3,
       "elo_source": "csv_history"
     },
     {
       "team": "Newcastle United FC",
       "league": "Premier League",
-      "elo": 1658.0,
       "adj_ppm": 1.32,
       "form": [
         "N",
@@ -8555,6 +7942,11 @@
           "r": "D"
         }
       ],
+      "rank": 13,
+      "table_played": 11,
+      "points": 13,
+      "gd": -3,
+      "elo": 1658,
       "elo_source": "csv_history"
     },
     {
@@ -8756,29 +8148,8 @@
       "elo_source": "csv_history"
     },
     {
-      "team": "Fulham",
-      "league": "Premier League",
-      "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
-      "rank": 17,
-      "table_played": 11,
-      "points": 11,
-      "gd": -2,
-      "elo": 1654.1,
-      "elo_source": "csv_history"
-    },
-    {
       "team": "Fulham FC",
       "league": "Premier League",
-      "elo": 1654.1,
       "adj_ppm": 1.73,
       "form": [
         "N",
@@ -8840,6 +8211,11 @@
           "r": "V"
         }
       ],
+      "rank": 17,
+      "table_played": 11,
+      "points": 11,
+      "gd": -2,
+      "elo": 1654.1,
       "elo_source": "csv_history"
     },
     {
@@ -8863,29 +8239,8 @@
       "elo_source": "csv_history"
     },
     {
-      "team": "West Ham United",
-      "league": "Championship",
-      "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
-      "rank": 9,
-      "table_played": 18,
-      "points": 27,
-      "gd": 14,
-      "elo": 1653.2,
-      "elo_source": "csv_history"
-    },
-    {
       "team": "West Ham United FC",
       "league": "Championship",
-      "elo": 1653.2,
       "adj_ppm": 0.91,
       "form": [
         "D",
@@ -8947,6 +8302,11 @@
           "r": "D"
         }
       ],
+      "rank": 9,
+      "table_played": 18,
+      "points": 27,
+      "gd": 14,
+      "elo": 1653.2,
       "elo_source": "csv_history"
     },
     {
@@ -9210,13 +8570,13 @@
     {
       "team": "CA Mineiro",
       "league": "Brasileirao Serie A",
-      "elo": 1650.0,
+      "elo": 1650,
       "adj_ppm": 1.5,
       "form": [],
       "played": 0,
       "has_history": false,
-      "gf_pg": 0.0,
-      "ga_pg": 0.0,
+      "gf_pg": 0,
+      "ga_pg": 0,
       "over25_pct": 0,
       "btts_pct": 0,
       "split_goals": {
@@ -9230,13 +8590,13 @@
     {
       "team": "CA Paranaense",
       "league": "Brasileirao Serie A",
-      "elo": 1650.0,
+      "elo": 1650,
       "adj_ppm": 1.5,
       "form": [],
       "played": 0,
       "has_history": false,
-      "gf_pg": 0.0,
-      "ga_pg": 0.0,
+      "gf_pg": 0,
+      "ga_pg": 0,
       "over25_pct": 0,
       "btts_pct": 0,
       "split_goals": {
@@ -9250,13 +8610,13 @@
     {
       "team": "Borussia Mönchengladbach",
       "league": "Bundesliga",
-      "elo": 1650.0,
+      "elo": 1650,
       "adj_ppm": 1.5,
       "form": [],
       "played": 0,
       "has_history": false,
-      "gf_pg": 0.0,
-      "ga_pg": 0.0,
+      "gf_pg": 0,
+      "ga_pg": 0,
       "over25_pct": 0,
       "btts_pct": 0,
       "split_goals": {
@@ -9274,13 +8634,13 @@
     {
       "team": "FC Bayern München",
       "league": "Bundesliga",
-      "elo": 1650.0,
+      "elo": 1650,
       "adj_ppm": 1.5,
       "form": [],
       "played": 0,
       "has_history": false,
-      "gf_pg": 0.0,
-      "ga_pg": 0.0,
+      "gf_pg": 0,
+      "ga_pg": 0,
       "over25_pct": 0,
       "btts_pct": 0,
       "split_goals": {
@@ -9308,7 +8668,7 @@
       "table_played": 11,
       "points": 13,
       "gd": 1,
-      "elo": 1650.0,
+      "elo": 1650,
       "elo_source": "base"
     },
     {
@@ -9328,7 +8688,7 @@
       "table_played": 5,
       "points": 3,
       "gd": -7,
-      "elo": 1650.0,
+      "elo": 1650,
       "elo_source": "base"
     },
     {
@@ -9348,39 +8708,19 @@
       "table_played": 5,
       "points": 11,
       "gd": 5,
-      "elo": 1650.0,
-      "elo_source": "base"
-    },
-    {
-      "team": "Arsenal FC",
-      "league": "Champions League",
-      "elo": 1650.0,
-      "adj_ppm": 1.5,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": 0.0,
-      "ga_pg": 0.0,
-      "over25_pct": 0,
-      "btts_pct": 0,
-      "split_goals": {
-        "gf": 0,
-        "ga": 0,
-        "m": 0
-      },
-      "recent": [],
+      "elo": 1650,
       "elo_source": "base"
     },
     {
       "team": "AS Roma",
       "league": "Champions League",
-      "elo": 1650.0,
+      "elo": 1650,
       "adj_ppm": 1.5,
       "form": [],
       "played": 0,
       "has_history": false,
-      "gf_pg": 0.0,
-      "ga_pg": 0.0,
+      "gf_pg": 0,
+      "ga_pg": 0,
       "over25_pct": 0,
       "btts_pct": 0,
       "split_goals": {
@@ -9412,27 +8752,7 @@
       "table_played": 5,
       "points": 9,
       "gd": 5,
-      "elo": 1650.0,
-      "elo_source": "base"
-    },
-    {
-      "team": "Aston Villa FC",
-      "league": "Champions League",
-      "elo": 1650.0,
-      "adj_ppm": 1.5,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": 0.0,
-      "ga_pg": 0.0,
-      "over25_pct": 0,
-      "btts_pct": 0,
-      "split_goals": {
-        "gf": 0,
-        "ga": 0,
-        "m": 0
-      },
-      "recent": [],
+      "elo": 1650,
       "elo_source": "base"
     },
     {
@@ -9452,7 +8772,7 @@
       "table_played": 5,
       "points": 7,
       "gd": 1,
-      "elo": 1650.0,
+      "elo": 1650,
       "elo_source": "base"
     },
     {
@@ -9472,7 +8792,7 @@
       "table_played": 5,
       "points": 12,
       "gd": 11,
-      "elo": 1650.0,
+      "elo": 1650,
       "elo_source": "base"
     },
     {
@@ -9492,7 +8812,7 @@
       "table_played": 5,
       "points": 8,
       "gd": 6,
-      "elo": 1650.0,
+      "elo": 1650,
       "elo_source": "base"
     },
     {
@@ -9512,19 +8832,19 @@
       "table_played": 5,
       "points": 7,
       "gd": -4,
-      "elo": 1650.0,
+      "elo": 1650,
       "elo_source": "base"
     },
     {
       "team": "Borussia Dortmund",
       "league": "Champions League",
-      "elo": 1650.0,
+      "elo": 1650,
       "adj_ppm": 1.5,
       "form": [],
       "played": 0,
       "has_history": false,
-      "gf_pg": 0.0,
-      "ga_pg": 0.0,
+      "gf_pg": 0,
+      "ga_pg": 0,
       "over25_pct": 0,
       "btts_pct": 0,
       "split_goals": {
@@ -9542,13 +8862,13 @@
     {
       "team": "Club Atlético de Madrid",
       "league": "Champions League",
-      "elo": 1650.0,
+      "elo": 1650,
       "adj_ppm": 1.5,
       "form": [],
       "played": 0,
       "has_history": false,
-      "gf_pg": 0.0,
-      "ga_pg": 0.0,
+      "gf_pg": 0,
+      "ga_pg": 0,
       "over25_pct": 0,
       "btts_pct": 0,
       "split_goals": {
@@ -9576,19 +8896,19 @@
       "table_played": 5,
       "points": 9,
       "gd": 1,
-      "elo": 1650.0,
+      "elo": 1650,
       "elo_source": "base"
     },
     {
       "team": "Club Brugge KV",
       "league": "Champions League",
-      "elo": 1650.0,
+      "elo": 1650,
       "adj_ppm": 1.5,
       "form": [],
       "played": 0,
       "has_history": false,
-      "gf_pg": 0.0,
-      "ga_pg": 0.0,
+      "gf_pg": 0,
+      "ga_pg": 0,
       "over25_pct": 0,
       "btts_pct": 0,
       "split_goals": {
@@ -9616,39 +8936,19 @@
       "table_played": 5,
       "points": 12,
       "gd": 14,
-      "elo": 1650.0,
+      "elo": 1650,
       "elo_source": "base"
     },
     {
       "team": "Como 1907",
       "league": "Champions League",
-      "elo": 1650.0,
+      "elo": 1650,
       "adj_ppm": 1.5,
       "form": [],
       "played": 0,
       "has_history": false,
-      "gf_pg": 0.0,
-      "ga_pg": 0.0,
-      "over25_pct": 0,
-      "btts_pct": 0,
-      "split_goals": {
-        "gf": 0,
-        "ga": 0,
-        "m": 0
-      },
-      "recent": [],
-      "elo_source": "base"
-    },
-    {
-      "team": "FC Barcelona",
-      "league": "Champions League",
-      "elo": 1650.0,
-      "adj_ppm": 1.5,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": 0.0,
-      "ga_pg": 0.0,
+      "gf_pg": 0,
+      "ga_pg": 0,
       "over25_pct": 0,
       "btts_pct": 0,
       "split_goals": {
@@ -9662,13 +8962,13 @@
     {
       "team": "FC Bayern München",
       "league": "Champions League",
-      "elo": 1650.0,
+      "elo": 1650,
       "adj_ppm": 1.5,
       "form": [],
       "played": 0,
       "has_history": false,
-      "gf_pg": 0.0,
-      "ga_pg": 0.0,
+      "gf_pg": 0,
+      "ga_pg": 0,
       "over25_pct": 0,
       "btts_pct": 0,
       "split_goals": {
@@ -9682,13 +8982,13 @@
     {
       "team": "FC Internazionale Milano",
       "league": "Champions League",
-      "elo": 1650.0,
+      "elo": 1650,
       "adj_ppm": 1.5,
       "form": [],
       "played": 0,
       "has_history": false,
-      "gf_pg": 0.0,
-      "ga_pg": 0.0,
+      "gf_pg": 0,
+      "ga_pg": 0,
       "over25_pct": 0,
       "btts_pct": 0,
       "split_goals": {
@@ -9702,13 +9002,13 @@
     {
       "team": "FC Porto",
       "league": "Champions League",
-      "elo": 1650.0,
+      "elo": 1650,
       "adj_ppm": 1.5,
       "form": [],
       "played": 0,
       "has_history": false,
-      "gf_pg": 0.0,
-      "ga_pg": 0.0,
+      "gf_pg": 0,
+      "ga_pg": 0,
       "over25_pct": 0,
       "btts_pct": 0,
       "split_goals": {
@@ -9740,19 +9040,19 @@
       "table_played": 5,
       "points": 8,
       "gd": -4,
-      "elo": 1650.0,
+      "elo": 1650,
       "elo_source": "base"
     },
     {
       "team": "Fenerbahçe SK",
       "league": "Champions League",
-      "elo": 1650.0,
+      "elo": 1650,
       "adj_ppm": 1.5,
       "form": [],
       "played": 0,
       "has_history": false,
-      "gf_pg": 0.0,
-      "ga_pg": 0.0,
+      "gf_pg": 0,
+      "ga_pg": 0,
       "over25_pct": 0,
       "btts_pct": 0,
       "split_goals": {
@@ -9766,13 +9066,13 @@
     {
       "team": "Feyenoord Rotterdam",
       "league": "Champions League",
-      "elo": 1650.0,
+      "elo": 1650,
       "adj_ppm": 1.5,
       "form": [],
       "played": 0,
       "has_history": false,
-      "gf_pg": 0.0,
-      "ga_pg": 0.0,
+      "gf_pg": 0,
+      "ga_pg": 0,
       "over25_pct": 0,
       "btts_pct": 0,
       "split_goals": {
@@ -9790,13 +9090,13 @@
     {
       "team": "FK Bodø/Glimt",
       "league": "Champions League",
-      "elo": 1650.0,
+      "elo": 1650,
       "adj_ppm": 1.5,
       "form": [],
       "played": 0,
       "has_history": false,
-      "gf_pg": 0.0,
-      "ga_pg": 0.0,
+      "gf_pg": 0,
+      "ga_pg": 0,
       "over25_pct": 0,
       "btts_pct": 0,
       "split_goals": {
@@ -9810,13 +9110,13 @@
     {
       "team": "FK Shakhtar Donetsk",
       "league": "Champions League",
-      "elo": 1650.0,
+      "elo": 1650,
       "adj_ppm": 1.5,
       "form": [],
       "played": 0,
       "has_history": false,
-      "gf_pg": 0.0,
-      "ga_pg": 0.0,
+      "gf_pg": 0,
+      "ga_pg": 0,
       "over25_pct": 0,
       "btts_pct": 0,
       "split_goals": {
@@ -9844,19 +9144,19 @@
       "table_played": 5,
       "points": 9,
       "gd": 0,
-      "elo": 1650.0,
+      "elo": 1650,
       "elo_source": "base"
     },
     {
       "team": "Galatasaray SK",
       "league": "Champions League",
-      "elo": 1650.0,
+      "elo": 1650,
       "adj_ppm": 1.5,
       "form": [],
       "played": 0,
       "has_history": false,
-      "gf_pg": 0.0,
-      "ga_pg": 0.0,
+      "gf_pg": 0,
+      "ga_pg": 0,
       "over25_pct": 0,
       "btts_pct": 0,
       "split_goals": {
@@ -9884,19 +9184,19 @@
       "table_played": 5,
       "points": 9,
       "gd": 4,
-      "elo": 1650.0,
+      "elo": 1650,
       "elo_source": "base"
     },
     {
       "team": "LASK Linz",
       "league": "Champions League",
-      "elo": 1650.0,
+      "elo": 1650,
       "adj_ppm": 1.5,
       "form": [],
       "played": 0,
       "has_history": false,
-      "gf_pg": 0.0,
-      "ga_pg": 0.0,
+      "gf_pg": 0,
+      "ga_pg": 0,
       "over25_pct": 0,
       "btts_pct": 0,
       "split_goals": {
@@ -9928,7 +9228,7 @@
       "table_played": 5,
       "points": 3,
       "gd": -14,
-      "elo": 1650.0,
+      "elo": 1650,
       "elo_source": "base"
     },
     {
@@ -9948,19 +9248,19 @@
       "table_played": 5,
       "points": 4,
       "gd": -5,
-      "elo": 1650.0,
+      "elo": 1650,
       "elo_source": "base"
     },
     {
       "team": "Lille OSC",
       "league": "Champions League",
-      "elo": 1650.0,
+      "elo": 1650,
       "adj_ppm": 1.5,
       "form": [],
       "played": 0,
       "has_history": false,
-      "gf_pg": 0.0,
-      "ga_pg": 0.0,
+      "gf_pg": 0,
+      "ga_pg": 0,
       "over25_pct": 0,
       "btts_pct": 0,
       "split_goals": {
@@ -9988,27 +9288,7 @@
       "table_played": 5,
       "points": 12,
       "gd": 7,
-      "elo": 1650.0,
-      "elo_source": "base"
-    },
-    {
-      "team": "Liverpool FC",
-      "league": "Champions League",
-      "elo": 1650.0,
-      "adj_ppm": 1.5,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": 0.0,
-      "ga_pg": 0.0,
-      "over25_pct": 0,
-      "btts_pct": 0,
-      "split_goals": {
-        "gf": 0,
-        "ga": 0,
-        "m": 0
-      },
-      "recent": [],
+      "elo": 1650,
       "elo_source": "base"
     },
     {
@@ -10028,27 +9308,7 @@
       "table_played": 5,
       "points": 10,
       "gd": 5,
-      "elo": 1650.0,
-      "elo_source": "base"
-    },
-    {
-      "team": "Manchester City FC",
-      "league": "Champions League",
-      "elo": 1650.0,
-      "adj_ppm": 1.5,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": 0.0,
-      "ga_pg": 0.0,
-      "over25_pct": 0,
-      "btts_pct": 0,
-      "split_goals": {
-        "gf": 0,
-        "ga": 0,
-        "m": 0
-      },
-      "recent": [],
+      "elo": 1650,
       "elo_source": "base"
     },
     {
@@ -10068,27 +9328,7 @@
       "table_played": 5,
       "points": 7,
       "gd": 0,
-      "elo": 1650.0,
-      "elo_source": "base"
-    },
-    {
-      "team": "Manchester United FC",
-      "league": "Champions League",
-      "elo": 1650.0,
-      "adj_ppm": 1.5,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": 0.0,
-      "ga_pg": 0.0,
-      "over25_pct": 0,
-      "btts_pct": 0,
-      "split_goals": {
-        "gf": 0,
-        "ga": 0,
-        "m": 0
-      },
-      "recent": [],
+      "elo": 1650,
       "elo_source": "base"
     },
     {
@@ -10108,19 +9348,19 @@
       "table_played": 5,
       "points": 4,
       "gd": -5,
-      "elo": 1650.0,
+      "elo": 1650,
       "elo_source": "base"
     },
     {
       "team": "PAE AEK",
       "league": "Champions League",
-      "elo": 1650.0,
+      "elo": 1650,
       "adj_ppm": 1.5,
       "form": [],
       "played": 0,
       "has_history": false,
-      "gf_pg": 0.0,
-      "ga_pg": 0.0,
+      "gf_pg": 0,
+      "ga_pg": 0,
       "over25_pct": 0,
       "btts_pct": 0,
       "split_goals": {
@@ -10148,39 +9388,19 @@
       "table_played": 5,
       "points": 13,
       "gd": 15,
-      "elo": 1650.0,
-      "elo_source": "base"
-    },
-    {
-      "team": "Paris Saint-Germain FC",
-      "league": "Champions League",
-      "elo": 1650.0,
-      "adj_ppm": 1.5,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": 0.0,
-      "ga_pg": 0.0,
-      "over25_pct": 0,
-      "btts_pct": 0,
-      "split_goals": {
-        "gf": 0,
-        "ga": 0,
-        "m": 0
-      },
-      "recent": [],
+      "elo": 1650,
       "elo_source": "base"
     },
     {
       "team": "PSV",
       "league": "Champions League",
-      "elo": 1650.0,
+      "elo": 1650,
       "adj_ppm": 1.5,
       "form": [],
       "played": 0,
       "has_history": false,
-      "gf_pg": 0.0,
-      "ga_pg": 0.0,
+      "gf_pg": 0,
+      "ga_pg": 0,
       "over25_pct": 0,
       "btts_pct": 0,
       "split_goals": {
@@ -10208,19 +9428,19 @@
       "table_played": 5,
       "points": 4,
       "gd": -5,
-      "elo": 1650.0,
+      "elo": 1650,
       "elo_source": "base"
     },
     {
       "team": "Racing Club de Lens",
       "league": "Champions League",
-      "elo": 1650.0,
+      "elo": 1650,
       "adj_ppm": 1.5,
       "form": [],
       "played": 0,
       "has_history": false,
-      "gf_pg": 0.0,
-      "ga_pg": 0.0,
+      "gf_pg": 0,
+      "ga_pg": 0,
       "over25_pct": 0,
       "btts_pct": 0,
       "split_goals": {
@@ -10234,13 +9454,13 @@
     {
       "team": "RB Leipzig",
       "league": "Champions League",
-      "elo": 1650.0,
+      "elo": 1650,
       "adj_ppm": 1.5,
       "form": [],
       "played": 0,
       "has_history": false,
-      "gf_pg": 0.0,
-      "ga_pg": 0.0,
+      "gf_pg": 0,
+      "ga_pg": 0,
       "over25_pct": 0,
       "btts_pct": 0,
       "split_goals": {
@@ -10258,13 +9478,13 @@
     {
       "team": "Real Betis",
       "league": "Champions League",
-      "elo": 1650.0,
+      "elo": 1650,
       "adj_ppm": 1.5,
       "form": [],
       "played": 0,
       "has_history": false,
-      "gf_pg": 0.0,
-      "ga_pg": 0.0,
+      "gf_pg": 0,
+      "ga_pg": 0,
       "over25_pct": 0,
       "btts_pct": 0,
       "split_goals": {
@@ -10296,39 +9516,19 @@
       "table_played": 5,
       "points": 15,
       "gd": 10,
-      "elo": 1650.0,
-      "elo_source": "base"
-    },
-    {
-      "team": "Real Madrid CF",
-      "league": "Champions League",
-      "elo": 1650.0,
-      "adj_ppm": 1.5,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": 0.0,
-      "ga_pg": 0.0,
-      "over25_pct": 0,
-      "btts_pct": 0,
-      "split_goals": {
-        "gf": 0,
-        "ga": 0,
-        "m": 0
-      },
-      "recent": [],
+      "elo": 1650,
       "elo_source": "base"
     },
     {
       "team": "Sabah FK",
       "league": "Champions League",
-      "elo": 1650.0,
+      "elo": 1650,
       "adj_ppm": 1.5,
       "form": [],
       "played": 0,
       "has_history": false,
-      "gf_pg": 0.0,
-      "ga_pg": 0.0,
+      "gf_pg": 0,
+      "ga_pg": 0,
       "over25_pct": 0,
       "btts_pct": 0,
       "split_goals": {
@@ -10360,19 +9560,39 @@
       "table_played": 5,
       "points": 4,
       "gd": -1,
-      "elo": 1650.0,
+      "elo": 1650,
       "elo_source": "base"
     },
     {
       "team": "SK Slavia Praha",
       "league": "Champions League",
-      "elo": 1650.0,
+      "elo": 1650,
       "adj_ppm": 1.5,
       "form": [],
       "played": 0,
       "has_history": false,
-      "gf_pg": 0.0,
-      "ga_pg": 0.0,
+      "gf_pg": 0,
+      "ga_pg": 0,
+      "over25_pct": 0,
+      "btts_pct": 0,
+      "split_goals": {
+        "gf": 0,
+        "ga": 0,
+        "m": 0
+      },
+      "recent": [],
+      "elo_source": "base"
+    },
+    {
+      "team": "ŠK Slovan Bratislava",
+      "league": "Champions League",
+      "elo": 1650,
+      "adj_ppm": 1.5,
+      "form": [],
+      "played": 0,
+      "has_history": false,
+      "gf_pg": 0,
+      "ga_pg": 0,
       "over25_pct": 0,
       "btts_pct": 0,
       "split_goals": {
@@ -10400,7 +9620,7 @@
       "table_played": 5,
       "points": 1,
       "gd": -5,
-      "elo": 1650.0,
+      "elo": 1650,
       "elo_source": "base"
     },
     {
@@ -10420,19 +9640,19 @@
       "table_played": 5,
       "points": 0,
       "gd": -18,
-      "elo": 1650.0,
+      "elo": 1650,
       "elo_source": "base"
     },
     {
       "team": "Sporting Clube de Portugal",
       "league": "Champions League",
-      "elo": 1650.0,
+      "elo": 1650,
       "adj_ppm": 1.5,
       "form": [],
       "played": 0,
       "has_history": false,
-      "gf_pg": 0.0,
-      "ga_pg": 0.0,
+      "gf_pg": 0,
+      "ga_pg": 0,
       "over25_pct": 0,
       "btts_pct": 0,
       "split_goals": {
@@ -10460,39 +9680,19 @@
       "table_played": 5,
       "points": 10,
       "gd": 4,
-      "elo": 1650.0,
-      "elo_source": "base"
-    },
-    {
-      "team": "SSC Napoli",
-      "league": "Champions League",
-      "elo": 1650.0,
-      "adj_ppm": 1.5,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": 0.0,
-      "ga_pg": 0.0,
-      "over25_pct": 0,
-      "btts_pct": 0,
-      "split_goals": {
-        "gf": 0,
-        "ga": 0,
-        "m": 0
-      },
-      "recent": [],
+      "elo": 1650,
       "elo_source": "base"
     },
     {
       "team": "VfB Stuttgart",
       "league": "Champions League",
-      "elo": 1650.0,
+      "elo": 1650,
       "adj_ppm": 1.5,
       "form": [],
       "played": 0,
       "has_history": false,
-      "gf_pg": 0.0,
-      "ga_pg": 0.0,
+      "gf_pg": 0,
+      "ga_pg": 0,
       "over25_pct": 0,
       "btts_pct": 0,
       "split_goals": {
@@ -10510,13 +9710,13 @@
     {
       "team": "Viking FK",
       "league": "Champions League",
-      "elo": 1650.0,
+      "elo": 1650,
       "adj_ppm": 1.5,
       "form": [],
       "played": 0,
       "has_history": false,
-      "gf_pg": 0.0,
-      "ga_pg": 0.0,
+      "gf_pg": 0,
+      "ga_pg": 0,
       "over25_pct": 0,
       "btts_pct": 0,
       "split_goals": {
@@ -10534,13 +9734,13 @@
     {
       "team": "Villarreal",
       "league": "Champions League",
-      "elo": 1650.0,
+      "elo": 1650,
       "adj_ppm": 1.5,
       "form": [],
       "played": 0,
       "has_history": false,
-      "gf_pg": 0.0,
-      "ga_pg": 0.0,
+      "gf_pg": 0,
+      "ga_pg": 0,
       "over25_pct": 0,
       "btts_pct": 0,
       "split_goals": {
@@ -10553,26 +9753,6 @@
       "table_played": 5,
       "points": 6,
       "gd": -5,
-      "elo_source": "base"
-    },
-    {
-      "team": "ŠK Slovan Bratislava",
-      "league": "Champions League",
-      "elo": 1650.0,
-      "adj_ppm": 1.5,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": 0.0,
-      "ga_pg": 0.0,
-      "over25_pct": 0,
-      "btts_pct": 0,
-      "split_goals": {
-        "gf": 0,
-        "ga": 0,
-        "m": 0
-      },
-      "recent": [],
       "elo_source": "base"
     },
     {
@@ -10592,27 +9772,7 @@
       "table_played": 18,
       "points": 29,
       "gd": 7,
-      "elo": 1650.0,
-      "elo_source": "base"
-    },
-    {
-      "team": "Queens Park Rangers FC",
-      "league": "Championship",
-      "elo": 1650.0,
-      "adj_ppm": 1.5,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": 0.0,
-      "ga_pg": 0.0,
-      "over25_pct": 0,
-      "btts_pct": 0,
-      "split_goals": {
-        "gf": 0,
-        "ga": 0,
-        "m": 0
-      },
-      "recent": [],
+      "elo": 1650,
       "elo_source": "base"
     },
     {
@@ -10632,27 +9792,7 @@
       "table_played": 18,
       "points": 35,
       "gd": 12,
-      "elo": 1650.0,
-      "elo_source": "base"
-    },
-    {
-      "team": "Wolverhampton Wanderers FC",
-      "league": "Championship",
-      "elo": 1650.0,
-      "adj_ppm": 1.5,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": 0.0,
-      "ga_pg": 0.0,
-      "over25_pct": 0,
-      "btts_pct": 0,
-      "split_goals": {
-        "gf": 0,
-        "ga": 0,
-        "m": 0
-      },
-      "recent": [],
+      "elo": 1650,
       "elo_source": "base"
     },
     {
@@ -10672,19 +9812,19 @@
       "table_played": 27,
       "points": 31,
       "gd": -15,
-      "elo": 1650.0,
+      "elo": 1650,
       "elo_source": "base"
     },
     {
       "team": "Fortuna Sittard",
       "league": "Eredivisie",
-      "elo": 1650.0,
+      "elo": 1650,
       "adj_ppm": 1.5,
       "form": [],
       "played": 0,
       "has_history": false,
-      "gf_pg": 0.0,
-      "ga_pg": 0.0,
+      "gf_pg": 0,
+      "ga_pg": 0,
       "over25_pct": 0,
       "btts_pct": 0,
       "split_goals": {
@@ -10702,13 +9842,13 @@
     {
       "team": "NEC",
       "league": "Eredivisie",
-      "elo": 1650.0,
+      "elo": 1650,
       "adj_ppm": 1.5,
       "form": [],
       "played": 0,
       "has_history": false,
-      "gf_pg": 0.0,
-      "ga_pg": 0.0,
+      "gf_pg": 0,
+      "ga_pg": 0,
       "over25_pct": 0,
       "btts_pct": 0,
       "split_goals": {
@@ -10736,7 +9876,7 @@
       "table_played": 5,
       "points": 6,
       "gd": -1,
-      "elo": 1650.0,
+      "elo": 1650,
       "elo_source": "base"
     },
     {
@@ -10756,7 +9896,7 @@
       "table_played": 5,
       "points": 15,
       "gd": 10,
-      "elo": 1650.0,
+      "elo": 1650,
       "elo_source": "base"
     },
     {
@@ -10776,7 +9916,7 @@
       "table_played": 5,
       "points": 9,
       "gd": 5,
-      "elo": 1650.0,
+      "elo": 1650,
       "elo_source": "base"
     },
     {
@@ -10796,7 +9936,7 @@
       "table_played": 5,
       "points": 0,
       "gd": -12,
-      "elo": 1650.0,
+      "elo": 1650,
       "elo_source": "base"
     },
     {
@@ -10816,7 +9956,7 @@
       "table_played": 5,
       "points": 9,
       "gd": 5,
-      "elo": 1650.0,
+      "elo": 1650,
       "elo_source": "base"
     },
     {
@@ -10836,7 +9976,7 @@
       "table_played": 5,
       "points": 12,
       "gd": 9,
-      "elo": 1650.0,
+      "elo": 1650,
       "elo_source": "base"
     },
     {
@@ -10856,7 +9996,7 @@
       "table_played": 5,
       "points": 12,
       "gd": 6,
-      "elo": 1650.0,
+      "elo": 1650,
       "elo_source": "base"
     },
     {
@@ -10876,7 +10016,7 @@
       "table_played": 5,
       "points": 10,
       "gd": 4,
-      "elo": 1650.0,
+      "elo": 1650,
       "elo_source": "base"
     },
     {
@@ -10896,7 +10036,7 @@
       "table_played": 5,
       "points": 3,
       "gd": -3,
-      "elo": 1650.0,
+      "elo": 1650,
       "elo_source": "base"
     },
     {
@@ -10916,7 +10056,7 @@
       "table_played": 5,
       "points": 6,
       "gd": -4,
-      "elo": 1650.0,
+      "elo": 1650,
       "elo_source": "base"
     },
     {
@@ -10936,7 +10076,7 @@
       "table_played": 5,
       "points": 8,
       "gd": 4,
-      "elo": 1650.0,
+      "elo": 1650,
       "elo_source": "base"
     },
     {
@@ -10956,7 +10096,7 @@
       "table_played": 5,
       "points": 7,
       "gd": -1,
-      "elo": 1650.0,
+      "elo": 1650,
       "elo_source": "base"
     },
     {
@@ -10976,7 +10116,7 @@
       "table_played": 5,
       "points": 13,
       "gd": 8,
-      "elo": 1650.0,
+      "elo": 1650,
       "elo_source": "base"
     },
     {
@@ -10996,7 +10136,7 @@
       "table_played": 5,
       "points": 1,
       "gd": -8,
-      "elo": 1650.0,
+      "elo": 1650,
       "elo_source": "base"
     },
     {
@@ -11016,7 +10156,7 @@
       "table_played": 5,
       "points": 4,
       "gd": -3,
-      "elo": 1650.0,
+      "elo": 1650,
       "elo_source": "base"
     },
     {
@@ -11036,7 +10176,7 @@
       "table_played": 5,
       "points": 13,
       "gd": 10,
-      "elo": 1650.0,
+      "elo": 1650,
       "elo_source": "base"
     },
     {
@@ -11056,7 +10196,7 @@
       "table_played": 5,
       "points": 2,
       "gd": -10,
-      "elo": 1650.0,
+      "elo": 1650,
       "elo_source": "base"
     },
     {
@@ -11076,7 +10216,7 @@
       "table_played": 5,
       "points": 7,
       "gd": 0,
-      "elo": 1650.0,
+      "elo": 1650,
       "elo_source": "base"
     },
     {
@@ -11096,7 +10236,7 @@
       "table_played": 5,
       "points": 2,
       "gd": -8,
-      "elo": 1650.0,
+      "elo": 1650,
       "elo_source": "base"
     },
     {
@@ -11116,7 +10256,7 @@
       "table_played": 5,
       "points": 8,
       "gd": -1,
-      "elo": 1650.0,
+      "elo": 1650,
       "elo_source": "base"
     },
     {
@@ -11136,7 +10276,7 @@
       "table_played": 5,
       "points": 6,
       "gd": -3,
-      "elo": 1650.0,
+      "elo": 1650,
       "elo_source": "base"
     },
     {
@@ -11156,7 +10296,7 @@
       "table_played": 5,
       "points": 10,
       "gd": 1,
-      "elo": 1650.0,
+      "elo": 1650,
       "elo_source": "base"
     },
     {
@@ -11176,7 +10316,7 @@
       "table_played": 5,
       "points": 5,
       "gd": -4,
-      "elo": 1650.0,
+      "elo": 1650,
       "elo_source": "base"
     },
     {
@@ -11196,7 +10336,7 @@
       "table_played": 5,
       "points": 6,
       "gd": -1,
-      "elo": 1650.0,
+      "elo": 1650,
       "elo_source": "base"
     },
     {
@@ -11216,7 +10356,7 @@
       "table_played": 5,
       "points": 10,
       "gd": 1,
-      "elo": 1650.0,
+      "elo": 1650,
       "elo_source": "base"
     },
     {
@@ -11236,7 +10376,7 @@
       "table_played": 5,
       "points": 6,
       "gd": -4,
-      "elo": 1650.0,
+      "elo": 1650,
       "elo_source": "base"
     },
     {
@@ -11256,7 +10396,7 @@
       "table_played": 5,
       "points": 7,
       "gd": -3,
-      "elo": 1650.0,
+      "elo": 1650,
       "elo_source": "base"
     },
     {
@@ -11276,7 +10416,7 @@
       "table_played": 5,
       "points": 5,
       "gd": 4,
-      "elo": 1650.0,
+      "elo": 1650,
       "elo_source": "base"
     },
     {
@@ -11296,7 +10436,7 @@
       "table_played": 5,
       "points": 4,
       "gd": -5,
-      "elo": 1650.0,
+      "elo": 1650,
       "elo_source": "base"
     },
     {
@@ -11316,7 +10456,7 @@
       "table_played": 5,
       "points": 4,
       "gd": -2,
-      "elo": 1650.0,
+      "elo": 1650,
       "elo_source": "base"
     },
     {
@@ -11336,7 +10476,7 @@
       "table_played": 5,
       "points": 6,
       "gd": -1,
-      "elo": 1650.0,
+      "elo": 1650,
       "elo_source": "base"
     },
     {
@@ -11356,7 +10496,7 @@
       "table_played": 5,
       "points": 8,
       "gd": 0,
-      "elo": 1650.0,
+      "elo": 1650,
       "elo_source": "base"
     },
     {
@@ -11376,7 +10516,7 @@
       "table_played": 5,
       "points": 6,
       "gd": -3,
-      "elo": 1650.0,
+      "elo": 1650,
       "elo_source": "base"
     },
     {
@@ -11396,7 +10536,7 @@
       "table_played": 5,
       "points": 7,
       "gd": 2,
-      "elo": 1650.0,
+      "elo": 1650,
       "elo_source": "base"
     },
     {
@@ -11416,7 +10556,7 @@
       "table_played": 5,
       "points": 11,
       "gd": 8,
-      "elo": 1650.0,
+      "elo": 1650,
       "elo_source": "base"
     },
     {
@@ -11436,7 +10576,7 @@
       "table_played": 5,
       "points": 6,
       "gd": 0,
-      "elo": 1650.0,
+      "elo": 1650,
       "elo_source": "base"
     },
     {
@@ -11456,19 +10596,19 @@
       "table_played": 12,
       "points": 12,
       "gd": 0,
-      "elo": 1650.0,
+      "elo": 1650,
       "elo_source": "base"
     },
     {
       "team": "Athletic Club",
       "league": "La Liga",
-      "elo": 1650.0,
+      "elo": 1650,
       "adj_ppm": 1.5,
       "form": [],
       "played": 0,
       "has_history": false,
-      "gf_pg": 0.0,
-      "ga_pg": 0.0,
+      "gf_pg": 0,
+      "ga_pg": 0,
       "over25_pct": 0,
       "btts_pct": 0,
       "split_goals": {
@@ -11500,19 +10640,19 @@
       "table_played": 14,
       "points": 34,
       "gd": 17,
-      "elo": 1650.0,
+      "elo": 1650,
       "elo_source": "base"
     },
     {
       "team": "Club Atlético de Madrid",
       "league": "La Liga",
-      "elo": 1650.0,
+      "elo": 1650,
       "adj_ppm": 1.5,
       "form": [],
       "played": 0,
       "has_history": false,
-      "gf_pg": 0.0,
-      "ga_pg": 0.0,
+      "gf_pg": 0,
+      "ga_pg": 0,
       "over25_pct": 0,
       "btts_pct": 0,
       "split_goals": {
@@ -11540,19 +10680,19 @@
       "table_played": 13,
       "points": 15,
       "gd": -1,
-      "elo": 1650.0,
+      "elo": 1650,
       "elo_source": "base"
     },
     {
       "team": "Espanyol",
       "league": "La Liga",
-      "elo": 1650.0,
+      "elo": 1650,
       "adj_ppm": 1.5,
       "form": [],
       "played": 0,
       "has_history": false,
-      "gf_pg": 0.0,
-      "ga_pg": 0.0,
+      "gf_pg": 0,
+      "ga_pg": 0,
       "over25_pct": 0,
       "btts_pct": 0,
       "split_goals": {
@@ -11584,13 +10724,13 @@
       "table_played": 14,
       "points": 20,
       "gd": -10,
-      "elo": 1650.0,
+      "elo": 1650,
       "elo_source": "csv_history"
     },
     {
       "team": "Real Racing Club de Santander",
       "league": "La Liga",
-      "elo": 1650.0,
+      "elo": 1650,
       "adj_ppm": 1.66,
       "form": [
         "V",
@@ -11657,13 +10797,13 @@
     {
       "team": "Sporting Clube de Braga",
       "league": "Liga Portugal",
-      "elo": 1650.0,
+      "elo": 1650,
       "adj_ppm": 1.5,
       "form": [],
       "played": 0,
       "has_history": false,
-      "gf_pg": 0.0,
-      "ga_pg": 0.0,
+      "gf_pg": 0,
+      "ga_pg": 0,
       "over25_pct": 0,
       "btts_pct": 0,
       "split_goals": {
@@ -11677,13 +10817,13 @@
     {
       "team": "Sporting Clube de Portugal",
       "league": "Liga Portugal",
-      "elo": 1650.0,
+      "elo": 1650,
       "adj_ppm": 1.5,
       "form": [],
       "played": 0,
       "has_history": false,
-      "gf_pg": 0.0,
-      "ga_pg": 0.0,
+      "gf_pg": 0,
+      "ga_pg": 0,
       "over25_pct": 0,
       "btts_pct": 0,
       "split_goals": {
@@ -11711,19 +10851,19 @@
       "table_played": 11,
       "points": 24,
       "gd": 13,
-      "elo": 1650.0,
+      "elo": 1650,
       "elo_source": "base"
     },
     {
       "team": "Vitória SC",
       "league": "Liga Portugal",
-      "elo": 1650.0,
+      "elo": 1650,
       "adj_ppm": 1.5,
       "form": [],
       "played": 0,
       "has_history": false,
-      "gf_pg": 0.0,
-      "ga_pg": 0.0,
+      "gf_pg": 0,
+      "ga_pg": 0,
       "over25_pct": 0,
       "btts_pct": 0,
       "split_goals": {
@@ -11751,7 +10891,7 @@
       "table_played": 16,
       "points": 18,
       "gd": -1,
-      "elo": 1650.0,
+      "elo": 1650,
       "elo_source": "base"
     },
     {
@@ -11771,7 +10911,7 @@
       "table_played": 16,
       "points": 12,
       "gd": -8,
-      "elo": 1650.0,
+      "elo": 1650,
       "elo_source": "base"
     },
     {
@@ -11791,7 +10931,7 @@
       "table_played": 16,
       "points": 21,
       "gd": 0,
-      "elo": 1650.0,
+      "elo": 1650,
       "elo_source": "base"
     },
     {
@@ -11811,19 +10951,19 @@
       "table_played": 11,
       "points": 17,
       "gd": 0,
-      "elo": 1650.0,
+      "elo": 1650,
       "elo_source": "base"
     },
     {
       "team": "Stade Rennais FC 1901",
       "league": "Ligue 1",
-      "elo": 1650.0,
+      "elo": 1650,
       "adj_ppm": 1.5,
       "form": [],
       "played": 0,
       "has_history": false,
-      "gf_pg": 0.0,
-      "ga_pg": 0.0,
+      "gf_pg": 0,
+      "ga_pg": 0,
       "over25_pct": 0,
       "btts_pct": 0,
       "split_goals": {
@@ -11851,7 +10991,7 @@
       "table_played": 34,
       "points": 42,
       "gd": -14,
-      "elo": 1650.0,
+      "elo": 1650,
       "elo_source": "base"
     },
     {
@@ -11871,27 +11011,7 @@
       "table_played": 12,
       "points": 12,
       "gd": -5,
-      "elo": 1650.0,
-      "elo_source": "base"
-    },
-    {
-      "team": "Nottingham Forest FC",
-      "league": "Premier League",
-      "elo": 1650.0,
-      "adj_ppm": 1.5,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": 0.0,
-      "ga_pg": 0.0,
-      "over25_pct": 0,
-      "btts_pct": 0,
-      "split_goals": {
-        "gf": 0,
-        "ga": 0,
-        "m": 0
-      },
-      "recent": [],
+      "elo": 1650,
       "elo_source": "base"
     },
     {
@@ -11911,7 +11031,7 @@
       "table_played": 13,
       "points": 23,
       "gd": 12,
-      "elo": 1650.0,
+      "elo": 1650,
       "elo_source": "base"
     },
     {
@@ -11931,7 +11051,7 @@
       "table_played": 13,
       "points": 26,
       "gd": 12,
-      "elo": 1650.0,
+      "elo": 1650,
       "elo_source": "base"
     },
     {
@@ -11951,7 +11071,7 @@
       "table_played": 12,
       "points": 20,
       "gd": 4,
-      "elo": 1650.0,
+      "elo": 1650,
       "elo_source": "base"
     },
     {
@@ -11975,29 +11095,8 @@
       "elo_source": "csv_history"
     },
     {
-      "team": "Sunderland",
-      "league": "Premier League",
-      "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
-      "rank": 18,
-      "table_played": 11,
-      "points": 9,
-      "gd": -9,
-      "elo": 1648.9,
-      "elo_source": "csv_history"
-    },
-    {
       "team": "Sunderland AFC",
       "league": "Premier League",
-      "elo": 1648.9,
       "adj_ppm": 1.36,
       "form": [
         "N",
@@ -12059,32 +11158,16 @@
           "r": "D"
         }
       ],
-      "elo_source": "csv_history"
-    },
-    {
-      "team": "Portsmouth",
-      "league": "Championship",
-      "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
-      "rank": 13,
-      "table_played": 18,
-      "points": 26,
-      "gd": 2,
-      "elo": 1648.3,
+      "rank": 18,
+      "table_played": 11,
+      "points": 9,
+      "gd": -9,
+      "elo": 1648.9,
       "elo_source": "csv_history"
     },
     {
       "team": "Portsmouth FC",
       "league": "Championship",
-      "elo": 1648.3,
       "adj_ppm": 1.54,
       "form": [
         "V",
@@ -12146,6 +11229,11 @@
           "r": "N"
         }
       ],
+      "rank": 13,
+      "table_played": 18,
+      "points": 26,
+      "gd": 2,
+      "elo": 1648.3,
       "elo_source": "csv_history"
     },
     {
@@ -12238,7 +11326,7 @@
     {
       "team": "CR Vasco da Gama",
       "league": "Brasileirao Serie A",
-      "elo": 1648.0,
+      "elo": 1648,
       "adj_ppm": 1.69,
       "form": [
         "D",
@@ -12300,27 +11388,11 @@
           "r": "D"
         }
       ],
-      "elo_source": "csv_history"
-    },
-    {
-      "team": "Vasco da Gama",
-      "league": "Brasileirao Serie A",
-      "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
+      "elo_source": "csv_history",
       "rank": 11,
       "table_played": 36,
       "points": 47,
-      "gd": -5,
-      "elo": 1648.0,
-      "elo_source": "csv_history"
+      "gd": -5
     },
     {
       "team": "Houston Dynamo FC",
@@ -12545,29 +11617,8 @@
       "elo_source": "csv_history"
     },
     {
-      "team": "Le Mans",
-      "league": "Ligue 1",
-      "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
-      "rank": 13,
-      "table_played": 12,
-      "points": 14,
-      "gd": -5,
-      "elo": 1643.6,
-      "elo_source": "csv_history"
-    },
-    {
       "team": "Le Mans FC",
       "league": "Ligue 1",
-      "elo": 1643.6,
       "adj_ppm": 1.32,
       "form": [
         "V",
@@ -12629,6 +11680,11 @@
           "r": "D"
         }
       ],
+      "rank": 13,
+      "table_played": 12,
+      "points": 14,
+      "gd": -5,
+      "elo": 1643.6,
       "elo_source": "csv_history"
     },
     {
@@ -12772,7 +11828,7 @@
     {
       "team": "São Paulo",
       "league": "Brasileirao Serie A",
-      "elo": 1641.0,
+      "elo": 1641,
       "adj_ppm": 1.27,
       "form": [
         "V",
@@ -13339,7 +12395,7 @@
       "table_played": 16,
       "points": 19,
       "gd": 0,
-      "elo": 1638.0,
+      "elo": 1638,
       "elo_source": "csv_history"
     },
     {
@@ -13592,33 +12648,12 @@
       "table_played": 34,
       "points": 42,
       "gd": 4,
-      "elo": 1633.0,
-      "elo_source": "csv_history"
-    },
-    {
-      "team": "Blackburn Rovers",
-      "league": "Championship",
-      "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
-      "rank": 8,
-      "table_played": 18,
-      "points": 28,
-      "gd": 1,
-      "elo": 1632.4,
+      "elo": 1633,
       "elo_source": "csv_history"
     },
     {
       "team": "Blackburn Rovers FC",
       "league": "Championship",
-      "elo": 1632.4,
       "adj_ppm": 1.5,
       "form": [
         "V",
@@ -13680,6 +12715,11 @@
           "r": "D"
         }
       ],
+      "rank": 8,
+      "table_played": 18,
+      "points": 28,
+      "gd": 1,
+      "elo": 1632.4,
       "elo_source": "csv_history"
     },
     {
@@ -13790,29 +12830,8 @@
       "elo_source": "csv_history"
     },
     {
-      "team": "Coritiba",
-      "league": "Brasileirao Serie A",
-      "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
-      "rank": 12,
-      "table_played": 36,
-      "points": 45,
-      "gd": -11,
-      "elo": 1631.1,
-      "elo_source": "csv_history"
-    },
-    {
       "team": "Coritiba FBC",
       "league": "Brasileirao Serie A",
-      "elo": 1631.1,
       "adj_ppm": 1.36,
       "form": [
         "V",
@@ -13874,12 +12893,17 @@
           "r": "D"
         }
       ],
+      "rank": 12,
+      "table_played": 36,
+      "points": 45,
+      "gd": -11,
+      "elo": 1631.1,
       "elo_source": "csv_history"
     },
     {
       "team": "ES Troyes AC",
       "league": "Ligue 1",
-      "elo": 1631.0,
+      "elo": 1631,
       "adj_ppm": 1.53,
       "form": [
         "V",
@@ -13960,33 +12984,12 @@
       "table_played": 12,
       "points": 11,
       "gd": -11,
-      "elo": 1631.0,
-      "elo_source": "csv_history"
-    },
-    {
-      "team": "Coventry City",
-      "league": "Premier League",
-      "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
-      "rank": 16,
-      "table_played": 12,
-      "points": 12,
-      "gd": -11,
-      "elo": 1630.9,
+      "elo": 1631,
       "elo_source": "csv_history"
     },
     {
       "team": "Coventry City FC",
       "league": "Premier League",
-      "elo": 1630.9,
       "adj_ppm": 1.34,
       "form": [
         "V",
@@ -14048,12 +13051,17 @@
           "r": "D"
         }
       ],
+      "rank": 16,
+      "table_played": 12,
+      "points": 12,
+      "gd": -11,
+      "elo": 1630.9,
       "elo_source": "csv_history"
     },
     {
       "team": "Sevilla",
       "league": "La Liga",
-      "elo": 1630.0,
+      "elo": 1630,
       "adj_ppm": 1.34,
       "form": [
         "N",
@@ -14333,27 +13341,11 @@
           "r": "D"
         }
       ],
-      "elo_source": "csv_history"
-    },
-    {
-      "team": "Fiorentina",
-      "league": "Serie A",
-      "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
+      "elo_source": "csv_history",
       "rank": 16,
       "table_played": 12,
       "points": 9,
-      "gd": -11,
-      "elo": 1626.9,
-      "elo_source": "csv_history"
+      "gd": -11
     },
     {
       "team": "Real Salt Lake",
@@ -14376,29 +13368,8 @@
       "elo_source": "csv_history"
     },
     {
-      "team": "Genoa",
-      "league": "Serie A",
-      "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
-      "rank": 11,
-      "table_played": 13,
-      "points": 16,
-      "gd": -7,
-      "elo": 1625.6,
-      "elo_source": "csv_history"
-    },
-    {
       "team": "Genoa CFC",
       "league": "Serie A",
-      "elo": 1625.6,
       "adj_ppm": 1.97,
       "form": [
         "V",
@@ -14460,6 +13431,11 @@
           "r": "V"
         }
       ],
+      "rank": 11,
+      "table_played": 13,
+      "points": 16,
+      "gd": -7,
+      "elo": 1625.6,
       "elo_source": "csv_history"
     },
     {
@@ -14576,7 +13552,7 @@
     {
       "team": "Levante",
       "league": "La Liga",
-      "elo": 1624.0,
+      "elo": 1624,
       "adj_ppm": 1.33,
       "form": [
         "N",
@@ -14645,29 +13621,8 @@
       "elo_source": "csv_history"
     },
     {
-      "team": "Moreirense",
-      "league": "Liga Portugal",
-      "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
-      "rank": 10,
-      "table_played": 12,
-      "points": 14,
-      "gd": -7,
-      "elo": 1623.8,
-      "elo_source": "csv_history"
-    },
-    {
       "team": "Moreirense FC",
       "league": "Liga Portugal",
-      "elo": 1623.8,
       "adj_ppm": 1.51,
       "form": [
         "D",
@@ -14729,6 +13684,11 @@
           "r": "N"
         }
       ],
+      "rank": 10,
+      "table_played": 12,
+      "points": 14,
+      "gd": -7,
+      "elo": 1623.8,
       "elo_source": "csv_history"
     },
     {
@@ -14819,29 +13779,8 @@
       "elo_source": "csv_history"
     },
     {
-      "team": "Alverca",
-      "league": "Liga Portugal",
-      "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
-      "rank": 9,
-      "table_played": 12,
-      "points": 15,
-      "gd": 0,
-      "elo": 1622.2,
-      "elo_source": "csv_history"
-    },
-    {
       "team": "FC Alverca",
       "league": "Liga Portugal",
-      "elo": 1622.2,
       "adj_ppm": 1.52,
       "form": [
         "N",
@@ -14903,6 +13842,11 @@
           "r": "V"
         }
       ],
+      "rank": 9,
+      "table_played": 12,
+      "points": 15,
+      "gd": 0,
+      "elo": 1622.2,
       "elo_source": "csv_history"
     },
     {
@@ -15009,7 +13953,7 @@
       "table_played": 16,
       "points": 20,
       "gd": -2,
-      "elo": 1622.0,
+      "elo": 1622,
       "elo_source": "csv_history"
     },
     {
@@ -15077,27 +14021,11 @@
           "r": "D"
         }
       ],
-      "elo_source": "csv_history"
-    },
-    {
-      "team": "Schalke 04",
-      "league": "Bundesliga",
-      "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
+      "elo_source": "csv_history",
       "rank": 16,
       "table_played": 11,
       "points": 7,
-      "gd": -13,
-      "elo": 1621.7,
-      "elo_source": "csv_history"
+      "gd": -13
     },
     {
       "team": "CS Marítimo",
@@ -15310,7 +14238,7 @@
       "table_played": 13,
       "points": 12,
       "gd": -13,
-      "elo": 1618.0,
+      "elo": 1618,
       "elo_source": "csv_history"
     },
     {
@@ -15330,7 +14258,7 @@
       "table_played": 34,
       "points": 43,
       "gd": -3,
-      "elo": 1616.0,
+      "elo": 1616,
       "elo_source": "csv_history"
     },
     {
@@ -15587,29 +14515,8 @@
       "elo_source": "csv_history"
     },
     {
-      "team": "Torino",
-      "league": "Serie A",
-      "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
-      "rank": 13,
-      "table_played": 13,
-      "points": 14,
-      "gd": -4,
-      "elo": 1614.1,
-      "elo_source": "csv_history"
-    },
-    {
       "team": "Torino FC",
       "league": "Serie A",
-      "elo": 1614.1,
       "adj_ppm": 1.21,
       "form": [
         "D",
@@ -15671,6 +14578,11 @@
           "r": "V"
         }
       ],
+      "rank": 13,
+      "table_played": 13,
+      "points": 14,
+      "gd": -4,
+      "elo": 1614.1,
       "elo_source": "csv_history"
     },
     {
@@ -15761,7 +14673,7 @@
       "table_played": 16,
       "points": 13,
       "gd": -6,
-      "elo": 1613.0,
+      "elo": 1613,
       "elo_source": "csv_history"
     },
     {
@@ -15805,29 +14717,8 @@
       "elo_source": "csv_history"
     },
     {
-      "team": "Bristol City",
-      "league": "Championship",
-      "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
-      "rank": 17,
-      "table_played": 18,
-      "points": 19,
-      "gd": -11,
-      "elo": 1610.6,
-      "elo_source": "csv_history"
-    },
-    {
       "team": "Bristol City FC",
       "league": "Championship",
-      "elo": 1610.6,
       "adj_ppm": 1.26,
       "form": [
         "N",
@@ -15889,32 +14780,16 @@
           "r": "V"
         }
       ],
-      "elo_source": "csv_history"
-    },
-    {
-      "team": "Bolton Wanderers",
-      "league": "Championship",
-      "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
-      "rank": 15,
+      "rank": 17,
       "table_played": 18,
-      "points": 21,
-      "gd": -9,
-      "elo": 1609.8,
+      "points": 19,
+      "gd": -11,
+      "elo": 1610.6,
       "elo_source": "csv_history"
     },
     {
       "team": "Bolton Wanderers FC",
       "league": "Championship",
-      "elo": 1609.8,
       "adj_ppm": 1.15,
       "form": [
         "D",
@@ -15976,32 +14851,16 @@
           "r": "D"
         }
       ],
-      "elo_source": "csv_history"
-    },
-    {
-      "team": "Tottenham Hotspur",
-      "league": "Premier League",
-      "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
-      "rank": 10,
-      "table_played": 11,
-      "points": 15,
-      "gd": 1,
-      "elo": 1609.6,
+      "rank": 15,
+      "table_played": 18,
+      "points": 21,
+      "gd": -9,
+      "elo": 1609.8,
       "elo_source": "csv_history"
     },
     {
       "team": "Tottenham Hotspur FC",
       "league": "Premier League",
-      "elo": 1609.6,
       "adj_ppm": 1.96,
       "form": [
         "V",
@@ -16063,6 +14922,11 @@
           "r": "V"
         }
       ],
+      "rank": 10,
+      "table_played": 11,
+      "points": 15,
+      "gd": 1,
+      "elo": 1609.6,
       "elo_source": "csv_history"
     },
     {
@@ -16086,29 +14950,8 @@
       "elo_source": "csv_history"
     },
     {
-      "team": "Internacional",
-      "league": "Brasileirao Serie A",
-      "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
-      "rank": 18,
-      "table_played": 36,
-      "points": 38,
-      "gd": -8,
-      "elo": 1608.8,
-      "elo_source": "csv_history"
-    },
-    {
       "team": "SC Internacional",
       "league": "Brasileirao Serie A",
-      "elo": 1608.8,
       "adj_ppm": 1.44,
       "form": [
         "D",
@@ -16170,6 +15013,11 @@
           "r": "V"
         }
       ],
+      "rank": 18,
+      "table_played": 36,
+      "points": 38,
+      "gd": -8,
+      "elo": 1608.8,
       "elo_source": "csv_history"
     },
     {
@@ -16333,7 +15181,7 @@
     {
       "team": "Osasuna",
       "league": "La Liga",
-      "elo": 1606.0,
+      "elo": 1606,
       "adj_ppm": 1.48,
       "form": [
         "V",
@@ -16464,7 +15312,7 @@
     {
       "team": "IF Brommapojkarna",
       "league": "Allsvenskan",
-      "elo": 1602.0,
+      "elo": 1602,
       "adj_ppm": 1.28,
       "form": [
         "D",
@@ -16549,7 +15397,7 @@
       "table_played": 13,
       "points": 15,
       "gd": -5,
-      "elo": 1602.0,
+      "elo": 1602,
       "elo_source": "csv_history"
     },
     {
@@ -16751,29 +15599,8 @@
       "elo_source": "csv_history"
     },
     {
-      "team": "Lincoln City",
-      "league": "Championship",
-      "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
-      "rank": 21,
-      "table_played": 18,
-      "points": 16,
-      "gd": -16,
-      "elo": 1595.5,
-      "elo_source": "csv_history"
-    },
-    {
       "team": "Lincoln City FC",
       "league": "Championship",
-      "elo": 1595.5,
       "adj_ppm": 0.85,
       "form": [
         "D",
@@ -16835,32 +15662,16 @@
           "r": "D"
         }
       ],
-      "elo_source": "csv_history"
-    },
-    {
-      "team": "Crystal Palace",
-      "league": "Premier League",
-      "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
-      "rank": 20,
-      "table_played": 11,
-      "points": 7,
-      "gd": -15,
+      "rank": 21,
+      "table_played": 18,
+      "points": 16,
+      "gd": -16,
       "elo": 1595.5,
       "elo_source": "csv_history"
     },
     {
       "team": "Crystal Palace FC",
       "league": "Premier League",
-      "elo": 1595.5,
       "adj_ppm": 0.94,
       "form": [
         "D",
@@ -16922,6 +15733,11 @@
           "r": "D"
         }
       ],
+      "rank": 20,
+      "table_played": 11,
+      "points": 7,
+      "gd": -15,
+      "elo": 1595.5,
       "elo_source": "csv_history"
     },
     {
@@ -17032,13 +15848,13 @@
       "table_played": 13,
       "points": 8,
       "gd": -15,
-      "elo": 1589.0,
+      "elo": 1589,
       "elo_source": "csv_history"
     },
     {
       "team": "Parma Calcio 1913",
       "league": "Serie A",
-      "elo": 1589.0,
+      "elo": 1589,
       "adj_ppm": 1.37,
       "form": [
         "D",
@@ -17328,29 +16144,8 @@
       "elo_source": "csv_history"
     },
     {
-      "team": "Charlton Athletic",
-      "league": "Championship",
-      "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
-      "rank": 16,
-      "table_played": 18,
-      "points": 20,
-      "gd": -8,
-      "elo": 1586.2,
-      "elo_source": "csv_history"
-    },
-    {
       "team": "Charlton Athletic FC",
       "league": "Championship",
-      "elo": 1586.2,
       "adj_ppm": 1.44,
       "form": [
         "V",
@@ -17412,6 +16207,11 @@
           "r": "D"
         }
       ],
+      "rank": 16,
+      "table_played": 18,
+      "points": 20,
+      "gd": -8,
+      "elo": 1586.2,
       "elo_source": "csv_history"
     },
     {
@@ -17486,29 +16286,8 @@
       "elo_source": "csv_history"
     },
     {
-      "team": "Sheffield United",
-      "league": "Championship",
-      "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
-      "rank": 10,
-      "table_played": 18,
-      "points": 27,
-      "gd": 6,
-      "elo": 1584.6,
-      "elo_source": "csv_history"
-    },
-    {
       "team": "Sheffield United FC",
       "league": "Championship",
-      "elo": 1584.6,
       "adj_ppm": 1.81,
       "form": [
         "N",
@@ -17570,6 +16349,11 @@
           "r": "V"
         }
       ],
+      "rank": 10,
+      "table_played": 18,
+      "points": 27,
+      "gd": 6,
+      "elo": 1584.6,
       "elo_source": "csv_history"
     },
     {
@@ -17740,29 +16524,8 @@
       "elo_source": "csv_history"
     },
     {
-      "team": "Derby County",
-      "league": "Championship",
-      "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
-      "rank": 24,
-      "table_played": 18,
-      "points": 11,
-      "gd": -21,
-      "elo": 1578.1,
-      "elo_source": "csv_history"
-    },
-    {
       "team": "Derby County FC",
       "league": "Championship",
-      "elo": 1578.1,
       "adj_ppm": 1.26,
       "form": [
         "D",
@@ -17824,32 +16587,16 @@
           "r": "D"
         }
       ],
-      "elo_source": "csv_history"
-    },
-    {
-      "team": "Cardiff City",
-      "league": "Championship",
-      "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
-      "rank": 18,
-      "table_played": 17,
-      "points": 18,
-      "gd": -5,
-      "elo": 1577.6,
+      "rank": 24,
+      "table_played": 18,
+      "points": 11,
+      "gd": -21,
+      "elo": 1578.1,
       "elo_source": "csv_history"
     },
     {
       "team": "Cardiff City FC",
       "league": "Championship",
-      "elo": 1577.6,
       "adj_ppm": 1.28,
       "form": [
         "D",
@@ -17911,6 +16658,11 @@
           "r": "D"
         }
       ],
+      "rank": 18,
+      "table_played": 17,
+      "points": 18,
+      "gd": -5,
+      "elo": 1577.6,
       "elo_source": "csv_history"
     },
     {
@@ -17930,7 +16682,7 @@
       "table_played": 15,
       "points": 17,
       "gd": -3,
-      "elo": 1577.0,
+      "elo": 1577,
       "elo_source": "csv_history"
     },
     {
@@ -18025,29 +16777,8 @@
       "elo_source": "csv_history"
     },
     {
-      "team": "Casa Pia",
-      "league": "Liga Portugal",
-      "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
-      "rank": 16,
-      "table_played": 11,
-      "points": 8,
-      "gd": -14,
-      "elo": 1570.4,
-      "elo_source": "csv_history"
-    },
-    {
       "team": "Casa Pia AC",
       "league": "Liga Portugal",
-      "elo": 1570.4,
       "adj_ppm": 1.64,
       "form": [
         "N",
@@ -18109,6 +16840,11 @@
           "r": "V"
         }
       ],
+      "rank": 16,
+      "table_played": 11,
+      "points": 8,
+      "gd": -14,
+      "elo": 1570.4,
       "elo_source": "csv_history"
     },
     {
@@ -18223,29 +16959,8 @@
       "elo_source": "csv_history"
     },
     {
-      "team": "Rio Ave",
-      "league": "Liga Portugal",
-      "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
-      "rank": 17,
-      "table_played": 12,
-      "points": 8,
-      "gd": -15,
-      "elo": 1565.4,
-      "elo_source": "csv_history"
-    },
-    {
       "team": "Rio Ave FC",
       "league": "Liga Portugal",
-      "elo": 1565.4,
       "adj_ppm": 1.22,
       "form": [
         "D",
@@ -18307,6 +17022,11 @@
           "r": "D"
         }
       ],
+      "rank": 17,
+      "table_played": 12,
+      "points": 8,
+      "gd": -15,
+      "elo": 1565.4,
       "elo_source": "csv_history"
     },
     {
@@ -18397,29 +17117,8 @@
       "elo_source": "csv_history"
     },
     {
-      "team": "Preston North End",
-      "league": "Championship",
-      "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
-      "rank": 23,
-      "table_played": 18,
-      "points": 13,
-      "gd": -13,
-      "elo": 1563.1,
-      "elo_source": "csv_history"
-    },
-    {
       "team": "Preston North End FC",
       "league": "Championship",
-      "elo": 1563.1,
       "adj_ppm": 1.64,
       "form": [
         "V",
@@ -18481,6 +17180,11 @@
           "r": "D"
         }
       ],
+      "rank": 23,
+      "table_played": 18,
+      "points": 13,
+      "gd": -13,
+      "elo": 1563.1,
       "elo_source": "csv_history"
     },
     {
@@ -18769,29 +17473,8 @@
       "elo_source": "csv_history"
     },
     {
-      "team": "Watford",
-      "league": "Championship",
-      "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
-      "rank": 20,
-      "table_played": 18,
-      "points": 16,
-      "gd": -15,
-      "elo": 1554.9,
-      "elo_source": "csv_history"
-    },
-    {
       "team": "Watford FC",
       "league": "Championship",
-      "elo": 1554.9,
       "adj_ppm": 1.31,
       "form": [
         "D",
@@ -18853,6 +17536,11 @@
           "r": "D"
         }
       ],
+      "rank": 20,
+      "table_played": 18,
+      "points": 16,
+      "gd": -15,
+      "elo": 1554.9,
       "elo_source": "csv_history"
     },
     {
@@ -18869,7 +17557,7 @@
       ],
       "played": 79,
       "has_history": true,
-      "gf_pg": 1.0,
+      "gf_pg": 1,
       "ga_pg": 1.62,
       "over25_pct": 40,
       "btts_pct": 40,
@@ -18959,7 +17647,7 @@
       "table_played": 13,
       "points": 10,
       "gd": -12,
-      "elo": 1549.0,
+      "elo": 1549,
       "elo_source": "csv_history"
     },
     {
@@ -19107,8 +17795,8 @@
       ],
       "played": 37,
       "has_history": true,
-      "gf_pg": 1.0,
-      "ga_pg": 2.0,
+      "gf_pg": 1,
+      "ga_pg": 2,
       "over25_pct": 60,
       "btts_pct": 40,
       "split_goals": {
@@ -19292,29 +17980,8 @@
       "elo_source": "csv_history"
     },
     {
-      "team": "Venezia",
-      "league": "Serie A",
-      "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
-      "rank": 19,
-      "table_played": 13,
-      "points": 7,
-      "gd": -17,
-      "elo": 1535.7,
-      "elo_source": "csv_history"
-    },
-    {
       "team": "Venezia FC",
       "league": "Serie A",
-      "elo": 1535.7,
       "adj_ppm": 1.41,
       "form": [
         "D",
@@ -19376,32 +18043,16 @@
           "r": "D"
         }
       ],
-      "elo_source": "csv_history"
-    },
-    {
-      "team": "Ipswich Town",
-      "league": "Premier League",
-      "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
-      "rank": 15,
-      "table_played": 12,
-      "points": 12,
-      "gd": -7,
-      "elo": 1532.4,
+      "rank": 19,
+      "table_played": 13,
+      "points": 7,
+      "gd": -17,
+      "elo": 1535.7,
       "elo_source": "csv_history"
     },
     {
       "team": "Ipswich Town FC",
       "league": "Premier League",
-      "elo": 1532.4,
       "adj_ppm": 1.26,
       "form": [
         "D",
@@ -19463,6 +18114,11 @@
           "r": "D"
         }
       ],
+      "rank": 15,
+      "table_played": 12,
+      "points": 12,
+      "gd": -7,
+      "elo": 1532.4,
       "elo_source": "csv_history"
     },
     {
@@ -19590,27 +18246,11 @@
           "r": "D"
         }
       ],
-      "elo_source": "csv_history"
-    },
-    {
-      "team": "Monza",
-      "league": "Serie A",
-      "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
+      "elo_source": "csv_history",
       "rank": 14,
       "table_played": 12,
       "points": 10,
-      "gd": -5,
-      "elo": 1498.5,
-      "elo_source": "csv_history"
+      "gd": -5
     },
     {
       "team": "Willem II",
