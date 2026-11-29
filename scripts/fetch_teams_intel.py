@@ -47,8 +47,8 @@ BASE_ELO = 1650.0
 # League feeds and match feeds often use different display labels for the same club.
 # Strip only standalone association abbreviations at the beginning/end of a name.
 TEAM_LABEL_TOKENS = ("AFC", "FBC", "SSC", "ACF", "CFC", "FC", "CF", "SC", "AC", "AS", "RC", "CD", "UD", "CA", "EC", "CR", "SE")
-_TEAM_PREFIX_RE = re.compile(r"^(?:" + "|".join(TEAM_LABEL_TOKENS) + r")\\.?\\s+", re.IGNORECASE)
-_TEAM_SUFFIX_RE = re.compile(r"\\s+(?:" + "|".join(TEAM_LABEL_TOKENS) + r")\\.?$", re.IGNORECASE)
+_TEAM_PREFIX_RE = re.compile(r"^(?:" + "|".join(TEAM_LABEL_TOKENS) + r")\.?\s+", re.IGNORECASE)
+_TEAM_SUFFIX_RE = re.compile(r"\s+(?:" + "|".join(TEAM_LABEL_TOKENS) + r")\.?$", re.IGNORECASE)
 
 
 def club_key(league, team):
