@@ -1,5 +1,5 @@
-const CACHE_NAME = 'quantpitch-v12';
-const ASSETS = ['./', './index.html', './styles.css', './app.js', './match-details-ui.js', './clubs-ui.js', './manifest.json'];
+const CACHE_NAME = 'quantpitch-v13';
+const ASSETS = ['./', './index.html', './styles.css', './app.js', './match-details-ui.js', './clubs-ui.js', './data/matches.json', './data/teams_intel.json', './data/picks_history.json', './manifest.json'];
 
 self.addEventListener('install', (e) => {
   self.skipWaiting();
@@ -22,6 +22,9 @@ self.addEventListener('fetch', (e) => {
         caches.open(CACHE_NAME).then((c) => c.put(e.request, copy)).catch(() => {});
         return res;
       })
-      .catch(() => caches.match(e.request))
+      .catch(async () => {
+        const cached = await caches.match(e.request, { ignoreSearch: true });
+        return cached || new Response('Offline', { status: 503, statusText: 'Offline' });
+      })
   );
 });
