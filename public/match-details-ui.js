@@ -445,13 +445,15 @@
     const sel = document.getElementById('auto-match-select');
     if (!sel || !allOptions.length) return;
     const prev = sel.value;
-    if (!selectedDay && sel.options.length === allOptions.length) return;
-    sel.innerHTML = '';
-    const emptyOption = allOptions.find(o => o.value === '') || { value: '', text: '-- Sélectionner un match --', day: '' };
     const matchesForDay = selectedDay
       ? allOptions.filter(o => o.value !== '' && o.day === selectedDay)
       : allOptions.filter(o => o.value !== '');
+    const emptyOption = {
+      ...(allOptions.find(o => o.value === '') || { value: '', text: '-- Sélectionner un match --', day: '' }),
+      text: `-- Match (${matchesForDay.length}) --`
+    };
     const filtered = [emptyOption, ...matchesForDay];
+    sel.innerHTML = '';
     filtered.forEach(o => {
       const opt = document.createElement('option');
       opt.value = o.value;
@@ -463,7 +465,6 @@
       sel.dispatchEvent(new Event('change'));
     }
   }
-
   function injectCalendarBar() {
     const sel = document.getElementById('auto-match-select');
     const card = sel?.closest('.card');
