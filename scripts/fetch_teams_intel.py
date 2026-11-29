@@ -152,7 +152,7 @@ def build_clubs_from_matches(matches):
             ga_total = float(goals.get("conceded", goals.get("ga", 0)) or 0)
             denominator = max(1, played)
             trend_count = max(1, trends.get("n", 0))
-            clubs[key] = {
+            candidate = {
                 "team": name,
                 "league": league,
                 "elo": intel.get(f"{side}_elo", BASE_ELO),
@@ -167,6 +167,9 @@ def build_clubs_from_matches(matches):
                 "split_goals": split.get("goals") or {},
                 "recent": recent[:5],
             }
+            current = clubs.get(key)
+            if current is None or played >= int(current.get("played", 0) or 0):
+                clubs[key] = candidate
     return clubs
 
 
