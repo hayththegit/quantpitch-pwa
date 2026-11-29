@@ -512,7 +512,11 @@ def main() -> None:
         "Liga Portugal": "P1", "Jupiler Pro League": "B1",
         "Championship": "E1", "Scottish Premiership": "SC0", "Super Lig": "T1",
     }
-    hist_cache = {lg: load_history(c, ["2627", "2526", "2425"]) for lg, c in div_codes.items()}
+    history_seasons = season_codes()
+    oldest_start = int(history_seasons[-1][:2]) - 1
+    oldest_end = int(history_seasons[-1][2:]) - 1
+    history_seasons.append(f"{oldest_start:02d}{oldest_end:02d}")
+    hist_cache = {lg: load_history(c, history_seasons) for lg, c in div_codes.items()}
 
     new_div_codes = {
         "Brasileirao Serie A": "BRA",
@@ -522,6 +526,7 @@ def main() -> None:
         "Allsvenskan": "SWE",
     }
     import csv as _csv, io as _io, datetime as _dt
+    history_cutoff = _dt.datetime.now(_dt.timezone.utc).date() - _dt.timedelta(days=450)
     from match_details import norm as _norm, parse_dt as _parse_dt
 
     for lg, code in new_div_codes.items():
@@ -553,14 +558,14 @@ def main() -> None:
                     ih, ia = int(float(hg)), int(float(ag))
                 except ValueError:
                     continue
+                d_raw = r.get("Date") or r.get("date") or ""
+                dt_parsed = _parse_dt(d_raw) if d_raw else _dt.date(1970, 1, 1)
+                if dt_parsed < history_cutoff:
+                    continue
                 nh, na = _norm(h), _norm(a)
                 for k, s, c in ((nh, ih, ia), (na, ia, ih)):
                     g = goals.setdefault(k, {"played": 0, "scored": 0, "conceded": 0})
                     g["played"] += 1; g["scored"] += s; g["conceded"] += c
-                d_raw = r.get("Date") or r.get("date") or ""
-                dt_parsed = _parse_dt(d_raw) if d_raw else _dt.date(1970, 1, 1)
-                if dt_parsed < _dt.date(2024, 1, 1):
-                    continue
                 rec = {
                     "d": dt_parsed,
                     "h": h, "a": a, "nh": nh, "na": na,

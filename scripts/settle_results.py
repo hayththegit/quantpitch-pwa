@@ -149,10 +149,18 @@ def main():
         elif not history[key].get("data_quality"):
             history[key]["data_quality"] = dq
 
-    # 2. Récupérer les scores terminés sur les 3 derniers jours
+    # Rechercher les jours récents et tous les jours ayant encore des paris en attente.
     today = datetime.datetime.now(datetime.timezone.utc).date()
-    days_check = [(today - datetime.timedelta(days=offset)).strftime("%Y%m%d") for offset in range(0, 4)]
-    finals = fetch_final_scores(days_check)
+    days_check = {(today - datetime.timedelta(days=offset)).strftime("%Y%m%d") for offset in range(4)}
+    for item in history.values():
+        if item.get("settled"):
+            continue
+        try:
+            pending_day = datetime.date.fromisoformat(str(item.get("day", ""))[:10])
+        except ValueError:
+            continue
+        days_check.add(pending_day.strftime("%Y%m%d"))
+    finals = fetch_final_scores(sorted(days_check))
 
     for key, item in history.items():
         if item.get("settled"):

@@ -9,9 +9,8 @@
   };
 
   function extractDay(text) {
-    const m = (text || "").match(/(\d{2})-(\d{2})/);
-    if (!m) return "";
-    return `${Number(m[1]) < 8 ? "2027" : "2026"}-${m[1]}-${m[2]}`;
+    const m = (text || "").match(/(\d{4}-\d{2}-\d{2})/);
+    return m ? m[1] : "";
   }
   let qpCurrentMatch = null;
   let qpSplitMode = 'global';
@@ -281,17 +280,6 @@
     }
   }
 
-  function qpSyncRho(m) {
-    const r = m && m.details && m.details.intel && m.details.intel.league_rho;
-    if (typeof r !== 'number' || Number.isNaN(r)) return;
-    if (typeof settings !== 'undefined' && settings.rho !== r) {
-      settings.rho = r;
-      const inp = document.getElementById('set-rho');
-      if (inp) inp.value = r;
-      if (typeof runAnalysis === 'function') runAnalysis();
-    }
-  }
-
   function renderDetails(m) {
     qpCurrentMatch = m;
     qpSyncRho(m);
@@ -449,7 +437,7 @@
     allOptions = [...sel.options].map(o => ({
       value: o.value,
       text: o.textContent,
-      day: extractDay(o.textContent)
+      day: (typeof loadedMatches !== "undefined" && loadedMatches[Number(o.value)]?.kickoff_utc?.slice(0, 10)) || extractDay(o.textContent)
     }));
   }
 
@@ -559,4 +547,3 @@
   }, 250);
 })();
 
-setInterval(() => { try { if (typeof decorateMarkets === 'function') decorateMarkets(); } catch (e) {} }, 600);

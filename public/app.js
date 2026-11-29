@@ -27,8 +27,11 @@ function sanitizeSettings(value) {
 }
 function saveSettings() { localStorage.setItem(STORAGE_SETTINGS, JSON.stringify(settings)); }
 function loadBets() {
-  try { const r = localStorage.getItem(STORAGE_BETS); return r ? JSON.parse(r) : []; }
+  try { const r = localStorage.getItem(STORAGE_BETS); return sanitizeBets(r ? JSON.parse(r) : []); }
   catch { return []; }
+}
+function sanitizeBets(value) {
+  return Array.isArray(value) ? value.filter(b => b && typeof b === 'object' && !Array.isArray(b)) : [];
 }
 function saveBets() { localStorage.setItem(STORAGE_BETS, JSON.stringify(bets)); }
 
@@ -99,7 +102,7 @@ window.QPModel = { computeMatchModel };
 
 function fmtPct(p) { return (p * 100).toFixed(1) + '%'; }
 function fmtOdd(p) { return p > 0.001 ? (1 / p).toFixed(2) : '999'; }
-function getCurrentBankroll() { return Math.max(0, Number(settings.bankroll) + bets.reduce((acc, b) => acc + (Number(b.pnl) || 0), 0)); }
+function getCurrentBankroll() { return Math.max(0, Number(settings.bankroll) + bets.reduce((acc, b) => acc + (Number(b.pnl) || 0) - (b.status === 'pending' ? (Number(b.stake) || 0) : 0), 0)); }
 function updateHeaderBankroll() { document.getElementById('header-bankroll').textContent = `${getCurrentBankroll().toFixed(2)} ${settings.currency}`; }
 
 function renderMatchOptions(leagueFilter = 'ALL') {
@@ -224,12 +227,12 @@ function runAnalysis() {
   lastModel = {
     homeName, awayName,
     ...computeMatchModel({
-      homeXg: parseFloat(document.getElementById('home-xg').value) || 1.4,
-      homeXga: parseFloat(document.getElementById('home-xga').value) || 1.1,
-      awayXg: parseFloat(document.getElementById('away-xg').value) || 1.2,
-      awayXga: parseFloat(document.getElementById('away-xga').value) || 1.3,
-      leagueHome: parseFloat(document.getElementById('league-home-avg').value) || 1.52,
-      leagueAway: parseFloat(document.getElementById('league-away-avg').value) || 1.21,
+      homeXg: finiteInput(document.getElementById('home-xg').value, 1.4, 0, 10),
+      homeXga: finiteInput(document.getElementById('home-xga').value, 1.1, 0, 10),
+      awayXg: finiteInput(document.getElementById('away-xg').value, 1.2, 0, 10),
+      awayXga: finiteInput(document.getElementById('away-xga').value, 1.3, 0, 10),
+      leagueHome: finiteInput(document.getElementById('league-home-avg').value, 1.52, 0.2, 5),
+      leagueAway: finiteInput(document.getElementById('league-away-avg').value, 1.21, 0.2, 5),
       rho: Number(settings.rho)
     })
   };
@@ -402,7 +405,7 @@ function scanValueBets(force = false) {
     const fk = ev > 0 ? ev / (c.odd - 1) : 0;
     const pct = Math.min(fk * Number(settings.kellyFraction) * 100, Number(settings.maxStakePct));
     const stake = ev > 0 ? (br * pct) / 100 : 0;
-    const ok = ev > 0.015;
+    const ok = ev > 0.015 && stake > 0;
     return `<div class="value-item ${ok ? 'positive' : ''}">
       <div class="value-top"><strong>${c.label}</strong><span class="badge ${ok ? 'badge-ev' : 'badge-no'}">${evPct >= 0 ? '+' : ''}${evPct.toFixed(1)}% EV</span></div>
       <div class="value-metrics">
@@ -505,7 +508,7 @@ document.getElementById('btn-export-json').addEventListener('click', () => {
 });
 document.getElementById('input-import-json').addEventListener('change', (e) => {
   const f = e.target.files[0]; if (!f) return; const r = new FileReader();
-  r.onload = () => { try { const d = JSON.parse(r.result); if (d.settings) settings = sanitizeSettings(d.settings); if (Array.isArray(d.bets)) bets = d.bets; saveSettings(); saveBets(); hydrateSettingsForm(); updateHeaderBankroll(); renderJournal(); runAnalysis(); alert('Importé.'); } catch { alert('JSON invalide'); } };
+  r.onload = () => { try { const d = JSON.parse(r.result); if (d.settings) settings = sanitizeSettings(d.settings); if (Array.isArray(d.bets)) bets = sanitizeBets(d.bets); saveSettings(); saveBets(); hydrateSettingsForm(); updateHeaderBankroll(); renderJournal(); runAnalysis(); alert('Importé.'); } catch { alert('JSON invalide'); } };
   r.readAsText(f);
 });
 document.getElementById('btn-reset-bets').addEventListener('click', () => { if (confirm('Vider tout le journal ?')) { bets = []; saveBets(); renderJournal(); updateHeaderBankroll(); } });
