@@ -459,7 +459,7 @@
     const prev = sel.value;
     if (!selectedDay && sel.options.length === allOptions.length) return;
     sel.innerHTML = '';
-    const filtered = selectedDay ? allOptions.filter(o => o.day === selectedDay) : allOptions;
+    const filtered = selectedDay ? allOptions.filter(o => o.value === '' || o.day === selectedDay) : allOptions;
     filtered.forEach(o => {
       const opt = document.createElement('option');
       opt.value = o.value;
