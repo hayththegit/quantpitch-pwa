@@ -106,7 +106,7 @@
       leagueHome: m.league_home, leagueAway: m.league_away,
       rho: Number.isFinite(rho) ? rho : -0.08
     });
-    return { p1: model.p1, p2: model.p2, po25: model.o25, pu25: model.u25, pbtts: model.bttsYes };
+    return { p1: model.p1, px: model.px, p2: model.p2, lambdaH: model.lambdaH, lambdaA: model.lambdaA, po25: model.o25, pu25: model.u25, pbtts: model.bttsYes };
   }
 
   function qpSelectMatch(idx) {
@@ -123,101 +123,94 @@
     if (card) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
-  function renderTopSignals(cur) {
-    if (typeof loadedMatches === 'undefined' || !Array.isArray(loadedMatches) || !loadedMatches.length) return;
-    const dInp = document.querySelector('input[type="date"]');
-    const day = (cur && (cur.kickoff_utc || cur.kickoff) || (dInp && dInp.value) || '').slice(0, 10);
-    if (!day) return;
+  function qpEscape(value) {
+    return String(value ?? '').replace(/[&<>"']/g, (char) => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    })[char]);
+  }
+
+  function renderTopSignals() {
+    if (typeof loadedMatches === 'undefined' || !Array.isArray(loadedMatches)) return;
     const host = document.getElementById('qp-top-signals') || (() => {
-      const c = document.createElement('div');
-      c.id = 'qp-top-signals';
-      c.className = 'card';
-      c.style.marginBottom = '14px';
-      const det = document.getElementById('qp-match-details');
-      if (det && det.parentNode) det.parentNode.insertBefore(c, det);
-      return c;
+      const card = document.createElement('section');
+      card.id = 'qp-top-signals';
+      card.className = 'card';
+      card.style.marginBottom = '14px';
+      const analyze = document.getElementById('tab-analyze');
+      const anchor = analyze && analyze.querySelector('.card');
+      if (anchor) anchor.insertAdjacentElement('afterend', card);
+      return card;
     })();
     if (!host) return;
 
-    const picks = [];
-    loadedMatches.forEach((m, idx) => {
-      if ((m.kickoff_utc || m.kickoff || '').slice(0, 10) !== day) return;
-      if (m.details && m.details.pick && m.details.pick.pick_status === 'BLOCKED_PICK') return;
-      const st = qpDcScan(m);
-      const d = m.details || {}, it = d.intel || {};
-      const conf = it.confidence || 50, ed = it.elo_diff || 0;
-      const ht = (d.home_split && d.home_split.trends) || d.home_trends || {};
-      const at = (d.away_split && d.away_split.trends) || d.away_trends || {};
-      const tn = (ht.n || 0) + (at.n || 0);
-      const rO25 = tn ? ((ht.over25 || 0) + (at.over25 || 0)) / tn : 0.5;
-      const rBtts = tn ? ((ht.btts || 0) + (at.btts || 0)) / tn : 0.5;
-      const cands = [];
-      if (st.p1 >= 0.56) cands.push({ mkt: '1 (' + qpShort(m.home) + ')', p: st.p1, sc: st.p1 * 100 + conf * 0.25 + Math.max(0, ed / 15), tag: ed > 0 ? 'Elo +' + ed : '' });
-      if (st.p2 >= 0.54) cands.push({ mkt: '2 (' + qpShort(m.away) + ')', p: st.p2, sc: st.p2 * 100 + conf * 0.25 + Math.max(0, -ed / 15), tag: ed < 0 ? 'Elo +' + (-ed) : '' });
-      if (st.po25 >= 0.60) cands.push({ mkt: 'Over 2.5', p: st.po25, sc: st.po25 * 100 + conf * 0.25 + rO25 * 16, tag: tn ? 'Réel ' + ((ht.over25||0)+(at.over25||0)) + '/' + tn : '' });
-      if (st.pu25 >= 0.58) cands.push({ mkt: 'Under 2.5', p: st.pu25, sc: st.pu25 * 100 + conf * 0.25 + (1 - rO25) * 16, tag: tn ? 'Réel ' + (tn - (ht.over25||0) - (at.over25||0)) + '/' + tn : '' });
-      if (st.pbtts >= 0.60) cands.push({ mkt: 'BTTS Oui', p: st.pbtts, sc: st.pbtts * 100 + conf * 0.25 + rBtts * 16, tag: tn ? 'Réel ' + ((ht.btts||0)+(at.btts||0)) + '/' + tn : '' });
-      cands.sort((a, b) => b.sc - a.sc);
-      if (cands[0]) { const dupKey = (m.kickoff || m.kickoff_utc || '').slice(11, 16) + '|' + (m.home || '').slice(0, 8).toLowerCase();
-      if (!picks.some(p => ((p.m.kickoff || p.m.kickoff_utc || '').slice(11, 16) + '|' + (p.m.home || '').slice(0, 8).toLowerCase()) === dupKey)) {
-        picks.push({ idx, m, best: cands[0], conf });
-      }
-      }
+    const scheduled = loadedMatches.filter((match) => {
+      const status = String(match.status || '').toUpperCase();
+      return ['SCHEDULED', 'TIMED', 'STATUS_SCHEDULED', 'STATUS_PRE_EVENT'].includes(status);
     });
-
-    const seen = new Set();
-    const uniq = [];
-    picks.sort((a, b) => b.best.sc - a.best.sc);
-    for (const item of picks) {
-      const m = item.m;
-      const k = ((m.kickoff || m.kickoff_utc || '').slice(11, 16)) + '|' +
-        (m.home || '').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 7) + '|' +
-        (m.away || '').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 7);
-      if (seen.has(k)) continue;
-      seen.add(k);
-      uniq.push(item);
+    const dayInput = document.querySelector('#qp-date-picker');
+    const day = selectedDay || (dayInput && dayInput.value) ||
+      scheduled.map((m) => (m.kickoff_utc || m.kickoff || '').slice(0, 10)).filter(Boolean).sort()[0] || '';
+    if (!day) {
+      host.innerHTML = '<div class="card-header"><span class="card-title">COMPARAISON PRÉ-MATCH</span></div><div class="qp-empty-state">Aucune rencontre programmée à comparer.</div>';
+      return;
     }
-    const mktCnt = {}, top = [];
-    for (const item of uniq) {
-      const cat = item.best.mkt.startsWith('Over') || item.best.mkt.startsWith('Under') ? 'OU' : (item.best.mkt.startsWith('BTTS') ? 'BTTS' : '1X2');
-      if ((mktCnt[cat] || 0) >= 3) continue;
-      mktCnt[cat] = (mktCnt[cat] || 0) + 1;
-      top.push(item);
-      if (top.length >= 6) break;
-    }
-    if (!top.length) { host.style.display = 'none'; return; }
-    host.style.display = '';
-    const dLab = day.slice(8, 10) + '/' + day.slice(5, 7);
 
+    const ranked = [];
+    scheduled.forEach((match, index) => {
+      if ((match.kickoff_utc || match.kickoff || '').slice(0, 10) !== day) return;
+      if (match.data_quality !== 'full') return;
+      const details = match.details || {};
+      const homeSample = Array.isArray(details.home_recent) ? details.home_recent.length : 0;
+      const awaySample = Array.isArray(details.away_recent) ? details.away_recent.length : 0;
+      if (homeSample < 5 || awaySample < 5) return;
+      const model = window.QPModel.computeMatchModel({
+        homeXg: match.home_xg, homeXga: match.home_xga,
+        awayXg: match.away_xg, awayXga: match.away_xga,
+        leagueHome: match.league_home, leagueAway: match.league_away,
+        rho: Number.isFinite(details.intel?.league_rho) ? details.intel.league_rho : -0.08
+      });
+      const outcomes = [
+        { label: '1 · Domicile', probability: model.p1 },
+        { label: 'X · Nul', probability: model.px },
+        { label: '2 · Extérieur', probability: model.p2 }
+      ].sort((a, b) => b.probability - a.probability);
+      const sum = outcomes.reduce((total, outcome) => total + outcome.probability, 0);
+      if (!outcomes.every((outcome) => Number.isFinite(outcome.probability)) || Math.abs(sum - 1) > 0.001) return;
+      const gap = outcomes[0].probability - outcomes[1].probability;
+      if (gap < 0.08) return;
+      ranked.push({ match, index, model, outcomes, gap, homeSample, awaySample });
+    });
+    ranked.sort((a, b) => b.gap - a.gap ||
+      Math.abs(Number(b.match.details?.intel?.elo_diff) || 0) - Math.abs(Number(a.match.details?.intel?.elo_diff) || 0) ||
+      String(a.match.home || '').localeCompare(String(b.match.home || ''), 'fr'));
+    const visible = ranked.slice(0, 6);
+    const dayLabel = day.slice(8, 10) + '/' + day.slice(5, 7);
     host.innerHTML = `
-      <div class="card-header" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:${qpSignalsOpen ? '8px' : '0'};">
-        <span class="card-title">TOP SIGNAUX DU JOUR · ${dLab} (${top.length})</span>
-        <button type="button" id="qp-sig-toggle" style="padding:3px 8px;border-radius:6px;border:1px solid #1e293b;background:#0f172a;color:#94a3b8;font-size:11px;font-weight:600;cursor:pointer;">${qpSignalsOpen ? 'Masquer' : 'Afficher'}</button>
-      </div>
-      ${qpSignalsOpen ? `<div style="font-size:10px;color:#64748b;margin-bottom:6px;">Clique sur un signal pour charger le match · <span style="color:#94a3b8;">Conf.</span> = fiabilité /100 · <span style="color:#94a3b8;">Réel</span> = fréquence récente</div>` + top.map(({ idx, m, best, conf }) => {
-        const pct = (best.p * 100).toFixed(0);
-        const odd = (1 / best.p).toFixed(2);
-        const tm = (m.kickoff || m.kickoff_utc || '').slice(11, 16);
-        return `<div data-qp-idx="${idx}" style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 8px;margin-bottom:4px;border-radius:8px;background:rgba(15,23,42,0.55);border:1px solid rgba(30,41,59,0.75);cursor:pointer;">
-          <div style="min-width:0;">
-            <div style="font-size:10px;color:#64748b;">${tm} · ${m.league || ''}</div>
-            <div style="font-size:12px;font-weight:700;color:#f8fafc;line-height:1.3;">${m.home} vs ${m.away}</div>
-          </div>
-          <div style="flex-shrink:0;text-align:right;">
-            <div style="display:inline-block;padding:2px 7px;border-radius:999px;background:rgba(16,185,129,0.16);color:#34d399;font-size:11px;font-weight:800;">${best.mkt} · ${pct}% <span style="color:#94a3b8;font-weight:600;">@${odd}</span></div>
-            <div style="font-size:10px;color:#94a3b8;margin-top:2px;">${best.tag ? best.tag + ' · ' : ''}Conf. ${conf}</div>
-          </div>
-        </div>`;
-      }).join('') : ''}`;
-
-    const tgl = document.getElementById('qp-sig-toggle');
-    if (tgl) tgl.onclick = () => { qpSignalsOpen = !qpSignalsOpen; renderTopSignals(qpCurrentMatch); };
-    host.querySelectorAll('[data-qp-idx]').forEach(el => {
-      el.onclick = () => {
-        qpSelectMatch(Number(el.dataset.qpIdx));
-        const topCard = document.querySelector('.card');
-        if (topCard) topCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      };
+      <div class="card-header"><span class="card-title">COMPARAISON PRÉ-MATCH · ${dayLabel} (${visible.length})</span></div>
+      <p class="helper-text">Comparaison des probabilités 1/X/2 du même modèle que l’analyse du match. Filtre opérationnel : écart d’au moins 8 points, données complètes et 5 matchs récents par équipe. Ce seuil n’est pas calibré statistiquement et ne constitue pas une recommandation.</p>
+      ${visible.length ? visible.map(({ match, index, outcomes, gap, homeSample, awaySample }) => {
+        const rawTime = (match.kickoff_utc || match.kickoff || '').slice(11, 16);
+        const time = match.kickoff_time_estimated || !rawTime ? 'Horaire à confirmer' : rawTime + ' UTC';
+        const elo = Number(match.details?.intel?.elo_diff);
+        const eloText = Number.isFinite(elo) ? (elo > 0 ? '+' : '') + Math.round(elo) : 'N/D';
+        const probs = outcomes.map((outcome) => `${outcome.label}: ${(outcome.probability * 100).toFixed(1)} %`).join(' · ');
+        return `<button type="button" class="qp-signal-card" data-qp-idx="${loadedMatches.indexOf(match)}" style="display:block;width:100%;text-align:left;padding:10px;margin:7px 0;border-radius:8px;background:#0b1220;border:1px solid #1e293b;color:inherit;cursor:pointer;">
+          <strong>${qpEscape(match.home)} — ${qpEscape(match.away)}</strong>
+          <div class="helper-text">${qpEscape(time)} · ${qpEscape(match.league || 'Compétition non indiquée')}</div>
+          <div>${qpEscape(probs)}</div>
+          <div class="helper-text">Écart principal : +${(gap * 100).toFixed(1)} points · Elo : ${qpEscape(eloText)} · Échantillon : ${homeSample}/${awaySample}</div>
+          <div class="helper-text">Source : ${qpEscape(match.fixture_source || 'Source non indiquée')}</div>
+        </button>`;
+      }).join('') : '<div class="qp-empty-state">Aucune rencontre ne répond aux critères de comparaison pour cette date.</div>'}
+    `;
+    host.querySelectorAll('[data-qp-idx]').forEach((card) => {
+      card.addEventListener('click', () => {
+        const match = loadedMatches[Number(card.dataset.qpIdx)];
+        if (match && typeof window.selectMatchById === 'function') {
+          window.selectMatchById(match.id);
+          document.getElementById('tab-analyze')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
     });
   }
 
@@ -254,7 +247,7 @@
     else if (diff <= -90) force = `${aN} supérieur sur le papier malgré le déplacement (+${-diff} Elo)`;
     else if (diff <= -35) force = `Léger avantage visiteur pour ${aN} (+${-diff} Elo)`;
 
-    const totG = ((st.lh != null && st.la != null) ? (st.lh + st.la) : ((m.home_xg || 1.4) + (m.away_xg || 1.2))).toFixed(1);
+    const totG = (st.lambdaH + st.lambdaA).toFixed(1);
     let pace = `Rythme modéré (${totG} buts attendus)`;
     if (st.po25 >= 0.65) pace = `Rencontre annoncée ouverte (${totG} buts attendus, Over 2.5 à ${(st.po25 * 100).toFixed(0)}%)`;
     else if (st.pu25 >= 0.62) pace = `Match fermé attendu (${totG} buts estimés, Under 2.5 à ${(st.pu25 * 100).toFixed(0)}%)`;
@@ -262,10 +255,10 @@
 
     const c = it.confidence ?? 50;
     const risk = c >= 72
-      ? `Fiabilité élevée (${c}/100) : scores récents réguliers.`
+      ? `Indice interne élevé (${c}/100) : ce repère décrit la régularité récente, pas une probabilité calibrée.`
       : (c >= 52
-        ? `Fiabilité modérée (${c}/100) : privilégier une mise standard.`
-        : `Fiabilité volatile (${c}/100) : résultats récents irréguliers, réduire la mise.`);
+        ? `Indice interne modéré (${c}/100) : repère descriptif non calibré.`
+        : `Indice interne volatil (${c}/100) : résultats récents irréguliers, ce repère ne garantit aucun résultat.`);
 
     return `${force}. ${pace}. ${risk}`;
   }
@@ -302,7 +295,7 @@
   function renderDetails(m) {
     qpCurrentMatch = m;
     qpSyncRho(m);
-    setTimeout(() => renderTopSignals(m), 20);
+    setTimeout(() => renderTopSignals(), 20);
     const host = document.getElementById('qp-match-details') || (() => {
       const c = document.createElement('div');
       c.id = 'qp-match-details';
@@ -405,7 +398,7 @@
           ${qpHelpOpen ? `<div style="margin-top:8px;padding-top:7px;border-top:1px dashed #334155;font-size:10.5px;line-height:1.45;color:#94a3b8;">
             <div><strong style="color:#f8fafc;">• Force (Elo) :</strong> mesure le niveau réel du club. +100 pts = net avantage.</div>
             <div><strong style="color:#f8fafc;">• Dynamique (5 m.) :</strong> indice pondéré par le niveau des adversaires (distinct des buts sur 5 matchs).</div>
-            <div><strong style="color:#f8fafc;">• Fiabilité :</strong> régularité des scores récents. Sous 50, évite les grosses mises.</div>
+            <div><strong style="color:#f8fafc;">• Indice interne :</strong> régularité des scores récents, sans valeur de probabilité ni garantie.</div>
             <div><strong style="color:#f8fafc;">• λ (Buts attendus) :</strong> moyenne de buts estimée par le modèle Poisson / Dixon-Coles.</div>
           </div>` : ''}
         </div>
@@ -517,21 +510,21 @@
 
     const picker = document.getElementById('qp-date-picker');
     if (picker) {
-      picker.onchange = () => { selectedDay = picker.value; injectCalendarBar(); filterByDay(); };
+      picker.onchange = () => { selectedDay = picker.value; injectCalendarBar(); filterByDay(); renderTopSignals(); };
     }
     const clr = document.getElementById('qp-date-clear');
     if (clr) {
-      clr.onclick = () => { selectedDay = ''; injectCalendarBar(); filterByDay(); };
+      clr.onclick = () => { selectedDay = ''; injectCalendarBar(); filterByDay(); renderTopSignals(); };
     }
     wrap.querySelectorAll('.qp-day-pill').forEach(b => {
-      b.onclick = () => { selectedDay = b.dataset.day; injectCalendarBar(); filterByDay(); };
+      b.onclick = () => { selectedDay = b.dataset.day; injectCalendarBar(); filterByDay(); renderTopSignals(); };
     });
   }
 
   document.addEventListener('change', (e) => {
     if (!e.target) return;
     if (e.target.id === 'league-filter-select') {
-      setTimeout(() => { snapshotOptions(); injectCalendarBar(); filterByDay(); }, 30);
+      setTimeout(() => { snapshotOptions(); injectCalendarBar(); filterByDay(); renderTopSignals(); }, 30);
     } else if (e.target.id === 'auto-match-select' && typeof loadedMatches !== 'undefined') {
       if (e.target.value === '') {
         qpHasExplicitMatch = false;
@@ -551,6 +544,7 @@
       clearInterval(boot);
       snapshotOptions();
       injectCalendarBar();
+      renderTopSignals();
       if (qpHasExplicitMatch && sel.value !== '' && typeof loadedMatches !== 'undefined') {
         renderDetails(loadedMatches[Number(sel.value)]);
       } else {
