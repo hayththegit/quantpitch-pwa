@@ -31,7 +31,45 @@ function loadBets() {
   catch { return []; }
 }
 function sanitizeBets(value) {
-  return Array.isArray(value) ? value.filter(b => b && typeof b === 'object' && !Array.isArray(b)) : [];
+  if (!Array.isArray(value)) return [];
+  const seenIds = new Set();
+  let nextGeneratedId = Date.now();
+
+  return value.flatMap((b, index) => {
+    if (!b || typeof b !== 'object' || Array.isArray(b)) return [];
+    const stake = Number(b.stake);
+    const odd = Number(b.odd);
+    if (!Number.isFinite(stake) || stake <= 0 || !Number.isFinite(odd) || odd <= 1) return [];
+
+    let id = Number.isSafeInteger(Number(b.id)) && Number(b.id) > 0
+      ? Number(b.id)
+      : nextGeneratedId++;
+    while (seenIds.has(id)) {
+      while (seenIds.has(nextGeneratedId)) nextGeneratedId++;
+      id = nextGeneratedId++;
+    }
+    seenIds.add(id);
+
+    const status = ['pending', 'won', 'lost'].includes(b.status) ? b.status : 'pending';
+    const pnl = status === 'won'
+      ? Number((stake * (odd - 1)).toFixed(2))
+      : status === 'lost' ? Number((-stake).toFixed(2)) : 0;
+    const modelProb = Number(b.modelProb);
+    const edge = Number(b.edge);
+
+    return [{
+      id,
+      date: typeof b.date === 'string' ? b.date : new Date().toLocaleDateString('fr-FR'),
+      match: typeof b.match === 'string' && b.match.trim() ? b.match : 'Match importé',
+      market: typeof b.market === 'string' && b.market.trim() ? b.market : 'Marché importé',
+      odd,
+      modelProb: Number.isFinite(modelProb) ? Math.min(1, Math.max(0, modelProb)) : 0,
+      edge: Number.isFinite(edge) ? edge : 0,
+      stake,
+      status,
+      pnl
+    }];
+  });
 }
 function saveBets() { localStorage.setItem(STORAGE_BETS, JSON.stringify(bets)); }
 
