@@ -1,6 +1,7 @@
 import datetime
 import json
 import os
+import re
 import urllib.request
 
 try:
@@ -41,6 +42,26 @@ ELO_DIVISIONS = {
     "Eliteserien": "NOR", "Allsvenskan": "SWE",
 }
 BASE_ELO = 1650.0
+
+
+# League feeds and match feeds often use different display labels for the same club.
+# Strip only standalone association abbreviations at the beginning/end of a name.
+TEAM_LABEL_TOKENS = ("AFC", "FBC", "SSC", "ACF", "CFC", "FC", "CF", "SC", "AC", "AS", "RC", "CD", "UD", "CA", "EC", "CR", "SE")
+_TEAM_PREFIX_RE = re.compile(r"^(?:" + "|".join(TEAM_LABEL_TOKENS) + r")\\.?\\s+", re.IGNORECASE)
+_TEAM_SUFFIX_RE = re.compile(r"\\s+(?:" + "|".join(TEAM_LABEL_TOKENS) + r")\\.?$", re.IGNORECASE)
+
+
+def club_key(league, team):
+    label = str(team or "").strip()
+    while label:
+        normalized = _TEAM_PREFIX_RE.sub("", label, count=1)
+        normalized = _TEAM_SUFFIX_RE.sub("", normalized, count=1)
+        if normalized == label:
+            break
+        label = normalized.strip()
+    return norm(league), norm(label)
+
+
 
 
 
@@ -121,7 +142,7 @@ def build_clubs_from_matches(matches):
             name = (m.get(side) or "").strip()
             if not name:
                 continue
-            key = (norm(league), norm(name))
+            key = club_key(league, name)
             goals = det.get(f"{side}_goals") or {}
             trends = det.get(f"{side}_trends") or {}
             split = det.get(f"{side}_split") or {}
@@ -199,7 +220,7 @@ def build_club_index(matches, leagues_data, club_elo, csv_elo_maps):
             team = (row.get("team") or "").strip()
             if not team:
                 continue
-            key = (norm(league), norm(team))
+            key = club_key(league, team)
             club = clubs.setdefault(key, {
                 "team": team, "league": league, "adj_ppm": None, "form": [],
                 "played": 0, "has_history": False, "gf_pg": None, "ga_pg": None,
