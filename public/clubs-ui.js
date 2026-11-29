@@ -110,10 +110,20 @@
       host.innerHTML = intro + clubs.map(c => {
         const st = roleStyle(matchSideRole(c.team));
         const playedNum = Number(c.played) || 0;
+        const tablePlayed = Number(c.table_played) || 0;
         const hasHistory = c.has_history === true || (c.has_history == null && playedNum > 0);
-        const historyLabel = hasHistory ? `${playedNum} matchs d’historique` : 'Historique détaillé indisponible';
+        const historyLabel = hasHistory
+          ? playedNum + ' matchs avec statistiques détaillées'
+          : tablePlayed > 0
+            ? 'Classement : ' + tablePlayed + ' matchs · forme détaillée indisponible'
+            : 'Statistiques de forme indisponibles';
         const eloRating = Number.isFinite(Number(c.elo)) ? Number(c.elo) : 1650;
-        const eloLabel = c.elo_source === 'base' ? `Elo provisoire ${eloRating.toFixed(0)}` : `Elo ${eloRating.toFixed(0)}`;
+        const eloSourceLabel = c.elo_source === 'clubelo'
+          ? 'ClubElo'
+          : c.elo_source === 'csv_history'
+            ? 'archives de résultats'
+            : 'provisoire';
+        const eloLabel = 'Elo ' + eloRating.toFixed(0) + ' · ' + eloSourceLabel;
         const dynLabel = hasHistory && Number.isFinite(Number(c.adj_ppm)) ? `Dyn. ${Number(c.adj_ppm).toFixed(2)} pts/m` : 'Dyn. n/d';
         const goalsLabel = hasHistory && Number.isFinite(Number(c.gf_pg)) && Number.isFinite(Number(c.ga_pg)) ? `Marqués ${Number(c.gf_pg).toFixed(2)}/m · Encaissés ${Number(c.ga_pg).toFixed(2)}/m` : 'Stats n/d';
         const o25Label = hasHistory && Number.isFinite(Number(c.over25_pct)) ? `${c.over25_pct}%` : 'n/d';
