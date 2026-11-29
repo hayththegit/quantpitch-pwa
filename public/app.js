@@ -54,8 +54,8 @@ function computeMatchModel(p) {
   const awayXga = finiteInput(p.awayXga, 1.3, 0, 10);
   const leagueHome = finiteInput(p.leagueHome, 1.52, 0.2, 5);
   const leagueAway = finiteInput(p.leagueAway, 1.21, 0.2, 5);
-  const lambdaH = Math.max(0.05, homeXg * awayXga / leagueHome);
-  const lambdaA = Math.max(0.05, awayXg * homeXga / leagueAway);
+  const lambdaH = Math.min(12, Math.max(0.05, homeXg * awayXga / leagueHome));
+  const lambdaA = Math.min(12, Math.max(0.05, awayXg * homeXga / leagueAway));
   const maxLambda = Math.max(lambdaH, lambdaA);
   const maxGoals = Math.min(30, Math.max(12, Math.ceil(maxLambda + 8 * Math.sqrt(maxLambda))));
   const rho = finiteInput(p.rho, -0.08, -0.2, 0.2);
@@ -240,9 +240,9 @@ function runAnalysis() {
   document.getElementById('dc-indicator').textContent = `Dixon-Coles ρ = ${lastModel.rho.toFixed(3)}`;
 
   const p1s = (lastModel.p1 * 100).toFixed(1), pxs = (lastModel.px * 100).toFixed(1), p2s = (lastModel.p2 * 100).toFixed(1);
-  document.getElementById('txt-p1').textContent = `1: ${p1s}% (${fmtOdd(lastModel.p1)})`;
-  document.getElementById('txt-px').textContent = `X: ${pxs}% (${fmtOdd(lastModel.px)})`;
-  document.getElementById('txt-p2').textContent = `2: ${p2s}% (${fmtOdd(lastModel.p2)})`;
+  document.getElementById('txt-p1').textContent = `1: ${p1s}%`;
+  document.getElementById('txt-px').textContent = `X: ${pxs}%`;
+  document.getElementById('txt-p2').textContent = `2: ${p2s}%`;
   document.getElementById('bar-p1').style.width = `${p1s}%`;
   document.getElementById('bar-px').style.width = `${pxs}%`;
   document.getElementById('bar-p2').style.width = `${p2s}%`;
@@ -259,11 +259,11 @@ function runAnalysis() {
     { name: 'BTTS Non (NG)', prob: lastModel.bttsNo }
   ];
   document.getElementById('derived-markets-list').innerHTML = rows.map(r =>
-    `<div class="market-row"><span>${r.name}</span><span class="mono"><strong>${fmtPct(r.prob)}</strong> <span style="color:var(--muted)">@${fmtOdd(r.prob)}</span></span></div>`
+    `<div class="market-row"><span>${r.name}</span><span class="mono"><strong>${fmtPct(r.prob)}</strong></span></div>`
   ).join('');
 
   document.getElementById('top-scores-list').innerHTML = lastModel.topScores.map(s =>
-    `<div class="market-row"><span>Score Exact <strong>${s.score}</strong></span><span class="badge badge-neutral">${fmtPct(s.prob)} · @${fmtOdd(s.prob)}</span></div>`
+    `<div class="market-row"><span>Score Exact <strong>${s.score}</strong></span><span class="badge badge-neutral">${fmtPct(s.prob)}</span></div>`
   ).join('');
 
   let grid = `<div class="matrix-cell matrix-header">D\\E</div>`;
