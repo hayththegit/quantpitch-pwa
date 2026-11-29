@@ -1,4 +1,5 @@
 import datetime
+from concurrent.futures import ThreadPoolExecutor, as_completed
 import json
 import os
 import unicodedata
@@ -55,32 +56,54 @@ def normalize_team_name(name):
     return aliases.get(value, value)
 
 
-def fetch_final_scores(dates_yyyymmdd):
+def fetch_final_scores(request_pairs):
+    def fetch_one(league, day):
+        code = ESPN_LEAGUES.get(league)
+        if not code:
+            return {}
+
+        url = f"https://site.api.espn.com/apis/site/v2/sports/soccer/{code}/scoreboard?dates={day}"
+        results = {}
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+            with urllib.request.urlopen(req, timeout=10) as resp:
+                payload = json.loads(resp.read().decode("utf-8"))
+            for ev in payload.get("events", []):
+                comp = (ev.get("competitions") or [{}])[0]
+                state = ((comp.get("status") or {}).get("type") or {}).get("state", "")
+                if state != "post":
+                    continue
+                teams = comp.get("competitors") or []
+                h_obj = next((t for t in teams if t.get("homeAway") == "home"), None)
+                a_obj = next((t for t in teams if t.get("homeAway") == "away"), None)
+                if not h_obj or not a_obj:
+                    continue
+                h_name = (h_obj.get("team") or {}).get("displayName", "")
+                a_name = (a_obj.get("team") or {}).get("displayName", "")
+                h_goals = int(h_obj.get("score", 0))
+                a_goals = int(a_obj.get("score", 0))
+                event_day = (ev.get("date") or "")[:10]
+                key = "{}|{}|{}".format(event_day, normalize_team_name(h_name), normalize_team_name(a_name))
+                results[key] = {"home_goals": h_goals, "away_goals": a_goals}
+        except Exception:
+            return {}
+        return results
+
+    pairs = sorted({
+        (str(league).strip(), str(day))
+        for league, day in request_pairs
+        if str(league).strip() in ESPN_LEAGUES
+    })
+    if not pairs:
+        return {}
+
+    print(f"[SETTLE] Requêtes ciblées: {len(pairs)}")
     results = {}
-    for league, code in ESPN_LEAGUES.items():
-        for d in dates_yyyymmdd:
-            url = f"https://site.api.espn.com/apis/site/v2/sports/soccer/{code}/scoreboard?dates={d}"
+    with ThreadPoolExecutor(max_workers=min(8, len(pairs))) as executor:
+        futures = [executor.submit(fetch_one, league, day) for league, day in pairs]
+        for future in as_completed(futures):
             try:
-                req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-                with urllib.request.urlopen(req, timeout=10) as resp:
-                    payload = json.loads(resp.read().decode("utf-8"))
-                for ev in payload.get("events", []):
-                    comp = (ev.get("competitions") or [{}])[0]
-                    state = ((comp.get("status") or {}).get("type") or {}).get("state", "")
-                    if state != "post":
-                        continue
-                    teams = comp.get("competitors") or []
-                    h_obj = next((t for t in teams if t.get("homeAway") == "home"), None)
-                    a_obj = next((t for t in teams if t.get("homeAway") == "away"), None)
-                    if not h_obj or not a_obj:
-                        continue
-                    h_name = (h_obj.get("team") or {}).get("displayName", "")
-                    a_name = (a_obj.get("team") or {}).get("displayName", "")
-                    h_goals = int(h_obj.get("score", 0))
-                    a_goals = int(a_obj.get("score", 0))
-                    day = (ev.get("date") or "")[:10]
-                    key = "{}|{}|{}".format(day, normalize_team_name(h_name), normalize_team_name(a_name))
-                    results[key] = {"home_goals": h_goals, "away_goals": a_goals}
+                results.update(future.result())
             except Exception:
                 continue
     return results
@@ -149,9 +172,10 @@ def main():
         elif not history[key].get("data_quality"):
             history[key]["data_quality"] = dq
 
-    # Rechercher les jours récents et tous les jours ayant encore des paris en attente.
+    # Interroger uniquement la ligue et la date des picks non soldés qui ont déjà eu lieu.
+    # Les matchs futurs ne peuvent pas avoir de score final et ne doivent pas déclencher d'appels réseau.
     today = datetime.datetime.now(datetime.timezone.utc).date()
-    days_check = {(today - datetime.timedelta(days=offset)).strftime("%Y%m%d") for offset in range(4)}
+    requests = set()
     for item in history.values():
         if item.get("settled"):
             continue
@@ -159,8 +183,12 @@ def main():
             pending_day = datetime.date.fromisoformat(str(item.get("day", ""))[:10])
         except ValueError:
             continue
-        days_check.add(pending_day.strftime("%Y%m%d"))
-    finals = fetch_final_scores(sorted(days_check))
+        if pending_day > today:
+            continue
+        league = str(item.get("league", "")).strip()
+        if league in ESPN_LEAGUES:
+            requests.add((league, pending_day.strftime("%Y%m%d")))
+    finals = fetch_final_scores(requests)
 
     for key, item in history.items():
         if item.get("settled"):
