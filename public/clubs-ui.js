@@ -254,7 +254,7 @@
 
   async function initClubsAndSettle() {
     try {
-      const r1 = await fetch('./data/teams_intel.json?t=' + Date.now());
+      const r1 = await fetch('./data/teams_intel.json');
       if (r1.ok) {
         intelData = await r1.json();
         const lSel = document.getElementById('clubs-league-select');
@@ -284,7 +284,7 @@
     } catch (e) {}
 
     try {
-      const r2 = await fetch('./data/picks_history.json?t=' + Date.now(), { cache: 'no-cache' });
+      const r2 = await fetch('./data/picks_history.json', { cache: 'no-cache' });
       if (r2.ok) {
         signalHistoryData = await r2.json();
         if (!signalHistoryData || typeof signalHistoryData.items !== 'object') signalHistoryData = { items: {} };
