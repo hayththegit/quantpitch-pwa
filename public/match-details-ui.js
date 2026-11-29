@@ -437,7 +437,7 @@
     allOptions = [...sel.options].map(o => ({
       value: o.value,
       text: o.textContent,
-      day: (typeof loadedMatches !== "undefined" && loadedMatches[Number(o.value)]?.kickoff_utc?.slice(0, 10)) || extractDay(o.textContent)
+      day: (typeof loadedMatches !== "undefined" && (loadedMatches[Number(o.value)]?.kickoff_utc || loadedMatches[Number(o.value)]?.kickoff)?.slice(0, 10)) || extractDay(o.textContent)
     }));
   }
 

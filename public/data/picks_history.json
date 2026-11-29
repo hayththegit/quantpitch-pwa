@@ -163,9 +163,9 @@
       "market": "Under 2.5",
       "confidence": 44,
       "data_quality": "full",
-      "settled": false,
-      "won": null,
-      "score": null
+      "settled": true,
+      "won": true,
+      "score": "1-1"
     },
     "2026-11-28|fccincinnati|nashvillesc": {
       "day": "2026-11-28",
@@ -176,9 +176,9 @@
       "market": "Under 2.5",
       "confidence": 49,
       "data_quality": "full",
-      "settled": false,
-      "won": null,
-      "score": null
+      "settled": true,
+      "won": true,
+      "score": "1-0"
     },
     "2026-11-29|portlandtimbers|fcdallas": {
       "day": "2026-11-29",
