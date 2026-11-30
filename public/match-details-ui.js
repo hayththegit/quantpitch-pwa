@@ -386,9 +386,9 @@
       </div>
       ${(() => {
         const it = d.intel || {};
-        if (!it.home_elo) return '';
-        const diff = it.elo_diff || 0;
-        const dCol = diff > 25 ? '#34d399' : (diff < -25 ? '#f87171' : '#94a3b8');
+        const diff = Number.isFinite(it.elo_diff) ? it.elo_diff : null;
+        const dCol = diff === null ? '#94a3b8' : (diff > 25 ? '#34d399' : (diff < -25 ? '#f87171' : '#94a3b8'));
+        const eloDiffText = diff === null ? 'N/D' : (diff >= 0 ? '+' : '') + diff;
         const cVal = Number.isFinite(it.confidence) ? it.confidence : null;
         const cCol = cVal === null ? '#94a3b8' : (cVal >= 72 ? '#34d399' : (cVal >= 52 ? '#fbbf24' : '#f87171'));
         const cHint = cVal === null ? 'N/D' : (cVal >= 72 ? 'Élevé' : (cVal >= 52 ? 'Modéré' : 'Volatil'));
@@ -407,7 +407,7 @@
           </div>` : ''}
         </div>
         <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px;padding:7px 8px;border-radius:8px;background:#0b1220;border:1px solid #1e293b;font-size:11px;">
-          <div><div style="color:#64748b;font-size:9.5px;">FORCE (ELO)</div><div style="color:#f8fafc;font-weight:700;">${it.home_elo} · ${it.away_elo} <span style="color:${dCol};">(${diff >= 0 ? '+' : ''}${diff})</span></div></div>
+          <div><div style="color:#64748b;font-size:9.5px;">FORCE (ELO)</div><div style="color:#f8fafc;font-weight:700;">${it.home_elo ?? 'N/D'} · ${it.away_elo ?? 'N/D'} <span style="color:${dCol};">(${eloDiffText})</span></div></div>
           <div><div style="color:#64748b;font-size:9.5px;">DYNAMIQUE (5 M.)</div><div style="color:#e2e8f0;font-weight:700;font-size:10.5px;">${qpDynTag(it.home_adj_ppm)}</div><div style="color:#94a3b8;font-size:10px;">vs ${qpDynTag(it.away_adj_ppm)}</div></div>
           <div style="text-align:right;"><div style="color:#64748b;font-size:9.5px;">INDICE HEURISTIQUE</div><div style="color:${cCol};font-weight:800;">${cVal === null ? 'N/D' : cVal + '/100'}</div><div style="color:${cCol};font-size:10px;">${cHint}</div></div>
         </div>`;
