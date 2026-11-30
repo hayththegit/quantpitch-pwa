@@ -36,6 +36,30 @@ class MatchDataProvenanceTests(unittest.TestCase):
         self.assertIn("league_home_baseline_missing", metrics["quality_flags"])
         self.assertEqual(metrics["stats_mode"], "missing")
 
+    def test_understat_parser_uses_observed_history_without_league_prior(self):
+        import json
+        teams = {
+            "1": {
+                "title": "Alpha FC",
+                "history": [
+                    {"h_a": "h", "xG": "1.5", "xGA": "0.7"},
+                    {"h_a": "h", "xG": "1.1", "xGA": "0.9"},
+                    {"h_a": "a", "xG": "0.8", "xGA": "1.4"},
+                    {"h_a": "a", "xG": None, "xGA": "1.0"},
+                ],
+            }
+        }
+        html = "teamsData = JSON.parse('" + json.dumps(teams, separators=(",", ":")) + "')"
+        with patch.object(fetch_xg, "http_get_text", return_value=html):
+            pool = fetch_xg.fetch_understat_pool("Premier League")
+
+        self.assertEqual(pool["alpha"]["home_xg"], 1.3)
+        self.assertEqual(pool["alpha"]["home_xga"], 0.8)
+        self.assertEqual(pool["alpha"]["home_matches"], 2)
+        self.assertEqual(pool["alpha"]["away_xg"], 0.8)
+        self.assertEqual(pool["alpha"]["away_matches"], 1)
+        self.assertEqual(pool["alpha"]["source"], "Understat")
+
     def test_understat_metrics_keep_source_and_venue_sample_counts(self):
         understat = {
             "alpha": {
