@@ -1,5 +1,6 @@
 import datetime
 import json
+import math
 import os
 import re
 import urllib.request
@@ -85,7 +86,7 @@ def fetch_league_leaders(code):
                 entries.append({
                     "player": ath.get("displayName") or ath.get("shortName") or "N/D",
                     "team": tm.get("displayName") or tm.get("shortDisplayName") or "",
-                    "value": item.get("displayValue") or str(item.get("value", 0)),
+                    "value": item.get("displayValue") if item.get("displayValue") is not None else (str(item.get("value")) if item.get("value") is not None else None),
                 })
             if "goal" in name or "scor" in name:
                 scorers = entries
@@ -282,6 +283,10 @@ def main():
             "standings": standings,
             "top_scorers": scorers,
             "top_assists": assists,
+            "data_provenance": {
+                "standings": {"source": "ESPN", "available": bool(standings)},
+                "leaders": {"source": "ESPN", "available": bool(scorers or assists)},
+            },
         }
         print(f"[INTEL] {lg}: {len(standings)} clubs | {len(scorers)} buteurs | {len(assists)} passeurs")
 
@@ -289,7 +294,20 @@ def main():
     csv_elo_maps = load_csv_elo_maps(leagues_data, matches, club_elo)
     clubs = build_club_index(matches, leagues_data, club_elo, csv_elo_maps)
     payload = {
+        "schema_version": 2,
         "updated_at": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "data_provenance": {
+            "standings_and_leaders": "ESPN public feeds",
+            "elo_primary": "ClubElo",
+            "elo_fallback": "Estimated from Football-Data.co.uk historical results; Elo initialization prior 1650",
+            "missing_values": "Null when no supported source or sufficient sample is available",
+        },
+        "quality_summary": {
+            "clubs_total": len(clubs),
+            "clubs_with_elo": sum(1 for club in clubs if club.get("elo") is not None),
+            "clubs_without_elo": sum(1 for club in clubs if club.get("elo") is None),
+            "leagues_with_standings": sum(1 for league in leagues_data.values() if league["standings"]),
+        },
         "clubs": clubs,
         "leagues": leagues_data,
     }
