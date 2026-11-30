@@ -218,7 +218,13 @@
       if ((match.kickoff_utc || match.kickoff || '').slice(0, 10) !== day) return;
       if (match.data_quality !== 'full') return;
       const qualityFlags = new Set(match.quality_flags || []);
-      if (qualityFlags.has('home_observed_xg_low_sample') || qualityFlags.has('away_observed_xg_low_sample')) return;
+      const blockingQualityFlags = [
+        'home_observed_xg_low_sample', 'away_observed_xg_low_sample',
+        'home_history_low_sample', 'away_history_low_sample',
+        'history_invalid_dates_present', 'history_invalid_scores_present',
+        'history_source_partial', 'history_schema_mismatch'
+      ];
+      if (blockingQualityFlags.some(flag => qualityFlags.has(flag))) return;
       const details = match.details || {};
       const homeSample = Array.isArray(details.home_recent) ? details.home_recent.length : 0;
       const awaySample = Array.isArray(details.away_recent) ? details.away_recent.length : 0;
