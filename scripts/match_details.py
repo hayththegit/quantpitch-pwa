@@ -325,100 +325,29 @@ def lookup_elo(name, elo_map, default=None):
         return elo_map[alias]
     return elo_map.get(match_key(name, elo_map.keys()), default)
 
-def estimate_league_rho(recs, sample_size=450):
-    valid = []
-    for record in (recs or [])[:sample_size]:
-        _, _, _, _, hg, ag, _ = _rec_info(record, ())
-        if hg is None or ag is None:
-            continue
-        valid.append((hg, ag))
-    n = len(valid)
-    if n < 40:
-        return None
-
-    total_home = sum(home for home, _ in valid)
-    total_away = sum(away for _, away in valid)
-    c00 = sum(home == 0 and away == 0 for home, away in valid)
-    c10 = sum(home == 1 and away == 0 for home, away in valid)
-    c01 = sum(home == 0 and away == 1 for home, away in valid)
-    c11 = sum(home == 1 and away == 1 for home, away in valid)
-    lam, mu = max(0.3, total_home / n), max(0.3, total_away / n)
-    p00 = math.exp(-(lam + mu))
-    p10, p01, p11 = lam * p00, mu * p00, lam * mu * p00
-    cells = [(c00 / n, p00, -lam * mu), (c10 / n, p10, mu), (c01 / n, p01, lam), (c11 / n, p11, -1.0)]
-    denominator = sum(expected * (coefficient ** 2) for _, expected, coefficient in cells)
-    if denominator <= 1e-9:
-        return None
-    estimate = sum(coefficient * (observed - expected) for observed, expected, coefficient in cells) / denominator
-    return round(max(-0.18, min(0.02, estimate)), 3)
-
-def _adj_ppm(recent, team_elo, elo_map):
-    if not recent:
-        return None, None
-    points = [3.0 if item["r"] == "V" else (1.0 if item["r"] == "N" else 0.0) for item in recent]
-    raw_ppm = round(sum(points) / len(points), 2)
-    if team_elo is None:
-        return raw_ppm, None
-
-    differences = []
-    for item, pts in zip(recent, points):
-        opponent_elo = lookup_elo(item.get("opp", ""), elo_map, None)
-        if opponent_elo is None:
-            continue
-        advantage = 55.0 if item.get("v") == "D" else -55.0
-        expected_score = 1.0 / (1.0 + 10.0 ** (-(team_elo + advantage - opponent_elo) / 400.0))
-        differences.append((pts / 3.0) - expected_score)
-    if not differences:
-        return raw_ppm, None
-    adjusted = max(0.0, min(3.0, 1.5 + 1.5 * (sum(differences) / len(differences))))
-    return raw_ppm, round(adjusted, 2)
-
-def compute_intel(home, away, hg, ag, hr, ar, ht, at, elo_map=None, rho=None):
+def compute_intel(home, away, home_recent, away_recent, elo_map=None):
     home_elo_raw = lookup_elo(home, elo_map, None)
     away_elo_raw = lookup_elo(away, elo_map, None)
     home_elo = round(home_elo_raw) if home_elo_raw is not None else None
     away_elo = round(away_elo_raw) if away_elo_raw is not None else None
-    elo_diff = home_elo - away_elo if home_elo is not None and away_elo is not None else None
-    home_ppm, home_adj_ppm = _adj_ppm(hr, home_elo, elo_map)
-    away_ppm, away_adj_ppm = _adj_ppm(ar, away_elo, elo_map)
 
-    played_home = hg.get("m", 0) or 0
-    played_away = ag.get("m", 0) or 0
-    depth = min(30.0, (min(played_home, played_away) / 25.0) * 30.0)
-    totals = [item["gf"] + item["ga"] for item in (hr or []) + (ar or []) if item.get("gf") is not None and item.get("ga") is not None]
-    if len(totals) >= 4:
-        mean_total = sum(totals) / len(totals)
-        std_total = math.sqrt(sum((value - mean_total) ** 2 for value in totals) / len(totals))
-        variance_component = max(8.0, min(40.0, 40.0 - max(0.0, std_total - 0.9) * 22.0))
-    else:
-        variance_component = 20.0
+    def points_per_match(recent):
+        if not recent:
+            return None
+        points = [
+            3.0 if item.get("r") == "V" else (1.0 if item.get("r") == "N" else 0.0)
+            for item in recent
+        ]
+        return round(sum(points) / len(points), 2)
 
-    alignment_component = 15.0
-    if ht.get("n") and at.get("n"):
-        over25_rate = (ht["over25"] + at["over25"]) / (ht["n"] + at["n"])
-        if over25_rate >= 0.7 or over25_rate <= 0.3:
-            alignment_component += 8.0
-    if elo_diff is not None and home_adj_ppm is not None and away_adj_ppm is not None:
-        if abs(elo_diff) >= 75 and ((elo_diff > 0 and home_adj_ppm >= away_adj_ppm) or (elo_diff < 0 and away_adj_ppm >= home_adj_ppm)):
-            alignment_component += 7.0
-
-    has_history = bool(hr or ar)
-    confidence = int(round(max(25, min(96, depth + variance_component + alignment_component)))) if has_history else None
-    label = ("Élevée" if confidence >= 72 else ("Modérée" if confidence >= 52 else "Volatile")) if confidence is not None else None
     return {
         "home_elo": home_elo,
         "away_elo": away_elo,
-        "elo_diff": elo_diff,
-        "league_rho": rho,
-        "home_ppm": home_ppm,
-        "home_adj_ppm": home_adj_ppm,
-        "away_ppm": away_ppm,
-        "away_adj_ppm": away_adj_ppm,
-        "confidence": confidence,
-        "conf_label": label,
+        "home_ppm": points_per_match(home_recent),
+        "away_ppm": points_per_match(away_recent),
     }
 
-def build_details(home, away, recs, goals, elo_map=None, league_rho=None):
+def build_details(home, away, recs, goals, elo_map=None):
     empty = {"gf": 0, "ga": 0, "m": 0}
     hk, ak = match_key(home, goals.keys()), match_key(away, goals.keys())
     hf, af, h2h = [], [], []
@@ -438,7 +367,7 @@ def build_details(home, away, recs, goals, elo_map=None, league_rho=None):
     h_g, a_g = goals.get(hk, empty), goals.get(ak, empty)
     h_t, a_t = recent_trends(hk, recs, goals.keys()), recent_trends(ak, recs, goals.keys())
     h_r, a_r = recent_matches(hk, recs, goals.keys(), 5), recent_matches(ak, recs, goals.keys(), 5)
-    intel_obj = compute_intel(home, away, h_g, a_g, h_r, a_r, h_t, a_t, elo_map, league_rho)
+    intel_obj = compute_intel(home, away, h_r, a_r, elo_map)
     return {"home_form": hf, "away_form": af, "home_goals": h_g, "away_goals": a_g, "home_trends": h_t, "away_trends": a_t, "home_split": venue_stats(hk, recs, goals.keys(), "H"), "away_split": venue_stats(ak, recs, goals.keys(), "A"), "home_recent": h_r, "away_recent": a_r, "h2h": h2h, "intel": intel_obj}
 
 def compute_csv_elo(recs, base=1650.0, k=20.0):
