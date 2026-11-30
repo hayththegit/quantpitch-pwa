@@ -66,6 +66,7 @@ def load_history_with_metadata(div_code, seasons):
         "rows_received": 0,
         "valid_matches": 0,
         "invalid_dates": 0,
+        "invalid_scores": 0,
         "status": "unavailable",
     }
     if not div_code:
@@ -115,15 +116,19 @@ def load_history_with_metadata(div_code, seasons):
         home_goals = row.get("FTHG") if row.get("FTHG") not in (None, "") else row.get("HG")
         away_goals = row.get("FTAG") if row.get("FTAG") not in (None, "") else row.get("AG")
         if not home or not away or home_goals in (None, "") or away_goals in (None, ""):
+            metadata["invalid_scores"] += 1
             continue
         try:
             home_value, away_value = float(home_goals), float(away_goals)
             if not math.isfinite(home_value) or not math.isfinite(away_value):
+                metadata["invalid_scores"] += 1
                 continue
             if home_value < 0 or away_value < 0 or not home_value.is_integer() or not away_value.is_integer():
+                metadata["invalid_scores"] += 1
                 continue
             home_score, away_score = int(home_value), int(away_value)
         except (TypeError, ValueError):
+            metadata["invalid_scores"] += 1
             continue
 
         home_key, away_key = norm(home), norm(away)
