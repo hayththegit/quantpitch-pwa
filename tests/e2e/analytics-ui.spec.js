@@ -1,6 +1,8 @@
 const { test, expect } = require('@playwright/test');
 
 test('analytics interface loads and navigation works', async ({ page }) => {
+  const pageErrors = [];
+  page.on('pageerror', error => pageErrors.push(error.message));
   await page.goto('/');
 
   await expect(page.locator('meta[name="viewport"]')).toHaveAttribute('content', 'width=device-width, initial-scale=1.0');
@@ -15,6 +17,9 @@ test('analytics interface loads and navigation works', async ({ page }) => {
 
   const navText = await page.locator('.bottom-nav').innerText();
   expect(navText).not.toMatch(/Value|Bankroll|Journal/i);
+
+  await page.getByRole('button', { name: 'Analyse' }).click();
+  await expect(page.locator('#tab-analyze')).toBeVisible();
 
   await page.getByRole('button', { name: 'Clubs' }).click();
   await expect(page.locator('#tab-clubs')).toBeVisible();
@@ -33,4 +38,5 @@ test('analytics interface loads and navigation works', async ({ page }) => {
     () => document.documentElement.scrollWidth > window.innerWidth
   );
   expect(hasHorizontalOverflow).toBe(false);
+  expect(pageErrors).toEqual([]);
 });
