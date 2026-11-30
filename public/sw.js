@@ -1,4 +1,4 @@
-const CACHE_NAME = 'quantpitch-v17-analytics';
+const CACHE_NAME = 'quantpitch-v18-analytics';
 const ASSETS = [
   './',
   './index.html',
