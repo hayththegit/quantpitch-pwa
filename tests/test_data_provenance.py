@@ -129,7 +129,7 @@ class MatchDataProvenanceTests(unittest.TestCase):
         self.assertEqual(goals["alphafc"]["scored"], 0)
 
     def test_history_loader_reports_schema_mismatch(self):
-        csv_text = "unexpected,columns\\nfoo,bar\\n"
+        csv_text = "unexpected,columns\nfoo,bar\n"
         with patch("scripts.match_details.urllib.request.urlopen", return_value=__import__("io").BytesIO(csv_text.encode("utf-8"))):
             records, goals, metadata = match_details.load_history_with_metadata("E0", ["2627"])
         self.assertEqual(records, [])
