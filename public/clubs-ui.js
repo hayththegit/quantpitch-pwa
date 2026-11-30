@@ -119,14 +119,18 @@
         const eloRating = hasElo ? Number(c.elo) : null;
         const eloSourceLabel = c.elo_source === 'clubelo'
           ? 'ClubElo'
-          : c.elo_source === 'csv_history'
-            ? 'archives de résultats'
-            : 'provisoire';
+          : c.elo_source === 'csv_history_estimate'
+            ? 'estimation historique CSV'
+            : 'indisponible';
         const eloLabel = hasElo ? 'Elo ' + eloRating.toFixed(0) + ' · ' + eloSourceLabel : 'Elo n/d · indisponible';
-        const dynLabel = hasHistory && Number.isFinite(Number(c.adj_ppm)) ? `Dyn. ${Number(c.adj_ppm).toFixed(2)} pts/m` : 'Dyn. n/d';
-        const goalsLabel = hasHistory && Number.isFinite(Number(c.gf_pg)) && Number.isFinite(Number(c.ga_pg)) ? `Marqués ${Number(c.gf_pg).toFixed(2)}/m · Encaissés ${Number(c.ga_pg).toFixed(2)}/m` : 'Stats n/d';
-        const o25Label = hasHistory && Number.isFinite(Number(c.over25_pct)) ? `${c.over25_pct}%` : 'n/d';
-        const bttsLabel = hasHistory && Number.isFinite(Number(c.btts_pct)) ? `${c.btts_pct}%` : 'n/d';
+        const hasDyn = c.adj_ppm !== null && c.adj_ppm !== undefined && c.adj_ppm !== '' && Number.isFinite(Number(c.adj_ppm));
+        const hasGoals = c.gf_pg !== null && c.gf_pg !== undefined && c.ga_pg !== null && c.ga_pg !== undefined && Number.isFinite(Number(c.gf_pg)) && Number.isFinite(Number(c.ga_pg));
+        const hasO25 = c.over25_pct !== null && c.over25_pct !== undefined && Number.isFinite(Number(c.over25_pct));
+        const hasBtts = c.btts_pct !== null && c.btts_pct !== undefined && Number.isFinite(Number(c.btts_pct));
+        const dynLabel = hasHistory && hasDyn ? `Dyn. ${Number(c.adj_ppm).toFixed(2)} pts/m` : 'Dyn. n/d';
+        const goalsLabel = hasHistory && hasGoals ? `Marqués ${Number(c.gf_pg).toFixed(2)}/m · Encaissés ${Number(c.ga_pg).toFixed(2)}/m` : 'Stats n/d';
+        const o25Label = hasHistory && hasO25 ? `${c.over25_pct}%` : 'n/d';
+        const bttsLabel = hasHistory && hasBtts ? `${c.btts_pct}%` : 'n/d';
         return `
         <div style="background:${st.bg};border:${st.border};border-radius:10px;padding:10px;margin-bottom:8px;">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
@@ -159,11 +163,11 @@
           const rowBg = st.tag ? `background:${st.bg};border-left:3px solid ${st.accent};border-radius:6px;padding:6px 6px;` : 'padding:6px 0;';
           return `
           <div style="font-size:12px;${rowBg}border-bottom:1px solid rgba(30,41,59,0.6);display:grid;grid-template-columns:28px 1fr 34px 38px 38px;align-items:center;">
-            <span style="color:${st.tag ? st.accent : '#64748b'};font-weight:${st.tag ? '800' : '400'};font-family:var(--mono);">${r.rank}</span>
+            <span style="color:${st.tag ? st.accent : '#64748b'};font-weight:${st.tag ? '800' : '400'};font-family:var(--mono);">${r.rank ?? 'N/D'}</span>
             <span style="color:${st.accent};font-weight:${st.tag ? '800' : '600'};white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${r.team}${st.tag}</span>
-            <span style="text-align:right;color:#94a3b8;font-family:var(--mono);">${r.played}</span>
-            <span style="text-align:right;color:${r.gd >= 0 ? '#34d399' : '#f87171'};font-family:var(--mono);">${r.gd >= 0 ? '+' : ''}${r.gd}</span>
-            <span style="text-align:right;color:#f8fafc;font-weight:800;font-family:var(--mono);">${r.points}</span>
+            <span style="text-align:right;color:#94a3b8;font-family:var(--mono);">${r.played ?? 'N/D'}</span>
+            <span style="text-align:right;color:${r.gd == null ? '#94a3b8' : (r.gd >= 0 ? '#34d399' : '#f87171')};font-family:var(--mono);">${r.gd == null ? 'N/D' : (r.gd >= 0 ? '+' : '') + r.gd}</span>
+            <span style="text-align:right;color:#f8fafc;font-weight:800;font-family:var(--mono);">${r.points ?? 'N/D'}</span>
           </div>`;
         }).join('')}
       `;
