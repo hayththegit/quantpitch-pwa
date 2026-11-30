@@ -117,9 +117,12 @@ def load_history_with_metadata(div_code, seasons):
         if not home or not away or home_goals in (None, "") or away_goals in (None, ""):
             continue
         try:
-            home_score, away_score = int(float(home_goals)), int(float(away_goals))
-            if home_score < 0 or away_score < 0:
+            home_value, away_value = float(home_goals), float(away_goals)
+            if not math.isfinite(home_value) or not math.isfinite(away_value):
                 continue
+            if home_value < 0 or away_value < 0 or not home_value.is_integer() or not away_value.is_integer():
+                continue
+            home_score, away_score = int(home_value), int(away_value)
         except (TypeError, ValueError):
             continue
 
