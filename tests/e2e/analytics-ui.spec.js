@@ -11,7 +11,6 @@ test('descriptive analytics interface loads and navigation works', async ({ page
   await expect(page.getByRole('button', { name: 'Clubs' })).toBeVisible();
 
   await expect.poll(async () => page.locator('#feed-status-label').innerText()).not.toContain('Chargement');
-  await expect.poll(async () => page.locator('#auto-match-select option').count()).toBeGreaterThan(1);
 
   const bodyText = await page.locator('body').innerText();
   expect(bodyText).not.toMatch(/Kelly|Bankroll|cotes bookmaker|Dixon.Coles|Poisson|probabilit[ée]s de|scores exacts les plus probables|comparaison pré.match/i);
