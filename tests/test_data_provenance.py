@@ -117,13 +117,14 @@ class MatchDataProvenanceTests(unittest.TestCase):
         self.assertIsNotNone(match_details.parse_dt("30/11/2026"))
 
     def test_history_loader_reports_source_coverage_and_skips_invalid_dates(self):
-        csv_text = "Date,HomeTeam,AwayTeam,FTHG,FTAG\nnot-a-date,Alpha FC,Beta FC,1,0\n30/11/2026,Alpha FC,Beta FC,0,0\n"
+        csv_text = "Date,HomeTeam,AwayTeam,FTHG,FTAG\nnot-a-date,Alpha FC,Beta FC,1,0\n30/11/2026,Alpha FC,Beta FC,0,0\n30/11/2026,Alpha FC,Beta FC,1.5,0\n"
         with patch("scripts.match_details.urllib.request.urlopen", return_value=__import__("io").BytesIO(csv_text.encode("utf-8"))):
             records, goals, metadata = match_details.load_history_with_metadata("E0", ["2627"])
 
         self.assertEqual(len(records), 1)
         self.assertEqual(metadata["valid_matches"], 1)
         self.assertEqual(metadata["invalid_dates"], 1)
+        self.assertEqual(metadata["invalid_scores"], 1)
         self.assertEqual(metadata["status"], "available")
         self.assertEqual(goals["alphafc"]["played"], 1)
         self.assertEqual(goals["alphafc"]["scored"], 0)
