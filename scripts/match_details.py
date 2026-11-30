@@ -377,7 +377,7 @@ def compute_csv_elo(recs, base=1650.0, k=20.0):
     elo = {}
     for x in reversed(recs or []):
         hk, ak, _, _, hg, ag, _ = _rec_info(x, elo.keys())
-        if not hk or not ak:
+        if not hk or not ak or hg is None or ag is None:
             continue
         rh = elo.get(hk, base)
         ra = elo.get(ak, base)
