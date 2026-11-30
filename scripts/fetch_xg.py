@@ -482,9 +482,9 @@ def main() -> None:
     }
 
     try:
-        from match_details import load_history, build_details, fetch_club_elo, estimate_league_rho, compute_csv_elo
+        from match_details import load_history_with_metadata, build_details, fetch_club_elo, estimate_league_rho, compute_csv_elo
     except ImportError:
-        from scripts.match_details import load_history, build_details, fetch_club_elo, estimate_league_rho, compute_csv_elo
+        from scripts.match_details import load_history_with_metadata, build_details, fetch_club_elo, estimate_league_rho, compute_csv_elo
 
     div_codes = {
         "Premier League": "E0", "La Liga": "SP1", "Bundesliga": "D1",
@@ -496,7 +496,7 @@ def main() -> None:
     oldest_start = int(history_seasons[-1][:2]) - 1
     oldest_end = int(history_seasons[-1][2:]) - 1
     history_seasons.append(f"{oldest_start:02d}{oldest_end:02d}")
-    hist_cache = {lg: load_history(c, history_seasons) for lg, c in div_codes.items()}
+    hist_cache = {lg: load_history_with_metadata(code, history_seasons) for lg, code in div_codes.items()}
 
     new_div_codes = {
         "Brasileirao Serie A": "BRA",
@@ -506,28 +506,35 @@ def main() -> None:
         "Allsvenskan": "SWE",
     }
     import csv as _csv, io as _io, datetime as _dt
-    history_cutoff = _dt.datetime.now(_dt.timezone.utc).date() - _dt.timedelta(days=450)
+    history_cutoff = _dt.date(2024, 1, 1)
     from match_details import norm as _norm, parse_dt as _parse_dt
 
     for lg, code in new_div_codes.items():
         url = f"https://www.football-data.co.uk/new/{code}.csv"
+        history_meta = {"source": "Football-Data.co.uk", "division": code, "urls_attempted": [url], "urls_succeeded": [], "rows_received": 0, "valid_matches": 0, "invalid_dates": 0, "status": "unavailable"}
         try:
             txt = http_get_text(url, timeout=15)
             if not txt or not txt.strip():
+                hist_cache[lg] = ([], {}, history_meta)
                 print(f"[WARN] /new/{code}.csv ({lg}): contenu vide")
                 continue
+            history_meta["urls_succeeded"].append(url)
             reader = _csv.DictReader(_io.StringIO(txt))
+            source_rows = list(reader)
+            history_meta["rows_received"] = len(source_rows)
             cols = set(reader.fieldnames or [])
             has_home = "Home" in cols or "HomeTeam" in cols
             has_away = "Away" in cols or "AwayTeam" in cols
             has_hg = "HG" in cols or "FTHG" in cols
             has_ag = "AG" in cols or "FTAG" in cols
             if not (has_home and has_away and has_hg and has_ag):
+                history_meta["status"] = "schema_mismatch"
+                hist_cache[lg] = ([], {}, history_meta)
                 print(f"[WARN] /new/{code}.csv ({lg}): colonnes attendues absentes ({sorted(cols)[:8]})")
                 continue
 
             goals = {}
-            for r in reader:
+            for r in source_rows:
                 h = (r.get("Home") or r.get("HomeTeam") or "").strip()
                 a = (r.get("Away") or r.get("AwayTeam") or "").strip()
                 hg = r.get("HG") if r.get("HG") not in (None, "") else r.get("FTHG")
@@ -540,7 +547,10 @@ def main() -> None:
                     continue
                 d_raw = r.get("Date") or r.get("date") or ""
                 dt_parsed = _parse_dt(d_raw)
-                if dt_parsed is None or dt_parsed < history_cutoff:
+                if dt_parsed is None:
+                    history_meta["invalid_dates"] += 1
+                    continue
+                if dt_parsed < history_cutoff:
                     continue
                 nh, na = _norm(h), _norm(a)
                 for k, s, c in ((nh, ih, ia), (na, ia, ih)):
@@ -555,16 +565,23 @@ def main() -> None:
                 goals.setdefault("_records", []).append(rec)
 
             recs = sorted(goals.pop("_records", []), key=lambda x: x["d"], reverse=True)
-            if recs:
-                hist_cache[lg] = (recs, goals)
-            else:
+            history_meta["valid_matches"] = len(recs)
+            history_meta["status"] = "available" if recs else "no_valid_matches"
+            hist_cache[lg] = (recs, goals, history_meta)
+            if not recs:
                 print(f"[WARN] /new/{code}.csv ({lg}): aucune ligne valide exploitable")
         except Exception as exc:
+            history_meta["status"] = "unavailable"
+            history_meta.setdefault("errors", []).append(type(exc).__name__)
+            hist_cache[lg] = ([], {}, history_meta)
             print(f"[WARN] /new/{code}.csv ({lg}) indisponible: {exc}")
     _elo_map, _rho_map, _csv_elo = fetch_club_elo(), {}, {}
     q_counts = {"full": 0, "partial": 0, "missing": 0}
     for m in all_matches:
-        recs, goals = hist_cache.get(m.get("league"), ([], {}))
+        recs, goals, history_meta = hist_cache.get(
+            m.get("league"),
+            ([], {}, {"source": "Football-Data.co.uk", "status": "not_loaded", "valid_matches": 0, "invalid_dates": 0}),
+        )
         lg = m.get("league")
         elo_src = _elo_map if _elo_map else _csv_elo.setdefault(lg, compute_csv_elo(recs))
         try:
@@ -577,6 +594,9 @@ def main() -> None:
                 _rho_map.setdefault(lg, estimate_league_rho(recs)),
             )
             m["details"] = det
+            m.setdefault("data_provenance", {})["history"] = history_meta
+            if not recs:
+                m.setdefault("quality_flags", []).append("history_matches_missing")
             h_cnt = len((det or {}).get("home_recent") or [])
             a_cnt = len((det or {}).get("away_recent") or [])
             if h_cnt > 0 and a_cnt > 0:
@@ -597,6 +617,7 @@ def main() -> None:
             q_counts[q] += 1
         except Exception as exc:
             m["details"] = {}
+            m.setdefault("data_provenance", {})["history"] = history_meta
             m["history_quality"] = "missing"
             m["data_quality"] = "missing"
             m.setdefault("quality_flags", []).append("history_enrichment_failed")
