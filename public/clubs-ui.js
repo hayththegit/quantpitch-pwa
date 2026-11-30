@@ -87,6 +87,106 @@
     return `<span style="display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:4px;background:${bg};color:#fff;font-size:10px;font-weight:800;">${res}</span>`;
   }
 
+  function historicalNumber(value) {
+    if (value === null || value === undefined || value === '') return null;
+    const number = Number(value);
+    return Number.isFinite(number) && number >= 0 ? number : null;
+  }
+
+  function historicalMedian(values) {
+    const sorted = values.filter(Number.isFinite).sort((a, b) => a - b);
+    if (!sorted.length) return null;
+    const middle = Math.floor(sorted.length / 2);
+    return sorted.length % 2 ? sorted[middle] : (sorted[middle - 1] + sorted[middle]) / 2;
+  }
+
+  function historyEscape(value) {
+    return String(value ?? '').replace(/[&<>"']/g, character => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    })[character]);
+  }
+
+  function renderHistoricalView(league) {
+    const allProfiles = Array.isArray(intelData.clubs) ? intelData.clubs : [];
+    const profiles = allProfiles.filter(club => league === 'ALL' || club.league === league);
+    const withHistory = profiles.filter(club =>
+      club.has_history === true &&
+      historicalNumber(club.played) !== null &&
+      historicalNumber(club.played) > 0
+    );
+    const withoutHistory = profiles.length - withHistory.length;
+    const gfValues = withHistory.map(club => historicalNumber(club.gf_pg)).filter(value => value !== null);
+    const gaValues = withHistory.map(club => historicalNumber(club.ga_pg)).filter(value => value !== null);
+    const medianGf = historicalMedian(gfValues);
+    const medianGa = historicalMedian(gaValues);
+    const formatRate = value => value === null ? 'N/D' : value.toFixed(2);
+    const updatedAt = typeof intelData.updated_at === 'string' ? new Date(intelData.updated_at) : null;
+    const updatedLabel = updatedAt && Number.isFinite(updatedAt.getTime())
+      ? updatedAt.toLocaleString('fr-FR', { timeZone: 'UTC', dateStyle: 'medium', timeStyle: 'short' }) + ' UTC'
+      : 'N/D';
+    const schemaLabel = Number.isInteger(intelData.schema_version)
+      ? 'v' + intelData.schema_version
+      : 'non renseigné';
+    const provenanceAvailable = Boolean(intelData.quality_summary || intelData.data_provenance);
+    const coverage = profiles.length ? Math.round((withHistory.length / profiles.length) * 100) : 0;
+
+    const renderRows = (title, rows, metricKey, description) => {
+      const validRows = rows
+        .filter(club => historicalNumber(club[metricKey]) !== null)
+        .sort((a, b) => metricKey === 'ga_pg'
+          ? historicalNumber(a[metricKey]) - historicalNumber(b[metricKey])
+          : historicalNumber(b[metricKey]) - historicalNumber(a[metricKey]))
+        .slice(0, 5);
+      if (!validRows.length) {
+        return `<div class="helper-text">Aucune valeur historique exploitable pour cette sélection.</div>`;
+      }
+      return `
+        <div class="history-list">
+          <div class="history-list-title">${title}</div>
+          <div class="helper-text">${description}</div>
+          ${validRows.map((club, index) => `
+            <div class="history-row">
+              <span class="history-rank">${index + 1}</span>
+              <span class="history-team">${historyEscape(club.team)}</span>
+              <span class="history-sample">${historicalNumber(club.played) ?? 'N/D'} matchs</span>
+              <strong class="history-rate">${formatRate(historicalNumber(club[metricKey]))}</strong>
+            </div>
+          `).join('')}
+        </div>`;
+    };
+
+    host.innerHTML = `
+      <section class="history-panel">
+        <div class="history-panel-heading">Couverture historique</div>
+        <div class="history-kpis">
+          <div class="history-kpi"><strong>${withHistory.length}</strong><span>profils avec historique</span></div>
+          <div class="history-kpi"><strong>${withoutHistory}</strong><span>profils sans historique</span></div>
+          <div class="history-kpi"><strong>${coverage}%</strong><span>couverture des profils</span></div>
+        </div>
+        <div class="history-progress" role="img" aria-label="Couverture historique : ${coverage} pour cent">
+          <span style="width:${coverage}%"></span>
+        </div>
+        <div class="history-panel-heading">Médianes historiques par club</div>
+        <div class="history-kpis history-kpis-two">
+          <div class="history-kpi"><strong>${formatRate(medianGf)}</strong><span>buts marqués / match</span></div>
+          <div class="history-kpi"><strong>${formatRate(medianGa)}</strong><span>buts encaissés / match</span></div>
+        </div>
+        <p class="helper-text">Médianes non pondérées calculées uniquement sur les profils avec une valeur disponible. Elles décrivent le snapshot historique, pas la saison en cours.</p>
+      </section>
+      ${renderRows('Buts marqués par match — valeurs les plus élevées', withHistory, 'gf_pg', 'Moyennes historiques observées dans les profils clubs.')}
+      ${renderRows('Buts encaissés par match — valeurs les plus faibles', withHistory, 'ga_pg', 'Valeurs historiques les plus faibles parmi les profils disponibles.')}
+      <section class="history-note">
+        <strong>Traçabilité du snapshot</strong>
+        <div>Dernière mise à jour déclarée : ${historyEscape(updatedLabel)}</div>
+        <div>Version du schéma : ${historyEscape(schemaLabel)}</div>
+        <div>Provenance détaillée : ${provenanceAvailable ? 'métadonnées présentes' : 'absente du snapshot actuel'}</div>
+        <p class="helper-text">${provenanceAvailable
+          ? 'Consulte les métadonnées du fichier pour identifier les sources et les contrôles disponibles.'
+          : 'La période exacte et la provenance détaillée ne sont pas incluses dans le snapshot chargé. Ne pas attribuer ces moyennes à la saison actuelle.'}</p>
+      </section>
+    `;
+  }
+
   function renderClubsView() {
     const host = document.getElementById('clubs-content');
     const lSel = document.getElementById('clubs-league-select');
@@ -194,6 +294,8 @@
         </div>
       `;
       host.innerHTML = renderList('⚽ MEILLEURS BUTEURS', sc, 'buts') + renderList('🎯 MEILLEURS PASSEURS', as, 'passes');
+    } else if (activeView === 'history') {
+      renderHistoricalView(league);
     }
   }
 
