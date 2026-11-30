@@ -5,6 +5,12 @@ from scripts import fetch_xg, fetch_teams_intel, match_details
 
 
 class MatchDataProvenanceTests(unittest.TestCase):
+    def test_ambiguous_team_names_are_not_matched_to_arbitrary_clubs(self):
+        pool = {"northrovers": {"home_xg": 1.2}, "southrovers": {"home_xg": 1.8}}
+        self.assertIsNone(fetch_xg._find_in_pool("Rovers FC", pool))
+        key = match_details.match_key("United", ["manchesterunited", "newcastleunited"])
+        self.assertEqual(key, "united")
+
     def test_shot_proxy_is_never_used_as_observed_xg(self):
         csv_pool = {
             "alpha": {
