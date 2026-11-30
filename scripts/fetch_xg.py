@@ -600,6 +600,10 @@ def main() -> None:
             m.setdefault("data_provenance", {})["history"] = history_meta
             if not recs:
                 m.setdefault("quality_flags", []).append("history_matches_missing")
+            if history_meta.get("invalid_dates", 0):
+                m.setdefault("quality_flags", []).append("history_invalid_dates_present")
+            if history_meta.get("errors"):
+                m.setdefault("quality_flags", []).append("history_source_partial")
             h_cnt = len((det or {}).get("home_recent") or [])
             a_cnt = len((det or {}).get("away_recent") or [])
             if h_cnt >= 5 and a_cnt >= 5:
