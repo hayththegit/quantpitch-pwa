@@ -128,6 +128,15 @@ class MatchDataProvenanceTests(unittest.TestCase):
         self.assertEqual(goals["alphafc"]["played"], 1)
         self.assertEqual(goals["alphafc"]["scored"], 0)
 
+    def test_history_loader_reports_schema_mismatch(self):
+        csv_text = "unexpected,columns\\nfoo,bar\\n"
+        with patch("scripts.match_details.urllib.request.urlopen", return_value=__import__("io").BytesIO(csv_text.encode("utf-8"))):
+            records, goals, metadata = match_details.load_history_with_metadata("E0", ["2627"])
+        self.assertEqual(records, [])
+        self.assertEqual(goals, {})
+        self.assertEqual(metadata["status"], "schema_mismatch")
+        self.assertEqual(len(metadata["schema_mismatches"]), 1)
+
     def test_zero_zero_score_is_not_treated_as_missing(self):
         _, _, _, _, home_goals, away_goals, _ = match_details._rec_info(
             {"h": "Alpha FC", "a": "Beta FC", "hg": 0, "ag": 0}, ()
