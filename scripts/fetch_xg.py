@@ -290,10 +290,12 @@ def _fixture_metrics(home: str, away: str, pool: dict, us_pool: dict, league_hom
     home_stats = lookup_team_stats(home, pool, us_pool)
     away_stats = lookup_team_stats(away, pool, us_pool)
     home_observed, away_observed = home_stats["observed_xg"], away_stats["observed_xg"]
+    home_available = bool(home_observed and home_observed.get("home_xg") is not None and home_observed.get("home_xga") is not None)
+    away_available = bool(away_observed and away_observed.get("away_xg") is not None and away_observed.get("away_xga") is not None)
     flags = []
-    if not home_observed or home_observed.get("home_xg") is None or home_observed.get("home_xga") is None:
+    if not home_available:
         flags.append("home_observed_xg_missing")
-    if not away_observed or away_observed.get("away_xg") is None or away_observed.get("away_xga") is None:
+    if not away_available:
         flags.append("away_observed_xg_missing")
     if league_home is None:
         flags.append("league_home_baseline_missing")
@@ -307,21 +309,21 @@ def _fixture_metrics(home: str, away: str, pool: dict, us_pool: dict, league_hom
         "away_xga": away_observed.get("away_xga") if away_observed else None,
         "league_home": league_home,
         "league_away": league_away,
-        "stats_mode": "observed_understat" if not flags[:2] else ("partial_observed_understat" if home_observed or away_observed else "missing"),
+        "stats_mode": "observed_understat" if home_available and away_available else ("partial_observed_understat" if home_available or away_available else "missing"),
         "estimated_metrics": {
             "home_shot_based_scoring_proxy": home_estimated.get("home_shot_based_proxy"),
             "home_sample_matches": home_estimated.get("home_sample_matches"),
             "away_shot_based_scoring_proxy": away_estimated.get("away_shot_based_proxy"),
             "away_sample_matches": away_estimated.get("away_sample_matches"),
             "metric_type": "shot_based_scoring_proxy_not_xg",
-            "source": "Football-Data.co.uk" if home_estimated or away_estimated else None,
+            "source": "Football-Data.co.uk" if any(value is not None for value in (home_estimated.get("home_shot_based_proxy"), away_estimated.get("away_shot_based_proxy"))) else None,
         },
         "data_provenance": {
             "fixture": {"source": fixture_source, "source_id": fixture_id},
             "team_metrics": {
                 "metric": "observed_xg_per_match",
-                "home": {"source": home_observed.get("source") if home_observed else None, "season": home_observed.get("season") if home_observed else None, "sample_matches": home_observed.get("home_matches", 0) if home_observed else 0},
-                "away": {"source": away_observed.get("source") if away_observed else None, "season": away_observed.get("season") if away_observed else None, "sample_matches": away_observed.get("away_matches", 0) if away_observed else 0},
+                "home": {"source": home_observed.get("source") if home_available else None, "season": home_observed.get("season") if home_available else None, "sample_matches": home_observed.get("home_matches", 0) if home_available else 0},
+                "away": {"source": away_observed.get("source") if away_available else None, "season": away_observed.get("season") if away_available else None, "sample_matches": away_observed.get("away_matches", 0) if away_available else 0},
             },
             "league_baseline": {
                 "metric": "observed_goals_per_match",
