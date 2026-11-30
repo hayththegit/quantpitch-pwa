@@ -178,7 +178,7 @@ def load_fd_csv_stats(div_code: str | None, codes: list[str]) -> tuple[dict, flo
 
         nh, na = norm_team(home_raw), norm_team(away_raw)
         h = teams.setdefault(nh, {"home_proxy": 0.0, "home_against": 0.0, "home_n": 0, "home_against_n": 0, "away_proxy": 0.0, "away_against": 0.0, "away_n": 0, "away_against_n": 0})
-        a = teams.setdefault(na, {"home_proxy": 0.0, "home_against": 0.0, "home_n": 0, "away_proxy": 0.0, "away_against": 0.0, "away_n": 0})
+        a = teams.setdefault(na, {"home_proxy": 0.0, "home_against": 0.0, "home_n": 0, "home_against_n": 0, "away_proxy": 0.0, "away_against": 0.0, "away_n": 0, "away_against_n": 0})
         hs, hst = _finite_number(row.get("HS")), _finite_number(row.get("HST"))
         shots_a, sot_a = _finite_number(row.get("AS")), _finite_number(row.get("AST"))
         if hs is not None and hst is not None:
