@@ -338,15 +338,6 @@
             leagues.map(l => `<option value="${l}">${l}</option>`).join('');
           lSel.onchange = renderClubsView;
         }
-        document.querySelectorAll('#clubs-subtabs button').forEach(btn => {
-          btn.onclick = () => {
-            activeView = btn.dataset.cview;
-            document.querySelectorAll('#clubs-subtabs button').forEach(b => {
-              b.className = b === btn ? 'btn btn-primary' : 'btn btn-secondary';
-            });
-            renderClubsView();
-          };
-        });
         syncActiveMatchContext(null);
       }
     } catch (e) {}
@@ -355,6 +346,20 @@
 
   
   function bindTabSwitch() {
+    const subtabs = document.getElementById('clubs-subtabs');
+    if (subtabs && !subtabs.dataset.bound) {
+      subtabs.dataset.bound = 'true';
+      subtabs.addEventListener('click', event => {
+        const btn = event.target.closest('button[data-cview]');
+        if (!btn || !subtabs.contains(btn)) return;
+        activeView = btn.getAttribute('data-cview') || 'clubs';
+        subtabs.querySelectorAll('button[data-cview]').forEach(item => {
+          item.className = item === btn ? 'btn btn-primary' : 'btn btn-secondary';
+          item.setAttribute('aria-pressed', item === btn ? 'true' : 'false');
+        });
+        renderClubsView();
+      });
+    }
     document.querySelectorAll('.nav-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         const target = btn.getAttribute('data-target');
