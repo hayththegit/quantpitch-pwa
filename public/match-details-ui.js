@@ -98,14 +98,20 @@
   let qpSignalsOpen = true;
 
   function qpDcScan(m) {
+    const required = [m.home_xg, m.home_xga, m.away_xg, m.away_xga, m.league_home, m.league_away];
+    if (required.some(value => value === null || value === undefined || String(value).trim() === '' || !Number.isFinite(Number(value)))) return null;
     const rho = m.details?.intel?.league_rho;
-    const model = window.QPModel.computeMatchModel({
-      homeXg: m.home_xg, homeXga: m.home_xga,
-      awayXg: m.away_xg, awayXga: m.away_xga,
-      leagueHome: m.league_home, leagueAway: m.league_away,
-      rho: Number.isFinite(rho) ? rho : -0.08
-    });
-    return { p1: model.p1, px: model.px, p2: model.p2, lambdaH: model.lambdaH, lambdaA: model.lambdaA, po25: model.o25, pu25: model.u25, pbtts: model.bttsYes };
+    try {
+      const model = window.QPModel.computeMatchModel({
+        homeXg: m.home_xg, homeXga: m.home_xga,
+        awayXg: m.away_xg, awayXga: m.away_xga,
+        leagueHome: m.league_home, leagueAway: m.league_away,
+        rho: Number.isFinite(rho) ? rho : -0.08
+      });
+      return { p1: model.p1, px: model.px, p2: model.p2, lambdaH: model.lambdaH, lambdaA: model.lambdaA, po25: model.o25, pu25: model.u25, pbtts: model.bttsYes };
+    } catch (_) {
+      return null;
+    }
   }
 
   function qpSelectMatch(idx) {
@@ -162,12 +168,19 @@
       const homeSample = Array.isArray(details.home_recent) ? details.home_recent.length : 0;
       const awaySample = Array.isArray(details.away_recent) ? details.away_recent.length : 0;
       if (homeSample < 5 || awaySample < 5) return;
-      const model = window.QPModel.computeMatchModel({
-        homeXg: match.home_xg, homeXga: match.home_xga,
-        awayXg: match.away_xg, awayXga: match.away_xga,
-        leagueHome: match.league_home, leagueAway: match.league_away,
-        rho: Number.isFinite(details.intel?.league_rho) ? details.intel.league_rho : -0.08
-      });
+      const required = [match.home_xg, match.home_xga, match.away_xg, match.away_xga, match.league_home, match.league_away];
+      if (required.some(value => value === null || value === undefined || String(value).trim() === '' || !Number.isFinite(Number(value)))) return;
+      let model;
+      try {
+        model = window.QPModel.computeMatchModel({
+          homeXg: match.home_xg, homeXga: match.home_xga,
+          awayXg: match.away_xg, awayXga: match.away_xga,
+          leagueHome: match.league_home, leagueAway: match.league_away,
+          rho: Number.isFinite(details.intel?.league_rho) ? details.intel.league_rho : -0.08
+        });
+      } catch (_) {
+        return;
+      }
       const outcomes = [
         { label: '1 · Domicile', probability: model.p1 },
         { label: 'X · Nul', probability: model.px },
@@ -238,6 +251,7 @@
   function qpBuildStory(m, d) {
     const it = d.intel || {};
     const st = qpDcScan(m);
+    if (!st) return 'Analyse descriptive disponible, mais calcul probabiliste indisponible : données xG/xGA ou moyennes de ligue manquantes.';
     const diff = it.elo_diff || 0;
     const hN = qpShort(m.home), aN = qpShort(m.away);
     let force = `Match équilibré sur le papier entre ${hN} et ${aN}`;
