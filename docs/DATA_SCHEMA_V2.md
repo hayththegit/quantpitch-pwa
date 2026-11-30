@@ -62,6 +62,7 @@ The top-level object includes `schema_version: 2`, source descriptions, a qualit
 
 - Missing Elo, adjusted PPM, goal averages, trend percentages and table statistics remain `null`.
 - `quality_flags` identifies missing history and Elo.
+- `quality_summary.elo_sources` counts ClubElo, CSV-derived estimates and unavailable ratings separately.
 - Each club's `data_provenance.elo` records the source and, for CSV-derived ratings, the initialization prior.
 - ESPN standings fields that are absent remain `null`; the UI renders them as `N/D`.
 
