@@ -2,7 +2,7 @@
 
 ## Objectif
 
-L'onglet Historique présente des statistiques descriptives déjà observées à partir des profils de clubs présents dans `public/data/teams_intel.json`. Il ne produit aucune prévision de rencontre.
+L'onglet Historique présente des statistiques descriptives déjà observées à partir des profils de clubs présents dans `public/data/teams_intel.json`. Il ne produit aucune prévision de rencontre, probabilité future, classement pré-match ou recommandation.
 
 ## Indicateurs affichés
 
@@ -25,3 +25,8 @@ Le snapshot disponible pendant le développement du lot C ne contenait que `upda
 Le test Playwright vérifie l'accès à l'onglet Historique, les indicateurs de couverture et de médiane, la traçabilité du snapshot, le filtre par compétition, l'absence d'erreurs JavaScript et l'absence de débordement horizontal.
 
 Aucune synchronisation réelle de fournisseur n'est déclenchée par ce tableau de bord. Le collecteur et les workflows existants restent inchangés.
+
+
+## Périmètre fonctionnel strict
+
+QuantPitch affiche uniquement des observations historiques et leur provenance. Les calculs de résultats futurs, probabilités de rencontre, scores attendus, classements pré-match et indices de confiance prédictifs sont exclus de l'application et des collecteurs actifs. Les valeurs manquantes restent explicitement N/D ; aucun champ de snapshot ancien n'est requalifié artificiellement en schéma v2.
