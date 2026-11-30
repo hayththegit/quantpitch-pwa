@@ -2,6 +2,7 @@ import csv
 import datetime
 import io
 import json
+import math
 import os
 import re
 import sys
@@ -133,106 +134,80 @@ def season_codes() -> list[str]:
     ]
 
 
-def load_fd_csv_stats(div_code: str | None, codes: list[str]) -> tuple[dict, float, float]:
-    default_lh, default_la = 1.50, 1.22
-    if not div_code:
-        return {}, default_lh, default_la
+def _finite_number(value):
+    try:
+        number = float(value)
+        return number if math.isfinite(number) else None
+    except (TypeError, ValueError):
+        return None
 
-    raw_csv = ""
+def load_fd_csv_stats(div_code: str | None, codes: list[str]) -> tuple[dict, float | None, float | None, dict]:
+    metadata = {"source": "Football-Data.co.uk", "division": div_code, "seasons": list(codes), "matches": 0, "available": False}
+    if not div_code:
+        return {}, None, None, metadata
+
     urls = [f"https://www.football-data.co.uk/mmz4281/{sc}/{div_code}.csv" for sc in codes]
     if div_code in {"BRA", "ARG", "USA", "NOR", "SWE"}:
         urls = [f"https://www.football-data.co.uk/new/{div_code}.csv"] + urls
+    raw_csv = ""
     for url in urls:
         try:
-            txt = http_get_text(url, timeout=15)
-            if ("HomeTeam" in txt and "AwayTeam" in txt) or ("Home,Away," in txt or ",Home,Away," in txt):
-                raw_csv = txt
+            candidate = http_get_text(url, timeout=15)
+            if ("HomeTeam" in candidate and "AwayTeam" in candidate) or "Home,Away," in candidate or ",Home,Away," in candidate:
+                raw_csv = candidate
+                metadata["url"] = url
                 break
         except Exception:
             continue
-
     if not raw_csv:
-        return {}, default_lh, default_la
+        return {}, None, None, metadata
 
-    raw_rows = list(csv.DictReader(io.StringIO(raw_csv)))
-    cutoff = (datetime.date.today() - datetime.timedelta(days=450)).isoformat()
-    rows = []
-    for r in raw_rows:
-        if "Home" in r and "HomeTeam" not in r:
-            r["HomeTeam"] = r.get("Home", "")
-            r["AwayTeam"] = r.get("Away", "")
-            r["FTHG"] = r.get("HG", "")
-            r["FTAG"] = r.get("AG", "")
-            d_raw = (r.get("Date") or "").strip()
-            if "/" in d_raw:
-                pts = d_raw.split("/")
-                if len(pts) == 3 and len(pts[2]) == 4:
-                    iso_d = f"{pts[2]}-{pts[1].zfill(2)}-{pts[0].zfill(2)}"
-                    if iso_d < cutoff:
-                        continue
-        rows.append(r)
-    teams: dict[str, dict] = {}
-    total_home_goals = 0.0
-    total_away_goals = 0.0
+    teams = {}
+    total_home_goals = total_away_goals = 0.0
     played_games = 0
-
-    for row in rows:
-        home_raw = (row.get("HomeTeam") or "").strip()
-        away_raw = (row.get("AwayTeam") or "").strip()
-        fthg = row.get("FTHG")
-        ftag = row.get("FTAG")
-        if not home_raw or not away_raw or fthg in (None, "") or ftag in (None, ""):
+    for row in csv.DictReader(io.StringIO(raw_csv)):
+        home_raw = (row.get("HomeTeam") or row.get("Home") or "").strip()
+        away_raw = (row.get("AwayTeam") or row.get("Away") or "").strip()
+        hg = _finite_number(row.get("FTHG") if row.get("FTHG") not in (None, "") else row.get("HG"))
+        ag = _finite_number(row.get("FTAG") if row.get("FTAG") not in (None, "") else row.get("AG"))
+        if not home_raw or not away_raw or hg is None or ag is None or hg < 0 or ag < 0:
             continue
-        try:
-            hg = float(fthg)
-            ag = float(ftag)
-            hs = float(row.get("HS") or 11)
-            hst = float(row.get("HST") or 4)
-            as_ = float(row.get("AS") or 9)
-            ast = float(row.get("AST") or 3)
-        except ValueError:
-            continue
-
-        # Proxy statistique basé sur buts + tirs cadrés + tirs totaux (pas de vrais xG officiels)
-        home_est = 0.45 * hg + 0.14 * hst + 0.03 * hs
-        away_est = 0.45 * ag + 0.14 * ast + 0.03 * as_
-
         total_home_goals += hg
         total_away_goals += ag
         played_games += 1
 
-        nh = norm_team(home_raw)
-        na = norm_team(away_raw)
-        for key in (nh, na):
-            if key not in teams:
-                teams[key] = {"h_est": 0.0, "h_est_a": 0.0, "h_n": 0, "a_est": 0.0, "a_est_a": 0.0, "a_n": 0}
+        nh, na = norm_team(home_raw), norm_team(away_raw)
+        h = teams.setdefault(nh, {"home_proxy": 0.0, "home_against": 0.0, "home_n": 0, "away_proxy": 0.0, "away_against": 0.0, "away_n": 0})
+        a = teams.setdefault(na, {"home_proxy": 0.0, "home_against": 0.0, "home_n": 0, "away_proxy": 0.0, "away_against": 0.0, "away_n": 0})
+        hs, hst = _finite_number(row.get("HS")), _finite_number(row.get("HST"))
+        shots_a, sot_a = _finite_number(row.get("AS")), _finite_number(row.get("AST"))
+        if hs is not None and hst is not None:
+            h["home_proxy"] += 0.45 * hg + 0.14 * hst + 0.03 * hs
+            h["home_n"] += 1
+            if shots_a is not None and sot_a is not None:
+                h["home_against"] += 0.45 * ag + 0.14 * sot_a + 0.03 * shots_a
+        if shots_a is not None and sot_a is not None:
+            a["away_proxy"] += 0.45 * ag + 0.14 * sot_a + 0.03 * shots_a
+            a["away_n"] += 1
+            if hs is not None and hst is not None:
+                a["away_against"] += 0.45 * hg + 0.14 * hst + 0.03 * hs
 
-        teams[nh]["h_est"] += home_est
-        teams[nh]["h_est_a"] += away_est
-        teams[nh]["h_n"] += 1
-
-        teams[na]["a_est"] += away_est
-        teams[na]["a_est_a"] += home_est
-        teams[na]["a_n"] += 1
-
-    lh = round(total_home_goals / played_games, 2) if played_games > 0 else default_lh
-    la = round(total_away_goals / played_games, 2) if played_games > 0 else default_la
-
-    prior = 3.0
     stats_pool = {}
-    for key, val in teams.items():
-        hn = val["h_n"]
-        an = val["a_n"]
+    for key, value in teams.items():
         stats_pool[key] = {
-            "home_xg": round((val["h_est"] + prior * lh) / (hn + prior), 2),
-            "home_xga": round((val["h_est_a"] + prior * la) / (hn + prior), 2),
-            "away_xg": round((val["a_est"] + prior * la) / (an + prior), 2),
-            "away_xga": round((val["a_est_a"] + prior * lh) / (an + prior), 2),
+            "home_shot_based_proxy": round(value["home_proxy"] / value["home_n"], 3) if value["home_n"] else None,
+            "home_shot_based_proxy_against": round(value["home_against"] / value["home_n"], 3) if value["home_n"] else None,
+            "home_sample_matches": value["home_n"],
+            "away_shot_based_proxy": round(value["away_proxy"] / value["away_n"], 3) if value["away_n"] else None,
+            "away_shot_based_proxy_against": round(value["away_against"] / value["away_n"], 3) if value["away_n"] else None,
+            "away_sample_matches": value["away_n"],
+            "source": "Football-Data.co.uk",
+            "metric_type": "shot_based_scoring_proxy_not_xg",
         }
-
-    return stats_pool, lh, la
-
-
+    lh = round(total_home_goals / played_games, 3) if played_games else None
+    la = round(total_away_goals / played_games, 3) if played_games else None
+    metadata.update({"matches": played_games, "available": played_games > 0, "metric_type": "observed_goals_per_match"})
+    return stats_pool, lh, la, metadata
 
 UNDERSTAT_SLUGS = {
     "Premier League": "EPL",
@@ -242,7 +217,7 @@ UNDERSTAT_SLUGS = {
     "Ligue 1": "Ligue_1",
 }
 
-def fetch_understat_pool(league_name: str, lh: float, la: float) -> dict:
+def fetch_understat_pool(league_name: str) -> dict:
     slug = UNDERSTAT_SLUGS.get(league_name)
     if not slug:
         return {}
@@ -251,42 +226,47 @@ def fetch_understat_pool(league_name: str, lh: float, la: float) -> dict:
     url = f"https://understat.com/league/{slug}/{season_yr}"
     try:
         html = http_get_text(url, timeout=14)
-        m = re.search(r"teamsData\s*=\s*JSON\.parse\('([^']+)'\)", html)
-        if not m:
+        match = re.search(r"teamsData\\s*=\\s*JSON\\.parse\\('([^']+)'\\)", html)
+        if not match:
             return {}
-        decoded = m.group(1).encode("utf-8").decode("unicode_escape")
+        decoded = match.group(1).encode("utf-8").decode("unicode_escape")
         teams_data = json.loads(decoded)
         pool = {}
-        prior = 3.0
-        for _, info in teams_data.items():
+        for info in teams_data.values():
             title = info.get("title") or ""
-            hist = info.get("history") or []
-            if not title or not hist:
+            history = info.get("history") or []
+            if not title:
                 continue
-            h_xg = h_xga = a_xg = a_xga = 0.0
-            hn = an = 0
-            for g in hist:
-                xg_v = float(g.get("xG") or 0.0)
-                xga_v = float(g.get("xGA") or 0.0)
-                if g.get("h_a") == "h":
-                    h_xg += xg_v; h_xga += xga_v; hn += 1
-                else:
-                    a_xg += xg_v; a_xga += xga_v; an += 1
-            k = norm_team(title)
-            pool[k] = {
-                "home_xg": round((h_xg + prior * lh) / (hn + prior), 2),
-                "home_xga": round((h_xga + prior * la) / (hn + prior), 2),
-                "away_xg": round((a_xg + prior * la) / (an + prior), 2),
-                "away_xga": round((a_xga + prior * lh) / (an + prior), 2),
-                "source": "understat",
+            home = {"xg": 0.0, "xga": 0.0, "matches": 0}
+            away = {"xg": 0.0, "xga": 0.0, "matches": 0}
+            for game in history:
+                venue = game.get("h_a")
+                xg_value, xga_value = _finite_number(game.get("xG")), _finite_number(game.get("xGA"))
+                if venue not in ("h", "a") or xg_value is None or xga_value is None or xg_value < 0 or xga_value < 0:
+                    continue
+                bucket = home if venue == "h" else away
+                bucket["xg"] += xg_value
+                bucket["xga"] += xga_value
+                bucket["matches"] += 1
+            if not home["matches"] and not away["matches"]:
+                continue
+            pool[norm_team(title)] = {
+                "home_xg": round(home["xg"] / home["matches"], 3) if home["matches"] else None,
+                "home_xga": round(home["xga"] / home["matches"], 3) if home["matches"] else None,
+                "home_matches": home["matches"],
+                "away_xg": round(away["xg"] / away["matches"], 3) if away["matches"] else None,
+                "away_xga": round(away["xga"] / away["matches"], 3) if away["matches"] else None,
+                "away_matches": away["matches"],
+                "source": "Understat",
+                "metric_type": "observed_xg_per_match",
+                "season": season_yr,
             }
         if pool:
-            print(f"[UNDERSTAT] {league_name}: {len(pool)} equipes xG chargees")
+            print(f"[UNDERSTAT] {league_name}: {len(pool)} equipes avec historiques xG observés")
         return pool
     except Exception as exc:
-        print(f"[WARN] Understat {league_name} indisponible (repli CSV): {exc}")
+        print(f"[WARN] Understat {league_name} indisponible: {exc}")
         return {}
-
 
 def _find_in_pool(team_name: str, pool: dict):
     key = norm_team(team_name)
@@ -297,121 +277,112 @@ def _find_in_pool(team_name: str, pool: dict):
                 return v
     return entry
 
-def lookup_team_stats(team_name: str, pool: dict, lh: float, la: float, us_pool: dict = None) -> tuple[float, float, float, float, str]:
-    us_entry = _find_in_pool(team_name, us_pool or {})
-    csv_entry = _find_in_pool(team_name, pool)
-    if us_entry and csv_entry:
-        return (
-            round(0.75 * us_entry["home_xg"] + 0.25 * csv_entry["home_xg"], 2),
-            round(0.75 * us_entry["home_xga"] + 0.25 * csv_entry["home_xga"], 2),
-            round(0.75 * us_entry["away_xg"] + 0.25 * csv_entry["away_xg"], 2),
-            round(0.75 * us_entry["away_xga"] + 0.25 * csv_entry["away_xga"], 2),
-            "understat_xg_hybrid",
-        )
-    if us_entry:
-        return us_entry["home_xg"], us_entry["home_xga"], us_entry["away_xg"], us_entry["away_xga"], "understat_xg"
-    if csv_entry:
-        return csv_entry["home_xg"], csv_entry["home_xga"], csv_entry["away_xg"], csv_entry["away_xga"], "estimated_from_fd_csv"
-    return lh, la, la, lh, "league_baseline"
+def lookup_team_stats(team_name: str, pool: dict, us_pool: dict = None) -> dict:
+    return {
+        "observed_xg": _find_in_pool(team_name, us_pool or {}),
+        "estimated_metrics": _find_in_pool(team_name, pool or {}),
+    }
 
 
-def fetch_fd_v4_fixtures(comp_code: str, league_name: str, pool: dict, lh: float, la: float, us_pool: dict = None) -> list[dict]:
+def _fixture_metrics(home: str, away: str, pool: dict, us_pool: dict, league_home: float | None, league_away: float | None, league_meta: dict, fixture_source: str, fixture_id: str) -> dict:
+    home_stats = lookup_team_stats(home, pool, us_pool)
+    away_stats = lookup_team_stats(away, pool, us_pool)
+    home_observed, away_observed = home_stats["observed_xg"], away_stats["observed_xg"]
+    flags = []
+    if not home_observed or home_observed.get("home_xg") is None or home_observed.get("home_xga") is None:
+        flags.append("home_observed_xg_missing")
+    if not away_observed or away_observed.get("away_xg") is None or away_observed.get("away_xga") is None:
+        flags.append("away_observed_xg_missing")
+    if league_home is None:
+        flags.append("league_home_baseline_missing")
+    if league_away is None:
+        flags.append("league_away_baseline_missing")
+    home_estimated, away_estimated = home_stats["estimated_metrics"] or {}, away_stats["estimated_metrics"] or {}
+    return {
+        "home_xg": home_observed.get("home_xg") if home_observed else None,
+        "home_xga": home_observed.get("home_xga") if home_observed else None,
+        "away_xg": away_observed.get("away_xg") if away_observed else None,
+        "away_xga": away_observed.get("away_xga") if away_observed else None,
+        "league_home": league_home,
+        "league_away": league_away,
+        "stats_mode": "observed_understat" if not flags[:2] else ("partial_observed_understat" if home_observed or away_observed else "missing"),
+        "estimated_metrics": {
+            "home_shot_based_scoring_proxy": home_estimated.get("home_shot_based_proxy"),
+            "home_sample_matches": home_estimated.get("home_sample_matches"),
+            "away_shot_based_scoring_proxy": away_estimated.get("away_shot_based_proxy"),
+            "away_sample_matches": away_estimated.get("away_sample_matches"),
+            "metric_type": "shot_based_scoring_proxy_not_xg",
+            "source": "Football-Data.co.uk" if home_estimated or away_estimated else None,
+        },
+        "data_provenance": {
+            "fixture": {"source": fixture_source, "source_id": fixture_id},
+            "team_metrics": {
+                "metric": "observed_xg_per_match",
+                "home": {"source": home_observed.get("source") if home_observed else None, "season": home_observed.get("season") if home_observed else None, "sample_matches": home_observed.get("home_matches", 0) if home_observed else 0},
+                "away": {"source": away_observed.get("source") if away_observed else None, "season": away_observed.get("season") if away_observed else None, "sample_matches": away_observed.get("away_matches", 0) if away_observed else 0},
+            },
+            "league_baseline": {
+                "metric": "observed_goals_per_match",
+                "source": league_meta.get("source") if league_meta.get("available") else None,
+                "sample_matches": league_meta.get("matches", 0),
+                "division": league_meta.get("division"),
+            },
+        },
+        "quality_flags": flags,
+    }
+
+def fetch_fd_v4_fixtures(comp_code: str, league_name: str, pool: dict, lh: float | None, la: float | None, us_pool: dict = None, league_meta: dict = None) -> list[dict]:
     if not FD_API_KEY or not comp_code:
         return []
     url = f"https://api.football-data.org/v4/competitions/{comp_code}/matches?status=SCHEDULED,TIMED"
-    raw = http_get_text(url, extra_headers={"X-Auth-Token": FD_API_KEY}, timeout=15)
-    payload = json.loads(raw)
-    matches_raw = payload.get("matches") or []
-
+    payload = json.loads(http_get_text(url, extra_headers={"X-Auth-Token": FD_API_KEY}, timeout=15))
     out = []
-    for m in matches_raw:
-        home = ((m.get("homeTeam") or {}).get("name") or (m.get("homeTeam") or {}).get("shortName") or "").strip()
-        away = ((m.get("awayTeam") or {}).get("name") or (m.get("awayTeam") or {}).get("shortName") or "").strip()
-        kickoff_utc = parse_iso_utc(m.get("utcDate") or "")
+    for match in payload.get("matches") or []:
+        home = ((match.get("homeTeam") or {}).get("name") or (match.get("homeTeam") or {}).get("shortName") or "").strip()
+        away = ((match.get("awayTeam") or {}).get("name") or (match.get("awayTeam") or {}).get("shortName") or "").strip()
+        kickoff_utc = parse_iso_utc(match.get("utcDate") or "")
         if not home or not away or not kickoff_utc:
             continue
-
-        h_xg, h_xga, _, _, m_h = lookup_team_stats(home, pool, lh, la, us_pool)
-        _, _, a_xg, a_xga, m_a = lookup_team_stats(away, pool, lh, la, us_pool)
-        st_mode = m_h if "understat" in m_h else m_a
-
-        out.append({
-            "id": f"fd4-{m.get('id') or f'{norm_team(home)}-{norm_team(away)}-{kickoff_utc[:10]}'}",
-            "league": league_name,
-            "kickoff_utc": kickoff_utc,
-            "kickoff": kickoff_utc.replace("T", " ")[:-4],
-            "status": m.get("status") or "SCHEDULED",
-            "home": home,
-            "away": away,
-            "home_xg": h_xg,
-            "home_xga": h_xga,
-            "away_xg": a_xg,
-            "away_xga": a_xga,
-            "league_home": lh,
-            "league_away": la,
-            "fixture_source": "football-data.org v4",
-            "stats_mode": st_mode,
-        })
+        fixture_id = str(match.get("id") or f"{norm_team(home)}-{norm_team(away)}-{kickoff_utc[:10]}")
+        fixture = {"id": f"fd4-{fixture_id}", "league": league_name, "kickoff_utc": kickoff_utc,
+                   "kickoff": kickoff_utc.replace("T", " ")[:-4], "status": match.get("status") or "SCHEDULED",
+                   "home": home, "away": away, "fixture_source": "football-data.org v4"}
+        fixture.update(_fixture_metrics(home, away, pool, us_pool or {}, lh, la, league_meta or {}, "football-data.org v4", fixture_id))
+        out.append(fixture)
     return out
 
-
-def fetch_espn_fixtures(slug: str, league_name: str, pool: dict, lh: float, la: float, us_pool: dict = None) -> list[dict]:
+def fetch_espn_fixtures(slug: str, league_name: str, pool: dict, lh: float | None, la: float | None, us_pool: dict = None, league_meta: dict = None) -> list[dict]:
     if not slug:
         return []
     url = f"https://site.api.espn.com/apis/site/v2/sports/soccer/{slug}/scoreboard"
-    raw = http_get_text(url, timeout=15)
-    payload = json.loads(raw)
-    events = payload.get("events") or []
-
+    payload = json.loads(http_get_text(url, timeout=15))
     out = []
-    for ev in events:
-        status_name = (((ev.get("status") or {}).get("type") or {}).get("name") or "").upper()
+    for event in payload.get("events") or []:
+        status_name = (((event.get("status") or {}).get("type") or {}).get("name") or "").upper()
         if status_name in ("STATUS_FINAL", "STATUS_FULL_TIME", "STATUS_CANCELED", "STATUS_POSTPONED"):
             continue
-
-        kickoff_utc = parse_iso_utc(ev.get("date") or "")
-        competitions = ev.get("competitions") or []
+        kickoff_utc = parse_iso_utc(event.get("date") or "")
+        competitions = event.get("competitions") or []
         if not competitions or not kickoff_utc:
             continue
-
-        competitors = (competitions[0] or {}).get("competitors") or []
-        home = ""
-        away = ""
-        for comp in competitors:
-            side = (comp.get("homeAway") or "").lower()
-            team_obj = comp.get("team") or {}
-            display_name = (team_obj.get("displayName") or team_obj.get("shortDisplayName") or "").strip()
+        home = away = ""
+        for competitor in (competitions[0] or {}).get("competitors") or []:
+            side = (competitor.get("homeAway") or "").lower()
+            team = competitor.get("team") or {}
+            display_name = (team.get("displayName") or team.get("shortDisplayName") or "").strip()
             if side == "home":
                 home = display_name
             elif side == "away":
                 away = display_name
-
         if not home or not away:
             continue
-
-        h_xg, h_xga, _, _, m_h = lookup_team_stats(home, pool, lh, la, us_pool)
-        _, _, a_xg, a_xga, m_a = lookup_team_stats(away, pool, lh, la, us_pool)
-        st_mode = m_h if "understat" in m_h else m_a
-
-        out.append({
-            "id": f"espn-{ev.get('id') or f'{norm_team(home)}-{norm_team(away)}-{kickoff_utc[:10]}'}",
-            "league": league_name,
-            "kickoff_utc": kickoff_utc,
-            "kickoff": kickoff_utc.replace("T", " ")[:-4],
-            "status": status_name or "SCHEDULED",
-            "home": home,
-            "away": away,
-            "home_xg": h_xg,
-            "home_xga": h_xga,
-            "away_xg": a_xg,
-            "away_xga": a_xga,
-            "league_home": lh,
-            "league_away": la,
-            "fixture_source": "ESPN Scoreboard",
-            "stats_mode": st_mode,
-        })
+        fixture_id = str(event.get("id") or f"{norm_team(home)}-{norm_team(away)}-{kickoff_utc[:10]}")
+        fixture = {"id": f"espn-{fixture_id}", "league": league_name, "kickoff_utc": kickoff_utc,
+                   "kickoff": kickoff_utc.replace("T", " ")[:-4], "status": status_name or "SCHEDULED",
+                   "home": home, "away": away, "fixture_source": "ESPN Scoreboard"}
+        fixture.update(_fixture_metrics(home, away, pool, us_pool or {}, lh, la, league_meta or {}, "ESPN Scoreboard", fixture_id))
+        out.append(fixture)
     return out
-
 
 def dedupe_key(match: dict) -> tuple:
     # Clé basée sur la date UTC (YYYY-MM-DD) et les deux équipes normalisées
