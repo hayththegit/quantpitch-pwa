@@ -1,7 +1,7 @@
 {
-  "name": "QuantPitch — Football Quant & Kelly PWA",
+  "name": "QuantPitch — Football Analytics Laboratory",
   "short_name": "QuantPitch",
-  "description": "Analyse quantitative football : Poisson, Dixon-Coles, xG/xGA, Value Bets et Critère de Kelly.",
+  "description": "Analyse statistique du football : données, modèles de buts, probabilités et validation scientifique.",
   "start_url": "./index.html",
   "display": "standalone",
   "orientation": "portrait",
