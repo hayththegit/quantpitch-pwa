@@ -514,7 +514,7 @@ def main() -> None:
 
     for lg, code in new_div_codes.items():
         url = f"https://www.football-data.co.uk/new/{code}.csv"
-        history_meta = {"source": "Football-Data.co.uk", "division": code, "urls_attempted": [url], "urls_succeeded": [], "rows_received": 0, "valid_matches": 0, "invalid_dates": 0, "status": "unavailable"}
+        history_meta = {"source": "Football-Data.co.uk", "division": code, "urls_attempted": [url], "urls_succeeded": [], "rows_received": 0, "valid_matches": 0, "invalid_dates": 0, "invalid_scores": 0, "status": "unavailable"}
         try:
             txt = http_get_text(url, timeout=15)
             if not txt or not txt.strip():
@@ -543,15 +543,19 @@ def main() -> None:
                 hg = r.get("HG") if r.get("HG") not in (None, "") else r.get("FTHG")
                 ag = r.get("AG") if r.get("AG") not in (None, "") else r.get("FTAG")
                 if not h or not a or hg in (None, "") or ag in (None, ""):
+                    history_meta["invalid_scores"] += 1
                     continue
                 try:
                     home_value, away_value = float(hg), float(ag)
                     if not math.isfinite(home_value) or not math.isfinite(away_value):
+                        history_meta["invalid_scores"] += 1
                         continue
                     if home_value < 0 or away_value < 0 or not home_value.is_integer() or not away_value.is_integer():
+                        history_meta["invalid_scores"] += 1
                         continue
                     ih, ia = int(home_value), int(away_value)
                 except (TypeError, ValueError):
+                    history_meta["invalid_scores"] += 1
                     continue
                 d_raw = r.get("Date") or r.get("date") or ""
                 dt_parsed = _parse_dt(d_raw)
