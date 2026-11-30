@@ -8,18 +8,17 @@
   <title>QuantPitch — Football Analytics</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
-  <link rel="stylesheet" href="./styles.css?v=7" />
+  <link rel="stylesheet" href="./styles.css?v=8" />
 </head>
 <body>
   <div class="app-shell">
     <header class="topbar">
       <div class="brand">
-        <div class="brand-badge">xG</div>
-        <div><h1>QuantPitch</h1><span>Football Analytics · Poisson · Dixon-Coles</span></div>
+        <div class="brand-badge">QP</div>
+        <div><h1>QuantPitch</h1><span>Football Analytics · Historique descriptif</span></div>
       </div>
       <div class="badge badge-neutral">LABORATOIRE</div>
     </header>
-
     <main class="content">
       <section id="tab-analyze" class="tab-panel active">
         <div class="card" style="padding:10px 14px;">
@@ -31,52 +30,11 @@
             </div>
           </div>
         </div>
-
-        <div class="card">
-          <div class="card-header"><span class="card-title">Données du match</span><span class="badge badge-neutral">Entrées du modèle</span></div>
-          <div class="grid-2">
-            <div class="field"><label>Équipe à domicile</label><input type="text" id="home-name" value="" placeholder="Équipe domicile" /></div>
-            <div class="field"><label>Équipe à l'extérieur</label><input type="text" id="away-name" value="" placeholder="Équipe extérieure" /></div>
-          </div>
-          <div class="grid-2">
-            <div class="field"><label>xG domicile</label><input type="number" step="0.01" id="home-xg" value="" placeholder="N/D" /></div>
-            <div class="field"><label>xGA domicile</label><input type="number" step="0.01" id="home-xga" value="" placeholder="N/D" /></div>
-          </div>
-          <div class="grid-2">
-            <div class="field"><label>xG extérieur</label><input type="number" step="0.01" id="away-xg" value="" placeholder="N/D" /></div>
-            <div class="field"><label>xGA extérieur</label><input type="number" step="0.01" id="away-xga" value="" placeholder="N/D" /></div>
-          </div>
-          <div class="grid-2">
-            <div class="field"><label>Moyenne buts ligue — domicile</label><input type="number" step="0.01" id="league-home-avg" value="" placeholder="N/D" /></div>
-            <div class="field"><label>Moyenne buts ligue — extérieur</label><input type="number" step="0.01" id="league-away-avg" value="" placeholder="N/D" /></div>
-          </div>
-          <button class="btn btn-primary" id="btn-run-model">Calculer les probabilités</button>
-          <p class="helper-text" id="analysis-status" role="status">Sélectionne une rencontre disposant des données nécessaires ou renseigne les valeurs manuellement. Les champs manquants ne sont pas remplacés par des valeurs fictives.</p>
-        </div>
-
-        <div class="card">
-          <div class="card-header"><span class="card-title">Espérance de buts et résultats</span><span class="badge badge-neutral" id="dc-indicator">Dixon-Coles ρ : --</span></div>
-          <div class="lambda-box">
-            <div><div class="lambda-val" id="res-lambda-h">--</div><div class="lambda-lbl" id="lbl-lambda-h">λ Domicile</div></div>
-            <div class="mono" style="color:var(--muted);font-weight:700;">VS</div>
-            <div><div class="lambda-val" id="res-lambda-a">--</div><div class="lambda-lbl" id="lbl-lambda-a">λ Extérieur</div></div>
-          </div>
-          <div class="prob-bar-wrap">
-            <div class="prob-labels"><span id="txt-p1">Domicile : --</span><span id="txt-px">Nul : --</span><span id="txt-p2">Extérieur : --</span></div>
-            <div class="prob-bar"><div class="seg-1" id="bar-p1" style="width:0%"></div><div class="seg-x" id="bar-px" style="width:0%"></div><div class="seg-2" id="bar-p2" style="width:0%"></div></div>
-          </div>
-          <div id="derived-markets-list"><div class="qp-empty-state">Les résultats statistiques apparaîtront après le calcul.</div></div>
-        </div>
-
-        <div class="card">
-          <div class="card-header"><span class="card-title">Scores exacts les plus probables</span></div>
-          <div id="top-scores-list" style="margin-bottom:12px;"><div class="qp-empty-state">En attente d'une analyse.</div></div>
-          <div class="card-header"><span class="card-title">Distribution des scores</span></div>
-          <div class="matrix-grid" id="score-matrix"></div>
-          <p class="helper-text">Les valeurs affichées sont des sorties mathématiques du modèle, pas des certitudes. Leur fiabilité devra être évaluée par les modules de calibration et de backtesting.</p>
+        <div id="qp-match-details" class="card">
+          <div class="card-header"><span class="card-title">HISTORIQUE ET STATISTIQUES OBSERVÉES</span></div>
+          <div class="qp-empty-state">Choisis une rencontre pour consulter uniquement ses données historiques disponibles.</div>
         </div>
       </section>
-
       <section id="tab-clubs" class="tab-panel" style="display:none;">
         <div class="card">
           <div class="card-header"><span class="card-title">Clubs, classements et joueurs</span></div>
@@ -93,33 +51,14 @@
           <div id="clubs-content"></div>
         </div>
       </section>
-
-      <section id="tab-settings" class="tab-panel" style="display:none;">
-        <div class="card">
-          <div class="card-header"><span class="card-title">Paramètres du modèle</span></div>
-          <div class="field">
-            <label>Paramètre Dixon-Coles ρ (provisoire)</label>
-            <input type="number" step="0.01" min="-0.20" max="0.20" id="set-rho" value="-0.08" />
-          </div>
-          <button class="btn btn-primary" id="btn-save-settings">Enregistrer</button>
-          <p class="helper-text">ρ est un paramètre de modèle provisoire. Il devra être estimé et validé séparément pour chaque compétition lorsque l'historique le permettra.</p>
-        </div>
-        <div class="card">
-          <div class="card-header"><span class="card-title">À propos</span></div>
-          <p class="helper-text">QuantPitch est un laboratoire d'analyse statistique du football. Il ne fournit ni cotes, ni conseils de mise, ni gestion de bankroll.</p>
-        </div>
-      </section>
     </main>
-
     <nav class="bottom-nav">
-      <button class="nav-btn active" data-target="tab-analyze"><span class="nav-icon">📊</span><span>Analyse</span></button>
+      <button class="nav-btn active" data-target="tab-analyze"><span class="nav-icon">📊</span><span>Rencontres</span></button>
       <button class="nav-btn" data-target="tab-clubs"><span class="nav-icon">🛡️</span><span>Clubs</span></button>
-      <button class="nav-btn" data-target="tab-settings"><span class="nav-icon">⚙️</span><span>Réglages</span></button>
     </nav>
   </div>
-
-  <script src="./app.js?v=2"></script>
-  <script src="./match-details-ui.js?v=14"></script>
-  <script src="./clubs-ui.js?v=8"></script>
+  <script src="./app.js?v=3"></script>
+  <script src="./match-details-ui.js?v=15"></script>
+  <script src="./clubs-ui.js?v=9"></script>
 </body>
 </html>
