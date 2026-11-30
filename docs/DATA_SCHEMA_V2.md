@@ -46,7 +46,7 @@ Current flags include:
 - `home_history_missing`, `away_history_missing`
 - `home_history_low_sample`, `away_history_low_sample`
 - `history_matches_missing`, `history_enrichment_failed`
-- `history_invalid_dates_present`, `history_source_partial`
+- `history_invalid_dates_present`, `history_source_partial`, `history_schema_mismatch`
 
 ## Historical metrics and model parameters
 
