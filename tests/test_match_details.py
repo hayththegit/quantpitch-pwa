@@ -81,8 +81,8 @@ class MatchDetailsAnalyticsTests(unittest.TestCase):
     def test_master_spec_matches_descriptive_only_scope(self):
         path = ROOT / "QuantPitch PWA — Master Skill & Codebase pour Sources ChatGPT.md"
         source = path.read_text(encoding="utf-8")
-        self.assertIn("exclusivement", source)
-        self.assertIn("Aucune prévision", source)
+        self.assertIn("dedicated exclusively", source)
+        self.assertIn("does not estimate future match outcomes", source)
         self.assertIn("Quality gate", source)
         self.assertNotIn("Poisson", source)
         self.assertNotIn("Dixon-Coles", source)
