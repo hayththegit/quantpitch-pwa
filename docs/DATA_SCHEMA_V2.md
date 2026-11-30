@@ -6,7 +6,7 @@
 - Observed xG, shot-based proxies and league goal averages are distinct metrics.
 - Every derived or observed metric must retain its source and sample size.
 - Ambiguous club-name matches are rejected rather than assigned to the first fuzzy match.
-- Historical form coverage and overall data quality are separate concepts.
+- Historical form coverage and overall data quality are separate concepts. This contract is for retrospective descriptive statistics only.
 
 ## `matches.json`
 
@@ -48,12 +48,11 @@ Current flags include:
 - `history_matches_missing`, `history_enrichment_failed`
 - `history_invalid_dates_present`, `history_invalid_scores_present`, `history_source_partial`, `history_schema_mismatch`
 
-## Historical metrics and model parameters
+## Historical metrics
 
 - Understat xG/xGA are venue-specific averages from its historical match records. No league prior is blended into these values.
 - Football-Data.co.uk shot-based proxy values are retained only under `estimated_metrics`; they are not xG.
 - League baselines are observed goals-per-match rates and are not team xG.
-- League Dixon-Coles `rho` is estimated only when at least 40 valid historical matches are available. Otherwise it remains `null`. The UI labels its documented `-0.08` model prior as provisional rather than as an observed league estimate.
 - ClubElo values are labeled `clubelo`. Elo estimated from Football-Data.co.uk results is labeled `csv_history_estimate` and records its 1650 initialization prior. If neither source resolves a club, Elo remains `null`.
 
 ## `teams_intel.json`
