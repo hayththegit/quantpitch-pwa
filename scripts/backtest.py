@@ -103,8 +103,9 @@ def load_csv(path: str | Path, competition: str | None = None) -> tuple[list[dic
         "duplicate_rows": 0,
         "conflicting_duplicates": 0,
     }
-    matches: list[dict[str, Any]] = []
-    seen: dict[tuple[str, str, str], tuple[int, int]] = {}
+    matches: list[dict[str, Any] | None] = []
+    seen: dict[tuple[str, str, str], tuple[int, int, int]] = {}
+    conflicted: set[tuple[str, str, str]] = set()
     with source.open("r", encoding="utf-8-sig", newline="") as handle:
         reader = csv.DictReader(handle)
         metadata["columns"] = reader.fieldnames or []
@@ -116,14 +117,23 @@ def load_csv(path: str | Path, competition: str | None = None) -> tuple[list[dic
                 continue
             key = (match["date"].isoformat(), match["home_key"], match["away_key"])
             score = (match["home_goals"], match["away_goals"])
+            if key in conflicted:
+                metadata["duplicate_rows"] += 1
+                continue
             if key in seen:
                 metadata["duplicate_rows"] += 1
-                if seen[key] != score:
+                previous_index, previous_hg, previous_ag = seen[key]
+                if (previous_hg, previous_ag) != score:
                     metadata["conflicting_duplicates"] += 1
+                    matches[previous_index] = None
+                    conflicted.add(key)
+                    del seen[key]
                 continue
-            seen[key] = score
+            seen[key] = (len(matches), score[0], score[1])
             matches.append(match)
+    matches = [match for match in matches if match is not None]
     metadata["valid_matches"] = len(matches)
+    metadata["conflicted_fixture_keys_removed"] = len(conflicted)
     return matches, metadata
 
 
@@ -281,11 +291,36 @@ def run_backtest(
     """Expanding-window evaluation; same-date fixtures are forecast before any are added."""
     if min_league_matches < 1 or min_team_venue_matches < 1 or prior_matches < 0:
         raise ValueError("minimum history must be positive and prior_matches non-negative")
-    normalized = []
+    normalized: list[dict[str, Any] | None] = []
+    seen: dict[tuple[str, str, str, str], tuple[int, int]] = {}
+    conflicted: set[tuple[str, str, str, str]] = set()
+    duplicates_removed = conflicting_fixtures_removed = 0
+    invalid_rows = 0
     for row in matches:
-        item = coerce_match(row, row.get("competition") if isinstance(row, dict) else None)
-        if item is not None:
-            normalized.append(item)
+        if not isinstance(row, dict):
+            invalid_rows += 1
+            continue
+        item = coerce_match(row, row.get("competition"))
+        if item is None:
+            invalid_rows += 1
+            continue
+        key = (item["competition"], item["date"].isoformat(), item["home_key"], item["away_key"])
+        score = (item["home_goals"], item["away_goals"])
+        if key in conflicted:
+            duplicates_removed += 1
+            continue
+        if key in seen:
+            duplicates_removed += 1
+            previous_index, previous_score = seen[key]
+            if previous_score != score:
+                normalized[previous_index] = None
+                del seen[key]
+                conflicted.add(key)
+                conflicting_fixtures_removed += 1
+            continue
+        seen[key] = (len(normalized), score)
+        normalized.append(item)
+    normalized = [item for item in normalized if item is not None]
     normalized.sort(key=lambda item: (item["competition"], item["date"], item["home_key"], item["away_key"]))
 
     by_competition: dict[str, list[dict[str, Any]]] = defaultdict(list)
@@ -293,7 +328,7 @@ def run_backtest(
         by_competition[item["competition"]].append(item)
 
     predictions: list[dict[str, Any]] = []
-    skipped = {"insufficient_league_history": 0, "insufficient_team_venue_history": 0, "invalid_rows": len(matches) - len(normalized)}
+    skipped = {"insufficient_league_history": 0, "insufficient_team_venue_history": 0, "invalid_rows": invalid_rows}
 
     for competition, comp_matches in by_competition.items():
         team_stats: dict[str, dict[str, dict[str, int]]] = defaultdict(_new_team_stats)
@@ -367,12 +402,19 @@ def run_backtest(
 
     by_comp = {}
     by_year = {}
+    by_comp_year = {}
     for competition in sorted({item["competition"] for item in predictions}):
         subset = [item for item in predictions if item["competition"] == competition]
         by_comp[competition] = summarize_predictions(subset, calibration_bins)
     for year in sorted({item["calendar_year"] for item in predictions}):
         subset = [item for item in predictions if item["calendar_year"] == year]
         by_year[year] = summarize_predictions(subset, calibration_bins)
+    for competition, year in sorted({(item["competition"], item["calendar_year"]) for item in predictions}):
+        subset = [
+            item for item in predictions
+            if item["competition"] == competition and item["calendar_year"] == year
+        ]
+        by_comp_year[f"{competition} | {year}"] = summarize_predictions(subset, calibration_bins)
 
     summary = summarize_predictions(predictions, calibration_bins)
     return {
@@ -398,9 +440,12 @@ def run_backtest(
         "metrics": summary,
         "by_competition": by_comp,
         "by_calendar_year": by_year,
+        "by_competition_and_calendar_year": by_comp_year,
         "coverage": {
             "input_matches": len(matches),
             "valid_matches": len(normalized),
+            "duplicates_removed": duplicates_removed,
+            "conflicting_fixtures_removed": conflicting_fixtures_removed,
             "predicted_matches": len(predictions),
             "skipped_matches": sum(skipped.values()),
             "skipped_reasons": skipped,
