@@ -1,10 +1,10 @@
-import unicodedata
-from datetime import datetime, timezone
-import urllib.request
-import math
+import csv
+import datetime
 import io
+import math
 import re
-import csv, datetime, io, re, urllib.request
+import unicodedata
+import urllib.request
 
 ALIASES = {
     "eintrachtfrankfurt": "einfrankfurt", "atleticomadrid": "athmadrid",
@@ -45,10 +45,15 @@ def norm(name):
     return ALIASES.get(s, s)
 
 def parse_dt(raw):
+    if raw is None or str(raw).strip() == "":
+        return None
+    value = str(raw).strip()
     for fmt in ("%d/%m/%Y", "%d/%m/%y", "%Y-%m-%d"):
-        try: return datetime.datetime.strptime((raw or "").strip(), fmt).date()
-        except ValueError: pass
-    return datetime.date(1970, 1, 1)
+        try:
+            return datetime.datetime.strptime(value, fmt).date()
+        except ValueError:
+            continue
+    return None
 
 EXTRA_DIVS = {"BRA", "ARG", "USA", "NOR", "SWE"}
 
@@ -70,7 +75,8 @@ def load_history(div_code, seasons):
             continue
     cutoff_dt = datetime.date(2024, 1, 1)
     for r in rows:
-        if parse_dt(r.get("Date")) < cutoff_dt:
+        match_date = parse_dt(r.get("Date"))
+        if match_date is None or match_date < cutoff_dt:
             continue
         h, a, hg, ag = (r.get("HomeTeam") or r.get("Home") or "").strip(), (r.get("AwayTeam") or r.get("Away") or "").strip(), r.get("FTHG") if r.get("FTHG") not in (None, "") else r.get("HG"), r.get("FTAG") if r.get("FTAG") not in (None, "") else r.get("AG")
         if not h or not a or hg in (None, "") or ag in (None, ""): continue
@@ -80,7 +86,7 @@ def load_history(div_code, seasons):
         for k, s, c in ((nh, ih, ia), (na, ia, ih)):
             g = goals.setdefault(k, {"played": 0, "scored": 0, "conceded": 0})
             g["played"] += 1; g["scored"] += s; g["conceded"] += c
-        rows_clean = {"d": parse_dt(r.get("Date")), "h": h, "a": a, "nh": nh, "na": na, "score": f"{ih}-{ia}", "ih": ih, "ia": ia}
+        rows_clean = {"d": match_date, "h": h, "a": a, "nh": nh, "na": na, "score": f"{ih}-{ia}", "ih": ih, "ia": ia}
         rows_clean["date"] = rows_clean["d"].isoformat()
         goals.setdefault("_records", []).append(rows_clean)
     recs = sorted(goals.pop("_records", []), key=lambda x: x["d"], reverse=True)
