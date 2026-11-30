@@ -602,17 +602,21 @@ def main() -> None:
                 m.setdefault("quality_flags", []).append("history_matches_missing")
             h_cnt = len((det or {}).get("home_recent") or [])
             a_cnt = len((det or {}).get("away_recent") or [])
-            if h_cnt > 0 and a_cnt > 0:
+            if h_cnt >= 5 and a_cnt >= 5:
                 q = "full"
             elif h_cnt > 0 or a_cnt > 0:
                 q = "partial"
             else:
                 q = "missing"
             m["history_quality"] = q
-            if not h_cnt:
+            if h_cnt == 0:
                 m.setdefault("quality_flags", []).append("home_history_missing")
-            if not a_cnt:
+            elif h_cnt < 5:
+                m.setdefault("quality_flags", []).append("home_history_low_sample")
+            if a_cnt == 0:
                 m.setdefault("quality_flags", []).append("away_history_missing")
+            elif a_cnt < 5:
+                m.setdefault("quality_flags", []).append("away_history_low_sample")
             m["quality_flags"] = sorted(set(m.get("quality_flags") or []))
             # Preserve the existing frontend contract: full/partial/missing describes historical form coverage.
             m["data_quality"] = q
