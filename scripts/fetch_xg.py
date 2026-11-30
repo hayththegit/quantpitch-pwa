@@ -339,6 +339,8 @@ def _fixture_metrics(home: str, away: str, pool: dict, us_pool: dict, league_hom
                 "sample_matches": league_meta.get("matches", 0),
                 "invalid_rows": league_meta.get("invalid_rows", 0),
                 "division": league_meta.get("division"),
+                "seasons": league_meta.get("seasons", []),
+                "url": league_meta.get("url"),
             },
         },
         "quality_flags": flags,
