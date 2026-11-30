@@ -146,7 +146,7 @@
       ? `${entry.source} · ${entry.sample_matches ?? 0} matchs`
       : 'N/D';
     const baselineLabel = league.source
-      ? `${league.source} · ${league.sample_matches ?? 0} matchs`
+      ? `${league.source} · ${league.sample_matches ?? 0} matchs${league.invalid_rows ? ` · ${league.invalid_rows} lignes écartées` : ''}`
       : 'N/D';
     const historyLabel = history.status === 'available'
       ? `Football-Data.co.uk · ${history.valid_matches ?? 0} matchs`
