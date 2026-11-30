@@ -1,0 +1,58 @@
+name: Lot D strict validation
+
+on:
+  push:
+    branches:
+      - feat/lot-d-historical-data-quality
+  pull_request:
+    branches:
+      - feat/lot-c-chronological-backtesting
+
+permissions:
+  contents: read
+
+jobs:
+  python-quality:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
+      - name: Compile Python sources
+        run: python -m compileall -q scripts tests
+      - name: Run unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Validate JSON data contracts
+        run: |
+          python -m json.tool public/manifest.json > /dev/null
+          python -m json.tool public/data/matches.json > /dev/null
+          python -m json.tool public/data/teams_intel.json > /dev/null
+
+  frontend-quality:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Install frontend dependencies
+        run: npm install --no-audit --no-fund
+      - name: Check JavaScript syntax
+        run: |
+          node --check public/app.js
+          node --check public/match-details-ui.js
+          node --check public/clubs-ui.js
+          node --check playwright.config.js
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Run desktop and mobile browser tests
+        run: npm run test:e2e
