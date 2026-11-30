@@ -591,7 +591,9 @@ def main() -> None:
             if not a_cnt:
                 m.setdefault("quality_flags", []).append("away_history_missing")
             m["quality_flags"] = sorted(set(m.get("quality_flags") or []))
-            m["data_quality"] = "complete" if not m["quality_flags"] else "partial_or_missing"
+            # Preserve the existing frontend contract: full/partial/missing describes historical form coverage.
+            m["data_quality"] = q
+            m["overall_quality"] = "complete" if not m["quality_flags"] else "partial_or_missing"
             q_counts[q] += 1
         except Exception as exc:
             m["details"] = {}
