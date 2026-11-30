@@ -142,7 +142,7 @@ def _finite_number(value):
         return None
 
 def load_fd_csv_stats(div_code: str | None, codes: list[str]) -> tuple[dict, float | None, float | None, dict]:
-    metadata = {"source": "Football-Data.co.uk", "division": div_code, "seasons": list(codes), "matches": 0, "available": False}
+    metadata = {"source": "Football-Data.co.uk", "division": div_code, "seasons": list(codes), "rows_received": 0, "matches": 0, "invalid_rows": 0, "available": False}
     if not div_code:
         return {}, None, None, metadata
 
@@ -165,12 +165,15 @@ def load_fd_csv_stats(div_code: str | None, codes: list[str]) -> tuple[dict, flo
     teams = {}
     total_home_goals = total_away_goals = 0.0
     played_games = 0
-    for row in csv.DictReader(io.StringIO(raw_csv)):
+    rows = list(csv.DictReader(io.StringIO(raw_csv)))
+    metadata["rows_received"] = len(rows)
+    for row in rows:
         home_raw = (row.get("HomeTeam") or row.get("Home") or "").strip()
         away_raw = (row.get("AwayTeam") or row.get("Away") or "").strip()
         hg = _finite_number(row.get("FTHG") if row.get("FTHG") not in (None, "") else row.get("HG"))
         ag = _finite_number(row.get("FTAG") if row.get("FTAG") not in (None, "") else row.get("AG"))
         if not home_raw or not away_raw or hg is None or ag is None or hg < 0 or ag < 0 or not hg.is_integer() or not ag.is_integer():
+            metadata["invalid_rows"] += 1
             continue
         total_home_goals += hg
         total_away_goals += ag
@@ -208,7 +211,7 @@ def load_fd_csv_stats(div_code: str | None, codes: list[str]) -> tuple[dict, flo
         }
     lh = round(total_home_goals / played_games, 3) if played_games else None
     la = round(total_away_goals / played_games, 3) if played_games else None
-    metadata.update({"matches": played_games, "available": played_games > 0, "metric_type": "observed_goals_per_match"})
+    metadata.update({"matches": played_games, "available": played_games > 0, "invalid_rows": metadata["invalid_rows"], "metric_type": "observed_goals_per_match"})
     return stats_pool, lh, la, metadata
 
 UNDERSTAT_SLUGS = {
@@ -304,6 +307,8 @@ def _fixture_metrics(home: str, away: str, pool: dict, us_pool: dict, league_hom
         flags.append("league_home_baseline_missing")
     if league_away is None:
         flags.append("league_away_baseline_missing")
+    if league_meta.get("invalid_rows", 0):
+        flags.append("league_baseline_source_partial")
     home_estimated, away_estimated = home_stats["estimated_metrics"] or {}, away_stats["estimated_metrics"] or {}
     return {
         "home_xg": home_observed.get("home_xg") if home_observed else None,
@@ -332,6 +337,7 @@ def _fixture_metrics(home: str, away: str, pool: dict, us_pool: dict, league_hom
                 "metric": "observed_goals_per_match",
                 "source": league_meta.get("source") if league_meta.get("available") else None,
                 "sample_matches": league_meta.get("matches", 0),
+                "invalid_rows": league_meta.get("invalid_rows", 0),
                 "division": league_meta.get("division"),
             },
         },
