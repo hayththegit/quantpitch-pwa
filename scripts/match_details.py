@@ -57,41 +57,85 @@ def parse_dt(raw):
 
 EXTRA_DIVS = {"BRA", "ARG", "USA", "NOR", "SWE"}
 
-def load_history(div_code, seasons):
-    if not div_code: return [], {}
-    rows, goals = [], {}
+def load_history_with_metadata(div_code, seasons):
+    metadata = {
+        "source": "Football-Data.co.uk",
+        "division": div_code,
+        "urls_attempted": [],
+        "urls_succeeded": [],
+        "rows_received": 0,
+        "valid_matches": 0,
+        "invalid_dates": 0,
+        "status": "unavailable",
+    }
+    if not div_code:
+        metadata["status"] = "not_configured"
+        return [], {}, metadata
+
     urls = (
         [f"https://www.football-data.co.uk/new/{div_code}.csv"]
         if div_code in EXTRA_DIVS
-        else [f"https://www.football-data.co.uk/mmz4281/{sc}/{div_code}.csv" for sc in seasons]
+        else [f"https://www.football-data.co.uk/mmz4281/{season}/{div_code}.csv" for season in seasons]
     )
+    rows = []
     for url in urls:
+        metadata["urls_attempted"].append(url)
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": "QuantPitchPWA/2.0"})
-            txt = urllib.request.urlopen(req, timeout=15).read().decode("utf-8", "replace")
-            if ("HomeTeam" in txt or "Home," in txt):
-                rows.extend(csv.DictReader(io.StringIO(txt)))
-        except Exception:
-            continue
-    cutoff_dt = datetime.date(2024, 1, 1)
-    for r in rows:
-        match_date = parse_dt(r.get("Date"))
-        if match_date is None or match_date < cutoff_dt:
-            continue
-        h, a, hg, ag = (r.get("HomeTeam") or r.get("Home") or "").strip(), (r.get("AwayTeam") or r.get("Away") or "").strip(), r.get("FTHG") if r.get("FTHG") not in (None, "") else r.get("HG"), r.get("FTAG") if r.get("FTAG") not in (None, "") else r.get("AG")
-        if not h or not a or hg in (None, "") or ag in (None, ""): continue
-        try: ih, ia = int(float(hg)), int(float(ag))
-        except ValueError: continue
-        nh, na = norm(h), norm(a)
-        for k, s, c in ((nh, ih, ia), (na, ia, ih)):
-            g = goals.setdefault(k, {"played": 0, "scored": 0, "conceded": 0})
-            g["played"] += 1; g["scored"] += s; g["conceded"] += c
-        rows_clean = {"d": match_date, "h": h, "a": a, "nh": nh, "na": na, "score": f"{ih}-{ia}", "ih": ih, "ia": ia}
-        rows_clean["date"] = rows_clean["d"].isoformat()
-        goals.setdefault("_records", []).append(rows_clean)
-    recs = sorted(goals.pop("_records", []), key=lambda x: x["d"], reverse=True)
-    return recs, goals
+            request = urllib.request.Request(url, headers={"User-Agent": "QuantPitchPWA/2.0"})
+            with urllib.request.urlopen(request, timeout=15) as response:
+                raw = response.read().decode("utf-8", "replace")
+            if "HomeTeam" in raw or "Home," in raw:
+                rows.extend(csv.DictReader(io.StringIO(raw)))
+                metadata["urls_succeeded"].append(url)
+        except Exception as exc:
+            metadata.setdefault("errors", []).append(type(exc).__name__)
 
+    metadata["rows_received"] = len(rows)
+    goals = {}
+    records = []
+    cutoff_date = datetime.date(2024, 1, 1)
+    for row in rows:
+        match_date = parse_dt(row.get("Date"))
+        if match_date is None:
+            metadata["invalid_dates"] += 1
+            continue
+        if match_date < cutoff_date:
+            continue
+        home = (row.get("HomeTeam") or row.get("Home") or "").strip()
+        away = (row.get("AwayTeam") or row.get("Away") or "").strip()
+        home_goals = row.get("FTHG") if row.get("FTHG") not in (None, "") else row.get("HG")
+        away_goals = row.get("FTAG") if row.get("FTAG") not in (None, "") else row.get("AG")
+        if not home or not away or home_goals in (None, "") or away_goals in (None, ""):
+            continue
+        try:
+            home_score, away_score = int(float(home_goals)), int(float(away_goals))
+            if home_score < 0 or away_score < 0:
+                continue
+        except (TypeError, ValueError):
+            continue
+
+        home_key, away_key = norm(home), norm(away)
+        for key, scored, conceded in ((home_key, home_score, away_score), (away_key, away_score, home_score)):
+            totals = goals.setdefault(key, {"played": 0, "scored": 0, "conceded": 0})
+            totals["played"] += 1
+            totals["scored"] += scored
+            totals["conceded"] += conceded
+        record = {
+            "d": match_date, "h": home, "a": away, "nh": home_key, "na": away_key,
+            "score": f"{home_score}-{away_score}", "ih": home_score, "ia": away_score,
+            "date": match_date.isoformat(),
+        }
+        records.append(record)
+
+    records.sort(key=lambda item: item["d"], reverse=True)
+    metadata["valid_matches"] = len(records)
+    metadata["status"] = "available" if records else ("no_valid_matches" if metadata["rows_received"] else "unavailable")
+    return records, goals, metadata
+
+
+def load_history(div_code, seasons):
+    records, goals, _ = load_history_with_metadata(div_code, seasons)
+    return records, goals
 
 KEY_ALIASES = {
     "lafc": "losangelesfc",
