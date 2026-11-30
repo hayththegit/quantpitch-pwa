@@ -611,6 +611,8 @@ def main() -> None:
                 m.setdefault("quality_flags", []).append("history_matches_missing")
             if history_meta.get("invalid_dates", 0):
                 m.setdefault("quality_flags", []).append("history_invalid_dates_present")
+            if history_meta.get("invalid_scores", 0):
+                m.setdefault("quality_flags", []).append("history_invalid_scores_present")
             if history_meta.get("errors"):
                 m.setdefault("quality_flags", []).append("history_source_partial")
             if history_meta.get("schema_mismatches") or history_meta.get("status") == "schema_mismatch":
