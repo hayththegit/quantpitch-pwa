@@ -127,7 +127,25 @@
     const schemaLabel = Number.isInteger(intelData.schema_version)
       ? 'v' + intelData.schema_version
       : 'non renseigné';
-    const provenanceAvailable = Boolean(intelData.quality_summary || intelData.data_provenance);
+    const provenance = intelData.data_provenance && typeof intelData.data_provenance === 'object'
+      ? intelData.data_provenance
+      : null;
+    const qualitySummary = intelData.quality_summary && typeof intelData.quality_summary === 'object'
+      ? intelData.quality_summary
+      : null;
+    const provenanceRows = provenance
+      ? Object.entries(provenance).map(([key, value]) =>
+          `<div>${historyEscape(key.replace(/_/g, ' '))} : ${historyEscape(value)}</div>`).join('')
+      : '';
+    const qualityRows = qualitySummary
+      ? [
+          ['Profils clubs', qualitySummary.clubs_total],
+          ['Profils avec Elo', qualitySummary.clubs_with_elo],
+          ['Profils sans Elo', qualitySummary.clubs_without_elo],
+          ['Compétitions avec classement', qualitySummary.leagues_with_standings]
+        ].filter(([, value]) => historicalNumber(value) !== null)
+          .map(([label, value]) => `<div>${historyEscape(label)} : ${historicalNumber(value)}</div>`).join('')
+      : '';
     const coverage = profiles.length ? Math.round((withHistory.length / profiles.length) * 100) : 0;
 
     const renderRows = (title, rows, metricKey, description) => {
@@ -179,9 +197,12 @@
         <strong>Traçabilité du snapshot</strong>
         <div>Dernière mise à jour déclarée : ${historyEscape(updatedLabel)}</div>
         <div>Version du schéma : ${historyEscape(schemaLabel)}</div>
-        <div>Provenance détaillée : ${provenanceAvailable ? 'métadonnées présentes' : 'absente du snapshot actuel'}</div>
-        <p class="helper-text">${provenanceAvailable
-          ? 'Consulte les métadonnées du fichier pour identifier les sources et les contrôles disponibles.'
+        <div>Provenance des données : ${provenance ? 'documentée' : 'absente du snapshot actuel'}</div>
+        <div>Résumé qualité : ${qualitySummary ? 'disponible' : 'absent du snapshot actuel'}</div>
+        ${provenanceRows}
+        ${qualityRows}
+        <p class="helper-text">${provenance || qualitySummary
+          ? 'La date ou la saison exacte de référence reste à confirmer si elle n’est pas explicitement indiquée dans les métadonnées.'
           : 'La période exacte et la provenance détaillée ne sont pas incluses dans le snapshot chargé. Ne pas attribuer ces moyennes à la saison actuelle.'}</p>
       </section>
     `;
