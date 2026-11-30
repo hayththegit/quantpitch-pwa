@@ -163,6 +163,7 @@
       away_observed_xg_low_sample: 'Échantillon xG extérieur faible',
       league_home_baseline_missing: 'Moyenne de buts domicile indisponible',
       league_away_baseline_missing: 'Moyenne de buts extérieur indisponible',
+      league_baseline_source_partial: 'Source de moyenne de ligue partiellement invalide',
       home_history_missing: 'Historique domicile absent',
       away_history_missing: 'Historique extérieur absent',
       home_history_low_sample: 'Historique domicile limité',
