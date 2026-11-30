@@ -42,7 +42,7 @@ Current flags include:
 
 - `home_observed_xg_missing`, `away_observed_xg_missing`
 - `home_observed_xg_low_sample`, `away_observed_xg_low_sample`
-- `league_home_baseline_missing`, `league_away_baseline_missing`
+- `league_home_baseline_missing`, `league_away_baseline_missing`, `league_baseline_source_partial`
 - `home_history_missing`, `away_history_missing`
 - `home_history_low_sample`, `away_history_low_sample`
 - `history_matches_missing`, `history_enrichment_failed`
