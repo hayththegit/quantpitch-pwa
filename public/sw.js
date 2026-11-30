@@ -1,11 +1,11 @@
-const CACHE_NAME = 'quantpitch-v18-analytics';
+const CACHE_NAME = 'quantpitch-v19-history';
 const ASSETS = [
   './',
   './index.html',
-  './styles.css',
-  './app.js',
-  './match-details-ui.js',
-  './clubs-ui.js',
+  './styles.css?v=7',
+  './app.js?v=2',
+  './match-details-ui.js?v=14',
+  './clubs-ui.js?v=8',
   './data/matches.json',
   './data/teams_intel.json',
   './manifest.json'
