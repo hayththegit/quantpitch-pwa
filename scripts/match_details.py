@@ -142,7 +142,7 @@ def load_history_with_metadata(div_code, seasons):
         metadata["status"] = "available"
     elif metadata.get("schema_mismatches"):
         metadata["status"] = "schema_mismatch"
-    elif metadata["rows_received"]:
+    elif metadata["rows_received"] or metadata["urls_succeeded"]:
         metadata["status"] = "no_valid_matches"
     else:
         metadata["status"] = "unavailable"
