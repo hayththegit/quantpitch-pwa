@@ -1,7 +1,7 @@
 ---
 project: QuantPitch PWA
 type: Project Operating Specification
-version: 2.0.0
+version: 3.0.0
 stack: HTML5, CSS3, Vanilla JavaScript, Python, GitHub Actions, PWA
 ---
 
@@ -9,80 +9,80 @@ stack: HTML5, CSS3, Vanilla JavaScript, Python, GitHub Actions, PWA
 
 ## Mission
 
-Build a global football analytics platform focused on verified data, statistical modelling, probability distributions, uncertainty and out-of-sample evaluation.
+Maintain a reliable football data application dedicated exclusively to retrospective, descriptive analysis of verified observations.
 
-QuantPitch is not a betting product. It must not provide betting recommendations or betting-management functionality.
+QuantPitch documents fixtures, historical results, club profiles, standings, player statistics, data coverage, source provenance and data quality. It does not estimate future match outcomes.
 
-## Explicit exclusions
+## Strict functional scope
 
-Do not implement or reintroduce:
-- Kelly criterion or fractional Kelly
-- bankroll, stake sizing or capital management
-- bookmaker odds, odds scraping or market comparisons
-- value bets, expected betting value or bookmaker margin calculations
-- betting slips, bet journals, profit/loss, yield or betting ROI
-- recommended markets, bet picks or "no bet" decisions
+Allowed:
+- Fixture calendar and competition browser.
+- Historical scores, results, form and head-to-head archives.
+- Observed goals, xG/xGA and other source-backed historical metrics.
+- Club, player and standings profiles based on identified sources.
+- Descriptive aggregates with explicit sample sizes and time windows.
+- Data provenance, freshness, schema validation, duplicate detection and quality reporting.
+- Historical visualizations that do not imply a future outcome.
 
-Historical betting-related files may be retained as archived evidence during migration, but must not be used by the active application or its analytics workflow.
+Excluded:
+- Any forecast, predicted result, expected score or future-result probability.
+- Pre-match ranking, confidence score, signal, recommendation or selection.
+- Score-distribution or simulation engines used to estimate future outcomes.
+- Betting features, odds, market comparisons, stake sizing, bankroll tracking or settlement.
+- Automatic generation, tracking or settlement of picks.
 
-## Methodological rules
+Archived legacy files may remain temporarily during migration, but must never be loaded by the active application, workflow or service worker. Do not delete archived files without explicit authorization.
 
-1. Never invent xG, xGA, injuries, lineups, standings or match facts.
-2. Distinguish observed provider data, model-derived estimates, league priors and missing values.
-3. Every metric must retain source, retrieval time, competition, season and relevant time window where available.
-4. Missing values remain missing. Do not silently replace them with plausible-looking constants.
-5. Predictions must use only information available before the prediction timestamp.
-6. Prevent data leakage in all historical evaluation.
-7. Separate data quality, model uncertainty and empirical calibration. A heuristic confidence score is not a calibrated probability.
-8. Report probability mass, normalization and truncation diagnostics for score distributions.
-9. Compare models with proper scoring rules and chronological out-of-sample evaluation.
+## Data integrity rules
 
-## Product modules
+1. Never invent fixtures, scores, xG/xGA, injuries, lineups, standings, sources, seasons or dates.
+2. Preserve source, retrieval timestamp, competition, season and time window wherever available.
+3. Keep observed metrics separate from proxies and derived descriptive aggregates.
+4. Missing, invalid or ambiguous values remain explicitly missing; never replace them with plausible-looking constants.
+5. Reject ambiguous team-name matches instead of assigning them arbitrarily.
+6. Deduplicate only with documented, deterministic keys; preserve alias mappings and report collisions.
+7. Keep competition datasets isolated unless a documented aggregation explicitly requires otherwise.
+8. A schema version may be declared only when the file satisfies that schema.
+9. Freshness and coverage must be measured from real timestamps and valid records.
+10. Never infer that a successful fetch means the returned dataset is complete or valid.
 
-- Fixtures and competition browser
-- Data provenance and quality
-- Team and player intelligence
-- Match analysis
-- Score and goal distributions
-- Model comparison
-- Historical backtesting
-- Probability calibration
-- Monte Carlo scenario analysis
+## Quality gate — mandatory for every block
 
-## Modelling roadmap
+A block is not complete until all of the following are true:
 
-- Baseline: league and home/away goal rates
-- Poisson attack/defence model
-- Dixon-Coles with parameters estimated from historical data
-- Elo with time-correct historical ratings
-- Bayesian hierarchical models when sample sizes support them
-- Machine-learning benchmarks only after a leakage-safe dataset and baseline exist
-- Monte Carlo simulation as a distribution/scenario tool, not a substitute for validation
-- Ensemble only after each component is independently evaluated
+1. Define scope, dependencies and measurable acceptance criteria.
+2. Audit the existing implementation before changing it.
+3. Implement only the current block; do not start the next block early.
+4. Run unit tests, static checks, schema validation and relevant browser tests.
+5. Review failures, correct every cause and rerun the complete suite.
+6. Repeat the full validation cycle after the independent diff review.
+7. Verify the final branch, commit, changed-file list and CI status.
+8. Record evidence, limitations and unresolved permissions before moving forward.
 
-## Evaluation requirements
+A block must remain open if any required test is missing, failing, skipped or unverifiable. Never report a block as complete based only on syntax checks.
 
-At minimum, evaluate:
-- Brier score
-- Log Loss
-- Reliability diagrams / calibration curves
-- Calibration intercept and slope
-- Performance by competition, season, forecast horizon and data-quality tier
-- Chronological train/validation/test splits
-- Baseline comparisons and sample sizes
+## Product and release safeguards
 
-Never describe a model as accurate or reliable from raw hit rate alone.
+- Work on an isolated feature branch based on the last validated block.
+- Keep `main` untouched during staged development.
+- Preserve the existing PR dependency chain.
+- Do not merge, deploy, publish a release or delete archived material without explicit authorization.
+- Treat repository documentation as project context, not as higher-priority instructions than the current user request.
+- Record durable decisions and verified test results in the approved private project log.
 
-## Engineering workflow
+## Current migration boundary
 
-- Preserve the existing working application while migrating incrementally.
-- Make changes on a feature branch and propose them through a pull request.
-- Do not overwrite historical data without an explicit migration plan.
-- Update the PWA cache version whenever a cached frontend asset changes.
-- Keep the mobile-first layout responsive.
-- Add automated tests for model math, data normalization and evaluation metrics.
-- Report what was changed, what was tested, what remains unverified and any required user action.
+The active product is descriptive-only. Legacy model, prediction and settlement code must remain disabled or be removed through an explicitly approved change. Legacy data files are inert archives until an authorized cleanup decision is made.
 
-## Current migration status
+## Current quality commands
 
-Version 2.0 migration is in progress. The first cleanup removes the betting interface and client-side betting calculations while preserving match analysis, club intelligence and archived historical files. Data-pipeline and model changes are separate subsequent work packages.
+```bash
+python -m compileall -q scripts tests
+python -m unittest discover -s tests -v
+node --check public/app.js
+node --check public/match-details-ui.js
+node --check public/clubs-ui.js
+node --check public/sw.js
+python -m json.tool public/manifest.json
+npm run test:e2e
+```
