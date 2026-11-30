@@ -82,8 +82,8 @@ class MatchDataProvenanceTests(unittest.TestCase):
         self.assertEqual(metadata["valid_matches"], 1)
         self.assertEqual(metadata["invalid_dates"], 1)
         self.assertEqual(metadata["status"], "available")
-        self.assertEqual(goals["alpha"]["played"], 1)
-        self.assertEqual(goals["alpha"]["scored"], 0)
+        self.assertEqual(goals["alphafc"]["played"], 1)
+        self.assertEqual(goals["alphafc"]["scored"], 0)
 
     def test_zero_zero_score_is_not_treated_as_missing(self):
         _, _, _, _, home_goals, away_goals, _ = match_details._rec_info(
