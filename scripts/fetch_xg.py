@@ -273,11 +273,10 @@ def fetch_understat_pool(league_name: str) -> dict:
 def _find_in_pool(team_name: str, pool: dict):
     key = norm_team(team_name)
     entry = pool.get(key)
-    if not entry and len(key) >= 5:
-        for k, v in pool.items():
-            if len(k) >= 5 and (key in k or k in key):
-                return v
-    return entry
+    if entry is not None or len(key) < 5:
+        return entry
+    matches = [value for candidate, value in pool.items() if len(candidate) >= 5 and (key in candidate or candidate in key)]
+    return matches[0] if len(matches) == 1 else None
 
 def lookup_team_stats(team_name: str, pool: dict, us_pool: dict = None) -> dict:
     return {
