@@ -392,20 +392,18 @@ def dedupe_key(match: dict) -> tuple:
 
 def main() -> None:
     codes = season_codes()
-    global_pool: dict = {}
-    league_stats: dict[str, tuple[dict, float, float]] = {}
+    league_stats: dict[str, tuple[dict, float | None, float | None, dict, dict]] = {}
 
     for lg in LEAGUES:
         try:
-            pool, lh, la = load_fd_csv_stats(lg["fd_csv"], codes)
-            us_pool = fetch_understat_pool(lg['name'], lh, la)
-            league_stats[lg["name"]] = (pool, lh, la, us_pool)
-            global_pool.update(pool)
+            pool, lh, la, csv_meta = load_fd_csv_stats(lg["fd_csv"], codes)
+            us_pool = fetch_understat_pool(lg['name'])
+            league_stats[lg["name"]] = (pool, lh, la, us_pool, csv_meta)
             if lg["fd_csv"]:
-                print(f"[CSV] {lg['name']} ({lg['fd_csv']}): {len(pool)} equipes (lh={lh}, la={la})")
+                print(f"[CSV] {lg['name']} ({lg['fd_csv']}): {len(pool)} equipes | baseline={csv_meta['matches']} matchs")
             time.sleep(0.15)
         except Exception as exc:
-            league_stats[lg["name"]] = ({}, 1.50, 1.22, {})
+            league_stats[lg["name"]] = ({}, None, None, {}, {"source": "Football-Data.co.uk", "division": lg.get("fd_csv"), "matches": 0, "available": False, "seasons": codes})
             print(f"[WARN] CSV {lg['name']}: {exc}")
 
     seen_keys: set[tuple] = set()
@@ -415,15 +413,15 @@ def main() -> None:
 
     for lg in LEAGUES:
         name = lg["name"]
-        pool, lh, la, us_pool = league_stats.get(name, (global_pool, 1.50, 1.22, {}))
-        merged_pool = dict(global_pool)
-        merged_pool.update(pool)
+        pool, lh, la, us_pool, csv_meta = league_stats.get(name, ({}, None, None, {}, {"source": "Football-Data.co.uk", "division": lg.get("fd_csv"), "matches": 0, "available": False, "seasons": codes}))
+        # Never mix team statistics across competitions: identical club names can refer to different contexts.
+        merged_pool = dict(pool)
 
         league_added = 0
 
         if FD_API_KEY and lg["fd_v4"]:
             try:
-                fd_fx = fetch_fd_v4_fixtures(lg["fd_v4"], name, merged_pool, lh, la, us_pool)
+                fd_fx = fetch_fd_v4_fixtures(lg["fd_v4"], name, merged_pool, lh, la, us_pool, csv_meta)
                 for m in fd_fx:
                     k = dedupe_key(m)
                     if k not in seen_keys:
@@ -440,7 +438,7 @@ def main() -> None:
 
         if lg["espn_slug"]:
             try:
-                espn_fx = fetch_espn_fixtures(lg["espn_slug"], name, merged_pool, lh, la, us_pool)
+                espn_fx = fetch_espn_fixtures(lg["espn_slug"], name, merged_pool, lh, la, us_pool, csv_meta)
                 espn_added = 0
                 for m in espn_fx:
                     k = dedupe_key(m)
@@ -465,9 +463,16 @@ def main() -> None:
 
     os.makedirs(os.path.dirname(OUT_PATH), exist_ok=True)
     output_payload = {
+        "schema_version": 2,
         "updated_at": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-        "source": " + ".join(sorted(sources_used)) + " + Football-Data.co.uk CSV",
-        "stats_disclaimer": "Indicateurs estimes (buts/tirs), pas des donnees xG officielles.",
+        "source": " + ".join(sorted(sources_used)),
+        "data_provenance": {
+            "fixture_sources": sorted(sources_used),
+            "team_metrics_source": "Understat when available; otherwise missing",
+            "league_baseline_source": "Football-Data.co.uk observed match goals when available",
+            "estimated_metric_definition": "Shot-based scoring proxy is not xG and is never substituted for observed xG.",
+        },
+        "stats_disclaimer": "xG/xGA are historical Understat observations only. Missing values remain null. League baselines are observed goals per match; shot-based proxies are separate estimates, not xG.",
         "competitions_summary": per_league_counts,
         "matches": all_matches,
     }
@@ -568,11 +573,6 @@ def main() -> None:
                 _rho_map.setdefault(lg, estimate_league_rho(recs)),
             )
             m["details"] = det
-            ediff = ((det or {}).get("intel") or {}).get("elo_diff")
-            if isinstance(ediff, (int, float)) and ediff != 0:
-                elo_factor = max(0.78, min(1.28, 10.0 ** (ediff / 800.0)))
-                m["home_xg"] = round(max(0.25, float(m["home_xg"]) * (0.75 + 0.25 * elo_factor)), 2)
-                m["away_xg"] = round(max(0.25, float(m["away_xg"]) * (0.75 + 0.25 / elo_factor)), 2)
             h_cnt = len((det or {}).get("home_recent") or [])
             a_cnt = len((det or {}).get("away_recent") or [])
             if h_cnt > 0 and a_cnt > 0:
@@ -581,11 +581,19 @@ def main() -> None:
                 q = "partial"
             else:
                 q = "missing"
-            m["data_quality"] = q
+            m["history_quality"] = q
+            if not h_cnt:
+                m.setdefault("quality_flags", []).append("home_history_missing")
+            if not a_cnt:
+                m.setdefault("quality_flags", []).append("away_history_missing")
+            m["quality_flags"] = sorted(set(m.get("quality_flags") or []))
+            m["data_quality"] = "complete" if not m["quality_flags"] else "partial_or_missing"
             q_counts[q] += 1
         except Exception as exc:
             m["details"] = {}
+            m["history_quality"] = "missing"
             m["data_quality"] = "missing"
+            m.setdefault("quality_flags", []).append("history_enrichment_failed")
             q_counts["missing"] += 1
             print(f"[WARN] build_details fail sur {m.get('id')} ({m.get('home')} vs {m.get('away')}): {exc}")
     print(f"[QUALITY] full={q_counts['full']} | partial={q_counts['partial']} | missing={q_counts['missing']}")
