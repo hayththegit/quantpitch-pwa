@@ -78,6 +78,16 @@ class MatchDetailsAnalyticsTests(unittest.TestCase):
         self.assertIn("delete details.recommended_market", source)
         self.assertIn("'league_rho'", source)
 
+    def test_master_spec_matches_descriptive_only_scope(self):
+        path = ROOT / "QuantPitch PWA — Master Skill & Codebase pour Sources ChatGPT.md"
+        source = path.read_text(encoding="utf-8")
+        self.assertIn("exclusivement", source)
+        self.assertIn("Aucune prévision", source)
+        self.assertIn("Quality gate", source)
+        self.assertNotIn("Poisson", source)
+        self.assertNotIn("Dixon-Coles", source)
+        self.assertNotIn("Kelly", source)
+
     def test_active_frontend_has_no_future_match_model_or_betting_ui(self):
         paths = [
             ROOT / "public" / "index.html",
