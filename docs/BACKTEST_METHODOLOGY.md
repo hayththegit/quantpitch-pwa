@@ -6,6 +6,8 @@ The `scripts/backtest.py` tool evaluates a **transparent rolling venue-adjusted 
 
 The benchmark is analytical only. It contains no odds, staking, bankroll, market selection, betting recommendation or profit metric.
 
+A second tool, `scripts/dixon_coles_backtest.py`, replays the probability formula implemented in `public/app.js` against historical Understat match histories. It is a formula replay with reconstructed point-in-time inputs, not an archive of forecasts captured live. It uses rolling venue-specific xG/xGA averages and only prior results when rebuilding each fixture's inputs. The historical league-goal baseline and rho are reconstructed from prior Understat results; this intentionally differs from the current UI's aggregate Football-Data input source to prevent future-result leakage. The tool supports Understat's five covered European leagues.
+
 ## Input
 
 The command accepts one or more Football-Data-style CSV files with date, home team, away team and full-time score columns. Supported column aliases include:
@@ -56,8 +58,22 @@ Optional thresholds: `--min-league-matches`, `--min-team-venue-matches`, and `--
 
 The command exits with status 2 when no fixture can be forecast, while still writing a report explaining coverage and skip reasons. This avoids treating an empty evaluation as a successful model assessment.
 
+## Dixon-Coles formula replay
+
+Run the application's probability formula against one or more historical Understat league seasons:
+
+```bash
+python scripts/dixon_coles_backtest.py --league EPL --season 2024 2025 --output reports/dixon-coles-epl.json
+```
+
+Supported league codes: `EPL`, `La_liga`, `Bundesliga`, `Serie_A`, `Ligue_1`. Season values are Understat season-start years (for example, `2024` means 2024/25). Each league-season is evaluated independently.
+
+For each fixture, the replay uses only earlier dates: prior home/away team xG and xGA averages, prior observed home/away goal averages, and rho estimated from up to 450 prior results. When rho cannot be estimated, it uses the same provisional -0.08 prior displayed by the application. Same-date fixtures are all forecast before any same-date result or xG is added to history.
+
+The output marks `forecast_archive_available: false`. This is a historical reconstruction of the current formula, not proof of how a live forecast actually behaved at the time. The current UI's league-goal source and aggregation differ from the point-in-time Understat replay; the report documents that difference instead of hiding it.
+
 ## Interpretation and limitations
 
-This is a goals-only benchmark, not an xG model, Elo model, Dixon–Coles implementation or the production forecast. It assumes match outcomes are available as completed historical records and has no kickoff-time precision, so the same-date exclusion is intentional. It is sensitive to source coverage, competition identity, name consistency and season length. Comparisons across competitions should always show sample size and source coverage.
+The goals-only benchmark is not the application's production forecast. The Dixon-Coles replay mirrors the current frontend probability formula, but reconstructs its historical inputs and therefore is not a bit-for-bit replay of archived live predictions. It assumes match outcomes are available as completed historical records and has no kickoff-time precision, so the same-date exclusion is intentional. It is sensitive to source coverage, competition identity, name consistency and season length. Comparisons across competitions should always show sample size and source coverage.
 
 Before evaluating a future production model, that model must emit immutable per-fixture forecasts with forecast timestamp, model/version, input cutoff, feature provenance and probabilities recorded before kickoff. Those archived forecasts should be evaluated using the same Brier, Log Loss and calibration framework; forecasts must never be reconstructed using post-match or current-state data.
