@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-29T16:45:45Z",
+  "updated_at": "2026-11-30T03:55:53Z",
   "clubs": [
     {
       "team": "Barcelona",
@@ -67,9 +67,9 @@
         }
       ],
       "rank": 1,
-      "table_played": 13,
-      "points": 36,
-      "gd": 36,
+      "table_played": 14,
+      "points": 39,
+      "gd": 40,
       "elo_source": "csv_history"
     },
     {
@@ -138,9 +138,9 @@
         }
       ],
       "rank": 1,
-      "table_played": 11,
-      "points": 33,
-      "gd": 22,
+      "table_played": 12,
+      "points": 36,
+      "gd": 24,
       "elo_source": "csv_history"
     },
     {
@@ -273,72 +273,21 @@
     {
       "team": "Union St.-Gilloise",
       "league": "Jupiler Pro League",
-      "elo": 1875.5,
-      "adj_ppm": 1.57,
-      "form": [
-        "V",
-        "V",
-        "V",
-        "V",
-        "N"
-      ],
-      "played": 92,
-      "has_history": true,
-      "gf_pg": 1.83,
-      "ga_pg": 0.67,
-      "over25_pct": 40,
-      "btts_pct": 60,
-      "split_goals": {
-        "gf": 98,
-        "ga": 23,
-        "m": 46
-      },
-      "recent": [
-        {
-          "d": "2026-11-22",
-          "opp": "Kortrijk",
-          "v": "E",
-          "gf": 1,
-          "ga": 0,
-          "r": "V"
-        },
-        {
-          "d": "2026-11-08",
-          "opp": "Genk",
-          "v": "D",
-          "gf": 1,
-          "ga": 0,
-          "r": "V"
-        },
-        {
-          "d": "2026-10-31",
-          "opp": "Beveren",
-          "v": "E",
-          "gf": 2,
-          "ga": 1,
-          "r": "V"
-        },
-        {
-          "d": "2026-10-25",
-          "opp": "Cercle Brugge",
-          "v": "D",
-          "gf": 5,
-          "ga": 2,
-          "r": "V"
-        },
-        {
-          "d": "2026-10-11",
-          "opp": "Oud-Heverlee Leuven",
-          "v": "D",
-          "gf": 1,
-          "ga": 1,
-          "r": "N"
-        }
-      ],
+      "adj_ppm": null,
+      "form": [],
+      "played": 0,
+      "has_history": false,
+      "gf_pg": null,
+      "ga_pg": null,
+      "over25_pct": null,
+      "btts_pct": null,
+      "split_goals": {},
+      "recent": [],
       "rank": 1,
-      "table_played": 12,
-      "points": 32,
-      "gd": 24,
+      "table_played": 13,
+      "points": 35,
+      "gd": 26,
+      "elo": 1875.5,
       "elo_source": "csv_history"
     },
     {
@@ -461,7 +410,7 @@
       "btts_pct": null,
       "split_goals": {},
       "recent": [],
-      "rank": 2,
+      "rank": 3,
       "table_played": 13,
       "points": 32,
       "gd": 19,
@@ -542,72 +491,21 @@
     {
       "team": "Club Brugge",
       "league": "Jupiler Pro League",
-      "elo": 1866.9,
-      "adj_ppm": 1.63,
-      "form": [
-        "V",
-        "N",
-        "V",
-        "V",
-        "V"
-      ],
-      "played": 92,
-      "has_history": true,
-      "gf_pg": 2.27,
-      "ga_pg": 1.05,
-      "over25_pct": 80,
-      "btts_pct": 100,
-      "split_goals": {
-        "gf": 93,
-        "ga": 50,
-        "m": 46
-      },
-      "recent": [
-        {
-          "d": "2026-11-21",
-          "opp": "Mechelen",
-          "v": "E",
-          "gf": 5,
-          "ga": 1,
-          "r": "V"
-        },
-        {
-          "d": "2026-11-08",
-          "opp": "Anderlecht",
-          "v": "D",
-          "gf": 1,
-          "ga": 1,
-          "r": "N"
-        },
-        {
-          "d": "2026-10-30",
-          "opp": "Waregem",
-          "v": "E",
-          "gf": 4,
-          "ga": 2,
-          "r": "V"
-        },
-        {
-          "d": "2026-10-25",
-          "opp": "St Truiden",
-          "v": "D",
-          "gf": 3,
-          "ga": 2,
-          "r": "V"
-        },
-        {
-          "d": "2026-10-10",
-          "opp": "RAAL La Louviere",
-          "v": "E",
-          "gf": 4,
-          "ga": 1,
-          "r": "V"
-        }
-      ],
+      "adj_ppm": null,
+      "form": [],
+      "played": 0,
+      "has_history": false,
+      "gf_pg": null,
+      "ga_pg": null,
+      "over25_pct": null,
+      "btts_pct": null,
+      "split_goals": {},
+      "recent": [],
       "rank": 2,
-      "table_played": 12,
+      "table_played": 13,
       "points": 31,
-      "gd": 22,
+      "gd": 20,
+      "elo": 1866.9,
       "elo_source": "csv_history"
     },
     {
@@ -676,8 +574,8 @@
         }
       ],
       "rank": 1,
-      "table_played": 11,
-      "points": 28,
+      "table_played": 12,
+      "points": 29,
       "gd": 10,
       "elo_source": "csv_history"
     },
@@ -818,151 +716,49 @@
         }
       ],
       "rank": 1,
-      "table_played": 36,
-      "points": 80,
+      "table_played": 37,
+      "points": 81,
       "gd": 43,
       "elo_source": "csv_history"
     },
     {
       "team": "Viking FK",
       "league": "Eliteserien",
-      "elo": 1853.7,
-      "adj_ppm": 1.43,
-      "form": [
-        "D",
-        "V",
-        "D",
-        "V",
-        "V"
-      ],
-      "played": 37,
-      "has_history": true,
-      "gf_pg": 2.68,
-      "ga_pg": 1.05,
-      "over25_pct": 100,
-      "btts_pct": 100,
-      "split_goals": {
-        "gf": 66,
-        "ga": 16,
-        "m": 18
-      },
-      "recent": [
-        {
-          "d": "2026-11-21",
-          "opp": "Tromso",
-          "v": "E",
-          "gf": 2,
-          "ga": 3,
-          "r": "D"
-        },
-        {
-          "d": "2026-11-08",
-          "opp": "KFUM Oslo",
-          "v": "D",
-          "gf": 5,
-          "ga": 1,
-          "r": "V"
-        },
-        {
-          "d": "2026-10-30",
-          "opp": "Bodo/Glimt",
-          "v": "E",
-          "gf": 2,
-          "ga": 3,
-          "r": "D"
-        },
-        {
-          "d": "2026-10-25",
-          "opp": "Tromso",
-          "v": "D",
-          "gf": 3,
-          "ga": 1,
-          "r": "V"
-        },
-        {
-          "d": "2026-10-17",
-          "opp": "Fredrikstad",
-          "v": "D",
-          "gf": 3,
-          "ga": 2,
-          "r": "V"
-        }
-      ],
+      "adj_ppm": null,
+      "form": [],
+      "played": 0,
+      "has_history": false,
+      "gf_pg": null,
+      "ga_pg": null,
+      "over25_pct": null,
+      "btts_pct": null,
+      "split_goals": {},
+      "recent": [],
       "rank": 2,
-      "table_played": 27,
-      "points": 62,
-      "gd": 41,
+      "table_played": 28,
+      "points": 65,
+      "gd": 46,
+      "elo": 1853.7,
       "elo_source": "csv_history"
     },
     {
       "team": "Celtic",
       "league": "Scottish Premiership",
-      "elo": 1851.4,
-      "adj_ppm": 1.33,
-      "form": [
-        "V",
-        "V",
-        "D",
-        "N",
-        "V"
-      ],
-      "played": 90,
-      "has_history": true,
-      "gf_pg": 2.41,
-      "ga_pg": 0.87,
-      "over25_pct": 60,
-      "btts_pct": 60,
-      "split_goals": {
-        "gf": 92,
-        "ga": 48,
-        "m": 44
-      },
-      "recent": [
-        {
-          "d": "2026-11-21",
-          "opp": "St Mirren",
-          "v": "D",
-          "gf": 4,
-          "ga": 1,
-          "r": "V"
-        },
-        {
-          "d": "2026-11-08",
-          "opp": "Kilmarnock",
-          "v": "D",
-          "gf": 1,
-          "ga": 0,
-          "r": "V"
-        },
-        {
-          "d": "2026-11-01",
-          "opp": "Falkirk",
-          "v": "E",
-          "gf": 0,
-          "ga": 2,
-          "r": "D"
-        },
-        {
-          "d": "2026-10-28",
-          "opp": "Dundee United",
-          "v": "D",
-          "gf": 2,
-          "ga": 2,
-          "r": "N"
-        },
-        {
-          "d": "2026-10-25",
-          "opp": "Hibernian",
-          "v": "E",
-          "gf": 2,
-          "ga": 1,
-          "r": "V"
-        }
-      ],
+      "adj_ppm": null,
+      "form": [],
+      "played": 0,
+      "has_history": false,
+      "gf_pg": null,
+      "ga_pg": null,
+      "over25_pct": null,
+      "btts_pct": null,
+      "split_goals": {},
+      "recent": [],
       "rank": 2,
-      "table_played": 14,
+      "table_played": 15,
       "points": 34,
-      "gd": 21,
+      "gd": 19,
+      "elo": 1851.4,
       "elo_source": "csv_history"
     },
     {
@@ -1030,10 +826,10 @@
           "r": "N"
         }
       ],
-      "rank": 3,
-      "table_played": 12,
-      "points": 30,
-      "gd": 25,
+      "rank": 2,
+      "table_played": 13,
+      "points": 33,
+      "gd": 29,
       "elo_source": "csv_history"
     },
     {
@@ -1122,80 +918,29 @@
         }
       ],
       "rank": 1,
-      "table_played": 10,
+      "table_played": 11,
       "points": 24,
-      "gd": 10,
+      "gd": 9,
       "elo_source": "csv_history"
     },
     {
       "team": "Fenerbahce",
       "league": "Super Lig",
+      "adj_ppm": null,
+      "form": [],
+      "played": 0,
+      "has_history": false,
+      "gf_pg": null,
+      "ga_pg": null,
+      "over25_pct": null,
+      "btts_pct": null,
+      "split_goals": {},
+      "recent": [],
+      "rank": 5,
+      "table_played": 13,
+      "points": 23,
+      "gd": 22,
       "elo": 1812.7,
-      "adj_ppm": 1.25,
-      "form": [
-        "N",
-        "V",
-        "D",
-        "D",
-        "V"
-      ],
-      "played": 82,
-      "has_history": true,
-      "gf_pg": 2.41,
-      "ga_pg": 1.07,
-      "over25_pct": 100,
-      "btts_pct": 60,
-      "split_goals": {
-        "gf": 99,
-        "ga": 43,
-        "m": 40
-      },
-      "recent": [
-        {
-          "d": "2026-11-21",
-          "opp": "Kocaelispor",
-          "v": "E",
-          "gf": 2,
-          "ga": 2,
-          "r": "N"
-        },
-        {
-          "d": "2026-11-08",
-          "opp": "Corum",
-          "v": "E",
-          "gf": 5,
-          "ga": 0,
-          "r": "V"
-        },
-        {
-          "d": "2026-10-31",
-          "opp": "Goztep",
-          "v": "D",
-          "gf": 1,
-          "ga": 2,
-          "r": "D"
-        },
-        {
-          "d": "2026-10-26",
-          "opp": "Galatasaray",
-          "v": "E",
-          "gf": 1,
-          "ga": 2,
-          "r": "D"
-        },
-        {
-          "d": "2026-10-17",
-          "opp": "Alanyaspor",
-          "v": "D",
-          "gf": 3,
-          "ga": 0,
-          "r": "V"
-        }
-      ],
-      "rank": 8,
-      "table_played": 12,
-      "points": 20,
-      "gd": 19,
       "elo_source": "csv_history"
     },
     {
@@ -1460,7 +1205,7 @@
       "btts_pct": null,
       "split_goals": {},
       "recent": [],
-      "rank": 2,
+      "rank": 3,
       "table_played": 14,
       "points": 29,
       "gd": 20,
@@ -1470,72 +1215,21 @@
     {
       "team": "Como",
       "league": "Serie A",
+      "adj_ppm": null,
+      "form": [],
+      "played": 0,
+      "has_history": false,
+      "gf_pg": null,
+      "ga_pg": null,
+      "over25_pct": null,
+      "btts_pct": null,
+      "split_goals": {},
+      "recent": [],
+      "rank": 4,
+      "table_played": 13,
+      "points": 29,
+      "gd": 13,
       "elo": 1781.4,
-      "adj_ppm": 1.69,
-      "form": [
-        "V",
-        "D",
-        "V",
-        "V",
-        "V"
-      ],
-      "played": 88,
-      "has_history": true,
-      "gf_pg": 1.52,
-      "ga_pg": 1.03,
-      "over25_pct": 20,
-      "btts_pct": 20,
-      "split_goals": {
-        "gf": 70,
-        "ga": 42,
-        "m": 43
-      },
-      "recent": [
-        {
-          "d": "2026-11-21",
-          "opp": "Cagliari",
-          "v": "D",
-          "gf": 2,
-          "ga": 0,
-          "r": "V"
-        },
-        {
-          "d": "2026-11-08",
-          "opp": "Inter",
-          "v": "E",
-          "gf": 0,
-          "ga": 2,
-          "r": "D"
-        },
-        {
-          "d": "2026-11-01",
-          "opp": "Venezia",
-          "v": "D",
-          "gf": 1,
-          "ga": 0,
-          "r": "V"
-        },
-        {
-          "d": "2026-10-27",
-          "opp": "Torino",
-          "v": "E",
-          "gf": 3,
-          "ga": 1,
-          "r": "V"
-        },
-        {
-          "d": "2026-10-24",
-          "opp": "Sassuolo",
-          "v": "D",
-          "gf": 2,
-          "ga": 0,
-          "r": "V"
-        }
-      ],
-      "rank": 5,
-      "table_played": 12,
-      "points": 26,
-      "gd": 10,
       "elo_source": "csv_history"
     },
     {
@@ -1812,7 +1506,7 @@
           "r": "V"
         }
       ],
-      "rank": 4,
+      "rank": 5,
       "table_played": 12,
       "points": 27,
       "gd": 14,
@@ -1959,72 +1653,21 @@
     {
       "team": "FC Twente",
       "league": "Eredivisie",
+      "adj_ppm": null,
+      "form": [],
+      "played": 0,
+      "has_history": false,
+      "gf_pg": null,
+      "ga_pg": null,
+      "over25_pct": null,
+      "btts_pct": null,
+      "split_goals": {},
+      "recent": [],
+      "rank": 2,
+      "table_played": 14,
+      "points": 30,
+      "gd": 20,
       "elo": 1768.5,
-      "adj_ppm": 1.53,
-      "form": [
-        "V",
-        "N",
-        "V",
-        "V",
-        "D"
-      ],
-      "played": 81,
-      "has_history": true,
-      "gf_pg": 1.89,
-      "ga_pg": 1.26,
-      "over25_pct": 80,
-      "btts_pct": 60,
-      "split_goals": {
-        "gf": 74,
-        "ga": 57,
-        "m": 40
-      },
-      "recent": [
-        {
-          "d": "2026-11-22",
-          "opp": "Willem II",
-          "v": "D",
-          "gf": 2,
-          "ga": 1,
-          "r": "V"
-        },
-        {
-          "d": "2026-11-08",
-          "opp": "Ajax",
-          "v": "D",
-          "gf": 2,
-          "ga": 2,
-          "r": "N"
-        },
-        {
-          "d": "2026-11-01",
-          "opp": "Excelsior",
-          "v": "E",
-          "gf": 9,
-          "ga": 0,
-          "r": "V"
-        },
-        {
-          "d": "2026-10-25",
-          "opp": "AZ Alkmaar",
-          "v": "E",
-          "gf": 2,
-          "ga": 0,
-          "r": "V"
-        },
-        {
-          "d": "2026-10-18",
-          "opp": "Utrecht",
-          "v": "D",
-          "gf": 1,
-          "ga": 2,
-          "r": "D"
-        }
-      ],
-      "rank": 3,
-      "table_played": 13,
-      "points": 27,
-      "gd": 19,
       "elo_source": "csv_history"
     },
     {
@@ -2445,9 +2088,9 @@
         }
       ],
       "rank": 7,
-      "table_played": 12,
+      "table_played": 13,
       "points": 21,
-      "gd": 7,
+      "gd": 4,
       "elo_source": "csv_history"
     },
     {
@@ -2657,9 +2300,9 @@
           "r": "V"
         }
       ],
-      "rank": 3,
-      "table_played": 11,
-      "points": 22,
+      "rank": 2,
+      "table_played": 12,
+      "points": 23,
       "gd": 8,
       "elo_source": "csv_history"
     },
@@ -2875,72 +2518,21 @@
     {
       "team": "Bayer Leverkusen",
       "league": "Bundesliga",
-      "elo": 1751.4,
-      "adj_ppm": 1.45,
-      "form": [
-        "V",
-        "V",
-        "D",
-        "D",
-        "V"
-      ],
-      "played": 78,
-      "has_history": true,
-      "gf_pg": 2.1,
-      "ga_pg": 1.37,
-      "over25_pct": 100,
-      "btts_pct": 60,
-      "split_goals": {
-        "gf": 76,
-        "ga": 61,
-        "m": 39
-      },
-      "recent": [
-        {
-          "d": "2026-11-21",
-          "opp": "Paderborn",
-          "v": "D",
-          "gf": 4,
-          "ga": 0,
-          "r": "V"
-        },
-        {
-          "d": "2026-11-08",
-          "opp": "FC Koln",
-          "v": "E",
-          "gf": 2,
-          "ga": 1,
-          "r": "V"
-        },
-        {
-          "d": "2026-10-31",
-          "opp": "Stuttgart",
-          "v": "D",
-          "gf": 2,
-          "ga": 4,
-          "r": "D"
-        },
-        {
-          "d": "2026-10-25",
-          "opp": "Hoffenheim",
-          "v": "E",
-          "gf": 0,
-          "ga": 3,
-          "r": "D"
-        },
-        {
-          "d": "2026-10-18",
-          "opp": "Freiburg",
-          "v": "D",
-          "gf": 2,
-          "ga": 1,
-          "r": "V"
-        }
-      ],
+      "adj_ppm": null,
+      "form": [],
+      "played": 0,
+      "has_history": false,
+      "gf_pg": null,
+      "ga_pg": null,
+      "over25_pct": null,
+      "btts_pct": null,
+      "split_goals": {},
+      "recent": [],
       "rank": 5,
-      "table_played": 10,
-      "points": 19,
-      "gd": 7,
+      "table_played": 11,
+      "points": 22,
+      "gd": 8,
+      "elo": 1751.4,
       "elo_source": "csv_history"
     },
     {
@@ -3239,72 +2831,21 @@
     {
       "team": "Lyon",
       "league": "Ligue 1",
-      "elo": 1736.5,
-      "adj_ppm": 1.6,
-      "form": [
-        "V",
-        "D",
-        "V",
-        "D",
-        "V"
-      ],
-      "played": 79,
-      "has_history": true,
-      "gf_pg": 1.7,
-      "ga_pg": 1.2,
-      "over25_pct": 20,
-      "btts_pct": 20,
-      "split_goals": {
-        "gf": 79,
-        "ga": 42,
-        "m": 39
-      },
-      "recent": [
-        {
-          "d": "2026-11-21",
-          "opp": "Lille",
-          "v": "E",
-          "gf": 1,
-          "ga": 0,
-          "r": "V"
-        },
-        {
-          "d": "2026-11-08",
-          "opp": "Brest",
-          "v": "E",
-          "gf": 0,
-          "ga": 2,
-          "r": "D"
-        },
-        {
-          "d": "2026-11-01",
-          "opp": "Angers",
-          "v": "D",
-          "gf": 2,
-          "ga": 0,
-          "r": "V"
-        },
-        {
-          "d": "2026-10-26",
-          "opp": "Paris SG",
-          "v": "E",
-          "gf": 0,
-          "ga": 2,
-          "r": "D"
-        },
-        {
-          "d": "2026-10-18",
-          "opp": "Nice",
-          "v": "D",
-          "gf": 2,
-          "ga": 1,
-          "r": "V"
-        }
-      ],
-      "rank": 6,
-      "table_played": 11,
+      "adj_ppm": null,
+      "form": [],
+      "played": 0,
+      "has_history": false,
+      "gf_pg": null,
+      "ga_pg": null,
+      "over25_pct": null,
+      "btts_pct": null,
+      "split_goals": {},
+      "recent": [],
+      "rank": 7,
+      "table_played": 12,
       "points": 20,
-      "gd": 7,
+      "gd": 5,
+      "elo": 1736.5,
       "elo_source": "csv_history"
     },
     {
@@ -3555,72 +3096,21 @@
     {
       "team": "AZ Alkmaar",
       "league": "Eredivisie",
-      "elo": 1731.2,
-      "adj_ppm": 1.39,
-      "form": [
-        "V",
-        "V",
-        "D",
-        "D",
-        "N"
-      ],
-      "played": 81,
-      "has_history": true,
-      "gf_pg": 1.79,
-      "ga_pg": 1.3,
-      "over25_pct": 60,
-      "btts_pct": 60,
-      "split_goals": {
-        "gf": 63,
-        "ga": 54,
-        "m": 41
-      },
-      "recent": [
-        {
-          "d": "2026-11-22",
-          "opp": "Sparta Rotterdam",
-          "v": "E",
-          "gf": 5,
-          "ga": 1,
-          "r": "V"
-        },
-        {
-          "d": "2026-11-08",
-          "opp": "Groningen",
-          "v": "D",
-          "gf": 4,
-          "ga": 3,
-          "r": "V"
-        },
-        {
-          "d": "2026-10-31",
-          "opp": "Ajax",
-          "v": "E",
-          "gf": 0,
-          "ga": 1,
-          "r": "D"
-        },
-        {
-          "d": "2026-10-25",
-          "opp": "Twente",
-          "v": "D",
-          "gf": 0,
-          "ga": 2,
-          "r": "D"
-        },
-        {
-          "d": "2026-10-18",
-          "opp": "Cambuur",
-          "v": "E",
-          "gf": 2,
-          "ga": 2,
-          "r": "N"
-        }
-      ],
-      "rank": 5,
-      "table_played": 13,
-      "points": 26,
+      "adj_ppm": null,
+      "form": [],
+      "played": 0,
+      "has_history": false,
+      "gf_pg": null,
+      "ga_pg": null,
+      "over25_pct": null,
+      "btts_pct": null,
+      "split_goals": {},
+      "recent": [],
+      "rank": 4,
+      "table_played": 14,
+      "points": 27,
       "gd": 12,
+      "elo": 1731.2,
       "elo_source": "csv_history"
     },
     {
@@ -3728,7 +3218,7 @@
           "r": "V"
         }
       ],
-      "rank": 2,
+      "rank": 3,
       "table_played": 12,
       "points": 22,
       "gd": 16,
@@ -3818,7 +3308,7 @@
       "btts_pct": null,
       "split_goals": {},
       "recent": [],
-      "rank": 8,
+      "rank": 9,
       "table_played": 12,
       "points": 17,
       "gd": 5,
@@ -4044,7 +3534,7 @@
           "r": "V"
         }
       ],
-      "rank": 4,
+      "rank": 5,
       "table_played": 14,
       "points": 27,
       "gd": 11,
@@ -4115,10 +3605,10 @@
           "r": "D"
         }
       ],
-      "rank": 9,
-      "table_played": 11,
-      "points": 17,
-      "gd": 2,
+      "rank": 8,
+      "table_played": 12,
+      "points": 20,
+      "gd": 4,
       "elo_source": "csv_history"
     },
     {
@@ -4186,10 +3676,10 @@
           "r": "N"
         }
       ],
-      "rank": 11,
-      "table_played": 13,
-      "points": 15,
-      "gd": 1,
+      "rank": 10,
+      "table_played": 14,
+      "points": 18,
+      "gd": 2,
       "elo_source": "csv_history"
     },
     {
@@ -4530,7 +4020,7 @@
           "r": "D"
         }
       ],
-      "rank": 8,
+      "rank": 9,
       "table_played": 11,
       "points": 14,
       "gd": 0,
@@ -4589,7 +4079,7 @@
       "btts_pct": null,
       "split_goals": {},
       "recent": [],
-      "rank": 6,
+      "rank": 7,
       "table_played": 13,
       "points": 19,
       "gd": 6,
@@ -4599,72 +4089,21 @@
     {
       "team": "Tromso",
       "league": "Eliteserien",
-      "elo": 1707.7,
-      "adj_ppm": 1.2,
-      "form": [
-        "V",
-        "D",
-        "D",
-        "D",
-        "N"
-      ],
-      "played": 37,
-      "has_history": true,
-      "gf_pg": 1.73,
-      "ga_pg": 1.38,
-      "over25_pct": 60,
-      "btts_pct": 60,
-      "split_goals": {
-        "gf": 29,
-        "ga": 33,
-        "m": 18
-      },
-      "recent": [
-        {
-          "d": "2026-11-21",
-          "opp": "Viking",
-          "v": "D",
-          "gf": 3,
-          "ga": 2,
-          "r": "V"
-        },
-        {
-          "d": "2026-11-08",
-          "opp": "Bodo/Glimt",
-          "v": "D",
-          "gf": 0,
-          "ga": 2,
-          "r": "D"
-        },
-        {
-          "d": "2026-11-01",
-          "opp": "Valerenga",
-          "v": "E",
-          "gf": 0,
-          "ga": 4,
-          "r": "D"
-        },
-        {
-          "d": "2026-10-25",
-          "opp": "Viking",
-          "v": "E",
-          "gf": 1,
-          "ga": 3,
-          "r": "D"
-        },
-        {
-          "d": "2026-10-18",
-          "opp": "KFUM Oslo",
-          "v": "D",
-          "gf": 1,
-          "ga": 1,
-          "r": "N"
-        }
-      ],
+      "adj_ppm": null,
+      "form": [],
+      "played": 0,
+      "has_history": false,
+      "gf_pg": null,
+      "ga_pg": null,
+      "over25_pct": null,
+      "btts_pct": null,
+      "split_goals": {},
+      "recent": [],
       "rank": 6,
-      "table_played": 27,
-      "points": 43,
+      "table_played": 28,
+      "points": 44,
       "gd": 4,
+      "elo": 1707.7,
       "elo_source": "csv_history"
     },
     {
@@ -4730,143 +4169,41 @@
     {
       "team": "SK Brann",
       "league": "Eliteserien",
-      "elo": 1701.3,
-      "adj_ppm": 1.51,
-      "form": [
-        "V",
-        "N",
-        "V",
-        "D",
-        "D"
-      ],
-      "played": 38,
-      "has_history": true,
-      "gf_pg": 1.87,
-      "ga_pg": 1.71,
-      "over25_pct": 100,
-      "btts_pct": 100,
-      "split_goals": {
-        "gf": 36,
-        "ga": 27,
-        "m": 19
-      },
-      "recent": [
-        {
-          "d": "2026-11-22",
-          "opp": "KFUM Oslo",
-          "v": "E",
-          "gf": 4,
-          "ga": 3,
-          "r": "V"
-        },
-        {
-          "d": "2026-11-08",
-          "opp": "Fredrikstad",
-          "v": "E",
-          "gf": 2,
-          "ga": 2,
-          "r": "N"
-        },
-        {
-          "d": "2026-11-01",
-          "opp": "Molde",
-          "v": "D",
-          "gf": 3,
-          "ga": 2,
-          "r": "V"
-        },
-        {
-          "d": "2026-10-25",
-          "opp": "Lillestrom",
-          "v": "E",
-          "gf": 2,
-          "ga": 3,
-          "r": "D"
-        },
-        {
-          "d": "2026-10-18",
-          "opp": "Valerenga",
-          "v": "E",
-          "gf": 1,
-          "ga": 3,
-          "r": "D"
-        }
-      ],
+      "adj_ppm": null,
+      "form": [],
+      "played": 0,
+      "has_history": false,
+      "gf_pg": null,
+      "ga_pg": null,
+      "over25_pct": null,
+      "btts_pct": null,
+      "split_goals": {},
+      "recent": [],
       "rank": 7,
-      "table_played": 27,
-      "points": 36,
-      "gd": 4,
+      "table_played": 28,
+      "points": 39,
+      "gd": 6,
+      "elo": 1701.3,
       "elo_source": "csv_history"
     },
     {
       "team": "Anderlecht",
       "league": "Jupiler Pro League",
-      "elo": 1700.5,
-      "adj_ppm": 1.72,
-      "form": [
-        "V",
-        "N",
-        "V",
-        "D",
-        "V"
-      ],
-      "played": 92,
-      "has_history": true,
-      "gf_pg": 1.48,
-      "ga_pg": 1.24,
-      "over25_pct": 60,
-      "btts_pct": 60,
-      "split_goals": {
-        "gf": 53,
-        "ga": 67,
-        "m": 46
-      },
-      "recent": [
-        {
-          "d": "2026-11-22",
-          "opp": "Oud-Heverlee Leuven",
-          "v": "D",
-          "gf": 1,
-          "ga": 0,
-          "r": "V"
-        },
-        {
-          "d": "2026-11-08",
-          "opp": "Club Brugge",
-          "v": "E",
-          "gf": 1,
-          "ga": 1,
-          "r": "N"
-        },
-        {
-          "d": "2026-10-31",
-          "opp": "Westerlo",
-          "v": "D",
-          "gf": 4,
-          "ga": 1,
-          "r": "V"
-        },
-        {
-          "d": "2026-10-25",
-          "opp": "Gent",
-          "v": "E",
-          "gf": 0,
-          "ga": 4,
-          "r": "D"
-        },
-        {
-          "d": "2026-10-10",
-          "opp": "Cercle Brugge",
-          "v": "E",
-          "gf": 2,
-          "ga": 1,
-          "r": "V"
-        }
-      ],
+      "adj_ppm": null,
+      "form": [],
+      "played": 0,
+      "has_history": false,
+      "gf_pg": null,
+      "ga_pg": null,
+      "over25_pct": null,
+      "btts_pct": null,
+      "split_goals": {},
+      "recent": [],
       "rank": 5,
-      "table_played": 12,
-      "points": 23,
-      "gd": 3,
+      "table_played": 13,
+      "points": 26,
+      "gd": 4,
+      "elo": 1700.5,
       "elo_source": "csv_history"
     },
     {
@@ -5034,72 +4371,21 @@
     {
       "team": "KAA Gent",
       "league": "Jupiler Pro League",
-      "elo": 1698.3,
-      "adj_ppm": 1.54,
-      "form": [
-        "D",
-        "V",
-        "D",
-        "V",
-        "V"
-      ],
-      "played": 92,
-      "has_history": true,
-      "gf_pg": 1.28,
-      "ga_pg": 1.4,
-      "over25_pct": 20,
-      "btts_pct": 0,
-      "split_goals": {
-        "gf": 49,
-        "ga": 74,
-        "m": 46
-      },
-      "recent": [
-        {
-          "d": "2026-11-22",
-          "opp": "Beveren",
-          "v": "E",
-          "gf": 0,
-          "ga": 1,
-          "r": "D"
-        },
-        {
-          "d": "2026-11-08",
-          "opp": "Kortrijk",
-          "v": "D",
-          "gf": 1,
-          "ga": 0,
-          "r": "V"
-        },
-        {
-          "d": "2026-11-01",
-          "opp": "Lommel SK",
-          "v": "E",
-          "gf": 0,
-          "ga": 2,
-          "r": "D"
-        },
-        {
-          "d": "2026-10-25",
-          "opp": "Anderlecht",
-          "v": "D",
-          "gf": 4,
-          "ga": 0,
-          "r": "V"
-        },
-        {
-          "d": "2026-10-10",
-          "opp": "Waregem",
-          "v": "E",
-          "gf": 2,
-          "ga": 0,
-          "r": "V"
-        }
-      ],
+      "adj_ppm": null,
+      "form": [],
+      "played": 0,
+      "has_history": false,
+      "gf_pg": null,
+      "ga_pg": null,
+      "over25_pct": null,
+      "btts_pct": null,
+      "split_goals": {},
+      "recent": [],
       "rank": 4,
-      "table_played": 12,
+      "table_played": 13,
       "points": 28,
-      "gd": 13,
+      "gd": 11,
+      "elo": 1698.3,
       "elo_source": "csv_history"
     },
     {
@@ -5798,72 +5084,21 @@
     {
       "team": "NEC Nijmegen",
       "league": "Eredivisie",
-      "elo": 1685.3,
-      "adj_ppm": 1.28,
-      "form": [
-        "D",
-        "V",
-        "D",
-        "N",
-        "N"
-      ],
-      "played": 81,
-      "has_history": true,
-      "gf_pg": 1.84,
-      "ga_pg": 1.53,
-      "over25_pct": 80,
-      "btts_pct": 80,
-      "split_goals": {
-        "gf": 87,
-        "ga": 65,
-        "m": 41
-      },
-      "recent": [
-        {
-          "d": "2026-11-21",
-          "opp": "PSV Eindhoven",
-          "v": "D",
-          "gf": 1,
-          "ga": 4,
-          "r": "D"
-        },
-        {
-          "d": "2026-11-08",
-          "opp": "Utrecht",
-          "v": "E",
-          "gf": 3,
-          "ga": 2,
-          "r": "V"
-        },
-        {
-          "d": "2026-10-31",
-          "opp": "Heerenveen",
-          "v": "E",
-          "gf": 0,
-          "ga": 1,
-          "r": "D"
-        },
-        {
-          "d": "2026-10-25",
-          "opp": "Groningen",
-          "v": "D",
-          "gf": 2,
-          "ga": 2,
-          "r": "N"
-        },
-        {
-          "d": "2026-10-18",
-          "opp": "For Sittard",
-          "v": "D",
-          "gf": 2,
-          "ga": 2,
-          "r": "N"
-        }
-      ],
+      "adj_ppm": null,
+      "form": [],
+      "played": 0,
+      "has_history": false,
+      "gf_pg": null,
+      "ga_pg": null,
+      "over25_pct": null,
+      "btts_pct": null,
+      "split_goals": {},
+      "recent": [],
       "rank": 14,
-      "table_played": 13,
+      "table_played": 14,
       "points": 14,
-      "gd": -4,
+      "gd": -5,
+      "elo": 1685.3,
       "elo_source": "csv_history"
     },
     {
@@ -5931,7 +5166,7 @@
           "r": "V"
         }
       ],
-      "rank": 6,
+      "rank": 7,
       "table_played": 12,
       "points": 20,
       "gd": 1,
@@ -6021,7 +5256,7 @@
       "btts_pct": null,
       "split_goals": {},
       "recent": [],
-      "rank": 3,
+      "rank": 4,
       "table_played": 15,
       "points": 24,
       "gd": 6,
@@ -6184,10 +5419,10 @@
           "r": "N"
         }
       ],
-      "rank": 9,
-      "table_played": 36,
-      "points": 50,
-      "gd": 0,
+      "rank": 7,
+      "table_played": 37,
+      "points": 53,
+      "gd": 1,
       "elo_source": "csv_history"
     },
     {
@@ -6203,7 +5438,7 @@
       "btts_pct": null,
       "split_goals": {},
       "recent": [],
-      "rank": 6,
+      "rank": 7,
       "table_played": 13,
       "points": 23,
       "gd": 6,
@@ -6975,7 +6210,7 @@
           "r": "N"
         }
       ],
-      "rank": 5,
+      "rank": 6,
       "table_played": 12,
       "points": 21,
       "gd": 5,
@@ -7197,72 +6432,21 @@
     {
       "team": "Atlético-MG",
       "league": "Brasileirao Serie A",
-      "elo": 1666.6,
-      "adj_ppm": 1.01,
-      "form": [
-        "N",
-        "N",
-        "D",
-        "D",
-        "D"
-      ],
-      "played": 54,
-      "has_history": true,
-      "gf_pg": 1.26,
-      "ga_pg": 1.13,
-      "over25_pct": 20,
-      "btts_pct": 40,
-      "split_goals": {
-        "gf": 47,
-        "ga": 29,
-        "m": 29
-      },
-      "recent": [
-        {
-          "d": "2026-11-25",
-          "opp": "Corinthians",
-          "v": "D",
-          "gf": 1,
-          "ga": 1,
-          "r": "N"
-        },
-        {
-          "d": "2026-11-14",
-          "opp": "Mirassol",
-          "v": "E",
-          "gf": 0,
-          "ga": 0,
-          "r": "N"
-        },
-        {
-          "d": "2026-11-05",
-          "opp": "Botafogo RJ",
-          "v": "E",
-          "gf": 0,
-          "ga": 1,
-          "r": "D"
-        },
-        {
-          "d": "2026-10-29",
-          "opp": "Cruzeiro",
-          "v": "D",
-          "gf": 0,
-          "ga": 1,
-          "r": "D"
-        },
-        {
-          "d": "2026-10-26",
-          "opp": "Flamengo RJ",
-          "v": "E",
-          "gf": 2,
-          "ga": 3,
-          "r": "D"
-        }
-      ],
-      "rank": 7,
-      "table_played": 36,
+      "adj_ppm": null,
+      "form": [],
+      "played": 0,
+      "has_history": false,
+      "gf_pg": null,
+      "ga_pg": null,
+      "over25_pct": null,
+      "btts_pct": null,
+      "split_goals": {},
+      "recent": [],
+      "rank": 8,
+      "table_played": 37,
       "points": 52,
-      "gd": 4,
+      "gd": 2,
+      "elo": 1666.6,
       "elo_source": "csv_history"
     },
     {
@@ -7330,7 +6514,7 @@
           "r": "V"
         }
       ],
-      "rank": 11,
+      "rank": 12,
       "table_played": 12,
       "points": 16,
       "gd": -1,
@@ -7401,81 +6585,30 @@
           "r": "V"
         }
       ],
-      "rank": 7,
-      "table_played": 11,
-      "points": 18,
-      "gd": 2,
+      "rank": 5,
+      "table_played": 12,
+      "points": 21,
+      "gd": 5,
       "elo_source": "csv_history"
     },
     {
       "team": "Athletico Paranaense",
       "league": "Brasileirao Serie A",
-      "elo": 1665.2,
-      "adj_ppm": 1.12,
-      "form": [
-        "V",
-        "D",
-        "D",
-        "D",
-        "N"
-      ],
-      "played": 36,
-      "has_history": true,
-      "gf_pg": 1.56,
-      "ga_pg": 1.31,
-      "over25_pct": 60,
-      "btts_pct": 80,
-      "split_goals": {
-        "gf": 24,
-        "ga": 27,
-        "m": 18
-      },
-      "recent": [
-        {
-          "d": "2026-11-22",
-          "opp": "Remo",
-          "v": "D",
-          "gf": 4,
-          "ga": 2,
-          "r": "V"
-        },
-        {
-          "d": "2026-11-18",
-          "opp": "Flamengo RJ",
-          "v": "E",
-          "gf": 1,
-          "ga": 2,
-          "r": "D"
-        },
-        {
-          "d": "2026-11-04",
-          "opp": "Vasco",
-          "v": "D",
-          "gf": 1,
-          "ga": 3,
-          "r": "D"
-        },
-        {
-          "d": "2026-10-30",
-          "opp": "Gremio",
-          "v": "E",
-          "gf": 0,
-          "ga": 2,
-          "r": "D"
-        },
-        {
-          "d": "2026-10-24",
-          "opp": "Vitoria",
-          "v": "E",
-          "gf": 1,
-          "ga": 1,
-          "r": "N"
-        }
-      ],
+      "adj_ppm": null,
+      "form": [],
+      "played": 0,
+      "has_history": false,
+      "gf_pg": null,
+      "ga_pg": null,
+      "over25_pct": null,
+      "btts_pct": null,
+      "split_goals": {},
+      "recent": [],
       "rank": 5,
-      "table_played": 36,
+      "table_played": 37,
       "points": 57,
-      "gd": 9,
+      "gd": 6,
+      "elo": 1665.2,
       "elo_source": "csv_history"
     },
     {
@@ -7563,10 +6696,10 @@
           "r": "N"
         }
       ],
-      "rank": 17,
-      "table_played": 36,
-      "points": 41,
-      "gd": -10,
+      "rank": 15,
+      "table_played": 37,
+      "points": 44,
+      "gd": -7,
       "elo_source": "csv_history"
     },
     {
@@ -7659,72 +6792,21 @@
     {
       "team": "TSG Hoffenheim",
       "league": "Bundesliga",
-      "elo": 1663.8,
-      "adj_ppm": 1.65,
-      "form": [
-        "D",
-        "V",
-        "D",
-        "V",
-        "V"
-      ],
-      "played": 78,
-      "has_history": true,
-      "gf_pg": 1.63,
-      "ga_pg": 1.77,
-      "over25_pct": 60,
-      "btts_pct": 40,
-      "split_goals": {
-        "gf": 71,
-        "ga": 65,
-        "m": 39
-      },
-      "recent": [
-        {
-          "d": "2026-11-21",
-          "opp": "Ein Frankfurt",
-          "v": "E",
-          "gf": 0,
-          "ga": 1,
-          "r": "D"
-        },
-        {
-          "d": "2026-11-08",
-          "opp": "Schalke 04",
-          "v": "D",
-          "gf": 2,
-          "ga": 1,
-          "r": "V"
-        },
-        {
-          "d": "2026-10-31",
-          "opp": "Werder Bremen",
-          "v": "E",
-          "gf": 0,
-          "ga": 2,
-          "r": "D"
-        },
-        {
-          "d": "2026-10-25",
-          "opp": "Leverkusen",
-          "v": "D",
-          "gf": 3,
-          "ga": 0,
-          "r": "V"
-        },
-        {
-          "d": "2026-10-18",
-          "opp": "M'gladbach",
-          "v": "E",
-          "gf": 2,
-          "ga": 1,
-          "r": "V"
-        }
-      ],
+      "adj_ppm": null,
+      "form": [],
+      "played": 0,
+      "has_history": false,
+      "gf_pg": null,
+      "ga_pg": null,
+      "over25_pct": null,
+      "btts_pct": null,
+      "split_goals": {},
+      "recent": [],
       "rank": 15,
-      "table_played": 10,
+      "table_played": 11,
       "points": 12,
-      "gd": -2,
+      "gd": -6,
+      "elo": 1663.8,
       "elo_source": "csv_history"
     },
     {
@@ -7923,10 +7005,10 @@
           "r": "V"
         }
       ],
-      "rank": 12,
-      "table_played": 11,
-      "points": 14,
-      "gd": 1,
+      "rank": 10,
+      "table_played": 12,
+      "points": 17,
+      "gd": 2,
       "elo_source": "csv_history"
     },
     {
@@ -8029,7 +7111,7 @@
       "btts_pct": null,
       "split_goals": {},
       "recent": [],
-      "rank": 14,
+      "rank": 16,
       "table_played": 37,
       "points": 43,
       "gd": -12,
@@ -8248,72 +7330,21 @@
     {
       "team": "Standard Liege",
       "league": "Jupiler Pro League",
+      "adj_ppm": null,
+      "form": [],
+      "played": 0,
+      "has_history": false,
+      "gf_pg": null,
+      "ga_pg": null,
+      "over25_pct": null,
+      "btts_pct": null,
+      "split_goals": {},
+      "recent": [],
+      "rank": 6,
+      "table_played": 13,
+      "points": 21,
+      "gd": 5,
       "elo": 1659.2,
-      "adj_ppm": 1.41,
-      "form": [
-        "V",
-        "V",
-        "N",
-        "D",
-        "D"
-      ],
-      "played": 92,
-      "has_history": true,
-      "gf_pg": 0.99,
-      "ga_pg": 1.15,
-      "over25_pct": 60,
-      "btts_pct": 60,
-      "split_goals": {
-        "gf": 42,
-        "ga": 44,
-        "m": 46
-      },
-      "recent": [
-        {
-          "d": "2026-11-22",
-          "opp": "Lommel SK",
-          "v": "E",
-          "gf": 2,
-          "ga": 1,
-          "r": "V"
-        },
-        {
-          "d": "2026-11-06",
-          "opp": "Beveren",
-          "v": "D",
-          "gf": 3,
-          "ga": 0,
-          "r": "V"
-        },
-        {
-          "d": "2026-10-31",
-          "opp": "Kortrijk",
-          "v": "D",
-          "gf": 1,
-          "ga": 1,
-          "r": "N"
-        },
-        {
-          "d": "2026-10-25",
-          "opp": "Genk",
-          "v": "E",
-          "gf": 1,
-          "ga": 2,
-          "r": "D"
-        },
-        {
-          "d": "2026-10-11",
-          "opp": "Charleroi",
-          "v": "D",
-          "gf": 0,
-          "ga": 1,
-          "r": "D"
-        }
-      ],
-      "rank": 7,
-      "table_played": 12,
-      "points": 18,
-      "gd": 3,
       "elo_source": "csv_history"
     },
     {
@@ -8630,10 +7661,10 @@
           "r": "V"
         }
       ],
-      "rank": 5,
-      "table_played": 13,
+      "rank": 6,
+      "table_played": 14,
       "points": 22,
-      "gd": 0,
+      "gd": -2,
       "elo_source": "csv_history"
     },
     {
@@ -8679,72 +7710,21 @@
     {
       "team": "Celta Vigo",
       "league": "La Liga",
-      "elo": 1654.1,
-      "adj_ppm": 1.32,
-      "form": [
-        "D",
-        "N",
-        "D",
-        "N",
-        "V"
-      ],
-      "played": 89,
-      "has_history": true,
-      "gf_pg": 1.38,
-      "ga_pg": 1.31,
-      "over25_pct": 60,
-      "btts_pct": 40,
-      "split_goals": {
-        "gf": 70,
-        "ga": 55,
-        "m": 45
-      },
-      "recent": [
-        {
-          "d": "2026-11-21",
-          "opp": "Real Madrid",
-          "v": "E",
-          "gf": 1,
-          "ga": 2,
-          "r": "D"
-        },
-        {
-          "d": "2026-11-08",
-          "opp": "Levante",
-          "v": "D",
-          "gf": 0,
-          "ga": 0,
-          "r": "N"
-        },
-        {
-          "d": "2026-10-31",
-          "opp": "Vallecano",
-          "v": "E",
-          "gf": 0,
-          "ga": 3,
-          "r": "D"
-        },
-        {
-          "d": "2026-10-25",
-          "opp": "Betis",
-          "v": "D",
-          "gf": 0,
-          "ga": 0,
-          "r": "N"
-        },
-        {
-          "d": "2026-10-18",
-          "opp": "Alaves",
-          "v": "D",
-          "gf": 2,
-          "ga": 1,
-          "r": "V"
-        }
-      ],
+      "adj_ppm": null,
+      "form": [],
+      "played": 0,
+      "has_history": false,
+      "gf_pg": null,
+      "ga_pg": null,
+      "over25_pct": null,
+      "btts_pct": null,
+      "split_goals": {},
+      "recent": [],
       "rank": 15,
-      "table_played": 13,
+      "table_played": 14,
       "points": 13,
-      "gd": -1,
+      "gd": -2,
+      "elo": 1654.1,
       "elo_source": "csv_history"
     },
     {
@@ -9061,10 +8041,10 @@
           "r": "D"
         }
       ],
-      "rank": 8,
-      "table_played": 36,
+      "rank": 9,
+      "table_played": 37,
       "points": 50,
-      "gd": 5,
+      "gd": 4,
       "elo_source": "csv_history"
     },
     {
@@ -9187,7 +8167,7 @@
       "btts_pct": null,
       "split_goals": {},
       "recent": [],
-      "rank": 12,
+      "rank": 13,
       "table_played": 11,
       "points": 13,
       "gd": -7,
@@ -9278,7 +8258,7 @@
       "btts_pct": null,
       "split_goals": {},
       "recent": [],
-      "rank": 7,
+      "rank": 8,
       "table_played": 13,
       "points": 23,
       "gd": 5,
@@ -9382,7 +8362,7 @@
       "btts_pct": null,
       "split_goals": {},
       "recent": [],
-      "rank": 9,
+      "rank": 10,
       "table_played": 11,
       "points": 13,
       "gd": 1,
@@ -11379,7 +10359,7 @@
         "m": 0
       },
       "recent": [],
-      "rank": 7,
+      "rank": 8,
       "table_played": 13,
       "points": 19,
       "gd": 4,
@@ -11428,25 +10408,21 @@
     {
       "team": "Deportivo",
       "league": "La Liga",
-      "elo": 1650.0,
-      "adj_ppm": 1.5,
+      "adj_ppm": null,
       "form": [],
       "played": 0,
       "has_history": false,
-      "gf_pg": 0.0,
-      "ga_pg": 0.0,
-      "over25_pct": 0,
-      "btts_pct": 0,
-      "split_goals": {
-        "gf": 0,
-        "ga": 0,
-        "m": 0
-      },
+      "gf_pg": null,
+      "ga_pg": null,
+      "over25_pct": null,
+      "btts_pct": null,
+      "split_goals": {},
       "recent": [],
       "rank": 13,
-      "table_played": 13,
+      "table_played": 14,
       "points": 15,
-      "gd": -1,
+      "gd": -5,
+      "elo": 1650.0,
       "elo_source": "base"
     },
     {
@@ -11486,7 +10462,7 @@
       "btts_pct": null,
       "split_goals": {},
       "recent": [],
-      "rank": 6,
+      "rank": 7,
       "table_played": 14,
       "points": 20,
       "gd": -10,
@@ -11603,25 +10579,21 @@
     {
       "team": "Sporting CP",
       "league": "Liga Portugal",
-      "elo": 1650.0,
-      "adj_ppm": 1.5,
+      "adj_ppm": null,
       "form": [],
       "played": 0,
       "has_history": false,
-      "gf_pg": 0.0,
-      "ga_pg": 0.0,
-      "over25_pct": 0,
-      "btts_pct": 0,
-      "split_goals": {
-        "gf": 0,
-        "ga": 0,
-        "m": 0
-      },
+      "gf_pg": null,
+      "ga_pg": null,
+      "over25_pct": null,
+      "btts_pct": null,
+      "split_goals": {},
       "recent": [],
       "rank": 3,
-      "table_played": 11,
+      "table_played": 12,
       "points": 24,
-      "gd": 13,
+      "gd": 11,
+      "elo": 1650.0,
       "elo_source": "base"
     },
     {
@@ -11707,25 +10679,21 @@
     {
       "team": "Stade Rennais",
       "league": "Ligue 1",
-      "elo": 1650.0,
-      "adj_ppm": 1.5,
+      "adj_ppm": null,
       "form": [],
       "played": 0,
       "has_history": false,
-      "gf_pg": 0.0,
-      "ga_pg": 0.0,
-      "over25_pct": 0,
-      "btts_pct": 0,
-      "split_goals": {
-        "gf": 0,
-        "ga": 0,
-        "m": 0
-      },
+      "gf_pg": null,
+      "ga_pg": null,
+      "over25_pct": null,
+      "btts_pct": null,
+      "split_goals": {},
       "recent": [],
-      "rank": 10,
-      "table_played": 11,
+      "rank": 11,
+      "table_played": 12,
       "points": 17,
-      "gd": 0,
+      "gd": -1,
+      "elo": 1650.0,
       "elo_source": "base"
     },
     {
@@ -11795,25 +10763,21 @@
     {
       "team": "Heart of Midlothian",
       "league": "Scottish Premiership",
-      "elo": 1650.0,
-      "adj_ppm": 1.5,
+      "adj_ppm": null,
       "form": [],
       "played": 0,
       "has_history": false,
-      "gf_pg": 0.0,
-      "ga_pg": 0.0,
-      "over25_pct": 0,
-      "btts_pct": 0,
-      "split_goals": {
-        "gf": 0,
-        "ga": 0,
-        "m": 0
-      },
+      "gf_pg": null,
+      "ga_pg": null,
+      "over25_pct": null,
+      "btts_pct": null,
+      "split_goals": {},
       "recent": [],
-      "rank": 4,
-      "table_played": 13,
-      "points": 23,
-      "gd": 12,
+      "rank": 3,
+      "table_played": 14,
+      "points": 26,
+      "gd": 14,
+      "elo": 1650.0,
       "elo_source": "base"
     },
     {
@@ -11849,7 +10813,7 @@
       "btts_pct": null,
       "split_goals": {},
       "recent": [],
-      "rank": 5,
+      "rank": 6,
       "table_played": 13,
       "points": 23,
       "gd": 8,
@@ -12031,7 +10995,7 @@
       "btts_pct": null,
       "split_goals": {},
       "recent": [],
-      "rank": 7,
+      "rank": 6,
       "table_played": 12,
       "points": 20,
       "gd": 5,
@@ -12170,10 +11134,10 @@
           "r": "D"
         }
       ],
-      "rank": 11,
-      "table_played": 36,
-      "points": 47,
-      "gd": -5,
+      "rank": 10,
+      "table_played": 37,
+      "points": 50,
+      "gd": -3,
       "elo_source": "csv_history"
     },
     {
@@ -12723,7 +11687,7 @@
           "r": "D"
         }
       ],
-      "rank": 10,
+      "rank": 11,
       "table_played": 37,
       "points": 48,
       "gd": 1,
@@ -12823,72 +11787,21 @@
     {
       "team": "Sandefjord",
       "league": "Eliteserien",
-      "elo": 1640.5,
-      "adj_ppm": 1.26,
-      "form": [
-        "N",
-        "N",
-        "V",
-        "D",
-        "D"
-      ],
-      "played": 38,
-      "has_history": true,
-      "gf_pg": 1.37,
-      "ga_pg": 1.45,
-      "over25_pct": 60,
-      "btts_pct": 60,
-      "split_goals": {
-        "gf": 19,
-        "ga": 20,
-        "m": 18
-      },
-      "recent": [
-        {
-          "d": "2026-11-22",
-          "opp": "Kristiansund",
-          "v": "E",
-          "gf": 2,
-          "ga": 2,
-          "r": "N"
-        },
-        {
-          "d": "2026-11-08",
-          "opp": "Molde",
-          "v": "D",
-          "gf": 5,
-          "ga": 5,
-          "r": "N"
-        },
-        {
-          "d": "2026-10-31",
-          "opp": "Aalesund",
-          "v": "E",
-          "gf": 4,
-          "ga": 3,
-          "r": "V"
-        },
-        {
-          "d": "2026-10-25",
-          "opp": "Start",
-          "v": "E",
-          "gf": 0,
-          "ga": 1,
-          "r": "D"
-        },
-        {
-          "d": "2026-10-18",
-          "opp": "Lillestrom",
-          "v": "D",
-          "gf": 0,
-          "ga": 2,
-          "r": "D"
-        }
-      ],
+      "adj_ppm": null,
+      "form": [],
+      "played": 0,
+      "has_history": false,
+      "gf_pg": null,
+      "ga_pg": null,
+      "over25_pct": null,
+      "btts_pct": null,
+      "split_goals": {},
+      "recent": [],
       "rank": 13,
-      "table_played": 27,
-      "points": 29,
+      "table_played": 28,
+      "points": 30,
       "gd": -8,
+      "elo": 1640.5,
       "elo_source": "csv_history"
     },
     {
@@ -12976,10 +11889,10 @@
           "r": "D"
         }
       ],
-      "rank": 14,
-      "table_played": 10,
-      "points": 12,
-      "gd": 2,
+      "rank": 8,
+      "table_played": 11,
+      "points": 15,
+      "gd": 6,
       "elo_source": "csv_history"
     },
     {
@@ -13205,7 +12118,7 @@
           "r": "N"
         }
       ],
-      "rank": 10,
+      "rank": 11,
       "table_played": 11,
       "points": 13,
       "gd": 0,
@@ -13234,72 +12147,21 @@
     {
       "team": "Erzurum BB",
       "league": "Super Lig",
-      "elo": 1635.9,
-      "adj_ppm": 1.31,
-      "form": [
-        "D",
-        "D",
-        "D",
-        "V",
-        "V"
-      ],
-      "played": 12,
-      "has_history": true,
-      "gf_pg": 0.83,
-      "ga_pg": 1.5,
-      "over25_pct": 60,
-      "btts_pct": 60,
-      "split_goals": {
-        "gf": 5,
-        "ga": 10,
-        "m": 6
-      },
-      "recent": [
-        {
-          "d": "2026-11-22",
-          "opp": "Goztep",
-          "v": "D",
-          "gf": 0,
-          "ga": 1,
-          "r": "D"
-        },
-        {
-          "d": "2026-11-08",
-          "opp": "Rizespor",
-          "v": "E",
-          "gf": 1,
-          "ga": 2,
-          "r": "D"
-        },
-        {
-          "d": "2026-10-31",
-          "opp": "Corum",
-          "v": "D",
-          "gf": 1,
-          "ga": 3,
-          "r": "D"
-        },
-        {
-          "d": "2026-10-24",
-          "opp": "Gaziantep",
-          "v": "E",
-          "gf": 3,
-          "ga": 1,
-          "r": "V"
-        },
-        {
-          "d": "2026-10-17",
-          "opp": "Eyupspor",
-          "v": "D",
-          "gf": 2,
-          "ga": 0,
-          "r": "V"
-        }
-      ],
-      "rank": 12,
-      "table_played": 12,
+      "adj_ppm": null,
+      "form": [],
+      "played": 0,
+      "has_history": false,
+      "gf_pg": null,
+      "ga_pg": null,
+      "over25_pct": null,
+      "btts_pct": null,
+      "split_goals": {},
+      "recent": [],
+      "rank": 13,
+      "table_played": 13,
       "points": 14,
-      "gd": -8,
+      "gd": -11,
+      "elo": 1635.9,
       "elo_source": "csv_history"
     },
     {
@@ -13439,9 +12301,9 @@
         }
       ],
       "rank": 13,
-      "table_played": 36,
+      "table_played": 37,
       "points": 44,
-      "gd": -12,
+      "gd": -13,
       "elo_source": "csv_history"
     },
     {
@@ -13509,10 +12371,10 @@
           "r": "V"
         }
       ],
-      "rank": 16,
-      "table_played": 36,
+      "rank": 18,
+      "table_played": 37,
       "points": 41,
-      "gd": -7,
+      "gd": -9,
       "elo_source": "csv_history"
     },
     {
@@ -13706,7 +12568,7 @@
       "btts_pct": null,
       "split_goals": {},
       "recent": [],
-      "rank": 11,
+      "rank": 12,
       "table_played": 11,
       "points": 13,
       "gd": -2,
@@ -13779,8 +12641,8 @@
         }
       ],
       "rank": 12,
-      "table_played": 36,
-      "points": 45,
+      "table_played": 37,
+      "points": 46,
       "gd": -11,
       "elo_source": "csv_history"
     },
@@ -14007,81 +12869,30 @@
           "r": "D"
         }
       ],
-      "rank": 9,
-      "table_played": 13,
-      "points": 19,
-      "gd": -2,
+      "rank": 5,
+      "table_played": 14,
+      "points": 22,
+      "gd": 0,
       "elo_source": "csv_history"
     },
     {
       "team": "Vålerenga",
       "league": "Eliteserien",
-      "elo": 1629.7,
-      "adj_ppm": 1.72,
-      "form": [
-        "D",
-        "D",
-        "V",
-        "V",
-        "V"
-      ],
-      "played": 37,
-      "has_history": true,
-      "gf_pg": 1.59,
-      "ga_pg": 1.89,
-      "over25_pct": 60,
-      "btts_pct": 40,
-      "split_goals": {
-        "gf": 21,
-        "ga": 42,
-        "m": 18
-      },
-      "recent": [
-        {
-          "d": "2026-11-21",
-          "opp": "Start",
-          "v": "D",
-          "gf": 1,
-          "ga": 2,
-          "r": "D"
-        },
-        {
-          "d": "2026-11-09",
-          "opp": "Kristiansund",
-          "v": "E",
-          "gf": 0,
-          "ga": 1,
-          "r": "D"
-        },
-        {
-          "d": "2026-11-01",
-          "opp": "Tromso",
-          "v": "D",
-          "gf": 4,
-          "ga": 0,
-          "r": "V"
-        },
-        {
-          "d": "2026-10-24",
-          "opp": "Bodo/Glimt",
-          "v": "E",
-          "gf": 1,
-          "ga": 0,
-          "r": "V"
-        },
-        {
-          "d": "2026-10-18",
-          "opp": "Brann",
-          "v": "D",
-          "gf": 3,
-          "ga": 1,
-          "r": "V"
-        }
-      ],
+      "adj_ppm": null,
+      "form": [],
+      "played": 0,
+      "has_history": false,
+      "gf_pg": null,
+      "ga_pg": null,
+      "over25_pct": null,
+      "btts_pct": null,
+      "split_goals": {},
+      "recent": [],
       "rank": 9,
-      "table_played": 27,
+      "table_played": 28,
       "points": 32,
-      "gd": -5,
+      "gd": -10,
+      "elo": 1629.7,
       "elo_source": "csv_history"
     },
     {
@@ -14127,72 +12938,21 @@
     {
       "team": "Corinthians",
       "league": "Brasileirao Serie A",
+      "adj_ppm": null,
+      "form": [],
+      "played": 0,
+      "has_history": false,
+      "gf_pg": null,
+      "ga_pg": null,
+      "over25_pct": null,
+      "btts_pct": null,
+      "split_goals": {},
+      "recent": [],
+      "rank": 14,
+      "table_played": 37,
+      "points": 44,
+      "gd": 0,
       "elo": 1628.4,
-      "adj_ppm": 1.63,
-      "form": [
-        "N",
-        "V",
-        "N",
-        "V",
-        "D"
-      ],
-      "played": 52,
-      "has_history": true,
-      "gf_pg": 1.15,
-      "ga_pg": 1.19,
-      "over25_pct": 40,
-      "btts_pct": 40,
-      "split_goals": {
-        "gf": 35,
-        "ga": 24,
-        "m": 26
-      },
-      "recent": [
-        {
-          "d": "2026-11-25",
-          "opp": "Atletico-MG",
-          "v": "E",
-          "gf": 1,
-          "ga": 1,
-          "r": "N"
-        },
-        {
-          "d": "2026-11-19",
-          "opp": "Botafogo RJ",
-          "v": "D",
-          "gf": 4,
-          "ga": 0,
-          "r": "V"
-        },
-        {
-          "d": "2026-11-05",
-          "opp": "Sao Paulo",
-          "v": "E",
-          "gf": 0,
-          "ga": 0,
-          "r": "N"
-        },
-        {
-          "d": "2026-10-30",
-          "opp": "Mirassol",
-          "v": "D",
-          "gf": 2,
-          "ga": 0,
-          "r": "V"
-        },
-        {
-          "d": "2026-10-24",
-          "opp": "Vasco",
-          "v": "E",
-          "gf": 2,
-          "ga": 3,
-          "r": "D"
-        }
-      ],
-      "rank": 15,
-      "table_played": 36,
-      "points": 41,
-      "gd": -2,
       "elo_source": "csv_history"
     },
     {
@@ -14489,7 +13249,7 @@
           "r": "D"
         }
       ],
-      "rank": 8,
+      "rank": 9,
       "table_played": 14,
       "points": 19,
       "gd": 1,
@@ -14518,72 +13278,21 @@
     {
       "team": "Sarpsborg FK",
       "league": "Eliteserien",
-      "elo": 1624.1,
-      "adj_ppm": 1.04,
-      "form": [
-        "D",
-        "D",
-        "D",
-        "V",
-        "D"
-      ],
-      "played": 37,
-      "has_history": true,
-      "gf_pg": 1.32,
-      "ga_pg": 1.73,
-      "over25_pct": 80,
-      "btts_pct": 40,
-      "split_goals": {
-        "gf": 23,
-        "ga": 30,
-        "m": 17
-      },
-      "recent": [
-        {
-          "d": "2026-11-22",
-          "opp": "Lillestrom",
-          "v": "D",
-          "gf": 0,
-          "ga": 2,
-          "r": "D"
-        },
-        {
-          "d": "2026-11-08",
-          "opp": "HamKam",
-          "v": "E",
-          "gf": 0,
-          "ga": 3,
-          "r": "D"
-        },
-        {
-          "d": "2026-11-01",
-          "opp": "Kristiansund",
-          "v": "D",
-          "gf": 2,
-          "ga": 4,
-          "r": "D"
-        },
-        {
-          "d": "2026-10-25",
-          "opp": "Aalesund",
-          "v": "D",
-          "gf": 2,
-          "ga": 1,
-          "r": "V"
-        },
-        {
-          "d": "2026-10-18",
-          "opp": "Rosenborg",
-          "v": "D",
-          "gf": 0,
-          "ga": 3,
-          "r": "D"
-        }
-      ],
+      "adj_ppm": null,
+      "form": [],
+      "played": 0,
+      "has_history": false,
+      "gf_pg": null,
+      "ga_pg": null,
+      "over25_pct": null,
+      "btts_pct": null,
+      "split_goals": {},
+      "recent": [],
       "rank": 10,
-      "table_played": 27,
+      "table_played": 28,
       "points": 31,
-      "gd": -12,
+      "gd": -13,
+      "elo": 1624.1,
       "elo_source": "csv_history"
     },
     {
@@ -14741,7 +13450,7 @@
       "btts_pct": null,
       "split_goals": {},
       "recent": [],
-      "rank": 13,
+      "rank": 14,
       "table_played": 11,
       "points": 13,
       "gd": -14,
@@ -15364,8 +14073,8 @@
         }
       ],
       "rank": 12,
-      "table_played": 13,
-      "points": 15,
+      "table_played": 14,
+      "points": 16,
       "gd": -9,
       "elo_source": "csv_history"
     },
@@ -15463,72 +14172,21 @@
     {
       "team": "Antwerp",
       "league": "Jupiler Pro League",
-      "elo": 1614.4,
-      "adj_ppm": 1.34,
-      "form": [
-        "N",
-        "N",
-        "D",
-        "V",
-        "D"
-      ],
-      "played": 92,
-      "has_history": true,
-      "gf_pg": 1.3,
-      "ga_pg": 1.35,
-      "over25_pct": 100,
-      "btts_pct": 80,
-      "split_goals": {
-        "gf": 75,
-        "ga": 68,
-        "m": 46
-      },
-      "recent": [
-        {
-          "d": "2026-11-21",
-          "opp": "Waregem",
-          "v": "E",
-          "gf": 2,
-          "ga": 2,
-          "r": "N"
-        },
-        {
-          "d": "2026-11-07",
-          "opp": "Lommel SK",
-          "v": "D",
-          "gf": 2,
-          "ga": 2,
-          "r": "N"
-        },
-        {
-          "d": "2026-11-01",
-          "opp": "Cercle Brugge",
-          "v": "E",
-          "gf": 1,
-          "ga": 2,
-          "r": "D"
-        },
-        {
-          "d": "2026-10-24",
-          "opp": "Charleroi",
-          "v": "D",
-          "gf": 3,
-          "ga": 0,
-          "r": "V"
-        },
-        {
-          "d": "2026-10-11",
-          "opp": "Westerlo",
-          "v": "E",
-          "gf": 1,
-          "ga": 5,
-          "r": "D"
-        }
-      ],
+      "adj_ppm": null,
+      "form": [],
+      "played": 0,
+      "has_history": false,
+      "gf_pg": null,
+      "ga_pg": null,
+      "over25_pct": null,
+      "btts_pct": null,
+      "split_goals": {},
+      "recent": [],
       "rank": 15,
-      "table_played": 12,
+      "table_played": 13,
       "points": 12,
-      "gd": -6,
+      "gd": -7,
+      "elo": 1614.4,
       "elo_source": "csv_history"
     },
     {
@@ -15777,7 +14435,7 @@
       "btts_pct": null,
       "split_goals": {},
       "recent": [],
-      "rank": 13,
+      "rank": 12,
       "table_played": 13,
       "points": 14,
       "gd": -10,
@@ -16102,10 +14760,10 @@
           "r": "V"
         }
       ],
-      "rank": 18,
-      "table_played": 36,
-      "points": 38,
-      "gd": -8,
+      "rank": 17,
+      "table_played": 37,
+      "points": 41,
+      "gd": -7,
       "elo_source": "csv_history"
     },
     {
@@ -16331,7 +14989,7 @@
           "r": "V"
         }
       ],
-      "rank": 10,
+      "rank": 11,
       "table_played": 14,
       "points": 16,
       "gd": -10,
@@ -16440,72 +15098,21 @@
     {
       "team": "Kristiansund BK",
       "league": "Eliteserien",
-      "elo": 1601.6,
-      "adj_ppm": 1.52,
-      "form": [
-        "N",
-        "V",
-        "V",
-        "N",
-        "D"
-      ],
-      "played": 37,
-      "has_history": true,
-      "gf_pg": 1.24,
-      "ga_pg": 2.08,
-      "over25_pct": 80,
-      "btts_pct": 80,
-      "split_goals": {
-        "gf": 19,
-        "ga": 47,
-        "m": 18
-      },
-      "recent": [
-        {
-          "d": "2026-11-22",
-          "opp": "Sandefjord",
-          "v": "D",
-          "gf": 2,
-          "ga": 2,
-          "r": "N"
-        },
-        {
-          "d": "2026-11-09",
-          "opp": "Valerenga",
-          "v": "D",
-          "gf": 1,
-          "ga": 0,
-          "r": "V"
-        },
-        {
-          "d": "2026-11-01",
-          "opp": "Sarpsborg 08",
-          "v": "E",
-          "gf": 4,
-          "ga": 2,
-          "r": "V"
-        },
-        {
-          "d": "2026-10-25",
-          "opp": "KFUM Oslo",
-          "v": "D",
-          "gf": 2,
-          "ga": 2,
-          "r": "N"
-        },
-        {
-          "d": "2026-10-17",
-          "opp": "Aalesund",
-          "v": "D",
-          "gf": 1,
-          "ga": 4,
-          "r": "D"
-        }
-      ],
+      "adj_ppm": null,
+      "form": [],
+      "played": 0,
+      "has_history": false,
+      "gf_pg": null,
+      "ga_pg": null,
+      "over25_pct": null,
+      "btts_pct": null,
+      "split_goals": {},
+      "recent": [],
       "rank": 14,
-      "table_played": 27,
+      "table_played": 28,
       "points": 27,
-      "gd": -21,
+      "gd": -23,
+      "elo": 1601.6,
       "elo_source": "csv_history"
     },
     {
@@ -16902,72 +15509,21 @@
     {
       "team": "IK Start",
       "league": "Eliteserien",
-      "elo": 1590.3,
-      "adj_ppm": 1.54,
-      "form": [
-        "V",
-        "D",
-        "D",
-        "V",
-        "D"
-      ],
-      "played": 27,
-      "has_history": true,
-      "gf_pg": 1.07,
-      "ga_pg": 2.22,
-      "over25_pct": 60,
-      "btts_pct": 60,
-      "split_goals": {
-        "gf": 15,
-        "ga": 20,
-        "m": 13
-      },
-      "recent": [
-        {
-          "d": "2026-11-21",
-          "opp": "Valerenga",
-          "v": "E",
-          "gf": 2,
-          "ga": 1,
-          "r": "V"
-        },
-        {
-          "d": "2026-11-07",
-          "opp": "Rosenborg",
-          "v": "E",
-          "gf": 1,
-          "ga": 4,
-          "r": "D"
-        },
-        {
-          "d": "2026-11-01",
-          "opp": "Lillestrom",
-          "v": "D",
-          "gf": 0,
-          "ga": 1,
-          "r": "D"
-        },
-        {
-          "d": "2026-10-25",
-          "opp": "Sandefjord",
-          "v": "D",
-          "gf": 1,
-          "ga": 0,
-          "r": "V"
-        },
-        {
-          "d": "2026-10-18",
-          "opp": "Molde",
-          "v": "E",
-          "gf": 1,
-          "ga": 6,
-          "r": "D"
-        }
-      ],
+      "adj_ppm": null,
+      "form": [],
+      "played": 0,
+      "has_history": false,
+      "gf_pg": null,
+      "ga_pg": null,
+      "over25_pct": null,
+      "btts_pct": null,
+      "split_goals": {},
+      "recent": [],
       "rank": 16,
-      "table_played": 27,
-      "points": 22,
-      "gd": -31,
+      "table_played": 28,
+      "points": 25,
+      "gd": -30,
+      "elo": 1590.3,
       "elo_source": "csv_history"
     },
     {
@@ -18018,72 +16574,21 @@
     {
       "team": "Estoril",
       "league": "Liga Portugal",
-      "elo": 1564.1,
-      "adj_ppm": 1.01,
-      "form": [
-        "D",
-        "D",
-        "D",
-        "D",
-        "D"
-      ],
-      "played": 78,
-      "has_history": true,
-      "gf_pg": 1.37,
-      "ga_pg": 1.65,
-      "over25_pct": 80,
-      "btts_pct": 60,
-      "split_goals": {
-        "gf": 52,
-        "ga": 72,
-        "m": 39
-      },
-      "recent": [
-        {
-          "d": "2026-10-31",
-          "opp": "Porto",
-          "v": "E",
-          "gf": 0,
-          "ga": 4,
-          "r": "D"
-        },
-        {
-          "d": "2026-10-25",
-          "opp": "Moreirense",
-          "v": "D",
-          "gf": 1,
-          "ga": 3,
-          "r": "D"
-        },
-        {
-          "d": "2026-10-10",
-          "opp": "Academico Viseu",
-          "v": "E",
-          "gf": 1,
-          "ga": 2,
-          "r": "D"
-        },
-        {
-          "d": "2026-09-20",
-          "opp": "Casa Pia",
-          "v": "D",
-          "gf": 1,
-          "ga": 2,
-          "r": "D"
-        },
-        {
-          "d": "2026-09-14",
-          "opp": "Sp Braga",
-          "v": "E",
-          "gf": 0,
-          "ga": 1,
-          "r": "D"
-        }
-      ],
+      "adj_ppm": null,
+      "form": [],
+      "played": 0,
+      "has_history": false,
+      "gf_pg": null,
+      "ga_pg": null,
+      "over25_pct": null,
+      "btts_pct": null,
+      "split_goals": {},
+      "recent": [],
       "rank": 18,
-      "table_played": 10,
+      "table_played": 11,
       "points": 2,
-      "gd": -14,
+      "gd": -17,
+      "elo": 1564.1,
       "elo_source": "csv_history"
     },
     {
@@ -18237,7 +16742,7 @@
       "btts_pct": null,
       "split_goals": {},
       "recent": [],
-      "rank": 15,
+      "rank": 14,
       "table_played": 12,
       "points": 10,
       "gd": -13,
@@ -19248,10 +17753,10 @@
           "r": "D"
         }
       ],
-      "rank": 14,
-      "table_played": 12,
+      "rank": 15,
+      "table_played": 13,
       "points": 10,
-      "gd": -5,
+      "gd": -9,
       "elo_source": "csv_history"
     },
     {
@@ -19348,23 +17853,23 @@
         {
           "rank": 1,
           "team": "Arsenal",
-          "played": 11,
-          "points": 28,
+          "played": 12,
+          "points": 29,
           "gd": 10
         },
         {
           "rank": 2,
+          "team": "Manchester City",
+          "played": 12,
+          "points": 23,
+          "gd": 8
+        },
+        {
+          "rank": 3,
           "team": "Brighton & Hove Albion",
           "played": 12,
           "points": 22,
           "gd": 16
-        },
-        {
-          "rank": 3,
-          "team": "Manchester City",
-          "played": 11,
-          "points": 22,
-          "gd": 8
         },
         {
           "rank": 4,
@@ -19576,9 +18081,9 @@
         {
           "rank": 1,
           "team": "Barcelona",
-          "played": 13,
-          "points": 36,
-          "gd": 36
+          "played": 14,
+          "points": 39,
+          "gd": 40
         },
         {
           "rank": 2,
@@ -19603,52 +18108,52 @@
         },
         {
           "rank": 5,
-          "team": "Real Sociedad",
-          "played": 13,
+          "team": "Sevilla",
+          "played": 14,
           "points": 22,
           "gd": 0
         },
         {
           "rank": 6,
+          "team": "Real Sociedad",
+          "played": 14,
+          "points": 22,
+          "gd": -2
+        },
+        {
+          "rank": 7,
           "team": "Racing Santander",
           "played": 14,
           "points": 20,
           "gd": -10
         },
         {
-          "rank": 7,
+          "rank": 8,
           "team": "Athletic Club",
           "played": 13,
           "points": 19,
           "gd": 4
         },
         {
-          "rank": 8,
+          "rank": 9,
           "team": "Alavés",
           "played": 14,
           "points": 19,
           "gd": 1
         },
         {
-          "rank": 9,
-          "team": "Sevilla",
-          "played": 13,
-          "points": 19,
-          "gd": -2
+          "rank": 10,
+          "team": "Villarreal",
+          "played": 14,
+          "points": 18,
+          "gd": 2
         },
         {
-          "rank": 10,
+          "rank": 11,
           "team": "Osasuna",
           "played": 14,
           "points": 16,
           "gd": -10
-        },
-        {
-          "rank": 11,
-          "team": "Villarreal",
-          "played": 13,
-          "points": 15,
-          "gd": 1
         },
         {
           "rank": 12,
@@ -19660,9 +18165,9 @@
         {
           "rank": 13,
           "team": "Deportivo",
-          "played": 13,
+          "played": 14,
           "points": 15,
-          "gd": -1
+          "gd": -5
         },
         {
           "rank": 14,
@@ -19674,9 +18179,9 @@
         {
           "rank": 15,
           "team": "Celta Vigo",
-          "played": 13,
+          "played": 14,
           "points": 13,
-          "gd": -1
+          "gd": -2
         },
         {
           "rank": 16,
@@ -19804,9 +18309,9 @@
         {
           "rank": 1,
           "team": "Borussia Dortmund",
-          "played": 10,
+          "played": 11,
           "points": 24,
-          "gd": 10
+          "gd": 9
         },
         {
           "rank": 2,
@@ -19832,9 +18337,9 @@
         {
           "rank": 5,
           "team": "Bayer Leverkusen",
-          "played": 10,
-          "points": 19,
-          "gd": 7
+          "played": 11,
+          "points": 22,
+          "gd": 8
         },
         {
           "rank": 6,
@@ -19852,59 +18357,59 @@
         },
         {
           "rank": 8,
+          "team": "FC Augsburg",
+          "played": 11,
+          "points": 15,
+          "gd": 6
+        },
+        {
+          "rank": 9,
           "team": "VfB Stuttgart",
           "played": 11,
           "points": 14,
           "gd": 0
         },
         {
-          "rank": 9,
+          "rank": 10,
           "team": "FC Cologne",
           "played": 11,
           "points": 13,
           "gd": 1
         },
         {
-          "rank": 10,
+          "rank": 11,
           "team": "SC Paderborn 07",
           "played": 11,
           "points": 13,
           "gd": 0
         },
         {
-          "rank": 11,
+          "rank": 12,
           "team": "Mainz",
           "played": 11,
           "points": 13,
           "gd": -2
         },
         {
-          "rank": 12,
+          "rank": 13,
           "team": "SV Elversberg",
           "played": 11,
           "points": 13,
           "gd": -7
         },
         {
-          "rank": 13,
+          "rank": 14,
           "team": "Hamburg SV",
           "played": 11,
           "points": 13,
           "gd": -14
         },
         {
-          "rank": 14,
-          "team": "FC Augsburg",
-          "played": 10,
-          "points": 12,
-          "gd": 2
-        },
-        {
           "rank": 15,
           "team": "TSG Hoffenheim",
-          "played": 10,
+          "played": 11,
           "points": 12,
-          "gd": -2
+          "gd": -6
         },
         {
           "rank": 16,
@@ -20024,31 +18529,31 @@
         },
         {
           "rank": 2,
+          "team": "AS Roma",
+          "played": 13,
+          "points": 33,
+          "gd": 29
+        },
+        {
+          "rank": 3,
           "team": "Internazionale",
           "played": 13,
           "points": 32,
           "gd": 19
         },
         {
-          "rank": 3,
-          "team": "AS Roma",
-          "played": 12,
-          "points": 30,
-          "gd": 25
+          "rank": 4,
+          "team": "Como",
+          "played": 13,
+          "points": 29,
+          "gd": 13
         },
         {
-          "rank": 4,
+          "rank": 5,
           "team": "AC Milan",
           "played": 12,
           "points": 27,
           "gd": 14
-        },
-        {
-          "rank": 5,
-          "team": "Como",
-          "played": 12,
-          "points": 26,
-          "gd": 10
         },
         {
           "rank": 6,
@@ -20060,9 +18565,9 @@
         {
           "rank": 7,
           "team": "Juventus",
-          "played": 12,
+          "played": 13,
           "points": 21,
-          "gd": 7
+          "gd": 4
         },
         {
           "rank": 8,
@@ -20108,17 +18613,17 @@
         },
         {
           "rank": 14,
-          "team": "Monza",
-          "played": 12,
-          "points": 10,
-          "gd": -5
-        },
-        {
-          "rank": 15,
           "team": "Lecce",
           "played": 12,
           "points": 10,
           "gd": -13
+        },
+        {
+          "rank": 15,
+          "team": "Monza",
+          "played": 13,
+          "points": 10,
+          "gd": -9
         },
         {
           "rank": 16,
@@ -20280,52 +18785,52 @@
         },
         {
           "rank": 6,
-          "team": "Lyon",
-          "played": 11,
-          "points": 20,
-          "gd": 7
-        },
-        {
-          "rank": 7,
           "team": "Nice",
           "played": 12,
           "points": 20,
           "gd": 5
         },
         {
+          "rank": 7,
+          "team": "Lyon",
+          "played": 12,
+          "points": 20,
+          "gd": 5
+        },
+        {
           "rank": 8,
+          "team": "AS Monaco",
+          "played": 12,
+          "points": 20,
+          "gd": 4
+        },
+        {
+          "rank": 9,
           "team": "Lens",
           "played": 12,
           "points": 17,
           "gd": 5
         },
         {
-          "rank": 9,
-          "team": "AS Monaco",
-          "played": 11,
+          "rank": 10,
+          "team": "Toulouse",
+          "played": 12,
           "points": 17,
           "gd": 2
         },
         {
-          "rank": 10,
-          "team": "Stade Rennais",
-          "played": 11,
-          "points": 17,
-          "gd": 0
-        },
-        {
           "rank": 11,
-          "team": "Lorient",
+          "team": "Stade Rennais",
           "played": 12,
-          "points": 16,
+          "points": 17,
           "gd": -1
         },
         {
           "rank": 12,
-          "team": "Toulouse",
-          "played": 11,
-          "points": 14,
-          "gd": 1
+          "team": "Lorient",
+          "played": 12,
+          "points": 16,
+          "gd": -1
         },
         {
           "rank": 13,
@@ -20466,31 +18971,31 @@
         },
         {
           "rank": 2,
+          "team": "FC Twente",
+          "played": 14,
+          "points": 30,
+          "gd": 20
+        },
+        {
+          "rank": 3,
           "team": "Ajax Amsterdam",
           "played": 14,
           "points": 29,
           "gd": 20
         },
         {
-          "rank": 3,
-          "team": "FC Twente",
-          "played": 13,
+          "rank": 4,
+          "team": "AZ Alkmaar",
+          "played": 14,
           "points": 27,
-          "gd": 19
+          "gd": 12
         },
         {
-          "rank": 4,
+          "rank": 5,
           "team": "Heerenveen",
           "played": 14,
           "points": 27,
           "gd": 11
-        },
-        {
-          "rank": 5,
-          "team": "AZ Alkmaar",
-          "played": 13,
-          "points": 26,
-          "gd": 12
         },
         {
           "rank": 6,
@@ -20537,8 +19042,8 @@
         {
           "rank": 12,
           "team": "PEC Zwolle",
-          "played": 13,
-          "points": 15,
+          "played": 14,
+          "points": 16,
           "gd": -9
         },
         {
@@ -20551,9 +19056,9 @@
         {
           "rank": 14,
           "team": "NEC Nijmegen",
-          "played": 13,
+          "played": 14,
           "points": 14,
-          "gd": -4
+          "gd": -5
         },
         {
           "rank": 15,
@@ -20674,9 +19179,9 @@
         {
           "rank": 1,
           "team": "FC Porto",
-          "played": 11,
-          "points": 33,
-          "gd": 22
+          "played": 12,
+          "points": 36,
+          "gd": 24
         },
         {
           "rank": 2,
@@ -20688,9 +19193,9 @@
         {
           "rank": 3,
           "team": "Sporting CP",
-          "played": 11,
+          "played": 12,
           "points": 24,
-          "gd": 13
+          "gd": 11
         },
         {
           "rank": 4,
@@ -20701,24 +19206,24 @@
         },
         {
           "rank": 5,
-          "team": "Arouca",
+          "team": "Gil Vicente",
           "played": 12,
           "points": 21,
           "gd": 5
         },
         {
           "rank": 6,
+          "team": "Arouca",
+          "played": 12,
+          "points": 21,
+          "gd": 5
+        },
+        {
+          "rank": 7,
           "team": "Académico de Viseu",
           "played": 12,
           "points": 20,
           "gd": 1
-        },
-        {
-          "rank": 7,
-          "team": "Gil Vicente",
-          "played": 11,
-          "points": 18,
-          "gd": 2
         },
         {
           "rank": 8,
@@ -20793,9 +19298,9 @@
         {
           "rank": 18,
           "team": "Estoril",
-          "played": 10,
+          "played": 11,
           "points": 2,
-          "gd": -14
+          "gd": -17
         }
       ],
       "top_scorers": [
@@ -20888,16 +19393,16 @@
         {
           "rank": 1,
           "team": "Union St.-Gilloise",
-          "played": 12,
-          "points": 32,
-          "gd": 24
+          "played": 13,
+          "points": 35,
+          "gd": 26
         },
         {
           "rank": 2,
           "team": "Club Brugge",
-          "played": 12,
+          "played": 13,
           "points": 31,
-          "gd": 22
+          "gd": 20
         },
         {
           "rank": 3,
@@ -20909,30 +19414,30 @@
         {
           "rank": 4,
           "team": "KAA Gent",
-          "played": 12,
+          "played": 13,
           "points": 28,
-          "gd": 13
+          "gd": 11
         },
         {
           "rank": 5,
           "team": "Anderlecht",
-          "played": 12,
-          "points": 23,
-          "gd": 3
+          "played": 13,
+          "points": 26,
+          "gd": 4
         },
         {
           "rank": 6,
+          "team": "Standard Liege",
+          "played": 13,
+          "points": 21,
+          "gd": 5
+        },
+        {
+          "rank": 7,
           "team": "Racing Genk",
           "played": 13,
           "points": 19,
           "gd": 6
-        },
-        {
-          "rank": 7,
-          "team": "Standard Liege",
-          "played": 12,
-          "points": 18,
-          "gd": 3
         },
         {
           "rank": 8,
@@ -20986,9 +19491,9 @@
         {
           "rank": 15,
           "team": "Antwerp",
-          "played": 12,
+          "played": 13,
           "points": 12,
-          "gd": -6
+          "gd": -7
         },
         {
           "rank": 16,
@@ -21365,23 +19870,23 @@
         {
           "rank": 2,
           "team": "Celtic",
-          "played": 14,
+          "played": 15,
           "points": 34,
-          "gd": 21
+          "gd": 19
         },
         {
           "rank": 3,
+          "team": "Heart of Midlothian",
+          "played": 14,
+          "points": 26,
+          "gd": 14
+        },
+        {
+          "rank": 4,
           "team": "Falkirk",
           "played": 15,
           "points": 24,
           "gd": 6
-        },
-        {
-          "rank": 4,
-          "team": "Heart of Midlothian",
-          "played": 13,
-          "points": 23,
-          "gd": 12
         },
         {
           "rank": 5,
@@ -21557,31 +20062,31 @@
         },
         {
           "rank": 5,
+          "team": "Fenerbahce",
+          "played": 13,
+          "points": 23,
+          "gd": 22
+        },
+        {
+          "rank": 6,
           "team": "Istanbul Basaksehir",
           "played": 13,
           "points": 23,
           "gd": 8
         },
         {
-          "rank": 6,
+          "rank": 7,
           "team": "Kasimpasa",
           "played": 13,
           "points": 23,
           "gd": 6
         },
         {
-          "rank": 7,
+          "rank": 8,
           "team": "Kocaelispor",
           "played": 13,
           "points": 23,
           "gd": 5
-        },
-        {
-          "rank": 8,
-          "team": "Fenerbahce",
-          "played": 12,
-          "points": 20,
-          "gd": 19
         },
         {
           "rank": 9,
@@ -21606,17 +20111,17 @@
         },
         {
           "rank": 12,
-          "team": "Erzurum BB",
-          "played": 12,
-          "points": 14,
-          "gd": -8
-        },
-        {
-          "rank": 13,
           "team": "Genclerbirligi",
           "played": 13,
           "points": 14,
           "gd": -10
+        },
+        {
+          "rank": 13,
+          "team": "Erzurum BB",
+          "played": 13,
+          "points": 14,
+          "gd": -11
         },
         {
           "rank": 14,
@@ -21744,8 +20249,8 @@
         {
           "rank": 1,
           "team": "Flamengo",
-          "played": 36,
-          "points": 80,
+          "played": 37,
+          "points": 81,
           "gd": 43
         },
         {
@@ -21772,9 +20277,9 @@
         {
           "rank": 5,
           "team": "Athletico Paranaense",
-          "played": 36,
+          "played": 37,
           "points": 57,
-          "gd": 9
+          "gd": 6
         },
         {
           "rank": 6,
@@ -21785,87 +20290,87 @@
         },
         {
           "rank": 7,
-          "team": "Atlético-MG",
-          "played": 36,
-          "points": 52,
-          "gd": 4
+          "team": "Santos",
+          "played": 37,
+          "points": 53,
+          "gd": 1
         },
         {
           "rank": 8,
-          "team": "Red Bull Bragantino",
-          "played": 36,
-          "points": 50,
-          "gd": 5
+          "team": "Atlético-MG",
+          "played": 37,
+          "points": 52,
+          "gd": 2
         },
         {
           "rank": 9,
-          "team": "Santos",
-          "played": 36,
+          "team": "Red Bull Bragantino",
+          "played": 37,
           "points": 50,
-          "gd": 0
+          "gd": 4
         },
         {
           "rank": 10,
+          "team": "Vasco da Gama",
+          "played": 37,
+          "points": 50,
+          "gd": -3
+        },
+        {
+          "rank": 11,
           "team": "São Paulo",
           "played": 37,
           "points": 48,
           "gd": 1
         },
         {
-          "rank": 11,
-          "team": "Vasco da Gama",
-          "played": 36,
-          "points": 47,
-          "gd": -5
-        },
-        {
           "rank": 12,
           "team": "Coritiba",
-          "played": 36,
-          "points": 45,
+          "played": 37,
+          "points": 46,
           "gd": -11
         },
         {
           "rank": 13,
           "team": "Vitória",
-          "played": 36,
+          "played": 37,
           "points": 44,
-          "gd": -12
+          "gd": -13
         },
         {
           "rank": 14,
+          "team": "Corinthians",
+          "played": 37,
+          "points": 44,
+          "gd": 0
+        },
+        {
+          "rank": 15,
+          "team": "Mirassol",
+          "played": 37,
+          "points": 44,
+          "gd": -7
+        },
+        {
+          "rank": 16,
           "team": "Botafogo",
           "played": 37,
           "points": 43,
           "gd": -12
         },
         {
-          "rank": 15,
-          "team": "Corinthians",
-          "played": 36,
-          "points": 41,
-          "gd": -2
-        },
-        {
-          "rank": 16,
-          "team": "Grêmio",
-          "played": 36,
+          "rank": 17,
+          "team": "Internacional",
+          "played": 37,
           "points": 41,
           "gd": -7
         },
         {
-          "rank": 17,
-          "team": "Mirassol",
-          "played": 36,
-          "points": 41,
-          "gd": -10
-        },
-        {
           "rank": 18,
-          "team": "Internacional",
-          "played": 36,
-          "points": 38,
-          "gd": -8
+          "team": "Grêmio",
+          "played": 37,
+          "points": 41,
+          "gd": -9
         },
         {
           "rank": 19,
@@ -22575,9 +21080,9 @@
         {
           "rank": 2,
           "team": "Viking FK",
-          "played": 27,
-          "points": 62,
-          "gd": 41
+          "played": 28,
+          "points": 65,
+          "gd": 46
         },
         {
           "rank": 3,
@@ -22603,16 +21108,16 @@
         {
           "rank": 6,
           "team": "Tromso",
-          "played": 27,
-          "points": 43,
+          "played": 28,
+          "points": 44,
           "gd": 4
         },
         {
           "rank": 7,
           "team": "SK Brann",
-          "played": 27,
-          "points": 36,
-          "gd": 4
+          "played": 28,
+          "points": 39,
+          "gd": 6
         },
         {
           "rank": 8,
@@ -22624,16 +21129,16 @@
         {
           "rank": 9,
           "team": "Vålerenga",
-          "played": 27,
+          "played": 28,
           "points": 32,
-          "gd": -5
+          "gd": -10
         },
         {
           "rank": 10,
           "team": "Sarpsborg FK",
-          "played": 27,
+          "played": 28,
           "points": 31,
-          "gd": -12
+          "gd": -13
         },
         {
           "rank": 11,
@@ -22652,16 +21157,16 @@
         {
           "rank": 13,
           "team": "Sandefjord",
-          "played": 27,
-          "points": 29,
+          "played": 28,
+          "points": 30,
           "gd": -8
         },
         {
           "rank": 14,
           "team": "Kristiansund BK",
-          "played": 27,
+          "played": 28,
           "points": 27,
-          "gd": -21
+          "gd": -23
         },
         {
           "rank": 15,
@@ -22673,9 +21178,9 @@
         {
           "rank": 16,
           "team": "IK Start",
-          "played": 27,
-          "points": 22,
-          "gd": -31
+          "played": 28,
+          "points": 25,
+          "gd": -30
         }
       ],
       "top_scorers": [

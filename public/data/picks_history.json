@@ -14853,9 +14853,9 @@
       "market": "BTTS Oui",
       "confidence": 60,
       "data_quality": "full",
-      "settled": false,
-      "won": null,
-      "score": null
+      "settled": true,
+      "won": false,
+      "score": "0-1"
     },
     "2026-11-29|ikstart|sarpsborgfk": {
       "day": "2026-11-29",
@@ -14866,9 +14866,9 @@
       "market": "Over 2.5",
       "confidence": 41,
       "data_quality": "full",
-      "settled": false,
-      "won": null,
-      "score": null
+      "settled": true,
+      "won": true,
+      "score": "2-1"
     },
     "2026-11-29|skbrann|kristiansundbk": {
       "day": "2026-11-29",
@@ -14879,9 +14879,9 @@
       "market": "Over 2.5",
       "confidence": 50,
       "data_quality": "full",
-      "settled": false,
-      "won": null,
-      "score": null
+      "settled": true,
+      "won": false,
+      "score": "2-0"
     },
     "2026-11-29|fenerbahce|erzurumbb": {
       "day": "2026-11-29",
@@ -14892,9 +14892,9 @@
       "market": "1 (Fenerbahce)",
       "confidence": 59,
       "data_quality": "full",
-      "settled": false,
-      "won": null,
-      "score": null
+      "settled": true,
+      "won": true,
+      "score": "3-0"
     },
     "2026-11-29|tsghoffenheim|fcaugsburg": {
       "day": "2026-11-29",
@@ -14905,9 +14905,9 @@
       "market": "Over 2.5",
       "confidence": 41,
       "data_quality": "full",
-      "settled": false,
-      "won": null,
-      "score": null
+      "settled": true,
+      "won": true,
+      "score": "0-4"
     },
     "2026-11-29|arsenal|manchestercity": {
       "day": "2026-11-29",
@@ -14918,9 +14918,9 @@
       "market": "BTTS Oui",
       "confidence": 50,
       "data_quality": "full",
-      "settled": false,
-      "won": null,
-      "score": null
+      "settled": true,
+      "won": true,
+      "score": "2-2"
     },
     "2026-11-29|standardliege|clubbrugge": {
       "day": "2026-11-29",
@@ -14931,9 +14931,9 @@
       "market": "2 (Club Brugge)",
       "confidence": 53,
       "data_quality": "full",
-      "settled": false,
-      "won": null,
-      "score": null
+      "settled": true,
+      "won": false,
+      "score": "3-1"
     },
     "2026-11-29|gilvicente|estoril": {
       "day": "2026-11-29",
@@ -14944,9 +14944,9 @@
       "market": "BTTS Oui",
       "confidence": 52,
       "data_quality": "full",
-      "settled": false,
-      "won": null,
-      "score": null
+      "settled": true,
+      "won": true,
+      "score": "4-1"
     },
     "2026-11-29|vikingfk|valerenga": {
       "day": "2026-11-29",
@@ -14957,9 +14957,9 @@
       "market": "1 (Viking FK)",
       "confidence": 48,
       "data_quality": "full",
-      "settled": false,
-      "won": null,
-      "score": null
+      "settled": true,
+      "won": true,
+      "score": "7-2"
     },
     "2026-11-29|unionstgilloise|kaagent": {
       "day": "2026-11-29",
@@ -14970,9 +14970,9 @@
       "market": "1 (Union St.-Gilloise)",
       "confidence": 50,
       "data_quality": "full",
-      "settled": false,
-      "won": null,
-      "score": null
+      "settled": true,
+      "won": true,
+      "score": "3-1"
     },
     "2026-11-29|borussiadortmund|bayerleverkusen": {
       "day": "2026-11-29",
@@ -14983,9 +14983,9 @@
       "market": "Over 2.5",
       "confidence": 46,
       "data_quality": "full",
-      "settled": false,
-      "won": null,
-      "score": null
+      "settled": true,
+      "won": true,
+      "score": "1-2"
     },
     "2026-11-29|coritiba|flamengo": {
       "day": "2026-11-29",
@@ -14996,9 +14996,9 @@
       "market": "2 (Flamengo)",
       "confidence": 47,
       "data_quality": "full",
-      "settled": false,
-      "won": null,
-      "score": null
+      "settled": true,
+      "won": false,
+      "score": "2-2"
     },
     "2026-11-29|necnijmegen|fctwente": {
       "day": "2026-11-29",
@@ -15009,9 +15009,9 @@
       "market": "Over 2.5",
       "confidence": 45,
       "data_quality": "full",
-      "settled": false,
-      "won": null,
-      "score": null
+      "settled": true,
+      "won": false,
+      "score": "0-1"
     },
     "2026-11-29|lyon|asmonaco": {
       "day": "2026-11-29",
@@ -15022,9 +15022,9 @@
       "market": "Over 2.5",
       "confidence": 63,
       "data_quality": "full",
-      "settled": false,
-      "won": null,
-      "score": null
+      "settled": true,
+      "won": true,
+      "score": "1-3"
     },
     "2026-11-29|como|juventus": {
       "day": "2026-11-29",
@@ -15035,9 +15035,9 @@
       "market": "1X",
       "confidence": 60,
       "data_quality": "full",
-      "settled": false,
-      "won": null,
-      "score": null
+      "settled": true,
+      "won": true,
+      "score": "3-0"
     },
     "2026-11-29|rosariocentral|barracascentral": {
       "day": "2026-11-29",
@@ -15048,9 +15048,9 @@
       "market": "Under 2.5",
       "confidence": 56,
       "data_quality": "full",
-      "settled": false,
-      "won": null,
-      "score": null
+      "settled": true,
+      "won": false,
+      "score": "2-2"
     },
     "2026-11-29|corinthians|gremio": {
       "day": "2026-11-29",
@@ -15061,9 +15061,9 @@
       "market": "X2",
       "confidence": 48,
       "data_quality": "full",
-      "settled": false,
-      "won": null,
-      "score": null
+      "settled": true,
+      "won": false,
+      "score": "3-1"
     },
     "2026-11-29|internacional|redbullbragantino": {
       "day": "2026-11-29",
@@ -15074,9 +15074,9 @@
       "market": "X2",
       "confidence": 48,
       "data_quality": "full",
-      "settled": false,
-      "won": null,
-      "score": null
+      "settled": true,
+      "won": false,
+      "score": "1-0"
     },
     "2026-11-29|mirassol|athleticopr": {
       "day": "2026-11-29",
@@ -15087,9 +15087,9 @@
       "market": "BTTS Oui",
       "confidence": 40,
       "data_quality": "full",
-      "settled": false,
-      "won": null,
-      "score": null
+      "settled": true,
+      "won": false,
+      "score": "3-0"
     },
     "2026-12-03|newenglandrevolution|philadelphiaunion": {
       "day": "2026-12-03",
