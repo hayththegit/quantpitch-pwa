@@ -535,8 +535,8 @@ def main() -> None:
                 except ValueError:
                     continue
                 d_raw = r.get("Date") or r.get("date") or ""
-                dt_parsed = _parse_dt(d_raw) if d_raw else _dt.date(1970, 1, 1)
-                if dt_parsed < history_cutoff:
+                dt_parsed = _parse_dt(d_raw)
+                if dt_parsed is None or dt_parsed < history_cutoff:
                     continue
                 nh, na = _norm(h), _norm(a)
                 for k, s, c in ((nh, ih, ia), (na, ia, ih)):
