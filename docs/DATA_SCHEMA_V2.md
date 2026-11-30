@@ -29,7 +29,7 @@ The top-level object includes:
 | `league_home`, `league_away` | Observed home/away goals per match from Football-Data.co.uk results |
 | `estimated_metrics` | Separate shot-based scoring proxy; explicitly not xG and not used as a substitute |
 | `stats_mode` | `observed_understat`, `partial_observed_understat`, or `missing` |
-| `data_provenance` | Fixture, team-metric, league-baseline and history source metadata |
+| `data_provenance` | Fixture, team-metric, league-baseline and history source metadata, including seasons, sample counts and invalid-row counts |
 | `quality_flags` | Machine-readable missing-data and low-sample warnings |
 | `history_quality` / `data_quality` | Historical form coverage: `full`, `partial`, or `missing` |
 | `overall_quality` | `complete` only when no quality flags remain; otherwise `partial_or_missing` |
