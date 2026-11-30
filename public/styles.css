@@ -482,3 +482,12 @@ input::placeholder { color: #66758a; font-weight: 450; }
 .history-rate { color: var(--accent); font: 800 12px var(--mono); text-align: right; }
 .history-note { font-size: 11px; color: var(--muted); line-height: 1.55; }
 .history-note strong { display: block; color: var(--cyan); margin-bottom: 5px; }
+
+
+#clubs-subtabs {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+#clubs-subtabs > button {
+  min-width: 0;
+}
