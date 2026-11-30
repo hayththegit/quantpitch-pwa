@@ -54,12 +54,16 @@ function dixonColesTau(homeGoals, awayGoals, lambdaHome, lambdaAway, rho) {
 }
 
 function computeMatchModel(params) {
-  const homeXg = finiteInput(params.homeXg, 1.4, 0, 10);
-  const homeXga = finiteInput(params.homeXga, 1.1, 0, 10);
-  const awayXg = finiteInput(params.awayXg, 1.2, 0, 10);
-  const awayXga = finiteInput(params.awayXga, 1.3, 0, 10);
-  const leagueHome = finiteInput(params.leagueHome, 1.52, 0.2, 5);
-  const leagueAway = finiteInput(params.leagueAway, 1.21, 0.2, 5);
+  const required = ['homeXg', 'homeXga', 'awayXg', 'awayXga', 'leagueHome', 'leagueAway'];
+  const values = required.map(key => params[key]);
+  if (values.some(value => value === null || value === undefined || String(value).trim() === '' || !Number.isFinite(Number(value)))) {
+    throw new Error('Le modèle nécessite des valeurs xG/xGA et des moyennes de ligue vérifiées.');
+  }
+  const [homeXg, homeXga, awayXg, awayXga, leagueHome, leagueAway] = values.map(Number);
+  if ([homeXg, homeXga, awayXg, awayXga].some(value => value < 0 || value > 10) ||
+      [leagueHome, leagueAway].some(value => value < 0.2 || value > 5)) {
+    throw new Error('Une ou plusieurs entrées sont hors des plages autorisées.');
+  }
   const lambdaHome = Math.min(12, Math.max(0.05, homeXg * awayXga / leagueHome));
   const lambdaAway = Math.min(12, Math.max(0.05, awayXg * homeXga / leagueAway));
   const maxLambda = Math.max(lambdaHome, lambdaAway);
@@ -114,6 +118,7 @@ function computeMatchModel(params) {
     overUnder.push({ line, over, under: Math.max(0, 1 - over) });
   }
 
+  const over25 = overUnder.find(item => item.line === 2.5)?.over ?? 0;
   return {
     lambdaH: lambdaHome,
     lambdaA: lambdaAway,
@@ -122,7 +127,10 @@ function computeMatchModel(params) {
     px: draw,
     p2: awayWin,
     bothTeamsScore,
+    bttsYes: bothTeamsScore,
     noBothTeamsScore: 1 - bothTeamsScore,
+    o25: over25,
+    u25: 1 - over25,
     goalTotals,
     overUnder,
     matrix,
