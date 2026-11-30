@@ -545,8 +545,13 @@ def main() -> None:
                 if not h or not a or hg in (None, "") or ag in (None, ""):
                     continue
                 try:
-                    ih, ia = int(float(hg)), int(float(ag))
-                except ValueError:
+                    home_value, away_value = float(hg), float(ag)
+                    if not math.isfinite(home_value) or not math.isfinite(away_value):
+                        continue
+                    if home_value < 0 or away_value < 0 or not home_value.is_integer() or not away_value.is_integer():
+                        continue
+                    ih, ia = int(home_value), int(away_value)
+                except (TypeError, ValueError):
                     continue
                 d_raw = r.get("Date") or r.get("date") or ""
                 dt_parsed = _parse_dt(d_raw)
