@@ -48,6 +48,22 @@ class MatchDetailsAnalyticsTests(unittest.TestCase):
         self.assertNotIn("classify_pick", functions)
         self.assertEqual(len(functions), len(set(functions)))
 
+    def test_active_sync_workflow_does_not_run_settlement(self):
+        source = (ROOT / ".github" / "workflows" / "update-xg.yml").read_text(encoding="utf-8")
+        self.assertNotIn("settle_results.py", source)
+
+    def test_archived_settlement_json_is_not_loaded_by_active_frontend(self):
+        active_files = [
+            ROOT / "public" / "app.js",
+            ROOT / "public" / "index.html",
+            ROOT / "public" / "match-details-ui.js",
+        ]
+        for path in active_files:
+            with self.subTest(path=path.name):
+                source = path.read_text(encoding="utf-8")
+                self.assertNotIn("picks_history.json", source)
+                self.assertNotIn("settlement.json", source)
+
     def test_legacy_settlement_script_is_disabled(self):
         source = (ROOT / "scripts" / "settle_results.py").read_text(encoding="utf-8")
         self.assertIn("raise SystemExit", source)
