@@ -177,7 +177,7 @@ def load_fd_csv_stats(div_code: str | None, codes: list[str]) -> tuple[dict, flo
         played_games += 1
 
         nh, na = norm_team(home_raw), norm_team(away_raw)
-        h = teams.setdefault(nh, {"home_proxy": 0.0, "home_against": 0.0, "home_n": 0, "away_proxy": 0.0, "away_against": 0.0, "away_n": 0})
+        h = teams.setdefault(nh, {"home_proxy": 0.0, "home_against": 0.0, "home_n": 0, "home_against_n": 0, "away_proxy": 0.0, "away_against": 0.0, "away_n": 0, "away_against_n": 0})
         a = teams.setdefault(na, {"home_proxy": 0.0, "home_against": 0.0, "home_n": 0, "away_proxy": 0.0, "away_against": 0.0, "away_n": 0})
         hs, hst = _finite_number(row.get("HS")), _finite_number(row.get("HST"))
         shots_a, sot_a = _finite_number(row.get("AS")), _finite_number(row.get("AST"))
@@ -186,20 +186,22 @@ def load_fd_csv_stats(div_code: str | None, codes: list[str]) -> tuple[dict, flo
             h["home_n"] += 1
             if shots_a is not None and sot_a is not None:
                 h["home_against"] += 0.45 * ag + 0.14 * sot_a + 0.03 * shots_a
+                h["home_against_n"] += 1
         if shots_a is not None and sot_a is not None:
             a["away_proxy"] += 0.45 * ag + 0.14 * sot_a + 0.03 * shots_a
             a["away_n"] += 1
             if hs is not None and hst is not None:
                 a["away_against"] += 0.45 * hg + 0.14 * hst + 0.03 * hs
+                a["away_against_n"] += 1
 
     stats_pool = {}
     for key, value in teams.items():
         stats_pool[key] = {
             "home_shot_based_proxy": round(value["home_proxy"] / value["home_n"], 3) if value["home_n"] else None,
-            "home_shot_based_proxy_against": round(value["home_against"] / value["home_n"], 3) if value["home_n"] else None,
+            "home_shot_based_proxy_against": round(value["home_against"] / value["home_against_n"], 3) if value["home_against_n"] else None,
             "home_sample_matches": value["home_n"],
             "away_shot_based_proxy": round(value["away_proxy"] / value["away_n"], 3) if value["away_n"] else None,
-            "away_shot_based_proxy_against": round(value["away_against"] / value["away_n"], 3) if value["away_n"] else None,
+            "away_shot_based_proxy_against": round(value["away_against"] / value["away_against_n"], 3) if value["away_against_n"] else None,
             "away_sample_matches": value["away_n"],
             "source": "Football-Data.co.uk",
             "metric_type": "shot_based_scoring_proxy_not_xg",
