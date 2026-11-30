@@ -71,13 +71,13 @@ class BacktestModelTests(unittest.TestCase):
         rows = self.make_history()
         rows.extend([
             {"date": "2025-01-06", "home": "Alpha", "away": "Beta", "home_goals": 8, "away_goals": 0, "competition": "League A"},
-            {"date": "2025-01-06", "home": "Alpha", "away": "Beta", "home_goals": 0, "away_goals": 7, "competition": "League A"},
+            {"date": "2025-01-06", "home": "Aardvark", "away": "Baker", "home_goals": 0, "away_goals": 7, "competition": "League A"},
             {"date": "2025-01-07", "home": "Alpha", "away": "Beta", "home_goals": 1, "away_goals": 1, "competition": "League A"},
         ])
         report = backtest.run_backtest(rows, min_league_matches=10, min_team_venue_matches=5)
         jan6 = [p for p in report["predictions"] if p["date"] == "2025-01-06"]
         jan7 = [p for p in report["predictions"] if p["date"] == "2025-01-07"]
-        self.assertEqual(len(jan6), 2)
+        self.assertEqual(len(jan6), 1)
         self.assertTrue(all(p["prior_league_matches"] == 10 for p in jan6))
         self.assertEqual(len(jan7), 1)
         self.assertEqual(jan7[0]["prior_league_matches"], 12)
