@@ -107,6 +107,8 @@
   }
 
   function renderHistoricalView(league) {
+    const host = document.getElementById('clubs-content');
+    if (!host || !intelData) return;
     const allProfiles = Array.isArray(intelData.clubs) ? intelData.clubs : [];
     const profiles = allProfiles.filter(club => league === 'ALL' || club.league === league);
     const withHistory = profiles.filter(club =>
