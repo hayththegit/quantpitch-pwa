@@ -226,7 +226,7 @@ def fetch_understat_pool(league_name: str) -> dict:
     url = f"https://understat.com/league/{slug}/{season_yr}"
     try:
         html = http_get_text(url, timeout=14)
-        match = re.search(r"teamsData\\s*=\\s*JSON\\.parse\\('([^']+)'\\)", html)
+        match = re.search(r"teamsData\s*=\s*JSON\.parse\('([^']+)'\)", html)
         if not match:
             return {}
         decoded = match.group(1).encode("utf-8").decode("unicode_escape")
