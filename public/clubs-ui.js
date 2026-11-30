@@ -115,13 +115,14 @@
           : tablePlayed > 0
             ? 'Classement : ' + tablePlayed + ' matchs · forme détaillée indisponible'
             : 'Statistiques de forme indisponibles';
-        const eloRating = Number.isFinite(Number(c.elo)) ? Number(c.elo) : 1650;
+        const hasElo = c.elo !== null && c.elo !== undefined && c.elo !== '' && Number.isFinite(Number(c.elo));
+        const eloRating = hasElo ? Number(c.elo) : null;
         const eloSourceLabel = c.elo_source === 'clubelo'
           ? 'ClubElo'
           : c.elo_source === 'csv_history'
             ? 'archives de résultats'
             : 'provisoire';
-        const eloLabel = 'Elo ' + eloRating.toFixed(0) + ' · ' + eloSourceLabel;
+        const eloLabel = hasElo ? 'Elo ' + eloRating.toFixed(0) + ' · ' + eloSourceLabel : 'Elo n/d · indisponible';
         const dynLabel = hasHistory && Number.isFinite(Number(c.adj_ppm)) ? `Dyn. ${Number(c.adj_ppm).toFixed(2)} pts/m` : 'Dyn. n/d';
         const goalsLabel = hasHistory && Number.isFinite(Number(c.gf_pg)) && Number.isFinite(Number(c.ga_pg)) ? `Marqués ${Number(c.gf_pg).toFixed(2)}/m · Encaissés ${Number(c.ga_pg).toFixed(2)}/m` : 'Stats n/d';
         const o25Label = hasHistory && Number.isFinite(Number(c.over25_pct)) ? `${c.over25_pct}%` : 'n/d';
