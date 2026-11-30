@@ -16,7 +16,7 @@ The command accepts one or more Football-Data-style CSV files with date, home te
 - Home goals: `FTHG` or `HG`
 - Away goals: `FTAG` or `AG`
 
-Invalid dates, missing team names, negative/fractional/non-finite scores and self-fixtures are rejected. Duplicate fixtures are counted and removed; conflicting duplicate scores are separately reported. Input files are read locally; the evaluator makes no network requests.
+Invalid dates, missing team names, negative/fractional/non-finite scores and self-fixtures are rejected. Exact duplicate fixtures are counted and reduced to one record. If duplicate rows for the same fixture disagree on the score, the entire fixture key is excluded rather than choosing one result; conflicts are reported. Input files are read locally; the evaluator makes no network requests.
 
 ## Forecast protocol
 
