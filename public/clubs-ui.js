@@ -346,7 +346,7 @@
 
   }
 
-  
+
   function bindTabSwitch() {
     const subtabs = document.getElementById('clubs-subtabs');
     if (subtabs && !subtabs.dataset.bound) {
