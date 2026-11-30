@@ -295,8 +295,12 @@ def _fixture_metrics(home: str, away: str, pool: dict, us_pool: dict, league_hom
     flags = []
     if not home_available:
         flags.append("home_observed_xg_missing")
+    elif home_observed.get("home_matches", 0) < 5:
+        flags.append("home_observed_xg_low_sample")
     if not away_available:
         flags.append("away_observed_xg_missing")
+    elif away_observed.get("away_matches", 0) < 5:
+        flags.append("away_observed_xg_low_sample")
     if league_home is None:
         flags.append("league_home_baseline_missing")
     if league_away is None:
