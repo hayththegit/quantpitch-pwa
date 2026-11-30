@@ -84,9 +84,18 @@ def load_history_with_metadata(div_code, seasons):
             request = urllib.request.Request(url, headers={"User-Agent": "QuantPitchPWA/2.0"})
             with urllib.request.urlopen(request, timeout=15) as response:
                 raw = response.read().decode("utf-8", "replace")
-            if "HomeTeam" in raw or "Home," in raw:
-                rows.extend(csv.DictReader(io.StringIO(raw)))
-                metadata["urls_succeeded"].append(url)
+            if raw.strip():
+                reader = csv.DictReader(io.StringIO(raw))
+                columns = set(reader.fieldnames or [])
+                has_home = "HomeTeam" in columns or "Home" in columns
+                has_away = "AwayTeam" in columns or "Away" in columns
+                has_home_goals = "FTHG" in columns or "HG" in columns
+                has_away_goals = "FTAG" in columns or "AG" in columns
+                if has_home and has_away and has_home_goals and has_away_goals:
+                    rows.extend(reader)
+                    metadata["urls_succeeded"].append(url)
+                else:
+                    metadata.setdefault("schema_mismatches", []).append(url)
         except Exception as exc:
             metadata.setdefault("errors", []).append(type(exc).__name__)
 
@@ -129,7 +138,14 @@ def load_history_with_metadata(div_code, seasons):
 
     records.sort(key=lambda item: item["d"], reverse=True)
     metadata["valid_matches"] = len(records)
-    metadata["status"] = "available" if records else ("no_valid_matches" if metadata["rows_received"] else "unavailable")
+    if records:
+        metadata["status"] = "available"
+    elif metadata.get("schema_mismatches"):
+        metadata["status"] = "schema_mismatch"
+    elif metadata["rows_received"]:
+        metadata["status"] = "no_valid_matches"
+    else:
+        metadata["status"] = "unavailable"
     return records, goals, metadata
 
 
