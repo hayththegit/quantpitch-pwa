@@ -493,9 +493,9 @@ def main() -> None:
     }
 
     try:
-        from match_details import load_history_with_metadata, build_details, fetch_club_elo, estimate_league_rho, compute_csv_elo
+        from match_details import load_history_with_metadata, build_details, fetch_club_elo, compute_csv_elo
     except ImportError:
-        from scripts.match_details import load_history_with_metadata, build_details, fetch_club_elo, estimate_league_rho, compute_csv_elo
+        from scripts.match_details import load_history_with_metadata, build_details, fetch_club_elo, compute_csv_elo
 
     div_codes = {
         "Premier League": "E0", "La Liga": "SP1", "Bundesliga": "D1",
@@ -595,7 +595,7 @@ def main() -> None:
             history_meta.setdefault("errors", []).append(type(exc).__name__)
             hist_cache[lg] = ([], {}, history_meta)
             print(f"[WARN] /new/{code}.csv ({lg}) indisponible: {exc}")
-    _elo_map, _rho_map, _csv_elo = fetch_club_elo(), {}, {}
+    _elo_map, _csv_elo = fetch_club_elo(), {}
     q_counts = {"full": 0, "partial": 0, "missing": 0}
     for m in all_matches:
         recs, goals, history_meta = hist_cache.get(
@@ -610,8 +610,7 @@ def main() -> None:
                 m.get("away", ""),
                 recs,
                 goals,
-                elo_src,
-                _rho_map.setdefault(lg, estimate_league_rho(recs)),
+                elo_src
             )
             m["details"] = det
             m.setdefault("data_provenance", {})["history"] = history_meta
