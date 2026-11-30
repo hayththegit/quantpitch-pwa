@@ -143,11 +143,15 @@ def recent_trends(team_key, recs, pool, limit=5):
     return {"n": n, "over25": o25, "btts": btts}
 
 def _pick_int(d, keys):
-    for k in keys:
-        if k in d and d[k] not in (None, ""):
-            try: return int(float(d[k]))
-            except (ValueError, TypeError): pass
-    return 0
+    for key in keys:
+        if key in d and d[key] not in (None, ""):
+            try:
+                value = float(d[key])
+                if math.isfinite(value) and value >= 0 and value.is_integer():
+                    return int(value)
+            except (ValueError, TypeError):
+                continue
+    return None
 
 def _pick_str(d, keys):
     for k in keys:
@@ -161,11 +165,11 @@ def _rec_info(x, pool):
     dt = _pick_str(x, ("d", "date", "Date"))
     hg = _pick_int(x, ("hg", "fthg", "FTHG", "HG", "home_goals", "home_score", "gh", "hs", "g1"))
     ag = _pick_int(x, ("ag", "ftag", "FTAG", "AG", "away_goals", "away_score", "ga", "as", "g2"))
-    if hg == 0 and ag == 0:
-        for k in ("s", "score", "res", "ft", "result"):
-            m = re.match(r"^\s*(\d+)\s*[-:]\s*(\d+)\s*$", str(x.get(k) or ""))
-            if m:
-                hg, ag = int(m.group(1)), int(m.group(2))
+    if hg is None or ag is None:
+        for key in ("s", "score", "res", "ft", "result"):
+            match = re.match(r"^\s*(\d+)\s*[-:]\s*(\d+)\s*$", str(x.get(key) or ""))
+            if match:
+                hg, ag = int(match.group(1)), int(match.group(2))
                 break
     return hk, ak, h_raw, a_raw, hg, ag, dt
 
@@ -173,7 +177,10 @@ def venue_stats(team_key, recs, pool, side):
     form, gf_tot, ga_tot, m_tot, o25, btts = [], 0, 0, 0, 0, 0
     for x in recs:
         hk, ak, _, _, hg, ag, _ = _rec_info(x, pool)
-        if (side == "H" and hk != team_key) or (side == "A" and ak != team_key): continue
+        if hg is None or ag is None:
+            continue
+        if (side == "H" and hk != team_key) or (side == "A" and ak != team_key):
+            continue
         gf, ga = (hg, ag) if side == "H" else (ag, hg)
         gf_tot += gf; ga_tot += ga; m_tot += 1
         if len(form) < 5:
@@ -185,9 +192,14 @@ def recent_matches(team_key, recs, pool, limit=5):
     out = []
     for x in recs:
         hk, ak, h_raw, a_raw, hg, ag, dt = _rec_info(x, pool)
-        if hk == team_key: opp, v, gf, ga = a_raw, "D", hg, ag
-        elif ak == team_key: opp, v, gf, ga = h_raw, "E", ag, hg
-        else: continue
+        if hg is None or ag is None:
+            continue
+        if hk == team_key:
+            opp, v, gf, ga = a_raw, "D", hg, ag
+        elif ak == team_key:
+            opp, v, gf, ga = h_raw, "E", ag, hg
+        else:
+            continue
         out.append({"d": dt, "opp": opp, "v": v, "gf": gf, "ga": ga, "r": "V" if gf > ga else ("N" if gf == ga else "D")})
         if len(out) >= limit: break
     return out
@@ -299,6 +311,8 @@ def build_details(home, away, recs, goals, elo_map=None, league_rho=-0.08):
     hf, af, h2h = [], [], []
     for x in recs:
         xh, xa, hr_n, ar_n, hg, ag, dt = _rec_info(x, goals.keys())
+        if hg is None or ag is None:
+            continue
         if len(hf) < 5 and (xh == hk or xa == hk):
             gf, ga = (hg, ag) if xh == hk else (ag, hg)
             hf.append("V" if gf > ga else ("N" if gf == ga else "D"))
