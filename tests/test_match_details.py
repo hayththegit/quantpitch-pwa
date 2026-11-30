@@ -30,6 +30,11 @@ class MatchDetailsAnalyticsTests(unittest.TestCase):
         self.assertIn("home_ppm", details["intel"])
         self.assertIn("away_ppm", details["intel"])
 
+    def test_fixture_pipeline_has_no_rho_calibration(self):
+        source = (ROOT / "scripts" / "fetch_xg.py").read_text(encoding="utf-8")
+        self.assertNotIn("estimate_league_rho", source)
+        self.assertNotIn("_rho_map", source)
+
     def test_active_backend_has_no_probability_calibration_helpers(self):
         source = (ROOT / "scripts" / "match_details.py").read_text(encoding="utf-8")
         tree = ast.parse(source)
@@ -55,7 +60,7 @@ class MatchDetailsAnalyticsTests(unittest.TestCase):
         self.assertIn("function sanitizeDescriptiveMatch", source)
         self.assertIn("delete details.pick", source)
         self.assertIn("delete details.recommended_market", source)
-        self.assertIn("delete intel.league_rho", source)
+        self.assertIn("'league_rho'", source)
 
     def test_active_frontend_has_no_future_match_model_or_betting_ui(self):
         paths = [
