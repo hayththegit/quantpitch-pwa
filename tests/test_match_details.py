@@ -43,6 +43,20 @@ class MatchDetailsAnalyticsTests(unittest.TestCase):
         self.assertNotIn("classify_pick", functions)
         self.assertEqual(len(functions), len(set(functions)))
 
+    def test_legacy_settlement_script_is_disabled(self):
+        source = (ROOT / "scripts" / "settle_results.py").read_text(encoding="utf-8")
+        self.assertIn("raise SystemExit", source)
+        self.assertNotIn("urllib.request", source)
+        self.assertNotIn("evaluate_market", source)
+        self.assertNotIn("fetch_final_scores", source)
+
+    def test_active_frontend_sanitizes_legacy_snapshot_fields(self):
+        source = (ROOT / "public" / "app.js").read_text(encoding="utf-8")
+        self.assertIn("function sanitizeDescriptiveMatch", source)
+        self.assertIn("delete details.pick", source)
+        self.assertIn("delete details.recommended_market", source)
+        self.assertIn("delete intel.league_rho", source)
+
     def test_active_frontend_has_no_future_match_model_or_betting_ui(self):
         paths = [
             ROOT / "public" / "index.html",
