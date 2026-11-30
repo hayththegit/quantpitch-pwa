@@ -644,7 +644,9 @@ def main() -> None:
             m.setdefault("data_provenance", {})["history"] = history_meta
             m["history_quality"] = "missing"
             m["data_quality"] = "missing"
+            m["overall_quality"] = "partial_or_missing"
             m.setdefault("quality_flags", []).append("history_enrichment_failed")
+            m["quality_flags"] = sorted(set(m["quality_flags"]))
             q_counts["missing"] += 1
             print(f"[WARN] build_details fail sur {m.get('id')} ({m.get('home')} vs {m.get('away')}): {exc}")
     print(f"[QUALITY] full={q_counts['full']} | partial={q_counts['partial']} | missing={q_counts['missing']}")
