@@ -170,7 +170,7 @@ def load_fd_csv_stats(div_code: str | None, codes: list[str]) -> tuple[dict, flo
         away_raw = (row.get("AwayTeam") or row.get("Away") or "").strip()
         hg = _finite_number(row.get("FTHG") if row.get("FTHG") not in (None, "") else row.get("HG"))
         ag = _finite_number(row.get("FTAG") if row.get("FTAG") not in (None, "") else row.get("AG"))
-        if not home_raw or not away_raw or hg is None or ag is None or hg < 0 or ag < 0:
+        if not home_raw or not away_raw or hg is None or ag is None or hg < 0 or ag < 0 or not hg.is_integer() or not ag.is_integer():
             continue
         total_home_goals += hg
         total_away_goals += ag
@@ -181,10 +181,10 @@ def load_fd_csv_stats(div_code: str | None, codes: list[str]) -> tuple[dict, flo
         a = teams.setdefault(na, {"home_proxy": 0.0, "home_against": 0.0, "home_n": 0, "home_against_n": 0, "away_proxy": 0.0, "away_against": 0.0, "away_n": 0, "away_against_n": 0})
         hs, hst = _finite_number(row.get("HS")), _finite_number(row.get("HST"))
         shots_a, sot_a = _finite_number(row.get("AS")), _finite_number(row.get("AST"))
-        if hs is not None and hst is not None:
+        if hs is not None and hst is not None and 0 <= hst <= hs:
             h["home_proxy"] += 0.45 * hg + 0.14 * hst + 0.03 * hs
             h["home_n"] += 1
-            if shots_a is not None and sot_a is not None:
+            if shots_a is not None and sot_a is not None and 0 <= sot_a <= shots_a:
                 h["home_against"] += 0.45 * ag + 0.14 * sot_a + 0.03 * shots_a
                 h["home_against_n"] += 1
         if shots_a is not None and sot_a is not None:
