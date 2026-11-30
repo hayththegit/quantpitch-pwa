@@ -169,6 +169,7 @@
       away_history_low_sample: 'Historique extérieur limité',
       history_matches_missing: 'Historique global absent',
       history_invalid_dates_present: 'Dates historiques invalides écartées',
+      history_invalid_scores_present: 'Scores historiques invalides écartés',
       history_source_partial: 'Source historique partiellement indisponible',
       history_schema_mismatch: 'Format CSV historique incompatible',
       history_enrichment_failed: 'Enrichissement historique en échec'
