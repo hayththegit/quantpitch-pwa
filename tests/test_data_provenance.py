@@ -86,6 +86,19 @@ class MatchDataProvenanceTests(unittest.TestCase):
         self.assertEqual(metrics["data_provenance"]["team_metrics"]["away"]["sample_matches"], 11)
         self.assertEqual(metrics["league_home"], 1.51)
 
+    def test_small_observed_xg_samples_are_flagged(self):
+        understat = {
+            "alpha": {"home_xg": 1.2, "home_xga": 0.9, "home_matches": 2, "source": "Understat", "season": 2026},
+            "beta": {"away_xg": 1.0, "away_xga": 1.1, "away_matches": 3, "source": "Understat", "season": 2026},
+        }
+        metrics = fetch_xg._fixture_metrics(
+            "Alpha FC", "Beta FC", {}, understat, 1.5, 1.2,
+            {"source": "Football-Data.co.uk", "available": True, "matches": 200},
+            "ESPN Scoreboard", "fixture-low-sample",
+        )
+        self.assertIn("home_observed_xg_low_sample", metrics["quality_flags"])
+        self.assertIn("away_observed_xg_low_sample", metrics["quality_flags"])
+
     def test_csv_without_shot_columns_does_not_invent_proxy_or_baseline(self):
         csv_text = "HomeTeam,AwayTeam,FTHG,FTAG\nAlpha FC,Beta FC,2,1\n"
         with patch.object(fetch_xg, "http_get_text", return_value=csv_text):
