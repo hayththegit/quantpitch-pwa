@@ -188,7 +188,7 @@
                 <strong style="color:#f8fafc;">${p.player}</strong>
                 <span style="color:#94a3b8;font-size:11px;"> (${p.team})</span>
               </div>
-              <span style="font-family:var(--mono);font-weight:800;color:#38bdf8;">${p.value} ${unit}</span>
+              <span style="font-family:var(--mono);font-weight:800;color:#38bdf8;">${p.value ?? 'N/D'} ${unit}</span>
             </div>
           `).join('')}
         </div>
