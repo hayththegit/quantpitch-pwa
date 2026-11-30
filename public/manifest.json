@@ -1,7 +1,7 @@
 {
   "name": "QuantPitch — Football Analytics Laboratory",
   "short_name": "QuantPitch",
-  "description": "Analyse statistique du football : données, modèles de buts, probabilités et validation scientifique.",
+  "description": "Statistiques historiques observées du football, provenance et qualité des données.",
   "start_url": "./index.html",
   "display": "standalone",
   "orientation": "portrait",
