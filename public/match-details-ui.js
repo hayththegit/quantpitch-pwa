@@ -233,7 +233,7 @@
     qpHasExplicitMatch = false;
     qpCurrentMatch = null;
     const d = (ev && ev.detail) || {};
-    const host = document.getElementById('qp-match-details-card');
+    const host = document.getElementById('qp-match-details');
     if (host) {
       host.innerHTML = `<div class="card-header"><span class="card-title">FORME, BUTS & HISTORIQUE</span></div><div class="qp-empty-state">Analyse manuelle (${d.home || 'Domicile'} vs ${d.away || 'Extérieur'}) — sélectionne un match du calendrier pour afficher l'historique complet et la forme.</div>`;
     }
@@ -244,7 +244,7 @@
   window.addEventListener('quantpitch:match-cleared', () => {
     qpHasExplicitMatch = false;
     qpCurrentMatch = null;
-    const host = document.getElementById('qp-match-details-card');
+    const host = document.getElementById('qp-match-details');
     if (host) host.innerHTML = `<div class="card-header"><span class="card-title">FORME, BUTS & HISTORIQUE</span></div><div class="qp-empty-state">Aucun match sélectionné. Choisis un match pour afficher la lecture, la forme et l'historique.</div>`;
   });
 
@@ -309,9 +309,7 @@
       const anchor = (selRef && selRef.closest('.card')) || document.querySelector('.card');
       if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(c, anchor.nextSibling);
       return c;
-      const mo = new MutationObserver(() => decorateMarkets());
-  if (document.body) mo.observe(document.body, { childList: true, subtree: true });
-})();
+    })();
     if (!host) return;
     if (!m || !m.details) { host.style.display = 'none'; return; }
     host.style.display = '';
@@ -538,7 +536,7 @@
       if (e.target.value === '') {
         qpHasExplicitMatch = false;
         qpCurrentMatch = null;
-        const host = document.getElementById('qp-match-details-card');
+        const host = document.getElementById('qp-match-details');
         if (host) host.innerHTML = `<div class="card-header"><span class="card-title">FORME, BUTS & HISTORIQUE</span></div><div class="qp-empty-state">Aucun match sélectionné. Choisis un match pour afficher la lecture, la forme et l'historique.</div>`;
       } else {
         qpHasExplicitMatch = true;
@@ -557,7 +555,7 @@
       if (qpHasExplicitMatch && sel.value !== '' && typeof loadedMatches !== 'undefined') {
         renderDetails(loadedMatches[Number(sel.value)]);
       } else {
-        const host = document.getElementById('qp-match-details-card');
+        const host = document.getElementById('qp-match-details');
         if (host) host.innerHTML = `<div class="card-header"><span class="card-title">FORME, BUTS & HISTORIQUE</span></div><div class="qp-empty-state">Aucun match sélectionné. Choisis un match pour afficher la lecture, la forme et l'historique.</div>`;
       }
     }
