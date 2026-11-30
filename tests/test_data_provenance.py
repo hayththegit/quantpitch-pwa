@@ -153,23 +153,21 @@ class MatchDataProvenanceTests(unittest.TestCase):
         self.assertIsNone(home_goals)
         self.assertIsNone(away_goals)
 
-    def test_insufficient_history_does_not_create_default_rho(self):
-        self.assertIsNone(match_details.estimate_league_rho([]))
-        self.assertIsNone(match_details.estimate_league_rho([{"h": "A", "a": "B", "score": "1-0"}] * 12))
+    def test_predictive_calibration_is_not_part_of_descriptive_pipeline(self):
+        self.assertFalse(hasattr(match_details, "estimate_league_rho"))
 
     def test_missing_elo_and_history_stay_missing(self):
         intel = match_details.compute_intel(
-            "Alpha FC", "Beta FC",
-            {"m": 0}, {"m": 0}, [], [], {"n": 0, "over25": 0, "btts": 0},
-            {"n": 0, "over25": 0, "btts": 0}, elo_map={}, rho=None,
+            "Alpha FC", "Beta FC", [], [], elo_map={},
         )
         self.assertIsNone(intel["home_elo"])
         self.assertIsNone(intel["away_elo"])
-        self.assertIsNone(intel["elo_diff"])
         self.assertIsNone(intel["home_ppm"])
-        self.assertIsNone(intel["home_adj_ppm"])
-        self.assertIsNone(intel["league_rho"])
-        self.assertIsNone(intel["confidence"])
+        self.assertIsNone(intel["away_ppm"])
+        self.assertNotIn("elo_diff", intel)
+        self.assertNotIn("league_rho", intel)
+        self.assertNotIn("confidence", intel)
+        self.assertNotIn("home_adj_ppm", intel)
 
     def test_club_profiles_do_not_invent_missing_statistics(self):
         clubs = fetch_teams_intel.build_clubs_from_matches([
