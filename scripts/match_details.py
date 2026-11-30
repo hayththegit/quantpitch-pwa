@@ -160,9 +160,9 @@ def match_key(name, pool):
     k = KEY_ALIASES.get(k, k)
     if k in pool:
         return k
-    for cand in pool:
-        if len(cand) >= 4 and (cand in k or k in cand):
-            return cand
+    fuzzy_matches = [candidate for candidate in pool if len(candidate) >= 4 and (candidate in k or k in candidate)]
+    if len(fuzzy_matches) == 1:
+        return fuzzy_matches[0]
     # Repli sur prefixe alpha >= 5 chars si correspondance unique dans le pool
     prefix = "".join(ch for ch in k if ch.isalpha())[:6]
     if len(prefix) >= 5 and pool:
