@@ -1,0 +1,35 @@
+name: Quality checks
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Run Python unit tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Check JavaScript syntax
+        run: |
+          node --check public/app.js
+          node --check public/match-details-ui.js
+          node --check public/clubs-ui.js
+          node --check public/sw.js
+
+      - name: Validate PWA manifest
+        run: python -m json.tool public/manifest.json > /dev/null
