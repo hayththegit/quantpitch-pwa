@@ -502,9 +502,9 @@ def main() -> None:
     }
 
     try:
-        from match_details import load_history, build_details, fetch_club_elo, estimate_league_rho, compute_csv_elo, fetch_club_elo, estimate_league_rho, compute_csv_elo
+        from match_details import load_history, build_details, fetch_club_elo, estimate_league_rho, compute_csv_elo
     except ImportError:
-        from scripts.match_details import load_history, build_details, fetch_club_elo, estimate_league_rho, compute_csv_elo, fetch_club_elo, estimate_league_rho, compute_csv_elo
+        from scripts.match_details import load_history, build_details, fetch_club_elo, estimate_league_rho, compute_csv_elo
 
     div_codes = {
         "Premier League": "E0", "La Liga": "SP1", "Bundesliga": "D1",
