@@ -266,12 +266,14 @@
     else if (st.pu25 >= 0.62) pace = `Match fermé attendu (${totG} buts estimés, Under 2.5 à ${(st.pu25 * 100).toFixed(0)}%)`;
     if (st.pbtts >= 0.65) pace += ` avec deux attaques capables de marquer (BTTS ${(st.pbtts * 100).toFixed(0)}%)`;
 
-    const c = it.confidence ?? 50;
-    const risk = c >= 72
-      ? `Indice interne élevé (${c}/100) : ce repère décrit la régularité récente, pas une probabilité calibrée.`
-      : (c >= 52
-        ? `Indice interne modéré (${c}/100) : repère descriptif non calibré.`
-        : `Indice interne volatil (${c}/100) : résultats récents irréguliers, ce repère ne garantit aucun résultat.`);
+    const c = Number.isFinite(it.confidence) ? it.confidence : null;
+    const risk = c === null
+      ? 'Indice heuristique indisponible : données insuffisantes.'
+      : (c >= 72
+        ? `Indice heuristique élevé (${c}/100) : repère descriptif non calibré, pas une probabilité.`
+        : (c >= 52
+          ? `Indice heuristique modéré (${c}/100) : repère descriptif non calibré.`
+          : `Indice heuristique volatil (${c}/100) : résultats récents irréguliers, sans valeur prédictive garantie.`));
 
     return `${force}. ${pace}. ${risk}`;
   }
@@ -387,9 +389,9 @@
         if (!it.home_elo) return '';
         const diff = it.elo_diff || 0;
         const dCol = diff > 25 ? '#34d399' : (diff < -25 ? '#f87171' : '#94a3b8');
-        const cVal = it.confidence ?? 50;
-        const cCol = cVal >= 72 ? '#34d399' : (cVal >= 52 ? '#fbbf24' : '#f87171');
-        const cHint = cVal >= 72 ? 'Régulier' : (cVal >= 52 ? 'Correct' : 'Irrégulier');
+        const cVal = Number.isFinite(it.confidence) ? it.confidence : null;
+        const cCol = cVal === null ? '#94a3b8' : (cVal >= 72 ? '#34d399' : (cVal >= 52 ? '#fbbf24' : '#f87171'));
+        const cHint = cVal === null ? 'N/D' : (cVal >= 72 ? 'Élevé' : (cVal >= 52 ? 'Modéré' : 'Volatil'));
         const story = qpBuildStory(m, d);
         return `<div style="margin-bottom:10px;padding:9px 10px;border-radius:8px;background:rgba(16,185,129,0.08);border:1px solid rgba(16,185,129,0.28);">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
@@ -407,7 +409,7 @@
         <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px;padding:7px 8px;border-radius:8px;background:#0b1220;border:1px solid #1e293b;font-size:11px;">
           <div><div style="color:#64748b;font-size:9.5px;">FORCE (ELO)</div><div style="color:#f8fafc;font-weight:700;">${it.home_elo} · ${it.away_elo} <span style="color:${dCol};">(${diff >= 0 ? '+' : ''}${diff})</span></div></div>
           <div><div style="color:#64748b;font-size:9.5px;">DYNAMIQUE (5 M.)</div><div style="color:#e2e8f0;font-weight:700;font-size:10.5px;">${qpDynTag(it.home_adj_ppm)}</div><div style="color:#94a3b8;font-size:10px;">vs ${qpDynTag(it.away_adj_ppm)}</div></div>
-          <div style="text-align:right;"><div style="color:#64748b;font-size:9.5px;">FIABILITÉ</div><div style="color:${cCol};font-weight:800;">${cVal}/100</div><div style="color:${cCol};font-size:10px;">${cHint}</div></div>
+          <div style="text-align:right;"><div style="color:#64748b;font-size:9.5px;">INDICE HEURISTIQUE</div><div style="color:${cCol};font-weight:800;">${cVal === null ? 'N/D' : cVal + '/100'}</div><div style="color:${cCol};font-size:10px;">${cHint}</div></div>
         </div>`;
       })()}
       ${useSplit ? '<div style="margin-bottom:8px;padding:5px 8px;border-radius:6px;background:rgba(56,189,248,0.1);border:1px solid rgba(56,189,248,0.28);color:#7dd3fc;font-size:10.5px;">Mode <strong>Dom./Ext.</strong> : stats de <strong>' + m.home + ' à domicile</strong> vs <strong>' + m.away + ' à l\'extérieur</strong>.</div>' : ''}
