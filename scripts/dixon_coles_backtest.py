@@ -35,7 +35,7 @@ EPSILON = 1e-15
 
 
 def _decode_understat_variable(html: str, variable: str) -> Any:
-    pattern = rf"{re.escape(variable)}\\s*=\\s*JSON\\.parse\\('((?:\\\\.|[^'])*)'\\)"
+    pattern = rf"{re.escape(variable)}\s*=\s*JSON\.parse\('((?:\\.|[^'])*)'\)"
     match = re.search(pattern, html)
     if not match:
         raise ValueError(f"Understat variable {variable} is missing")
@@ -226,8 +226,10 @@ def run_dixon_coles_backtest(
     if min_league_matches < 1 or min_team_xg_matches < 1:
         raise ValueError("minimum history thresholds must be positive")
 
-    normalized: list[dict[str, Any]] = []
-    invalid_rows = 0
+    normalized_candidates: list[dict[str, Any] | None] = []
+    seen: dict[tuple[str, str, str, str], tuple[int, tuple[int, int]]] = {}
+    conflicted: set[tuple[str, str, str, str]] = set()
+    invalid_rows = duplicates_removed = conflicting_fixtures_removed = 0
     for row in matches:
         if not isinstance(row, dict):
             invalid_rows += 1
@@ -239,7 +241,23 @@ def run_dixon_coles_backtest(
         for key in ("home_xg", "home_xga", "away_xg", "away_xga"):
             item[key] = _finite_nonnegative(row.get(key))
         item["fixture_id"] = row.get("fixture_id")
-        normalized.append(item)
+        fixture_key = (item["competition"], item["date"].isoformat(), item["home_key"], item["away_key"])
+        score = (item["home_goals"], item["away_goals"])
+        if fixture_key in conflicted:
+            duplicates_removed += 1
+            continue
+        if fixture_key in seen:
+            duplicates_removed += 1
+            previous_index, previous_score = seen[fixture_key]
+            if previous_score != score:
+                normalized_candidates[previous_index] = None
+                del seen[fixture_key]
+                conflicted.add(fixture_key)
+                conflicting_fixtures_removed += 1
+            continue
+        seen[fixture_key] = (len(normalized_candidates), score)
+        normalized_candidates.append(item)
+    normalized = [item for item in normalized_candidates if item is not None]
     normalized.sort(key=lambda item: (item["competition"], item["date"], item["home_key"], item["away_key"]))
 
     by_competition: dict[str, list[dict[str, Any]]] = defaultdict(list)
@@ -388,6 +406,8 @@ def run_dixon_coles_backtest(
         "coverage": {
             "input_matches": len(matches),
             "valid_results": len(normalized),
+            "duplicates_removed": duplicates_removed,
+            "conflicting_fixtures_removed": conflicting_fixtures_removed,
             "matches_with_complete_xg": sum(
                 1 for item in normalized
                 if all(item[key] is not None for key in ("home_xg", "home_xga", "away_xg", "away_xga"))
