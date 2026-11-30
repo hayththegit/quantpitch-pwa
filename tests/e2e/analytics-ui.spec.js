@@ -3,6 +3,7 @@ const { test, expect } = require('@playwright/test');
 test('analytics interface loads and navigation works', async ({ page }) => {
   await page.goto('/');
 
+  await expect(page.locator('meta[name="viewport"]')).toHaveAttribute('content', 'width=device-width, initial-scale=1.0');
   await expect(page.locator('.bottom-nav .nav-btn')).toHaveCount(3);
   await expect(page.getByRole('button', { name: 'Analyse' })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Clubs' })).toBeVisible();
