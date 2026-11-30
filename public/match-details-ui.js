@@ -150,9 +150,30 @@
       : 'N/D';
     const historyLabel = history.status === 'available'
       ? `Football-Data.co.uk · ${history.valid_matches ?? 0} matchs`
-      : `Historique ${history.status || 'non renseigné'}`;
+      : history.status === 'schema_mismatch'
+        ? 'CSV historique : colonnes incompatibles'
+        : history.status === 'no_valid_matches'
+          ? 'Aucun match historique valide'
+          : 'Historique indisponible';
     const proxySource = match.estimated_metrics && match.estimated_metrics.source;
-    const flags = (match.quality_flags || []).map(qpEscape);
+    const flagLabels = {
+      home_observed_xg_missing: 'xG domicile indisponible',
+      away_observed_xg_missing: 'xG extérieur indisponible',
+      home_observed_xg_low_sample: 'Échantillon xG domicile faible',
+      away_observed_xg_low_sample: 'Échantillon xG extérieur faible',
+      league_home_baseline_missing: 'Moyenne de buts domicile indisponible',
+      league_away_baseline_missing: 'Moyenne de buts extérieur indisponible',
+      home_history_missing: 'Historique domicile absent',
+      away_history_missing: 'Historique extérieur absent',
+      home_history_low_sample: 'Historique domicile limité',
+      away_history_low_sample: 'Historique extérieur limité',
+      history_matches_missing: 'Historique global absent',
+      history_invalid_dates_present: 'Dates historiques invalides écartées',
+      history_source_partial: 'Source historique partiellement indisponible',
+      history_schema_mismatch: 'Format CSV historique incompatible',
+      history_enrichment_failed: 'Enrichissement historique en échec'
+    };
+    const flags = (match.quality_flags || []).map(flag => qpEscape(flagLabels[flag] || flag));
     return `<div style="margin-bottom:10px;padding:8px 10px;border-radius:8px;background:#0b1220;border:1px solid #1e293b;font-size:10.5px;line-height:1.5;color:#94a3b8;">
       <strong style="color:#cbd5e1;">Provenance des données</strong><br>
       Rencontre : ${qpEscape(fixtureSource)}<br>
