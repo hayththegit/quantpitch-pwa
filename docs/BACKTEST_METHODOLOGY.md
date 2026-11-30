@@ -28,7 +28,7 @@ Invalid dates, missing team names, negative/fractional/non-finite scores and sel
 - Team rates are shrunk toward the prior league scoring average using a documented five-match prior.
 - Expected goals are generated from a transparent independent Poisson baseline and converted to home/draw/away probabilities. Goal probabilities are truncated at the configured grid maximum and renormalized.
 - Competition histories are isolated. No cross-competition pooling is performed.
-- The year breakdown is explicitly a calendar-year grouping, not a claim about each league's actual season boundaries.
+- The report includes competition-level, calendar-year and competition-plus-calendar-year breakdowns. The year grouping is explicitly a calendar-year grouping, not a claim about each league's actual season boundaries.
 
 ## Metrics
 
