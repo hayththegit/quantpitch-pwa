@@ -376,10 +376,7 @@ input::placeholder { color: #66758a; font-weight: 450; }
   #tab-analyze > .card:nth-child(3) { display: inline-block; vertical-align: top; width: calc(50% - 9px); }
   #tab-analyze > .card:nth-child(2) { margin-right: 12px; }
   #tab-analyze > .card:nth-child(4) { clear: both; }
-  #tab-value > .card:first-child { max-width: 920px; margin-inline: auto; }
-  #tab-value > #value-results-container { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-      #tab-journal > .card { padding: 22px; }
-  #tab-settings { max-width: 920px; margin-inline: auto; }
+            #tab-settings { max-width: 920px; margin-inline: auto; }
   #tab-clubs > .card { padding: 24px; }
   #clubs-content }
 @media (max-width: 480px) {
