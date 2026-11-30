@@ -134,6 +134,32 @@
     })[char]);
   }
 
+  function qpDataProvenance(match) {
+    const provenance = match.data_provenance || {};
+    const teamMetrics = provenance.team_metrics || {};
+    const league = provenance.league_baseline || {};
+    const history = provenance.history || {};
+    const sampleLabel = (entry) => entry && entry.source
+      ? `${entry.source} · ${entry.sample_matches ?? 0} matchs`
+      : 'N/D';
+    const baselineLabel = league.source
+      ? `${league.source} · ${league.sample_matches ?? 0} matchs`
+      : 'N/D';
+    const historyLabel = history.status === 'available'
+      ? `Football-Data.co.uk · ${history.valid_matches ?? 0} matchs`
+      : `Historique ${history.status || 'non renseigné'}`;
+    const proxySource = match.estimated_metrics && match.estimated_metrics.source;
+    const flags = (match.quality_flags || []).map(qpEscape);
+    return `<div style="margin-bottom:10px;padding:8px 10px;border-radius:8px;background:#0b1220;border:1px solid #1e293b;font-size:10.5px;line-height:1.5;color:#94a3b8;">
+      <strong style="color:#cbd5e1;">Provenance des données</strong><br>
+      xG/xGA observés — domicile : ${qpEscape(sampleLabel(teamMetrics.home))} · extérieur : ${qpEscape(sampleLabel(teamMetrics.away))}<br>
+      Moyennes de buts de ligue : ${qpEscape(baselineLabel)}<br>
+      Historique : ${qpEscape(historyLabel)}<br>
+      ${proxySource ? `Proxy tirs séparé (non xG) : ${qpEscape(proxySource)}<br>` : ''}
+      Qualité : ${flags.length ? flags.join(' · ') : 'aucun indicateur de manque signalé'}
+    </div>`;
+  }
+
   function renderTopSignals() {
     if (typeof loadedMatches === 'undefined' || !Array.isArray(loadedMatches)) return;
     const host = document.getElementById('qp-top-signals') || (() => {
@@ -386,6 +412,7 @@
           <button type="button" data-qp-split="venue" style="${btnStyle(qpSplitMode === 'venue')}">Dom./Ext.</button>
         </div>
       </div>
+      ${qpDataProvenance(m)}
       ${(() => {
         const it = d.intel || {};
         const diff = Number.isFinite(it.elo_diff) ? it.elo_diff : null;
