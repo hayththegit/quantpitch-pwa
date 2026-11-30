@@ -303,6 +303,11 @@ def main():
             "clubs_total": len(clubs),
             "clubs_with_elo": sum(1 for club in clubs if club.get("elo") is not None),
             "clubs_without_elo": sum(1 for club in clubs if club.get("elo") is None),
+            "elo_sources": {
+                "clubelo": sum(1 for club in clubs if club.get("elo_source") == "clubelo"),
+                "csv_history_estimate": sum(1 for club in clubs if club.get("elo_source") == "csv_history_estimate"),
+                "missing": sum(1 for club in clubs if club.get("elo_source") == "missing"),
+            },
             "leagues_with_standings": sum(1 for league in leagues_data.values() if league["standings"]),
         },
         "clubs": clubs,
