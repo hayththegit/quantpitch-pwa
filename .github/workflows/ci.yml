@@ -33,3 +33,17 @@ jobs:
 
       - name: Validate PWA manifest
         run: python -m json.tool public/manifest.json > /dev/null
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install browser test dependencies
+        run: npm install
+
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Run desktop and mobile browser smoke tests
+        run: npm run test:e2e
