@@ -252,13 +252,15 @@
     const it = d.intel || {};
     const st = qpDcScan(m);
     if (!st) return 'Analyse descriptive disponible, mais calcul probabiliste indisponible : données xG/xGA ou moyennes de ligue manquantes.';
-    const diff = it.elo_diff || 0;
+    const diff = Number.isFinite(it.elo_diff) ? it.elo_diff : null;
     const hN = qpShort(m.home), aN = qpShort(m.away);
-    let force = `Match équilibré sur le papier entre ${hN} et ${aN}`;
-    if (diff >= 90) force = `${hN} part net favori à domicile (écart Elo +${diff})`;
-    else if (diff >= 35) force = `Léger avantage pour ${hN} à domicile (+${diff} Elo)`;
-    else if (diff <= -90) force = `${aN} supérieur sur le papier malgré le déplacement (+${-diff} Elo)`;
-    else if (diff <= -35) force = `Léger avantage visiteur pour ${aN} (+${-diff} Elo)`;
+    let force = diff === null
+      ? 'Comparaison Elo indisponible : données de classement manquantes.'
+      : `Écart Elo limité entre ${hN} et ${aN}`;
+    if (diff !== null && diff >= 90) force = `Écart Elo marqué en faveur de ${hN} (+${diff})`;
+    else if (diff !== null && diff >= 35) force = `Avantage Elo modéré pour ${hN} (+${diff})`;
+    else if (diff !== null && diff <= -90) force = `Écart Elo marqué en faveur de ${aN} (+${-diff})`;
+    else if (diff !== null && diff <= -35) force = `Avantage Elo modéré pour ${aN} (+${-diff})`;
 
     const totG = (st.lambdaH + st.lambdaA).toFixed(1);
     let pace = `Rythme modéré (${totG} buts attendus)`;
