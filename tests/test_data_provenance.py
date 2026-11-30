@@ -100,7 +100,7 @@ class MatchDataProvenanceTests(unittest.TestCase):
         self.assertIn("away_observed_xg_low_sample", metrics["quality_flags"])
 
     def test_csv_without_shot_columns_does_not_invent_proxy_or_baseline(self):
-        csv_text = "HomeTeam,AwayTeam,FTHG,FTAG\nAlpha FC,Beta FC,2,1\n"
+        csv_text = "HomeTeam,AwayTeam,FTHG,FTAG\nAlpha FC,Beta FC,2,1\nGamma FC,Delta FC,1.5,0\n"
         with patch.object(fetch_xg, "http_get_text", return_value=csv_text):
             pool, league_home, league_away, metadata = fetch_xg.load_fd_csv_stats("E0", ["2627"])
 
@@ -109,6 +109,8 @@ class MatchDataProvenanceTests(unittest.TestCase):
         self.assertIsNone(pool["alpha"]["home_shot_based_proxy"])
         self.assertIsNone(pool["beta"]["away_shot_based_proxy"])
         self.assertEqual(metadata["matches"], 1)
+        self.assertEqual(metadata["rows_received"], 2)
+        self.assertEqual(metadata["invalid_rows"], 1)
         self.assertTrue(metadata["available"])
 
     def test_invalid_dates_remain_missing(self):
