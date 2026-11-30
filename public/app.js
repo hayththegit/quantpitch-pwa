@@ -14,6 +14,27 @@ function renderMatchOptions(leagueFilter = 'ALL') {
     ).join('');
 }
 
+function sanitizeDescriptiveMatch(match) {
+  const safe = { ...match };
+  for (const key of ['pick', 'recommended_market', 'probabilities', 'prediction', 'predictions', 'signal']) {
+    delete safe[key];
+  }
+  if (safe.details && typeof safe.details === 'object') {
+    const details = { ...safe.details };
+    delete details.pick;
+    delete details.recommended_market;
+    if (details.intel && typeof details.intel === 'object') {
+      const intel = { ...details.intel };
+      for (const key of ['league_rho', 'confidence', 'conf_label', 'elo_diff', 'home_adj_ppm', 'away_adj_ppm']) {
+        delete intel[key];
+      }
+      details.intel = intel;
+    }
+    safe.details = details;
+  }
+  return safe;
+}
+
 async function loadDailyMatches() {
   const select = document.getElementById('auto-match-select');
   const leagueSelect = document.getElementById('league-filter-select');
@@ -22,7 +43,7 @@ async function loadDailyMatches() {
     const response = await fetch('./data/matches.json', { cache: 'no-cache' });
     if (!response.ok) throw new Error('Flux de rencontres indisponible');
     const payload = await response.json();
-    loadedMatches = Array.isArray(payload.matches) ? payload.matches : [];
+    loadedMatches = Array.isArray(payload.matches) ? payload.matches.filter(match => match && typeof match === 'object').map(sanitizeDescriptiveMatch) : [];
     window.loadedMatches = loadedMatches;
     status.textContent = 'Rencontres : ' + loadedMatches.length +
       (payload.updated_at ? ' · Mise à jour déclarée ' + payload.updated_at : '');
