@@ -32,8 +32,9 @@ class BacktestInputTests(unittest.TestCase):
             "Date,HomeTeam,AwayTeam,FTHG,FTAG\n"
             "01/01/2026,Alpha,Beta,1,0\n"
             "01/01/2026,Alpha,Beta,1,0\n"
-            "01/01/2026,Alpha,Beta,2,0\n"
-            "bad-date,Gamma,Delta,0,0\n"
+            "01/01/2026,Gamma,Delta,2,0\n"
+            "01/01/2026,Gamma,Delta,0,2\n"
+            "bad-date,Epsilon,Zeta,0,0\n"
             "02/01/2026,Epsilon,Zeta,1.5,0\n"
         )
         with tempfile.TemporaryDirectory() as directory:
@@ -41,10 +42,11 @@ class BacktestInputTests(unittest.TestCase):
             path.write_text(content, encoding="utf-8")
             matches, meta = backtest.load_csv(path)
         self.assertEqual(len(matches), 1)
-        self.assertEqual(meta["rows_received"], 5)
+        self.assertEqual(meta["rows_received"], 6)
         self.assertEqual(meta["valid_matches"], 1)
         self.assertEqual(meta["duplicate_rows"], 2)
         self.assertEqual(meta["conflicting_duplicates"], 1)
+        self.assertEqual(meta["conflicted_fixture_keys_removed"], 1)
         self.assertEqual(meta["invalid_rows"], 2)
 
 
@@ -80,6 +82,19 @@ class BacktestModelTests(unittest.TestCase):
         self.assertEqual(len(jan7), 1)
         self.assertEqual(jan7[0]["prior_league_matches"], 12)
 
+    def test_conflicting_duplicate_fixtures_are_both_excluded(self):
+        rows = self.make_history()
+        rows.extend([
+            {"date": "2025-01-06", "home": "Alpha", "away": "Beta", "home_goals": 8, "away_goals": 0, "competition": "League A"},
+            {"date": "2025-01-06", "home": "Alpha", "away": "Beta", "home_goals": 0, "away_goals": 7, "competition": "League A"},
+            {"date": "2025-01-07", "home": "Alpha", "away": "Beta", "home_goals": 1, "away_goals": 1, "competition": "League A"},
+        ])
+        report = backtest.run_backtest(rows, min_league_matches=10, min_team_venue_matches=5)
+        self.assertFalse(any(p["date"] == "2025-01-06" for p in report["predictions"]))
+        jan7 = next(p for p in report["predictions"] if p["date"] == "2025-01-07")
+        self.assertEqual(jan7["prior_league_matches"], 10)
+        self.assertEqual(report["coverage"]["conflicting_fixtures_removed"], 1)
+
     def test_competitions_have_isolated_history(self):
         rows = self.make_history()
         rows.append({"date": "2025-01-06", "home": "Alpha", "away": "Beta", "home_goals": 1, "away_goals": 0, "competition": "League B"})
@@ -109,6 +124,7 @@ class BacktestModelTests(unittest.TestCase):
         self.assertIsNotNone(report["metrics"]["brier_score_multiclass"])
         self.assertIsNotNone(report["metrics"]["log_loss"])
         self.assertIn("2025", report["by_calendar_year"])
+        self.assertIn("League A | 2025", report["by_competition_and_calendar_year"])
         self.assertFalse(report["model"]["production_model"])
         self.assertEqual(report["methodology"]["season_grouping"], "Calendar year, explicitly not a league-season identifier.")
 
