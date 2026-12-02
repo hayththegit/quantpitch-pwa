@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-02T05:23:35Z",
+  "updated_at": "2026-12-02T17:57:50Z",
   "source": "ESPN Scoreboard + football-data.org v4 + Football-Data.co.uk CSV",
   "stats_disclaimer": "Indicateurs estimes (buts/tirs), pas des donnees xG officielles.",
   "competitions_summary": {
-    "Premier League": 259,
+    "Premier League": 261,
     "La Liga": 243,
     "Bundesliga": 208,
     "Serie A": 251,
@@ -1070,6 +1070,149 @@
       "data_quality": "full"
     },
     {
+      "id": "espn-401879220",
+      "league": "Premier League",
+      "kickoff_utc": "2026-12-02T19:30:00Z",
+      "kickoff": "2026-12-02 19:30",
+      "status": "STATUS_SCHEDULED",
+      "home": "Hull City",
+      "away": "Nottingham Forest",
+      "home_xg": 1.59,
+      "home_xga": 1.23,
+      "away_xg": 1.41,
+      "away_xga": 1.71,
+      "league_home": 1.57,
+      "league_away": 1.23,
+      "fixture_source": "ESPN Scoreboard",
+      "stats_mode": "estimated_from_fd_csv",
+      "details": {
+        "home_form": [
+          "V",
+          "V",
+          "D",
+          "N",
+          "N"
+        ],
+        "away_form": [],
+        "home_goals": {
+          "played": 12,
+          "scored": 16,
+          "conceded": 13
+        },
+        "away_goals": {
+          "gf": 0,
+          "ga": 0,
+          "m": 0
+        },
+        "home_trends": {
+          "n": 5,
+          "over25": 2,
+          "btts": 3
+        },
+        "away_trends": {
+          "n": 0,
+          "over25": 0,
+          "btts": 0
+        },
+        "home_split": {
+          "form": [
+            "V",
+            "N",
+            "N",
+            "N",
+            "N"
+          ],
+          "goals": {
+            "gf": 9,
+            "ga": 5,
+            "m": 6
+          },
+          "trends": {
+            "n": 5,
+            "over25": 2,
+            "btts": 3
+          }
+        },
+        "away_split": {
+          "form": [],
+          "goals": {
+            "gf": 0,
+            "ga": 0,
+            "m": 0
+          },
+          "trends": {
+            "n": 0,
+            "over25": 0,
+            "btts": 0
+          }
+        },
+        "home_recent": [
+          {
+            "d": "2026-11-29",
+            "opp": "Crystal Palace",
+            "v": "E",
+            "gf": 3,
+            "ga": 2,
+            "r": "V"
+          },
+          {
+            "d": "2026-11-22",
+            "opp": "Brighton",
+            "v": "D",
+            "gf": 2,
+            "ga": 0,
+            "r": "V"
+          },
+          {
+            "d": "2026-11-07",
+            "opp": "Arsenal",
+            "v": "E",
+            "gf": 0,
+            "ga": 1,
+            "r": "D"
+          },
+          {
+            "d": "2026-10-31",
+            "opp": "Ipswich",
+            "v": "D",
+            "gf": 2,
+            "ga": 2,
+            "r": "N"
+          },
+          {
+            "d": "2026-10-25",
+            "opp": "Brentford",
+            "v": "D",
+            "gf": 1,
+            "ga": 1,
+            "r": "N"
+          }
+        ],
+        "away_recent": [],
+        "h2h": [],
+        "intel": {
+          "home_elo": 1668,
+          "away_elo": 1650,
+          "elo_diff": 18,
+          "league_rho": -0.052,
+          "home_ppm": 1.6,
+          "home_adj_ppm": 1.55,
+          "away_ppm": 1.5,
+          "away_adj_ppm": 1.5,
+          "confidence": 42,
+          "conf_label": "Volatile"
+        },
+        "pick": {
+          "pick_status": "BLOCKED_PICK",
+          "recommended_market": "Under 2.5",
+          "pick_reasons": [
+            "Historique incomplet (5/5, 0/5)"
+          ]
+        }
+      },
+      "data_quality": "partial"
+    },
+    {
       "id": "fd4-560664",
       "league": "Premier League",
       "kickoff_utc": "2026-12-02T19:30:00Z",
@@ -1211,6 +1354,215 @@
         }
       },
       "data_quality": "partial"
+    },
+    {
+      "id": "espn-401879219",
+      "league": "Premier League",
+      "kickoff_utc": "2026-12-02T19:30:00Z",
+      "kickoff": "2026-12-02 19:30",
+      "status": "STATUS_SCHEDULED",
+      "home": "Liverpool",
+      "away": "Sunderland",
+      "home_xg": 1.81,
+      "home_xga": 1.24,
+      "away_xg": 1.2,
+      "away_xga": 1.94,
+      "league_home": 1.57,
+      "league_away": 1.23,
+      "fixture_source": "ESPN Scoreboard",
+      "stats_mode": "estimated_from_fd_csv",
+      "details": {
+        "home_form": [
+          "N",
+          "V",
+          "V",
+          "D",
+          "V"
+        ],
+        "away_form": [
+          "D",
+          "N",
+          "V",
+          "D",
+          "N"
+        ],
+        "home_goals": {
+          "played": 88,
+          "scored": 168,
+          "conceded": 105
+        },
+        "away_goals": {
+          "played": 50,
+          "scored": 50,
+          "conceded": 67
+        },
+        "home_trends": {
+          "n": 5,
+          "over25": 2,
+          "btts": 2
+        },
+        "away_trends": {
+          "n": 5,
+          "over25": 1,
+          "btts": 1
+        },
+        "home_split": {
+          "form": [
+            "V",
+            "D",
+            "V",
+            "D",
+            "N"
+          ],
+          "goals": {
+            "gf": 84,
+            "ga": 42,
+            "m": 44
+          },
+          "trends": {
+            "n": 5,
+            "over25": 2,
+            "btts": 0
+          }
+        },
+        "away_split": {
+          "form": [
+            "N",
+            "D",
+            "D",
+            "D",
+            "N"
+          ],
+          "goals": {
+            "gf": 23,
+            "ga": 41,
+            "m": 25
+          },
+          "trends": {
+            "n": 5,
+            "over25": 2,
+            "btts": 3
+          }
+        },
+        "home_recent": [
+          {
+            "d": "2026-11-29",
+            "opp": "Everton",
+            "v": "E",
+            "gf": 1,
+            "ga": 1,
+            "r": "N"
+          },
+          {
+            "d": "2026-11-22",
+            "opp": "Man United",
+            "v": "D",
+            "gf": 4,
+            "ga": 0,
+            "r": "V"
+          },
+          {
+            "d": "2026-11-08",
+            "opp": "Crystal Palace",
+            "v": "E",
+            "gf": 3,
+            "ga": 1,
+            "r": "V"
+          },
+          {
+            "d": "2026-11-01",
+            "opp": "Arsenal",
+            "v": "D",
+            "gf": 0,
+            "ga": 1,
+            "r": "D"
+          },
+          {
+            "d": "2026-10-25",
+            "opp": "Brighton",
+            "v": "D",
+            "gf": 2,
+            "ga": 0,
+            "r": "V"
+          }
+        ],
+        "away_recent": [
+          {
+            "d": "2026-11-29",
+            "opp": "Tottenham",
+            "v": "D",
+            "gf": 0,
+            "ga": 2,
+            "r": "D"
+          },
+          {
+            "d": "2026-11-21",
+            "opp": "Aston Villa",
+            "v": "E",
+            "gf": 0,
+            "ga": 0,
+            "r": "N"
+          },
+          {
+            "d": "2026-11-08",
+            "opp": "Chelsea",
+            "v": "D",
+            "gf": 1,
+            "ga": 0,
+            "r": "V"
+          },
+          {
+            "d": "2026-10-31",
+            "opp": "Coventry",
+            "v": "E",
+            "gf": 1,
+            "ga": 3,
+            "r": "D"
+          },
+          {
+            "d": "2026-10-25",
+            "opp": "Leeds",
+            "v": "D",
+            "gf": 0,
+            "ga": 0,
+            "r": "N"
+          }
+        ],
+        "h2h": [
+          {
+            "d": "2026-02-11",
+            "h": "Sunderland",
+            "a": "Liverpool",
+            "hg": 0,
+            "ag": 1
+          },
+          {
+            "d": "2025-12-03",
+            "h": "Liverpool",
+            "a": "Sunderland",
+            "hg": 1,
+            "ag": 1
+          }
+        ],
+        "intel": {
+          "home_elo": 1754,
+          "away_elo": 1636,
+          "elo_diff": 118,
+          "league_rho": -0.052,
+          "home_ppm": 2.0,
+          "home_adj_ppm": 1.64,
+          "away_ppm": 1.0,
+          "away_adj_ppm": 1.29,
+          "confidence": 57,
+          "conf_label": "Modérée"
+        },
+        "pick": {
+          "pick_status": "LIVE_PICK",
+          "recommended_market": "1 (Liverpool)",
+          "pick_reasons": []
+        }
+      },
+      "data_quality": "full"
     },
     {
       "id": "fd4-560663",

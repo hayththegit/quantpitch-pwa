@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-02T05:26:24Z",
-  "total_tracked": 1310,
+  "updated_at": "2026-12-02T18:00:22Z",
+  "total_tracked": 1311,
   "total_settled": 45,
   "wins_all": 26,
   "winrate_all": 57.8,
@@ -12,7 +12,7 @@
   "winrate_full": 60.5,
   "by_quality": {
     "full": {
-      "tracked": 1308,
+      "tracked": 1309,
       "settled": 43,
       "wins": 26,
       "winrate": 60.5

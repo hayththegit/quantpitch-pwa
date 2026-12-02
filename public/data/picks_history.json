@@ -17027,6 +17027,19 @@
       "settled": false,
       "won": null,
       "score": null
+    },
+    "2026-12-02|liverpool|sunderland": {
+      "day": "2026-12-02",
+      "league": "Premier League",
+      "home": "Liverpool",
+      "away": "Sunderland",
+      "status": "LIVE_PICK",
+      "market": "1 (Liverpool)",
+      "confidence": 57,
+      "data_quality": "full",
+      "settled": false,
+      "won": null,
+      "score": null
     }
   }
 }
