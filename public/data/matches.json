@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-01T11:24:43Z",
+  "updated_at": "2026-12-02T05:23:35Z",
   "source": "ESPN Scoreboard + football-data.org v4 + Football-Data.co.uk CSV",
   "stats_disclaimer": "Indicateurs estimes (buts/tirs), pas des donnees xG officielles.",
   "competitions_summary": {
-    "Premier League": 260,
+    "Premier League": 259,
     "La Liga": 243,
     "Bundesliga": 208,
     "Serie A": 251,
@@ -11,7 +11,7 @@
     "Eredivisie": 181,
     "Liga Portugal": 200,
     "Jupiler Pro League": 0,
-    "Champions League": 54,
+    "Champions League": 59,
     "Europa League": 0,
     "Championship": 336,
     "Scottish Premiership": 6,
@@ -383,200 +383,6 @@
         }
       },
       "data_quality": "partial"
-    },
-    {
-      "id": "fd4-560668",
-      "league": "Premier League",
-      "kickoff_utc": "2026-12-01T20:00:00Z",
-      "kickoff": "2026-12-01 20:00",
-      "status": "TIMED",
-      "home": "Coventry City FC",
-      "away": "Ipswich Town FC",
-      "home_xg": 1.81,
-      "home_xga": 1.65,
-      "away_xg": 1.38,
-      "away_xga": 2.19,
-      "league_home": 1.57,
-      "league_away": 1.23,
-      "fixture_source": "football-data.org v4",
-      "stats_mode": "estimated_from_fd_csv",
-      "details": {
-        "home_form": [
-          "D",
-          "V",
-          "D",
-          "V",
-          "D"
-        ],
-        "away_form": [
-          "N",
-          "D",
-          "D",
-          "N",
-          "N"
-        ],
-        "home_goals": {
-          "played": 12,
-          "scored": 13,
-          "conceded": 24
-        },
-        "away_goals": {
-          "played": 50,
-          "scored": 53,
-          "conceded": 106
-        },
-        "home_trends": {
-          "n": 5,
-          "over25": 4,
-          "btts": 3
-        },
-        "away_trends": {
-          "n": 5,
-          "over25": 3,
-          "btts": 4
-        },
-        "home_split": {
-          "form": [
-            "V",
-            "V",
-            "D",
-            "V",
-            "D"
-          ],
-          "goals": {
-            "gf": 10,
-            "ga": 11,
-            "m": 6
-          },
-          "trends": {
-            "n": 5,
-            "over25": 4,
-            "btts": 3
-          }
-        },
-        "away_split": {
-          "form": [
-            "D",
-            "N",
-            "D",
-            "D",
-            "V"
-          ],
-          "goals": {
-            "gf": 31,
-            "ga": 53,
-            "m": 25
-          },
-          "trends": {
-            "n": 5,
-            "over25": 3,
-            "btts": 3
-          }
-        },
-        "home_recent": [
-          {
-            "d": "2026-11-28",
-            "opp": "Leeds",
-            "v": "E",
-            "gf": 0,
-            "ga": 3,
-            "r": "D"
-          },
-          {
-            "d": "2026-11-21",
-            "opp": "Crystal Palace",
-            "v": "D",
-            "gf": 3,
-            "ga": 2,
-            "r": "V"
-          },
-          {
-            "d": "2026-11-06",
-            "opp": "Everton",
-            "v": "E",
-            "gf": 1,
-            "ga": 3,
-            "r": "D"
-          },
-          {
-            "d": "2026-10-31",
-            "opp": "Sunderland",
-            "v": "D",
-            "gf": 3,
-            "ga": 1,
-            "r": "V"
-          },
-          {
-            "d": "2026-10-24",
-            "opp": "Fulham",
-            "v": "D",
-            "gf": 0,
-            "ga": 1,
-            "r": "D"
-          }
-        ],
-        "away_recent": [
-          {
-            "d": "2026-11-28",
-            "opp": "Aston Villa",
-            "v": "D",
-            "gf": 2,
-            "ga": 2,
-            "r": "N"
-          },
-          {
-            "d": "2026-11-21",
-            "opp": "Tottenham",
-            "v": "E",
-            "gf": 0,
-            "ga": 2,
-            "r": "D"
-          },
-          {
-            "d": "2026-11-08",
-            "opp": "Bournemouth",
-            "v": "D",
-            "gf": 1,
-            "ga": 2,
-            "r": "D"
-          },
-          {
-            "d": "2026-10-31",
-            "opp": "Hull",
-            "v": "E",
-            "gf": 2,
-            "ga": 2,
-            "r": "N"
-          },
-          {
-            "d": "2026-10-23",
-            "opp": "Nott'm Forest",
-            "v": "D",
-            "gf": 1,
-            "ga": 1,
-            "r": "N"
-          }
-        ],
-        "h2h": [],
-        "intel": {
-          "home_elo": 1624,
-          "away_elo": 1536,
-          "elo_diff": 88,
-          "league_rho": -0.052,
-          "home_ppm": 1.2,
-          "home_adj_ppm": 1.37,
-          "away_ppm": 0.6,
-          "away_adj_ppm": 1.32,
-          "confidence": 64,
-          "conf_label": "Modérée"
-        },
-        "pick": {
-          "pick_status": "LIVE_PICK",
-          "recommended_market": "Over 2.5",
-          "pick_reasons": []
-        }
-      },
-      "data_quality": "full"
     },
     {
       "id": "espn-401882698",
@@ -4339,9 +4145,9 @@
           "N"
         ],
         "home_goals": {
-          "played": 42,
-          "scored": 65,
-          "conceded": 59
+          "played": 41,
+          "scored": 63,
+          "conceded": 56
         },
         "away_goals": {
           "played": 44,
@@ -4518,9 +4324,9 @@
           }
         ],
         "intel": {
-          "home_elo": 1679,
-          "away_elo": 1690,
-          "elo_diff": -11,
+          "home_elo": 1682,
+          "away_elo": 1691,
+          "elo_diff": -9,
           "league_rho": -0.01,
           "home_ppm": 1.2,
           "home_adj_ppm": 1.31,
@@ -4533,7 +4339,7 @@
           "pick_status": "WATCH_PICK",
           "recommended_market": "Over 2.5",
           "pick_reasons": [
-            "Signal modéré (conf. 47/100, écart Elo 11)"
+            "Signal modéré (conf. 47/100, écart Elo 9)"
           ]
         }
       },
@@ -8548,8 +8354,8 @@
       "status": "STATUS_SCHEDULED",
       "home": "St. Louis CITY SC",
       "away": "LAFC",
-      "home_xg": 1.84,
-      "home_xga": 1.36,
+      "home_xg": 1.86,
+      "home_xga": 1.37,
       "away_xg": 1.39,
       "away_xga": 1.54,
       "league_home": 1.83,
@@ -8572,9 +8378,9 @@
           "N"
         ],
         "home_goals": {
-          "played": 42,
-          "scored": 74,
-          "conceded": 62
+          "played": 41,
+          "scored": 73,
+          "conceded": 61
         },
         "away_goals": {
           "played": 47,
@@ -8600,9 +8406,9 @@
             "V"
           ],
           "goals": {
-            "gf": 42,
-            "ga": 31,
-            "m": 21
+            "gf": 41,
+            "ga": 30,
+            "m": 20
           },
           "trends": {
             "n": 5,
@@ -8751,9 +8557,9 @@
           }
         ],
         "intel": {
-          "home_elo": 1692,
+          "home_elo": 1693,
           "away_elo": 1654,
-          "elo_diff": 38,
+          "elo_diff": 39,
           "league_rho": -0.01,
           "home_ppm": 1.2,
           "home_adj_ppm": 1.23,
@@ -8766,7 +8572,7 @@
           "pick_status": "WATCH_PICK",
           "recommended_market": "Over 2.5",
           "pick_reasons": [
-            "Signal modéré (conf. 49/100, écart Elo 38)"
+            "Signal modéré (conf. 49/100, écart Elo 39)"
           ]
         }
       },
@@ -8809,9 +8615,9 @@
           "conceded": 67
         },
         "away_goals": {
-          "played": 42,
-          "scored": 53,
-          "conceded": 57
+          "played": 41,
+          "scored": 52,
+          "conceded": 56
         },
         "home_trends": {
           "n": 5,
@@ -26240,6 +26046,97 @@
       "data_quality": "missing"
     },
     {
+      "id": "espn-401915372",
+      "league": "Champions League",
+      "kickoff_utc": "2026-12-08T17:45:00Z",
+      "kickoff": "2026-12-08 17:45",
+      "status": "STATUS_SCHEDULED",
+      "home": "Villarreal",
+      "away": "Sabah FK",
+      "home_xg": 1.87,
+      "home_xga": 1.34,
+      "away_xg": 1.22,
+      "away_xga": 1.5,
+      "league_home": 1.5,
+      "league_away": 1.22,
+      "fixture_source": "ESPN Scoreboard",
+      "stats_mode": "league_baseline",
+      "details": {
+        "home_form": [],
+        "away_form": [],
+        "home_goals": {
+          "gf": 0,
+          "ga": 0,
+          "m": 0
+        },
+        "away_goals": {
+          "gf": 0,
+          "ga": 0,
+          "m": 0
+        },
+        "home_trends": {
+          "n": 0,
+          "over25": 0,
+          "btts": 0
+        },
+        "away_trends": {
+          "n": 0,
+          "over25": 0,
+          "btts": 0
+        },
+        "home_split": {
+          "form": [],
+          "goals": {
+            "gf": 0,
+            "ga": 0,
+            "m": 0
+          },
+          "trends": {
+            "n": 0,
+            "over25": 0,
+            "btts": 0
+          }
+        },
+        "away_split": {
+          "form": [],
+          "goals": {
+            "gf": 0,
+            "ga": 0,
+            "m": 0
+          },
+          "trends": {
+            "n": 0,
+            "over25": 0,
+            "btts": 0
+          }
+        },
+        "home_recent": [],
+        "away_recent": [],
+        "h2h": [],
+        "intel": {
+          "home_elo": 1650,
+          "away_elo": 1650,
+          "elo_diff": 0,
+          "league_rho": -0.08,
+          "home_ppm": 1.5,
+          "home_adj_ppm": 1.5,
+          "away_ppm": 1.5,
+          "away_adj_ppm": 1.5,
+          "confidence": 35,
+          "conf_label": "Volatile"
+        },
+        "pick": {
+          "pick_status": "BLOCKED_PICK",
+          "recommended_market": "Under 2.5",
+          "pick_reasons": [
+            "Historique incomplet (0/5, 0/5)",
+            "Fiabilité faible (35/100)"
+          ]
+        }
+      },
+      "data_quality": "missing"
+    },
+    {
       "id": "fd4-575413",
       "league": "Champions League",
       "kickoff_utc": "2026-12-08T17:45:00Z",
@@ -27486,6 +27383,97 @@
       "data_quality": "full"
     },
     {
+      "id": "espn-401915289",
+      "league": "Champions League",
+      "kickoff_utc": "2026-12-08T20:00:00Z",
+      "kickoff": "2026-12-08 20:00",
+      "status": "STATUS_SCHEDULED",
+      "home": "AEK Athens",
+      "away": "Galatasaray",
+      "home_xg": 1.5,
+      "home_xga": 1.22,
+      "away_xg": 1.81,
+      "away_xga": 1.5,
+      "league_home": 1.5,
+      "league_away": 1.22,
+      "fixture_source": "ESPN Scoreboard",
+      "stats_mode": "estimated_from_fd_csv",
+      "details": {
+        "home_form": [],
+        "away_form": [],
+        "home_goals": {
+          "gf": 0,
+          "ga": 0,
+          "m": 0
+        },
+        "away_goals": {
+          "gf": 0,
+          "ga": 0,
+          "m": 0
+        },
+        "home_trends": {
+          "n": 0,
+          "over25": 0,
+          "btts": 0
+        },
+        "away_trends": {
+          "n": 0,
+          "over25": 0,
+          "btts": 0
+        },
+        "home_split": {
+          "form": [],
+          "goals": {
+            "gf": 0,
+            "ga": 0,
+            "m": 0
+          },
+          "trends": {
+            "n": 0,
+            "over25": 0,
+            "btts": 0
+          }
+        },
+        "away_split": {
+          "form": [],
+          "goals": {
+            "gf": 0,
+            "ga": 0,
+            "m": 0
+          },
+          "trends": {
+            "n": 0,
+            "over25": 0,
+            "btts": 0
+          }
+        },
+        "home_recent": [],
+        "away_recent": [],
+        "h2h": [],
+        "intel": {
+          "home_elo": 1650,
+          "away_elo": 1650,
+          "elo_diff": 0,
+          "league_rho": -0.08,
+          "home_ppm": 1.5,
+          "home_adj_ppm": 1.5,
+          "away_ppm": 1.5,
+          "away_adj_ppm": 1.5,
+          "confidence": 35,
+          "conf_label": "Volatile"
+        },
+        "pick": {
+          "pick_status": "BLOCKED_PICK",
+          "recommended_market": "Under 2.5",
+          "pick_reasons": [
+            "Historique incomplet (0/5, 0/5)",
+            "Fiabilité faible (35/100)"
+          ]
+        }
+      },
+      "data_quality": "missing"
+    },
+    {
       "id": "fd4-575419",
       "league": "Champions League",
       "kickoff_utc": "2026-12-08T20:00:00Z",
@@ -27500,6 +27488,97 @@
       "league_home": 1.5,
       "league_away": 1.22,
       "fixture_source": "football-data.org v4",
+      "stats_mode": "league_baseline",
+      "details": {
+        "home_form": [],
+        "away_form": [],
+        "home_goals": {
+          "gf": 0,
+          "ga": 0,
+          "m": 0
+        },
+        "away_goals": {
+          "gf": 0,
+          "ga": 0,
+          "m": 0
+        },
+        "home_trends": {
+          "n": 0,
+          "over25": 0,
+          "btts": 0
+        },
+        "away_trends": {
+          "n": 0,
+          "over25": 0,
+          "btts": 0
+        },
+        "home_split": {
+          "form": [],
+          "goals": {
+            "gf": 0,
+            "ga": 0,
+            "m": 0
+          },
+          "trends": {
+            "n": 0,
+            "over25": 0,
+            "btts": 0
+          }
+        },
+        "away_split": {
+          "form": [],
+          "goals": {
+            "gf": 0,
+            "ga": 0,
+            "m": 0
+          },
+          "trends": {
+            "n": 0,
+            "over25": 0,
+            "btts": 0
+          }
+        },
+        "home_recent": [],
+        "away_recent": [],
+        "h2h": [],
+        "intel": {
+          "home_elo": 1650,
+          "away_elo": 1650,
+          "elo_diff": 0,
+          "league_rho": -0.08,
+          "home_ppm": 1.5,
+          "home_adj_ppm": 1.5,
+          "away_ppm": 1.5,
+          "away_adj_ppm": 1.5,
+          "confidence": 35,
+          "conf_label": "Volatile"
+        },
+        "pick": {
+          "pick_status": "BLOCKED_PICK",
+          "recommended_market": "Under 2.5",
+          "pick_reasons": [
+            "Historique incomplet (0/5, 0/5)",
+            "Fiabilité faible (35/100)"
+          ]
+        }
+      },
+      "data_quality": "missing"
+    },
+    {
+      "id": "espn-401915288",
+      "league": "Champions League",
+      "kickoff_utc": "2026-12-08T20:00:00Z",
+      "kickoff": "2026-12-08 20:00",
+      "status": "STATUS_SCHEDULED",
+      "home": "AS Roma",
+      "away": "Sporting CP",
+      "home_xg": 2.64,
+      "home_xga": 1.23,
+      "away_xg": 1.22,
+      "away_xga": 1.5,
+      "league_home": 1.5,
+      "league_away": 1.22,
+      "fixture_source": "ESPN Scoreboard",
       "stats_mode": "league_baseline",
       "details": {
         "home_form": [],
@@ -27592,6 +27671,97 @@
       "league_away": 1.22,
       "fixture_source": "football-data.org v4",
       "stats_mode": "estimated_from_fd_csv",
+      "details": {
+        "home_form": [],
+        "away_form": [],
+        "home_goals": {
+          "gf": 0,
+          "ga": 0,
+          "m": 0
+        },
+        "away_goals": {
+          "gf": 0,
+          "ga": 0,
+          "m": 0
+        },
+        "home_trends": {
+          "n": 0,
+          "over25": 0,
+          "btts": 0
+        },
+        "away_trends": {
+          "n": 0,
+          "over25": 0,
+          "btts": 0
+        },
+        "home_split": {
+          "form": [],
+          "goals": {
+            "gf": 0,
+            "ga": 0,
+            "m": 0
+          },
+          "trends": {
+            "n": 0,
+            "over25": 0,
+            "btts": 0
+          }
+        },
+        "away_split": {
+          "form": [],
+          "goals": {
+            "gf": 0,
+            "ga": 0,
+            "m": 0
+          },
+          "trends": {
+            "n": 0,
+            "over25": 0,
+            "btts": 0
+          }
+        },
+        "home_recent": [],
+        "away_recent": [],
+        "h2h": [],
+        "intel": {
+          "home_elo": 1650,
+          "away_elo": 1650,
+          "elo_diff": 0,
+          "league_rho": -0.08,
+          "home_ppm": 1.5,
+          "home_adj_ppm": 1.5,
+          "away_ppm": 1.5,
+          "away_adj_ppm": 1.5,
+          "confidence": 35,
+          "conf_label": "Volatile"
+        },
+        "pick": {
+          "pick_status": "BLOCKED_PICK",
+          "recommended_market": "Under 2.5",
+          "pick_reasons": [
+            "Historique incomplet (0/5, 0/5)",
+            "Fiabilité faible (35/100)"
+          ]
+        }
+      },
+      "data_quality": "missing"
+    },
+    {
+      "id": "espn-401915284",
+      "league": "Champions League",
+      "kickoff_utc": "2026-12-08T20:00:00Z",
+      "kickoff": "2026-12-08 20:00",
+      "status": "STATUS_SCHEDULED",
+      "home": "Bayern Munich",
+      "away": "Slavia Prague",
+      "home_xg": 3.22,
+      "home_xga": 1.31,
+      "away_xg": 1.22,
+      "away_xga": 1.5,
+      "league_home": 1.5,
+      "league_away": 1.22,
+      "fixture_source": "ESPN Scoreboard",
+      "stats_mode": "league_baseline",
       "details": {
         "home_form": [],
         "away_form": [],
@@ -27864,6 +28034,97 @@
       "league_home": 1.5,
       "league_away": 1.22,
       "fixture_source": "football-data.org v4",
+      "stats_mode": "estimated_from_fd_csv",
+      "details": {
+        "home_form": [],
+        "away_form": [],
+        "home_goals": {
+          "gf": 0,
+          "ga": 0,
+          "m": 0
+        },
+        "away_goals": {
+          "gf": 0,
+          "ga": 0,
+          "m": 0
+        },
+        "home_trends": {
+          "n": 0,
+          "over25": 0,
+          "btts": 0
+        },
+        "away_trends": {
+          "n": 0,
+          "over25": 0,
+          "btts": 0
+        },
+        "home_split": {
+          "form": [],
+          "goals": {
+            "gf": 0,
+            "ga": 0,
+            "m": 0
+          },
+          "trends": {
+            "n": 0,
+            "over25": 0,
+            "btts": 0
+          }
+        },
+        "away_split": {
+          "form": [],
+          "goals": {
+            "gf": 0,
+            "ga": 0,
+            "m": 0
+          },
+          "trends": {
+            "n": 0,
+            "over25": 0,
+            "btts": 0
+          }
+        },
+        "home_recent": [],
+        "away_recent": [],
+        "h2h": [],
+        "intel": {
+          "home_elo": 1650,
+          "away_elo": 1650,
+          "elo_diff": 0,
+          "league_rho": -0.08,
+          "home_ppm": 1.5,
+          "home_adj_ppm": 1.5,
+          "away_ppm": 1.5,
+          "away_adj_ppm": 1.5,
+          "confidence": 35,
+          "conf_label": "Volatile"
+        },
+        "pick": {
+          "pick_status": "BLOCKED_PICK",
+          "recommended_market": "Under 2.5",
+          "pick_reasons": [
+            "Historique incomplet (0/5, 0/5)",
+            "Fiabilité faible (35/100)"
+          ]
+        }
+      },
+      "data_quality": "missing"
+    },
+    {
+      "id": "espn-401915287",
+      "league": "Champions League",
+      "kickoff_utc": "2026-12-08T20:00:00Z",
+      "kickoff": "2026-12-08 20:00",
+      "status": "STATUS_SCHEDULED",
+      "home": "Napoli",
+      "away": "Club Brugge",
+      "home_xg": 1.97,
+      "home_xga": 1.41,
+      "away_xg": 2.31,
+      "away_xga": 1.57,
+      "league_home": 1.5,
+      "league_away": 1.22,
+      "fixture_source": "ESPN Scoreboard",
       "stats_mode": "estimated_from_fd_csv",
       "details": {
         "home_form": [],

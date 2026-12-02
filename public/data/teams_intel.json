@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-01T11:26:46Z",
+  "updated_at": "2026-12-02T05:26:24Z",
   "clubs": [
     {
       "team": "Barcelona",
@@ -7731,10 +7731,10 @@
         "D",
         "V"
       ],
-      "played": 42,
+      "played": 41,
       "has_history": true,
-      "gf_pg": 1.55,
-      "ga_pg": 1.4,
+      "gf_pg": 1.54,
+      "ga_pg": 1.37,
       "over25_pct": 40,
       "btts_pct": 40,
       "split_goals": {
@@ -7980,16 +7980,16 @@
         "D",
         "D"
       ],
-      "played": 42,
+      "played": 41,
       "has_history": true,
-      "gf_pg": 1.76,
-      "ga_pg": 1.48,
+      "gf_pg": 1.78,
+      "ga_pg": 1.49,
       "over25_pct": 60,
       "btts_pct": 60,
       "split_goals": {
-        "gf": 42,
-        "ga": 31,
-        "m": 21
+        "gf": 41,
+        "ga": 30,
+        "m": 20
       },
       "recent": [
         {
@@ -8280,10 +8280,10 @@
         "D",
         "V"
       ],
-      "played": 42,
+      "played": 41,
       "has_history": true,
-      "gf_pg": 1.26,
-      "ga_pg": 1.36,
+      "gf_pg": 1.27,
+      "ga_pg": 1.37,
       "over25_pct": 60,
       "btts_pct": 60,
       "split_goals": {
@@ -8877,21 +8877,25 @@
     {
       "team": "AEK Athens",
       "league": "Champions League",
-      "adj_ppm": null,
+      "elo": 1650.0,
+      "adj_ppm": 1.5,
       "form": [],
       "played": 0,
       "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
+      "gf_pg": 0.0,
+      "ga_pg": 0.0,
+      "over25_pct": 0,
+      "btts_pct": 0,
+      "split_goals": {
+        "gf": 0,
+        "ga": 0,
+        "m": 0
+      },
       "recent": [],
       "rank": 31,
       "table_played": 5,
       "points": 3,
       "gd": -7,
-      "elo": 1650.0,
       "elo_source": "base"
     },
     {
@@ -9013,21 +9017,25 @@
     {
       "team": "Bayern Munich",
       "league": "Champions League",
-      "adj_ppm": null,
+      "elo": 1650.0,
+      "adj_ppm": 1.5,
       "form": [],
       "played": 0,
       "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
+      "gf_pg": 0.0,
+      "ga_pg": 0.0,
+      "over25_pct": 0,
+      "btts_pct": 0,
+      "split_goals": {
+        "gf": 0,
+        "ga": 0,
+        "m": 0
+      },
       "recent": [],
       "rank": 15,
       "table_played": 5,
       "points": 8,
       "gd": 6,
-      "elo": 1650.0,
       "elo_source": "base"
     },
     {
@@ -9097,21 +9105,25 @@
     {
       "team": "Club Brugge",
       "league": "Champions League",
-      "adj_ppm": null,
+      "elo": 1650.0,
+      "adj_ppm": 1.5,
       "form": [],
       "played": 0,
       "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
+      "gf_pg": 0.0,
+      "ga_pg": 0.0,
+      "over25_pct": 0,
+      "btts_pct": 0,
+      "split_goals": {
+        "gf": 0,
+        "ga": 0,
+        "m": 0
+      },
       "recent": [],
       "rank": 13,
       "table_played": 5,
       "points": 9,
       "gd": 1,
-      "elo": 1650.0,
       "elo_source": "base"
     },
     {
@@ -9345,21 +9357,25 @@
     {
       "team": "Galatasaray",
       "league": "Champions League",
-      "adj_ppm": null,
+      "elo": 1650.0,
+      "adj_ppm": 1.5,
       "form": [],
       "played": 0,
       "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
+      "gf_pg": 0.0,
+      "ga_pg": 0.0,
+      "over25_pct": 0,
+      "btts_pct": 0,
+      "split_goals": {
+        "gf": 0,
+        "ga": 0,
+        "m": 0
+      },
       "recent": [],
       "rank": 14,
       "table_played": 5,
       "points": 9,
       "gd": 0,
-      "elo": 1650.0,
       "elo_source": "base"
     },
     {
@@ -9825,21 +9841,25 @@
     {
       "team": "Slavia Prague",
       "league": "Champions League",
-      "adj_ppm": null,
+      "elo": 1650.0,
+      "adj_ppm": 1.5,
       "form": [],
       "played": 0,
       "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
+      "gf_pg": 0.0,
+      "ga_pg": 0.0,
+      "over25_pct": 0,
+      "btts_pct": 0,
+      "split_goals": {
+        "gf": 0,
+        "ga": 0,
+        "m": 0
+      },
       "recent": [],
       "rank": 35,
       "table_played": 5,
       "points": 1,
       "gd": -5,
-      "elo": 1650.0,
       "elo_source": "base"
     },
     {
@@ -9885,21 +9905,25 @@
     {
       "team": "Sporting CP",
       "league": "Champions League",
-      "adj_ppm": null,
+      "elo": 1650.0,
+      "adj_ppm": 1.5,
       "form": [],
       "played": 0,
       "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
+      "gf_pg": 0.0,
+      "ga_pg": 0.0,
+      "over25_pct": 0,
+      "btts_pct": 0,
+      "split_goals": {
+        "gf": 0,
+        "ga": 0,
+        "m": 0
+      },
       "recent": [],
       "rank": 9,
       "table_played": 5,
       "points": 10,
       "gd": 4,
-      "elo": 1650.0,
       "elo_source": "base"
     },
     {
@@ -11271,7 +11295,7 @@
         "m": 0
       },
       "recent": [],
-      "rank": 14,
+      "rank": 15,
       "table_played": 12,
       "points": 12,
       "gd": -5,
@@ -13900,10 +13924,10 @@
           "r": "D"
         }
       ],
-      "rank": 16,
-      "table_played": 12,
-      "points": 12,
-      "gd": -11,
+      "rank": 14,
+      "table_played": 13,
+      "points": 15,
+      "gd": -9,
       "elo_source": "csv_history"
     },
     {
@@ -18716,10 +18740,10 @@
           "r": "N"
         }
       ],
-      "rank": 15,
-      "table_played": 12,
+      "rank": 16,
+      "table_played": 13,
       "points": 12,
-      "gd": -7,
+      "gd": -9,
       "elo_source": "csv_history"
     },
     {
@@ -19128,24 +19152,24 @@
         },
         {
           "rank": 14,
+          "team": "Coventry City",
+          "played": 13,
+          "points": 15,
+          "gd": -9
+        },
+        {
+          "rank": 15,
           "team": "Nottingham Forest",
           "played": 12,
           "points": 12,
           "gd": -5
         },
         {
-          "rank": 15,
-          "team": "Ipswich Town",
-          "played": 12,
-          "points": 12,
-          "gd": -7
-        },
-        {
           "rank": 16,
-          "team": "Coventry City",
-          "played": 12,
+          "team": "Ipswich Town",
+          "played": 13,
           "points": 12,
-          "gd": -11
+          "gd": -9
         },
         {
           "rank": 17,
