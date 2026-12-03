@@ -1,4 +1,4 @@
-name: Daily Free xG Data Sync
+name: Daily Football Data Sync
 
 on:
   schedule:
@@ -9,6 +9,7 @@ on:
     branches:
       - main
     paths:
+      - "scripts/fetch_xg.py"
       - "scripts/fetch_teams_intel.py"
       - "scripts/match_details.py"
       - ".github/workflows/update-xg.yml"
@@ -28,25 +29,22 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Fetch multi-source fixtures & estimated stats
+      - name: Fetch multi-source fixtures and statistics
         env:
           FOOTBALL_DATA_TOKEN: ${{ secrets.FOOTBALL_DATA_TOKEN }}
         run: python3 scripts/fetch_xg.py
 
-      - name: Fetch clubs intel, standings & top scorers
+      - name: Fetch club intelligence, standings and top scorers
         run: python3 scripts/fetch_teams_intel.py
 
-      - name: Auto-settle signals against ESPN final scores
-        run: python3 scripts/settle_results.py
-
-      - name: Commit updated data files
+      - name: Commit updated football data
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add public/data/
+          git add public/data/matches.json public/data/teams_intel.json
           if git diff --staged --quiet; then
-            echo "No changes to public/data/"
+            echo "No changes to publish"
           else
-            git commit -m "chore(data): sync 18 leagues, clubs intel & auto-settlement"
+            git commit -m "chore(data): sync fixtures and club intelligence"
             git push
           fi

@@ -1,550 +1,264 @@
 (function () {
   let allOptions = [];
   let selectedDay = '';
+  let historyTab = 'h2h';
 
-  const badge = (r) => {
-    const c = r === 'W' ? '#16a34a' : r === 'D' ? '#d97706' : '#dc2626';
-    const l = r === 'W' ? 'V' : r === 'D' ? 'N' : 'D';
-    return `<span style="display:inline-block;width:20px;height:20px;line-height:20px;text-align:center;border-radius:4px;background:${c};color:#fff;font-size:11px;font-weight:700;margin-right:3px;">${l}</span>`;
-  };
+  const host = () => document.getElementById('qp-match-details');
+  const esc = value => String(value ?? '').replace(/[&<>"']/g, character => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  })[character]);
 
-  function extractDay(text) {
-    const m = (text || "").match(/(\d{4}-\d{2}-\d{2})/);
-    return m ? m[1] : "";
-  }
-  let qpCurrentMatch = null;
-  let qpSplitMode = 'global';
-  let qpHistTab = 'h2h';
-
-  function qpShort(name) {
-    return (name || '').replace(/^(FC|CF|RC|Real|Sporting|Atletico|AS|AC|US|OGC|OSC|AJ|Stade|Olympique)\s+/i, '').replace(/^Rayo\s+/i, '').slice(0, 14);
+  function formatNumber(value, digits = 2) {
+    if (value === null || value === undefined || value === '') return 'N/D';
+    const number = Number(value);
+    return Number.isFinite(number) ? number.toFixed(digits) : 'N/D';
   }
 
-  function qpNormRes(r) {
-    if (r === 'W' || r === 'V') return 'V';
-    if (r === 'D' || r === 'N') return 'N';
-    return 'D';
-  }
-
-  function qpBadge(r) {
-    const code = qpNormRes(r);
-    const bg = code === 'V' ? '#10b981' : (code === 'N' ? '#f59e0b' : '#ef4444');
-    return `<span style="display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:4px;background:${bg};color:#0b1120;font-weight:800;font-size:11px;">${code}</span>`;
-  }
-
-  function qpTrendsText(t) {
-    if (!t || !t.n) return 'Tendances: N/D';
-    return `O2.5: ${t.over25}/${t.n} · BTTS: ${t.btts}/${t.n}`;
-  }
-
-  function qpGoalsText(g) {
-    if (!g) return '<span style="color:#64748b;">Aucune donnée de buts</span>';
-    const m = Number(g.played ?? g.m ?? 0);
-    const gf = Number(g.scored ?? g.gf ?? 0);
-    const ga = Number(g.conceded ?? g.ga ?? 0);
-    if (!m) return '<span style="color:#64748b;">0 match enregistré</span>';
-    const avgF = (gf / m).toFixed(2);
-    const avgA = (ga / m).toFixed(2);
+  function provenanceHtml(match) {
+    const provenance = match.data_provenance || {};
+    const team = provenance.team_metrics || {};
+    const baseline = provenance.league_baseline || {};
+    const history = provenance.history || {};
+    const fixture = provenance.fixture?.source || match.fixture_source || 'N/D';
+    const sourceSample = item => item?.source
+      ? esc(item.source) + ' · ' + esc(item.sample_matches ?? 'N/D') + ' matchs'
+      : 'N/D';
+    const baselineText = baseline.source
+      ? esc(baseline.source) + ' · ' + esc(baseline.sample_matches ?? 'N/D') + ' matchs'
+      : 'N/D';
+    const historyText = history.status === 'available'
+      ? 'Football-Data.co.uk · ' + esc(history.valid_matches ?? 'N/D') + ' matchs valides'
+      : history.status === 'schema_mismatch'
+        ? 'Format de source incompatible'
+        : history.status === 'no_valid_matches'
+          ? 'Aucun match historique valide'
+          : 'Historique indisponible';
+    const labels = {
+      home_observed_xg_missing: 'xG domicile indisponible',
+      away_observed_xg_missing: 'xG extérieur indisponible',
+      home_observed_xg_low_sample: 'Échantillon xG domicile faible',
+      away_observed_xg_low_sample: 'Échantillon xG extérieur faible',
+      league_home_baseline_missing: 'Moyenne de buts domicile indisponible',
+      league_away_baseline_missing: 'Moyenne de buts extérieur indisponible',
+      league_baseline_source_partial: 'Source de moyenne de ligue partiellement invalide',
+      home_history_missing: 'Historique domicile absent',
+      away_history_missing: 'Historique extérieur absent',
+      home_history_low_sample: 'Historique domicile limité',
+      away_history_low_sample: 'Historique extérieur limité',
+      history_matches_missing: 'Historique global absent',
+      history_invalid_dates_present: 'Dates historiques invalides écartées',
+      history_invalid_scores_present: 'Scores historiques invalides écartés',
+      history_source_partial: 'Source historique partiellement indisponible',
+      history_schema_mismatch: 'Format CSV historique incompatible',
+      history_enrichment_failed: 'Enrichissement historique en échec'
+    };
+    const flags = (match.quality_flags || []).map(flag => esc(labels[flag] || flag));
     return `
-      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px;">
-        <span style="padding:2px 6px;border-radius:5px;background:rgba(16,185,129,0.12);color:#34d399;font-weight:700;font-size:11px;">Marqués : ${avgF}/m</span>
-        <span style="padding:2px 6px;border-radius:5px;background:rgba(248,113,113,0.12);color:#fca5a5;font-weight:700;font-size:11px;">Encaissés : ${avgA}/m</span>
-      </div>
-      <div style="font-size:10px;color:#94a3b8;">Archive (${m} matchs) : ${gf} marqués · ${ga} encaissés</div>`;
+      <section class="history-note">
+        <strong>Provenance et qualité des données</strong>
+        <div>Rencontre : ${esc(fixture)}</div>
+        <div>xG/xGA historiques — domicile : ${sourceSample(team.home)} · extérieur : ${sourceSample(team.away)}</div>
+        <div>Moyennes observées de la compétition : ${baselineText}</div>
+        <div>Historique : ${historyText}</div>
+        <div>Indicateurs qualité : ${flags.length ? flags.join(' · ') : 'aucun indicateur de manque signalé'}</div>
+      </section>`;
   }
 
-  function decorateMarkets() {
-    if (!qpCurrentMatch || !qpCurrentMatch.details) return;
-    const d = qpCurrentMatch.details;
-    const ht = qpSplitMode === 'venue' && d.home_split ? d.home_split.trends : d.home_trends;
-    const at = qpSplitMode === 'venue' && d.away_split ? d.away_split.trends : d.away_trends;
-    if (!ht || !at || !ht.n || !at.n) return;
-
-    const root = document.body;
-    root.querySelectorAll('*').forEach(labelEl => {
-      if (labelEl.children.length > 0 && !labelEl.querySelector('.qp-real-badge')) return;
-      const ownTxt = Array.from(labelEl.childNodes).filter(n => n.nodeType === 3).map(n => n.textContent).join('');
-      const isO25 = ownTxt.includes('Over 2.5 Buts');
-      const isBtts = ownTxt.includes('BTTS Oui (GG)');
-      if (!isO25 && !isBtts) return;
-      const row = labelEl.parentElement || labelEl;
-      const txt = row.textContent || '';
-
-      const hVal = isO25 ? ht.over25 : ht.btts;
-      const aVal = isO25 ? at.over25 : at.btts;
-      const realRate = (hVal + aVal) / (ht.n + at.n);
-      const pm = txt.match(/(\d+(?:\.\d+)?)\s*%/);
-      const modelProb = pm ? parseFloat(pm[1]) : 50;
-
-      let bg = 'rgba(148,163,184,0.14)', fg = '#94a3b8';
-      if ((modelProb >= 55 && realRate >= 0.6) || (modelProb < 45 && realRate <= 0.4)) {
-        bg = 'rgba(16,185,129,0.16)'; fg = '#34d399';
-      } else if ((modelProb >= 55 && realRate <= 0.4) || (modelProb < 45 && realRate >= 0.6)) {
-        bg = 'rgba(245,158,11,0.16)'; fg = '#fbbf24';
-      }
-
-      let badge = labelEl.querySelector('.qp-real-badge');
-      if (!badge) {
-        badge = document.createElement('span');
-        badge.className = 'qp-real-badge';
-        labelEl.appendChild(badge);
-      }
-      badge.style.cssText = `display:inline-block;margin-left:6px;padding:1px 6px;border-radius:999px;font-size:10px;font-weight:700;background:${bg};color:${fg};vertical-align:middle;`;
-      const nextTxt = `Réel: ${hVal}/${ht.n} · ${aVal}/${at.n}`;
-      if (badge.textContent !== nextTxt) badge.textContent = nextTxt;
-    });
+  function formHtml(form) {
+    if (!Array.isArray(form) || !form.length) return '<span class="helper-text">N/D</span>';
+    return form.map(result => {
+      const normalized = result === 'V' || result === 'W' ? 'V' : (result === 'N' ? 'N' : 'D');
+      const bg = normalized === 'V' ? 'rgba(16,185,129,.18)' : normalized === 'N' ? 'rgba(245,158,11,.18)' : 'rgba(248,113,113,.18)';
+      const color = normalized === 'V' ? '#34d399' : normalized === 'N' ? '#fbbf24' : '#f87171';
+      return '<span style="display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:5px;margin-right:3px;background:' + bg + ';color:' + color + ';font-weight:800;">' + normalized + '</span>';
+    }).join('');
   }
 
-  let qpSignalsOpen = true;
-
-  function qpDcScan(m) {
-    const rho = m.details?.intel?.league_rho;
-    const model = window.QPModel.computeMatchModel({
-      homeXg: m.home_xg, homeXga: m.home_xga,
-      awayXg: m.away_xg, awayXga: m.away_xga,
-      leagueHome: m.league_home, leagueAway: m.league_away,
-      rho: Number.isFinite(rho) ? rho : -0.08
-    });
-    return { p1: model.p1, px: model.px, p2: model.p2, lambdaH: model.lambdaH, lambdaA: model.lambdaA, po25: model.o25, pu25: model.u25, pbtts: model.bttsYes };
-  }
-
-  function qpSelectMatch(idx) {
-    const selects = document.querySelectorAll('select');
-    const sel = document.getElementById('matchSelect') || selects[1];
-    if (!sel) return;
-    if (!Array.from(sel.options).some(o => Number(o.value) === idx) && selects[0]) {
-      selects[0].selectedIndex = 0;
-      selects[0].dispatchEvent(new Event('change', { bubbles: true }));
+  function goalHtml(goals) {
+    const played = Number(goals?.played ?? goals?.m ?? 0);
+    const gf = Number(goals?.scored ?? goals?.gf ?? 0);
+    const ga = Number(goals?.conceded ?? goals?.ga ?? 0);
+    if (!Number.isFinite(played) || played <= 0 || !Number.isFinite(gf) || !Number.isFinite(ga)) {
+      return '<div class="helper-text">Statistiques de buts historiques indisponibles.</div>';
     }
-    sel.value = String(idx);
-    sel.dispatchEvent(new Event('change', { bubbles: true }));
-    const card = document.getElementById('qp-match-details');
-    if (card) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    return '<div class="history-kpis history-kpis-two">' +
+      '<div class="history-kpi"><strong>' + formatNumber(gf / played) + '</strong><span>buts marqués / match</span></div>' +
+      '<div class="history-kpi"><strong>' + formatNumber(ga / played) + '</strong><span>buts encaissés / match</span></div>' +
+      '</div><div class="helper-text">' + played + ' matchs référencés · ' + gf + ' buts marqués · ' + ga + ' encaissés</div>';
   }
 
-  function qpEscape(value) {
-    return String(value ?? '').replace(/[&<>"']/g, (char) => ({
-      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-    })[char]);
+  function trendsHtml(trends) {
+    if (!trends || !Number.isFinite(Number(trends.n)) || Number(trends.n) <= 0) {
+      return '<div class="helper-text">Tendances historiques : N/D</div>';
+    }
+    const n = Number(trends.n);
+    return '<div class="helper-text">Sur ' + n + ' matchs observés : Over 2,5 ' +
+      Number(trends.over25 || 0) + '/' + n + ' · BTTS ' + Number(trends.btts || 0) + '/' + n + '</div>';
   }
 
-  function renderTopSignals() {
-    if (typeof loadedMatches === 'undefined' || !Array.isArray(loadedMatches)) return;
-    const host = document.getElementById('qp-top-signals') || (() => {
-      const card = document.createElement('section');
-      card.id = 'qp-top-signals';
-      card.className = 'card';
-      card.style.marginBottom = '14px';
-      const analyze = document.getElementById('tab-analyze');
-      const anchor = analyze && analyze.querySelector('.card');
-      if (anchor) anchor.insertAdjacentElement('afterend', card);
-      return card;
-    })();
-    if (!host) return;
+  function historyRows(match, details) {
+    if (historyTab === 'h2h') {
+      const rows = details.h2h || [];
+      if (!rows.length) return '<div class="helper-text">Aucune confrontation directe récente dans l’archive.</div>';
+      return rows.map(row => {
+        const score = row.score ?? row.s ?? (row.hg != null && row.ag != null ? row.hg + '-' + row.ag : 'N/D');
+        return '<div class="history-row"><span class="history-sample">' + esc(row.d || row.date || 'N/D') +
+          '</span><span class="history-team">' + esc(row.h || row.home || match.home) + ' — ' +
+          esc(row.a || row.away || match.away) + '</span><strong class="history-rate">' + esc(score) + '</strong></div>';
+      }).join('');
+    }
+    const isHome = historyTab === 'home';
+    const list = isHome ? (details.home_recent || []) : (details.away_recent || []);
+    const teamName = isHome ? match.home : match.away;
+    if (!list.length) return '<div class="helper-text">Aucun match récent exploitable pour ce profil.</div>';
+    return '<div class="helper-text">Historique récent toutes compétitions — ' + esc(teamName) + '</div>' +
+      list.map(row => '<div class="history-row">' +
+        '<span class="history-sample">' + esc(row.d || 'N/D') + '</span>' +
+        '<span class="history-team">' + esc(row.opp || 'Adversaire N/D') + ' · ' + esc(row.v === 'D' ? 'domicile' : 'extérieur') + '</span>' +
+        '<strong class="history-rate">' + esc(row.gf ?? 'N/D') + '-' + esc(row.ga ?? 'N/D') + '</strong>' +
+      '</div>').join('');
+  }
 
-    const scheduled = loadedMatches.filter((match) => {
-      const status = String(match.status || '').toUpperCase();
-      return ['SCHEDULED', 'TIMED', 'STATUS_SCHEDULED', 'STATUS_PRE_EVENT'].includes(status);
-    });
-    const dayInput = document.querySelector('#qp-date-picker');
-    const day = selectedDay || (dayInput && dayInput.value) ||
-      scheduled.map((m) => (m.kickoff_utc || m.kickoff || '').slice(0, 10)).filter(Boolean).sort()[0] || '';
-    if (!day) {
-      host.innerHTML = '<div class="card-header"><span class="card-title">COMPARAISON PRÉ-MATCH</span></div><div class="qp-empty-state">Aucune rencontre programmée à comparer.</div>';
+  function renderDetails(match) {
+    const target = host();
+    if (!target) return;
+    if (!match) {
+      target.innerHTML = '<div class="card-header"><span class="card-title">HISTORIQUE ET STATISTIQUES OBSERVÉES</span></div><div class="qp-empty-state">Aucune rencontre sélectionnée.</div>';
       return;
     }
-
-    const ranked = [];
-    scheduled.forEach((match, index) => {
-      if ((match.kickoff_utc || match.kickoff || '').slice(0, 10) !== day) return;
-      if (match.data_quality !== 'full') return;
-      const details = match.details || {};
-      const homeSample = Array.isArray(details.home_recent) ? details.home_recent.length : 0;
-      const awaySample = Array.isArray(details.away_recent) ? details.away_recent.length : 0;
-      if (homeSample < 5 || awaySample < 5) return;
-      const model = window.QPModel.computeMatchModel({
-        homeXg: match.home_xg, homeXga: match.home_xga,
-        awayXg: match.away_xg, awayXga: match.away_xga,
-        leagueHome: match.league_home, leagueAway: match.league_away,
-        rho: Number.isFinite(details.intel?.league_rho) ? details.intel.league_rho : -0.08
-      });
-      const outcomes = [
-        { label: '1 · Domicile', probability: model.p1 },
-        { label: 'X · Nul', probability: model.px },
-        { label: '2 · Extérieur', probability: model.p2 }
-      ].sort((a, b) => b.probability - a.probability);
-      const sum = outcomes.reduce((total, outcome) => total + outcome.probability, 0);
-      if (!outcomes.every((outcome) => Number.isFinite(outcome.probability)) || Math.abs(sum - 1) > 0.001) return;
-      const gap = outcomes[0].probability - outcomes[1].probability;
-      if (gap < 0.08) return;
-      ranked.push({ match, index, model, outcomes, gap, homeSample, awaySample });
-    });
-    ranked.sort((a, b) => b.gap - a.gap ||
-      Math.abs(Number(b.match.details?.intel?.elo_diff) || 0) - Math.abs(Number(a.match.details?.intel?.elo_diff) || 0) ||
-      String(a.match.home || '').localeCompare(String(b.match.home || ''), 'fr'));
-    const visible = ranked.slice(0, 6);
-    const dayLabel = day.slice(8, 10) + '/' + day.slice(5, 7);
-    host.innerHTML = `
-      <div class="card-header"><span class="card-title">COMPARAISON PRÉ-MATCH · ${dayLabel} (${visible.length})</span></div>
-      <p class="helper-text">Comparaison des probabilités 1/X/2 du même modèle que l’analyse du match. Filtre opérationnel : écart d’au moins 8 points, données complètes et 5 matchs récents par équipe. Ce seuil n’est pas calibré statistiquement et ne constitue pas une recommandation.</p>
-      ${visible.length ? visible.map(({ match, index, outcomes, gap, homeSample, awaySample }) => {
-        const rawTime = (match.kickoff_utc || match.kickoff || '').slice(11, 16);
-        const time = match.kickoff_time_estimated || !rawTime ? 'Horaire à confirmer' : rawTime + ' UTC';
-        const elo = Number(match.details?.intel?.elo_diff);
-        const eloText = Number.isFinite(elo) ? (elo > 0 ? '+' : '') + Math.round(elo) : 'N/D';
-        const probs = outcomes.map((outcome) => `${outcome.label}: ${(outcome.probability * 100).toFixed(1)} %`).join(' · ');
-        return `<button type="button" class="qp-signal-card" data-qp-idx="${loadedMatches.indexOf(match)}" style="display:block;width:100%;text-align:left;padding:10px;margin:7px 0;border-radius:8px;background:#0b1220;border:1px solid #1e293b;color:inherit;cursor:pointer;">
-          <strong>${qpEscape(match.home)} — ${qpEscape(match.away)}</strong>
-          <div class="helper-text">${qpEscape(time)} · ${qpEscape(match.league || 'Compétition non indiquée')}</div>
-          <div>${qpEscape(probs)}</div>
-          <div class="helper-text">Écart principal : +${(gap * 100).toFixed(1)} points · Elo : ${qpEscape(eloText)} · Échantillon : ${homeSample}/${awaySample}</div>
-          <div class="helper-text">Source : ${qpEscape(match.fixture_source || 'Source non indiquée')}</div>
-        </button>`;
-      }).join('') : '<div class="qp-empty-state">Aucune rencontre ne répond aux critères de comparaison pour cette date.</div>'}
-    `;
-    host.querySelectorAll('[data-qp-idx]').forEach((card) => {
-      card.addEventListener('click', () => {
-        const match = loadedMatches[Number(card.dataset.qpIdx)];
-        if (match && typeof window.selectMatchById === 'function') {
-          window.selectMatchById(match.id);
-          document.getElementById('tab-analyze')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
+    const details = match.details || {};
+    const homeGoals = details.home_goals || {};
+    const awayGoals = details.away_goals || {};
+    const homeTrends = details.home_trends || {};
+    const awayTrends = details.away_trends || {};
+    const intel = details.intel || {};
+    target.innerHTML = `
+      <div class="card-header"><span class="card-title">HISTORIQUE OBSERVÉ · ${esc(match.home)} — ${esc(match.away)}</span></div>
+      <div class="helper-text">${esc(match.league || 'Compétition non indiquée')} · ${esc(match.kickoff_utc || match.kickoff || 'Date non vérifiée')}</div>
+      ${provenanceHtml(match)}
+      <div class="history-panel">
+        <div class="history-panel-heading">Forme historique — cinq derniers matchs disponibles</div>
+        <div class="grid-2">
+          <div><strong>${esc(match.home)}</strong><div style="margin:6px 0;">${formHtml(details.home_form)}</div>${goalHtml(homeGoals)}${trendsHtml(homeTrends)}</div>
+          <div><strong>${esc(match.away)}</strong><div style="margin:6px 0;">${formHtml(details.away_form)}</div>${goalHtml(awayGoals)}${trendsHtml(awayTrends)}</div>
+        </div>
+        <div class="history-panel-heading" style="margin-top:14px;">Repères Elo historiques</div>
+        <div class="history-kpis history-kpis-two">
+          <div class="history-kpi"><strong>${intel.home_elo == null ? 'N/D' : formatNumber(intel.home_elo, 0)}</strong><span>Elo domicile</span></div>
+          <div class="history-kpi"><strong>${intel.away_elo == null ? 'N/D' : formatNumber(intel.away_elo, 0)}</strong><span>Elo extérieur</span></div>
+        </div>
+        <p class="helper-text">Les valeurs présentées décrivent uniquement des rencontres déjà observées. Elles ne constituent pas une estimation du résultat de cette rencontre.</p>
+      </div>
+      <div class="history-panel">
+        <div class="history-panel-heading">Archives des rencontres</div>
+        <div style="display:flex;gap:6px;margin:8px 0;flex-wrap:wrap;">
+          <button type="button" class="btn btn-secondary" data-history-tab="h2h">Confrontations directes</button>
+          <button type="button" class="btn btn-secondary" data-history-tab="home">${esc(match.home)} (5)</button>
+          <button type="button" class="btn btn-secondary" data-history-tab="away">${esc(match.away)} (5)</button>
+        </div>
+        <div id="qp-history-rows">${historyRows(match, details)}</div>
+      </div>`;
+    target.querySelectorAll('[data-history-tab]').forEach(button => {
+      button.addEventListener('click', () => {
+        historyTab = button.dataset.historyTab;
+        renderDetails(match);
       });
     });
   }
 
-  let qpHelpOpen = false;
-
-  let qpHasExplicitMatch = false;
-  window.addEventListener('quantpitch:manual-run', (ev) => {
-    qpHasExplicitMatch = false;
-    qpCurrentMatch = null;
-    const d = (ev && ev.detail) || {};
-    const host = document.getElementById('qp-match-details-card');
-    if (host) {
-      host.innerHTML = `<div class="card-header"><span class="card-title">FORME, BUTS & HISTORIQUE</span></div><div class="qp-empty-state">Analyse manuelle (${d.home || 'Domicile'} vs ${d.away || 'Extérieur'}) — sélectionne un match du calendrier pour afficher l'historique complet et la forme.</div>`;
-    }
-  });
-  window.addEventListener('quantpitch:match-selected', () => {
-    qpHasExplicitMatch = true;
-  });
-  window.addEventListener('quantpitch:match-cleared', () => {
-    qpHasExplicitMatch = false;
-    qpCurrentMatch = null;
-    const host = document.getElementById('qp-match-details-card');
-    if (host) host.innerHTML = `<div class="card-header"><span class="card-title">FORME, BUTS & HISTORIQUE</span></div><div class="qp-empty-state">Aucun match sélectionné. Choisis un match pour afficher la lecture, la forme et l'historique.</div>`;
-  });
-
-  function qpBuildStory(m, d) {
-    const it = d.intel || {};
-    const st = qpDcScan(m);
-    const diff = it.elo_diff || 0;
-    const hN = qpShort(m.home), aN = qpShort(m.away);
-    let force = `Match équilibré sur le papier entre ${hN} et ${aN}`;
-    if (diff >= 90) force = `${hN} part net favori à domicile (écart Elo +${diff})`;
-    else if (diff >= 35) force = `Léger avantage pour ${hN} à domicile (+${diff} Elo)`;
-    else if (diff <= -90) force = `${aN} supérieur sur le papier malgré le déplacement (+${-diff} Elo)`;
-    else if (diff <= -35) force = `Léger avantage visiteur pour ${aN} (+${-diff} Elo)`;
-
-    const totG = (st.lambdaH + st.lambdaA).toFixed(1);
-    let pace = `Rythme modéré (${totG} buts attendus)`;
-    if (st.po25 >= 0.65) pace = `Rencontre annoncée ouverte (${totG} buts attendus, Over 2.5 à ${(st.po25 * 100).toFixed(0)}%)`;
-    else if (st.pu25 >= 0.62) pace = `Match fermé attendu (${totG} buts estimés, Under 2.5 à ${(st.pu25 * 100).toFixed(0)}%)`;
-    if (st.pbtts >= 0.65) pace += ` avec deux attaques capables de marquer (BTTS ${(st.pbtts * 100).toFixed(0)}%)`;
-
-    const c = it.confidence ?? 50;
-    const risk = c >= 72
-      ? `Indice interne élevé (${c}/100) : ce repère décrit la régularité récente, pas une probabilité calibrée.`
-      : (c >= 52
-        ? `Indice interne modéré (${c}/100) : repère descriptif non calibré.`
-        : `Indice interne volatil (${c}/100) : résultats récents irréguliers, ce repère ne garantit aucun résultat.`);
-
-    return `${force}. ${pace}. ${risk}`;
-  }
-
-  function qpDynTag(ppm) {
-    if (typeof ppm !== 'number') return '-';
-    if (ppm >= 1.85) return `En forme (${ppm})`;
-    if (ppm >= 1.35) return `Solide (${ppm})`;
-    return `En peine (${ppm})`;
-  }
-
-  function qpSyncRho(m) {
-    const r = m && m.details && m.details.intel && m.details.intel.league_rho;
-    if (typeof r !== 'number' || Number.isNaN(r)) return;
-    if (typeof settings !== 'undefined' && settings.rho !== r) {
-      settings.rho = r;
-      const inp = document.getElementById('set-rho');
-      if (inp) inp.value = r;
-      if (typeof runAnalysis === 'function') runAnalysis();
-    }
-  }
-
-  function renderDetails(m) {
-    qpCurrentMatch = m;
-    qpSyncRho(m);
-    setTimeout(() => renderTopSignals(), 20);
-    const host = document.getElementById('qp-match-details') || (() => {
-      const c = document.createElement('div');
-      c.id = 'qp-match-details';
-      c.className = 'card';
-      c.style.marginBottom = '14px';
-      const selRef = document.getElementById('matchSelect') || document.querySelectorAll('select')[1];
-      const anchor = (selRef && selRef.closest('.card')) || document.querySelector('.card');
-      if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(c, anchor.nextSibling);
-      return c;
-      const mo = new MutationObserver(() => decorateMarkets());
-  if (document.body) mo.observe(document.body, { childList: true, subtree: true });
-})();
-    if (!host) return;
-    if (!m || !m.details) { host.style.display = 'none'; return; }
-    host.style.display = '';
-    const d = m.details;
-
-    const useSplit = qpSplitMode === 'venue' && d.home_split && d.away_split;
-    const hForm = useSplit ? d.home_split.form : (d.home_form || []);
-    const aForm = useSplit ? d.away_split.form : (d.away_form || []);
-    const hGoals = useSplit ? d.home_split.goals : d.home_goals;
-    const aGoals = useSplit ? d.away_split.goals : d.away_goals;
-    const hTrends = useSplit ? d.home_split.trends : d.home_trends;
-    const aTrends = useSplit ? d.away_split.trends : d.away_trends;
-
-    const btnStyle = (active) => active
-      ? 'padding:3px 8px;border-radius:6px;border:1px solid #10b981;background:rgba(16,185,129,0.16);color:#34d399;font-size:11px;font-weight:700;cursor:pointer;'
-      : 'padding:3px 8px;border-radius:6px;border:1px solid #1e293b;background:transparent;color:#94a3b8;font-size:11px;font-weight:600;cursor:pointer;';
-
-    const tabStyle = (active) => active
-      ? 'flex:1;padding:5px 4px;border-radius:6px;border:1px solid #10b981;background:rgba(16,185,129,0.14);color:#e2e8f0;font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;'
-      : 'flex:1;padding:5px 4px;border-radius:6px;border:1px solid #1e293b;background:#0f172a;color:#94a3b8;font-size:11px;font-weight:600;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;';
-
-    let rowsHtml = '';
-    if (qpHistTab === 'h2h') {
-      const h2h = d.h2h || [];
-      rowsHtml = h2h.length ? h2h.map(x => {
-        const dt = x.d || x.date || '';
-        const hn = x.h || x.home || x.t1 || x.HomeTeam || '';
-        const an = x.a || x.away || x.t2 || x.AwayTeam || '';
-        const sc = (x.score ?? x.s ?? x.res) != null ? (x.score ?? x.s ?? x.res) : `${x.hg ?? x.fthg ?? '?'}-${x.ag ?? x.ftag ?? '?'}`;
-        return `
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 8px;margin-bottom:4px;border-radius:7px;background:#0b1220;border:1px solid #1e293b;font-size:11.5px;">
-          <span style="color:#64748b;font-family:var(--mono);font-size:10.5px;flex-shrink:0;">${dt}</span>
-          <span style="color:#e2e8f0;font-weight:600;text-align:right;overflow:hidden;text-overflow:ellipsis;">${hn} <strong style="color:#38bdf8;font-family:var(--mono);padding:0 4px;">${sc}</strong> ${an}</span>
-        </div>`;
-      }).join('') : '<div style="font-size:12px;color:#64748b;padding:6px 0;">Aucune confrontation directe récente dans l\'archive.</div>';
-    } else {
-      const list = qpHistTab === 'home' ? (d.home_recent || []) : (d.away_recent || []);
-      const venueTitle = qpHistTab === 'home'
-        ? (qpSplitMode === 'venue' ? `Derniers matchs à DOMICILE de ${m.home}` : `Derniers matchs (toutes compétitions) de ${m.home}`)
-        : (qpSplitMode === 'venue' ? `Derniers matchs à l'EXTÉRIEUR de ${m.away}` : `Derniers matchs (toutes compétitions) de ${m.away}`);
-      const subHeader = `<div style="font-size:10.5px;color:#94a3b8;margin-bottom:6px;font-weight:600;">${venueTitle}</div>`;
-      rowsHtml = list.length ? subHeader + list.map(x => {
-        const sc = x.r === 'V' ? '#34d399' : (x.r === 'N' ? '#fbbf24' : '#f87171');
-        const bg = x.r === 'V' ? 'rgba(16,185,129,0.14)' : (x.r === 'N' ? 'rgba(251,191,36,0.14)' : 'rgba(248,113,113,0.14)');
-        const lieu = x.v === 'D' || x.v === 'H' ? 'DOM' : 'EXT';
-        return `
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 8px;margin-bottom:4px;border-radius:7px;background:#0b1220;border:1px solid #1e293b;font-size:11.5px;">
-          <div style="display:flex;align-items:center;gap:6px;min-width:0;">
-            <span style="display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:4px;background:${bg};color:${sc};font-weight:800;font-size:10px;flex-shrink:0;">${x.r}</span>
-            <span style="padding:1px 4px;border-radius:4px;background:#1e293b;color:#94a3b8;font-size:9.5px;font-weight:700;flex-shrink:0;">${lieu}</span>
-            <span style="color:#e2e8f0;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">vs ${x.opp}</span>
-          </div>
-          <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">
-            <span style="font-family:var(--mono);font-weight:800;color:${sc};">${x.gf}-${x.ga}</span>
-            <span style="color:#64748b;font-family:var(--mono);font-size:10px;">${(x.d || '').slice(5)}</span>
-          </div>
-        </div>`;
-      }).join('') : '<div style="font-size:12px;color:#64748b;padding:6px 0;">Aucun match récent sur ce filtre.</div>';
-    }
-
-    if (!qpHasExplicitMatch || !m) {
-      host.innerHTML = `<div class="card-header"><span class="card-title">FORME, BUTS & HISTORIQUE</span></div><div class="qp-empty-state">Aucun match sélectionné. Choisis un match pour afficher la lecture, la forme et l\'historique.</div>`;
-      return;
-    }
-    host.innerHTML = `
-      <div class="card-header" style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
-        <span class="card-title">FORME, BUTS & HISTORIQUE</span>
-        <div style="display:flex;gap:4px;">
-          <button type="button" data-qp-split="global" style="${btnStyle(qpSplitMode === 'global')}">Global</button>
-          <button type="button" data-qp-split="venue" style="${btnStyle(qpSplitMode === 'venue')}">Dom./Ext.</button>
-        </div>
-      </div>
-      ${(() => {
-        const it = d.intel || {};
-        if (!it.home_elo) return '';
-        const diff = it.elo_diff || 0;
-        const dCol = diff > 25 ? '#34d399' : (diff < -25 ? '#f87171' : '#94a3b8');
-        const cVal = it.confidence ?? 50;
-        const cCol = cVal >= 72 ? '#34d399' : (cVal >= 52 ? '#fbbf24' : '#f87171');
-        const cHint = cVal >= 72 ? 'Régulier' : (cVal >= 52 ? 'Correct' : 'Irrégulier');
-        const story = qpBuildStory(m, d);
-        return `<div style="margin-bottom:10px;padding:9px 10px;border-radius:8px;background:rgba(16,185,129,0.08);border:1px solid rgba(16,185,129,0.28);">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
-            <span style="font-size:10px;font-weight:800;letter-spacing:.04em;color:#34d399;">LECTURE DU MATCH</span>
-            <button type="button" id="qp-help-btn" style="padding:1px 7px;border-radius:999px;border:1px solid #334155;background:#0f172a;color:#cbd5e1;font-size:10px;font-weight:700;cursor:pointer;">${qpHelpOpen ? 'Fermer l’aide' : '? Comprendre'}</button>
-          </div>
-          <div style="font-size:11.5px;line-height:1.45;color:#e2e8f0;">${story}</div>
-          ${qpHelpOpen ? `<div style="margin-top:8px;padding-top:7px;border-top:1px dashed #334155;font-size:10.5px;line-height:1.45;color:#94a3b8;">
-            <div><strong style="color:#f8fafc;">• Force (Elo) :</strong> mesure le niveau réel du club. +100 pts = net avantage.</div>
-            <div><strong style="color:#f8fafc;">• Dynamique (5 m.) :</strong> indice pondéré par le niveau des adversaires (distinct des buts sur 5 matchs).</div>
-            <div><strong style="color:#f8fafc;">• Indice interne :</strong> régularité des scores récents, sans valeur de probabilité ni garantie.</div>
-            <div><strong style="color:#f8fafc;">• λ (Buts attendus) :</strong> moyenne de buts estimée par le modèle Poisson / Dixon-Coles.</div>
-          </div>` : ''}
-        </div>
-        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px;padding:7px 8px;border-radius:8px;background:#0b1220;border:1px solid #1e293b;font-size:11px;">
-          <div><div style="color:#64748b;font-size:9.5px;">FORCE (ELO)</div><div style="color:#f8fafc;font-weight:700;">${it.home_elo} · ${it.away_elo} <span style="color:${dCol};">(${diff >= 0 ? '+' : ''}${diff})</span></div></div>
-          <div><div style="color:#64748b;font-size:9.5px;">DYNAMIQUE (5 M.)</div><div style="color:#e2e8f0;font-weight:700;font-size:10.5px;">${qpDynTag(it.home_adj_ppm)}</div><div style="color:#94a3b8;font-size:10px;">vs ${qpDynTag(it.away_adj_ppm)}</div></div>
-          <div style="text-align:right;"><div style="color:#64748b;font-size:9.5px;">FIABILITÉ</div><div style="color:${cCol};font-weight:800;">${cVal}/100</div><div style="color:${cCol};font-size:10px;">${cHint}</div></div>
-        </div>`;
-      })()}
-      ${useSplit ? '<div style="margin-bottom:8px;padding:5px 8px;border-radius:6px;background:rgba(56,189,248,0.1);border:1px solid rgba(56,189,248,0.28);color:#7dd3fc;font-size:10.5px;">Mode <strong>Dom./Ext.</strong> : stats de <strong>' + m.home + ' à domicile</strong> vs <strong>' + m.away + ' à l\'extérieur</strong>.</div>' : ''}
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;">
-        <div>
-          <div style="font-weight:700;color:#f8fafc;font-size:13px;margin-bottom:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
-            ${m.home} ${useSplit ? '<span style="font-size:10px;color:#34d399;">(DOM)</span>' : ''}
-          </div>
-          <div style="display:flex;gap:4px;margin-bottom:6px;">${hForm.map(qpBadge).join('') || '<span style="color:#64748b;font-size:12px;">N/D</span>'}</div>
-          <div style="font-size:11px;color:#cbd5e1;line-height:1.35;">${qpGoalsText(hGoals)}</div>
-          <div style="font-size:11px;color:#60a5fa;margin-top:3px;font-weight:600;">${qpTrendsText(hTrends)}</div>
-        </div>
-        <div>
-          <div style="font-weight:700;color:#f8fafc;font-size:13px;margin-bottom:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
-            ${m.away} ${useSplit ? '<span style="font-size:10px;color:#34d399;">(EXT)</span>' : ''}
-          </div>
-          <div style="display:flex;gap:4px;margin-bottom:6px;">${aForm.map(qpBadge).join('') || '<span style="color:#64748b;font-size:12px;">N/D</span>'}</div>
-          <div style="font-size:11px;color:#cbd5e1;line-height:1.35;">${qpGoalsText(aGoals)}</div>
-          <div style="font-size:11px;color:#60a5fa;margin-top:3px;font-weight:600;">${qpTrendsText(aTrends)}</div>
-        </div>
-      </div>
-      <div style="display:flex;gap:6px;margin-bottom:8px;">
-        <button type="button" data-qp-tab="h2h" style="${tabStyle(qpHistTab === 'h2h')}">H2H (${(d.h2h || []).length})</button>
-        <button type="button" data-qp-tab="home" style="${tabStyle(qpHistTab === 'home')}">${qpShort(m.home)} (5)</button>
-        <button type="button" data-qp-tab="away" style="${tabStyle(qpHistTab === 'away')}">${qpShort(m.away)} (5)</button>
-      </div>
-      <div>${rowsHtml}</div>
-    `;
-
-    host.querySelectorAll('[data-qp-split]').forEach(b => {
-      b.onclick = () => { qpSplitMode = b.dataset.qpSplit; renderDetails(qpCurrentMatch); };
-    });
-    host.querySelectorAll('[data-qp-tab]').forEach(b => {
-      b.onclick = () => { qpHistTab = b.dataset.qpTab; renderDetails(qpCurrentMatch); };
-    });
-    setTimeout(decorateMarkets, 30);
-  }
   function snapshotOptions() {
-    const sel = document.getElementById('auto-match-select');
-    if (!sel) return;
-    allOptions = [...sel.options].map(o => ({
-      value: o.value,
-      text: o.textContent,
-      day: (typeof loadedMatches !== "undefined" && (loadedMatches[Number(o.value)]?.kickoff_utc || loadedMatches[Number(o.value)]?.kickoff)?.slice(0, 10)) || extractDay(o.textContent)
+    const select = document.getElementById('auto-match-select');
+    if (!select) return;
+    allOptions = [...select.options].map(option => ({
+      value: option.value,
+      text: option.textContent,
+      day: (typeof loadedMatches !== 'undefined' &&
+        (loadedMatches[Number(option.value)]?.kickoff_utc || loadedMatches[Number(option.value)]?.kickoff)?.slice(0, 10)) ||
+        (option.textContent.match(/\d{4}-\d{2}-\d{2}/) || [])[0] || ''
     }));
   }
 
   function filterByDay() {
-    const sel = document.getElementById('auto-match-select');
-    if (!sel || !allOptions.length) return;
-    const prev = sel.value;
-    const matchesForDay = selectedDay
-      ? allOptions.filter(o => o.value !== '' && o.day === selectedDay)
-      : allOptions.filter(o => o.value !== '');
-    const emptyOption = {
-      ...(allOptions.find(o => o.value === '') || { value: '', text: '-- Sélectionner un match --', day: '' }),
-      text: `-- Match (${matchesForDay.length}) --`
-    };
-    const filtered = [emptyOption, ...matchesForDay];
-    sel.innerHTML = '';
-    filtered.forEach(o => {
-      const opt = document.createElement('option');
-      opt.value = o.value;
-      opt.textContent = o.text;
-      sel.appendChild(opt);
+    const select = document.getElementById('auto-match-select');
+    if (!select || !allOptions.length) return;
+    const previous = select.value;
+    const matches = selectedDay
+      ? allOptions.filter(option => option.value !== '' && option.day === selectedDay)
+      : allOptions.filter(option => option.value !== '');
+    const empty = { ...(allOptions.find(option => option.value === '') || { value: '', text: 'Sélectionner une rencontre', day: '' }), text: '-- Rencontres (' + matches.length + ') --' };
+    const filtered = [empty, ...matches];
+    select.innerHTML = '';
+    filtered.forEach(option => {
+      const element = document.createElement('option');
+      element.value = option.value;
+      element.textContent = option.text;
+      select.appendChild(element);
     });
-    if (sel.options.length > 0) {
-      sel.value = filtered.some(o => o.value === prev) ? prev : '';
-      sel.dispatchEvent(new Event('change'));
-    }
+    select.value = filtered.some(option => option.value === previous) ? previous : '';
+    select.dispatchEvent(new Event('change', { bubbles: true }));
   }
+
   function injectCalendarBar() {
-    const sel = document.getElementById('auto-match-select');
-    const card = sel?.closest('.card');
+    const select = document.getElementById('auto-match-select');
+    const card = select?.closest('.card');
     if (!card || !allOptions.length) return;
-
     const counts = {};
-    allOptions.forEach(o => { if (o.day) counts[o.day] = (counts[o.day] || 0) + 1; });
+    allOptions.forEach(option => { if (option.day) counts[option.day] = (counts[option.day] || 0) + 1; });
     const days = Object.keys(counts).sort();
-
     let wrap = document.getElementById('qp-calendar-wrap');
     if (!wrap) {
       wrap = document.createElement('div');
       wrap.id = 'qp-calendar-wrap';
       wrap.style.cssText = 'margin:8px 0 10px 0;';
-      const header = card.querySelector('.card-header') || card.firstElementChild;
-      header.insertAdjacentElement('afterend', wrap);
+      const field = card.querySelector('.field');
+      if (field) field.insertAdjacentElement('afterend', wrap);
     }
-
-    const realMatchesCount = Math.max(0, allOptions.length - 1);
-    const pills = [{ day: '', label: `Toutes (${realMatchesCount})` }].concat(
-      days.slice(0, 10).map(d => ({ day: d, label: `${d.slice(8, 10)}/${d.slice(5, 7)} (${counts[d]})` }))
-    );
-
+    const pills = [{ day: '', label: 'Toutes (' + Math.max(0, allOptions.length - 1) + ')' }]
+      .concat(days.slice(0, 10).map(day => ({ day, label: day.slice(8, 10) + '/' + day.slice(5, 7) + ' (' + counts[day] + ')' })));
     wrap.innerHTML = `
       <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
-        <span style="font-size:12px;opacity:.8;white-space:nowrap;">📅 Date :</span>
-        <input type="date" id="qp-date-picker" value="${selectedDay}" style="flex:1;padding:6px 10px;border-radius:8px;border:1px solid rgba(255,255,255,.18);background:#0f172a;color:#f8fafc;font-size:13px;">
-        ${selectedDay ? '<button type="button" id="qp-date-clear" style="padding:6px 10px;border-radius:8px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#f8fafc;font-size:12px;">Tout</button>' : ''}
+        <span class="helper-text">Filtrer par date :</span>
+        <input type="date" id="qp-date-picker" value="${esc(selectedDay)}" style="flex:1;padding:6px 10px;border-radius:8px;border:1px solid rgba(255,255,255,.18);background:#0f172a;color:#f8fafc;font-size:13px;">
+        ${selectedDay ? '<button type="button" id="qp-date-clear" class="btn btn-secondary">Effacer</button>' : ''}
       </div>
-      <div style="display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none;">
-        ${pills.map(p => {
-          const act = selectedDay === p.day;
-          return `<button type="button" class="qp-day-pill" data-day="${p.day}" style="flex:0 0 auto;padding:5px 10px;border-radius:999px;border:1px solid ${act ? '#22c55e' : 'rgba(255,255,255,.16)'};background:${act ? 'rgba(34,197,94,.22)' : 'rgba(255,255,255,.04)'};color:${act ? '#4ade80' : '#e2e8f0'};font-size:12px;font-weight:600;cursor:pointer;">${p.label}</button>`;
-        }).join('')}
+      <div style="display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;">
+        ${pills.map(pill => '<button type="button" class="btn btn-secondary qp-day-pill" data-day="' + esc(pill.day) + '">' + esc(pill.label) + '</button>').join('')}
       </div>`;
-
-    const picker = document.getElementById('qp-date-picker');
-    if (picker) {
-      picker.onchange = () => { selectedDay = picker.value; injectCalendarBar(); filterByDay(); renderTopSignals(); };
-    }
-    const clr = document.getElementById('qp-date-clear');
-    if (clr) {
-      clr.onclick = () => { selectedDay = ''; injectCalendarBar(); filterByDay(); renderTopSignals(); };
-    }
-    wrap.querySelectorAll('.qp-day-pill').forEach(b => {
-      b.onclick = () => { selectedDay = b.dataset.day; injectCalendarBar(); filterByDay(); renderTopSignals(); };
+    document.getElementById('qp-date-picker')?.addEventListener('change', event => {
+      selectedDay = event.target.value;
+      injectCalendarBar();
+      filterByDay();
     });
+    document.getElementById('qp-date-clear')?.addEventListener('click', () => {
+      selectedDay = '';
+      injectCalendarBar();
+      filterByDay();
+    });
+    wrap.querySelectorAll('.qp-day-pill').forEach(button => button.addEventListener('click', () => {
+      selectedDay = button.dataset.day || '';
+      injectCalendarBar();
+      filterByDay();
+    }));
   }
 
-  document.addEventListener('change', (e) => {
-    if (!e.target) return;
-    if (e.target.id === 'league-filter-select') {
-      setTimeout(() => { snapshotOptions(); injectCalendarBar(); filterByDay(); renderTopSignals(); }, 30);
-    } else if (e.target.id === 'auto-match-select' && typeof loadedMatches !== 'undefined') {
-      if (e.target.value === '') {
-        qpHasExplicitMatch = false;
-        qpCurrentMatch = null;
-        const host = document.getElementById('qp-match-details-card');
-        if (host) host.innerHTML = `<div class="card-header"><span class="card-title">FORME, BUTS & HISTORIQUE</span></div><div class="qp-empty-state">Aucun match sélectionné. Choisis un match pour afficher la lecture, la forme et l'historique.</div>`;
-      } else {
-        qpHasExplicitMatch = true;
-        renderDetails(loadedMatches[Number(e.target.value)]);
-      }
+  document.addEventListener('change', event => {
+    if (event.target?.id === 'auto-match-select') {
+      const match = event.target.value === '' || typeof loadedMatches === 'undefined'
+        ? null : loadedMatches[Number(event.target.value)];
+      renderDetails(match || null);
+    }
+    if (event.target?.id === 'league-filter-select') {
+      setTimeout(() => { snapshotOptions(); injectCalendarBar(); filterByDay(); }, 0);
     }
   });
 
+  window.addEventListener('quantpitch:match-cleared', () => renderDetails(null));
   const boot = setInterval(() => {
-    const sel = document.getElementById('auto-match-select');
-    if (sel && sel.options.length > 1) {
+    const select = document.getElementById('auto-match-select');
+    if (select && select.options.length > 1) {
       clearInterval(boot);
       snapshotOptions();
       injectCalendarBar();
-      renderTopSignals();
-      if (qpHasExplicitMatch && sel.value !== '' && typeof loadedMatches !== 'undefined') {
-        renderDetails(loadedMatches[Number(sel.value)]);
-      } else {
-        const host = document.getElementById('qp-match-details-card');
-        if (host) host.innerHTML = `<div class="card-header"><span class="card-title">FORME, BUTS & HISTORIQUE</span></div><div class="qp-empty-state">Aucun match sélectionné. Choisis un match pour afficher la lecture, la forme et l'historique.</div>`;
-      }
     }
-  }, 250);
+  }, 100);
 })();
-

@@ -1,7 +1,5 @@
 (function () {
   let intelData = null;
-  let signalHistoryData = { items: {} };
-  let trackedSignalKeys = loadTrackedSignalKeys();
   let activeView = 'clubs';
   let selectedHome = '';
   let selectedAway = '';
@@ -89,6 +87,129 @@
     return `<span style="display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:4px;background:${bg};color:#fff;font-size:10px;font-weight:800;">${res}</span>`;
   }
 
+  function historicalNumber(value) {
+    if (value === null || value === undefined || value === '') return null;
+    const number = Number(value);
+    return Number.isFinite(number) && number >= 0 ? number : null;
+  }
+
+  function historicalMedian(values) {
+    const sorted = values.filter(Number.isFinite).sort((a, b) => a - b);
+    if (!sorted.length) return null;
+    const middle = Math.floor(sorted.length / 2);
+    return sorted.length % 2 ? sorted[middle] : (sorted[middle - 1] + sorted[middle]) / 2;
+  }
+
+  function historyEscape(value) {
+    return String(value ?? '').replace(/[&<>"']/g, character => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    })[character]);
+  }
+
+  function renderHistoricalView(league) {
+    const host = document.getElementById('clubs-content');
+    if (!host || !intelData) return;
+    const allProfiles = Array.isArray(intelData.clubs) ? intelData.clubs : [];
+    const profiles = allProfiles.filter(club => league === 'ALL' || club.league === league);
+    const withHistory = profiles.filter(club =>
+      club.has_history === true &&
+      historicalNumber(club.played) !== null &&
+      historicalNumber(club.played) > 0
+    );
+    const withoutHistory = profiles.length - withHistory.length;
+    const gfValues = withHistory.map(club => historicalNumber(club.gf_pg)).filter(value => value !== null);
+    const gaValues = withHistory.map(club => historicalNumber(club.ga_pg)).filter(value => value !== null);
+    const medianGf = historicalMedian(gfValues);
+    const medianGa = historicalMedian(gaValues);
+    const formatRate = value => value === null ? 'N/D' : value.toFixed(2);
+    const updatedAt = typeof intelData.updated_at === 'string' ? new Date(intelData.updated_at) : null;
+    const updatedLabel = updatedAt && Number.isFinite(updatedAt.getTime())
+      ? updatedAt.toLocaleString('fr-FR', { timeZone: 'UTC', dateStyle: 'medium', timeStyle: 'short' }) + ' UTC'
+      : 'N/D';
+    const schemaLabel = Number.isInteger(intelData.schema_version)
+      ? 'v' + intelData.schema_version
+      : 'non renseigné';
+    const provenance = intelData.data_provenance && typeof intelData.data_provenance === 'object'
+      ? intelData.data_provenance
+      : null;
+    const qualitySummary = intelData.quality_summary && typeof intelData.quality_summary === 'object'
+      ? intelData.quality_summary
+      : null;
+    const provenanceRows = provenance
+      ? Object.entries(provenance).map(([key, value]) =>
+          `<div>${historyEscape(key.replace(/_/g, ' '))} : ${historyEscape(value)}</div>`).join('')
+      : '';
+    const qualityRows = qualitySummary
+      ? [
+          ['Profils clubs', qualitySummary.clubs_total],
+          ['Profils avec Elo', qualitySummary.clubs_with_elo],
+          ['Profils sans Elo', qualitySummary.clubs_without_elo],
+          ['Compétitions avec classement', qualitySummary.leagues_with_standings]
+        ].filter(([, value]) => historicalNumber(value) !== null)
+          .map(([label, value]) => `<div>${historyEscape(label)} : ${historicalNumber(value)}</div>`).join('')
+      : '';
+    const coverage = profiles.length ? Math.round((withHistory.length / profiles.length) * 100) : 0;
+
+    const renderRows = (title, rows, metricKey, description) => {
+      const validRows = rows
+        .filter(club => historicalNumber(club[metricKey]) !== null)
+        .sort((a, b) => metricKey === 'ga_pg'
+          ? historicalNumber(a[metricKey]) - historicalNumber(b[metricKey])
+          : historicalNumber(b[metricKey]) - historicalNumber(a[metricKey]))
+        .slice(0, 5);
+      if (!validRows.length) {
+        return `<div class="helper-text">Aucune valeur historique exploitable pour cette sélection.</div>`;
+      }
+      return `
+        <div class="history-list">
+          <div class="history-list-title">${title}</div>
+          <div class="helper-text">${description}</div>
+          ${validRows.map((club, index) => `
+            <div class="history-row">
+              <span class="history-rank">${index + 1}</span>
+              <span class="history-team">${historyEscape(club.team)}</span>
+              <span class="history-sample">${historicalNumber(club.played) ?? 'N/D'} matchs</span>
+              <strong class="history-rate">${formatRate(historicalNumber(club[metricKey]))}</strong>
+            </div>
+          `).join('')}
+        </div>`;
+    };
+
+    host.innerHTML = `
+      <section class="history-panel">
+        <div class="history-panel-heading">Couverture historique</div>
+        <div class="history-kpis">
+          <div class="history-kpi"><strong>${withHistory.length}</strong><span>profils avec historique</span></div>
+          <div class="history-kpi"><strong>${withoutHistory}</strong><span>profils sans historique</span></div>
+          <div class="history-kpi"><strong>${coverage}%</strong><span>couverture des profils</span></div>
+        </div>
+        <div class="history-progress" role="img" aria-label="Couverture historique : ${coverage} pour cent">
+          <span style="width:${coverage}%"></span>
+        </div>
+        <div class="history-panel-heading">Médianes historiques par club</div>
+        <div class="history-kpis history-kpis-two">
+          <div class="history-kpi"><strong>${formatRate(medianGf)}</strong><span>buts marqués / match</span></div>
+          <div class="history-kpi"><strong>${formatRate(medianGa)}</strong><span>buts encaissés / match</span></div>
+        </div>
+        <p class="helper-text">Médianes non pondérées calculées uniquement sur les profils avec une valeur disponible. Elles décrivent le snapshot historique, pas la saison en cours.</p>
+      </section>
+      ${renderRows('Buts marqués par match — valeurs les plus élevées', withHistory, 'gf_pg', 'Moyennes historiques observées dans les profils clubs.')}
+      ${renderRows('Buts encaissés par match — valeurs les plus faibles', withHistory, 'ga_pg', 'Valeurs historiques les plus faibles parmi les profils disponibles.')}
+      <section class="history-note">
+        <strong>Traçabilité du snapshot</strong>
+        <div>Dernière mise à jour déclarée : ${historyEscape(updatedLabel)}</div>
+        <div>Version du schéma : ${historyEscape(schemaLabel)}</div>
+        <div>Provenance des données : ${provenance ? 'documentée' : 'absente du snapshot actuel'}</div>
+        <div>Résumé qualité : ${qualitySummary ? 'disponible' : 'absent du snapshot actuel'}</div>
+        ${provenanceRows}
+        ${qualityRows}
+        <p class="helper-text">${provenance || qualitySummary
+          ? 'La date ou la saison exacte de référence reste à confirmer si elle n’est pas explicitement indiquée dans les métadonnées.'
+          : 'La période exacte et la provenance détaillée ne sont pas incluses dans le snapshot chargé. Ne pas attribuer ces moyennes à la saison actuelle.'}</p>
+      </section>
+    `;
+  }
+
   function renderClubsView() {
     const host = document.getElementById('clubs-content');
     const lSel = document.getElementById('clubs-league-select');
@@ -117,17 +238,22 @@
           : tablePlayed > 0
             ? 'Classement : ' + tablePlayed + ' matchs · forme détaillée indisponible'
             : 'Statistiques de forme indisponibles';
-        const eloRating = Number.isFinite(Number(c.elo)) ? Number(c.elo) : 1650;
+        const hasElo = c.elo !== null && c.elo !== undefined && c.elo !== '' && Number.isFinite(Number(c.elo));
+        const eloRating = hasElo ? Number(c.elo) : null;
         const eloSourceLabel = c.elo_source === 'clubelo'
           ? 'ClubElo'
-          : c.elo_source === 'csv_history'
-            ? 'archives de résultats'
-            : 'provisoire';
-        const eloLabel = 'Elo ' + eloRating.toFixed(0) + ' · ' + eloSourceLabel;
-        const dynLabel = hasHistory && Number.isFinite(Number(c.adj_ppm)) ? `Dyn. ${Number(c.adj_ppm).toFixed(2)} pts/m` : 'Dyn. n/d';
-        const goalsLabel = hasHistory && Number.isFinite(Number(c.gf_pg)) && Number.isFinite(Number(c.ga_pg)) ? `Marqués ${Number(c.gf_pg).toFixed(2)}/m · Encaissés ${Number(c.ga_pg).toFixed(2)}/m` : 'Stats n/d';
-        const o25Label = hasHistory && Number.isFinite(Number(c.over25_pct)) ? `${c.over25_pct}%` : 'n/d';
-        const bttsLabel = hasHistory && Number.isFinite(Number(c.btts_pct)) ? `${c.btts_pct}%` : 'n/d';
+          : c.elo_source === 'csv_history_estimate'
+            ? 'estimation historique CSV'
+            : 'indisponible';
+        const eloLabel = hasElo ? 'Elo ' + eloRating.toFixed(0) + ' · ' + eloSourceLabel : 'Elo n/d · indisponible';
+        const hasDyn = c.adj_ppm !== null && c.adj_ppm !== undefined && c.adj_ppm !== '' && Number.isFinite(Number(c.adj_ppm));
+        const hasGoals = c.gf_pg !== null && c.gf_pg !== undefined && c.ga_pg !== null && c.ga_pg !== undefined && Number.isFinite(Number(c.gf_pg)) && Number.isFinite(Number(c.ga_pg));
+        const hasO25 = c.over25_pct !== null && c.over25_pct !== undefined && Number.isFinite(Number(c.over25_pct));
+        const hasBtts = c.btts_pct !== null && c.btts_pct !== undefined && Number.isFinite(Number(c.btts_pct));
+        const dynLabel = hasHistory && hasDyn ? `Dyn. ${Number(c.adj_ppm).toFixed(2)} pts/m` : 'Dyn. n/d';
+        const goalsLabel = hasHistory && hasGoals ? `Marqués ${Number(c.gf_pg).toFixed(2)}/m · Encaissés ${Number(c.ga_pg).toFixed(2)}/m` : 'Stats n/d';
+        const o25Label = hasHistory && hasO25 ? `${c.over25_pct}%` : 'n/d';
+        const bttsLabel = hasHistory && hasBtts ? `${c.btts_pct}%` : 'n/d';
         return `
         <div style="background:${st.bg};border:${st.border};border-radius:10px;padding:10px;margin-bottom:8px;">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
@@ -160,11 +286,11 @@
           const rowBg = st.tag ? `background:${st.bg};border-left:3px solid ${st.accent};border-radius:6px;padding:6px 6px;` : 'padding:6px 0;';
           return `
           <div style="font-size:12px;${rowBg}border-bottom:1px solid rgba(30,41,59,0.6);display:grid;grid-template-columns:28px 1fr 34px 38px 38px;align-items:center;">
-            <span style="color:${st.tag ? st.accent : '#64748b'};font-weight:${st.tag ? '800' : '400'};font-family:var(--mono);">${r.rank}</span>
+            <span style="color:${st.tag ? st.accent : '#64748b'};font-weight:${st.tag ? '800' : '400'};font-family:var(--mono);">${r.rank ?? 'N/D'}</span>
             <span style="color:${st.accent};font-weight:${st.tag ? '800' : '600'};white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${r.team}${st.tag}</span>
-            <span style="text-align:right;color:#94a3b8;font-family:var(--mono);">${r.played}</span>
-            <span style="text-align:right;color:${r.gd >= 0 ? '#34d399' : '#f87171'};font-family:var(--mono);">${r.gd >= 0 ? '+' : ''}${r.gd}</span>
-            <span style="text-align:right;color:#f8fafc;font-weight:800;font-family:var(--mono);">${r.points}</span>
+            <span style="text-align:right;color:#94a3b8;font-family:var(--mono);">${r.played ?? 'N/D'}</span>
+            <span style="text-align:right;color:${r.gd == null ? '#94a3b8' : (r.gd >= 0 ? '#34d399' : '#f87171')};font-family:var(--mono);">${r.gd == null ? 'N/D' : (r.gd >= 0 ? '+' : '') + r.gd}</span>
+            <span style="text-align:right;color:#f8fafc;font-weight:800;font-family:var(--mono);">${r.points ?? 'N/D'}</span>
           </div>`;
         }).join('')}
       `;
@@ -185,84 +311,18 @@
                 <strong style="color:#f8fafc;">${p.player}</strong>
                 <span style="color:#94a3b8;font-size:11px;"> (${p.team})</span>
               </div>
-              <span style="font-family:var(--mono);font-weight:800;color:#38bdf8;">${p.value} ${unit}</span>
+              <span style="font-family:var(--mono);font-weight:800;color:#38bdf8;">${p.value ?? 'N/D'} ${unit}</span>
             </div>
           `).join('')}
         </div>
       `;
       host.innerHTML = renderList('⚽ MEILLEURS BUTEURS', sc, 'buts') + renderList('🎯 MEILLEURS PASSEURS', as, 'passes');
+    } else if (activeView === 'history') {
+      renderHistoricalView(league);
     }
   }
 
-  function loadTrackedSignalKeys() {
-    try {
-      const saved = JSON.parse(localStorage.getItem('qp_tracked_signals_v1') || '[]');
-      return new Set(Array.isArray(saved) ? saved.map(String) : []);
-    } catch (_) {
-      return new Set();
-    }
-  }
-
-  function saveTrackedSignalKeys() {
-    try {
-      localStorage.setItem('qp_tracked_signals_v1', JSON.stringify(Array.from(trackedSignalKeys)));
-    } catch (_) {}
-  }
-
-  function toggleTrackedSignal(key) {
-    const signalKey = String(key);
-    if (trackedSignalKeys.has(signalKey)) trackedSignalKeys.delete(signalKey);
-    else trackedSignalKeys.add(signalKey);
-    saveTrackedSignalKeys();
-    renderSettlementCard();
-  }
-
-  function renderSettlementCard() {
-    const tabJ = document.getElementById('tab-journal');
-    if (!tabJ) return;
-    let box = document.getElementById('qp-settlement-card');
-    if (!box) {
-      box = document.createElement('div');
-      box.id = 'qp-settlement-card';
-      box.className = 'card';
-      tabJ.insertBefore(box, tabJ.firstChild);
-      box.addEventListener('click', (event) => {
-        const button = event.target.closest('[data-signal-toggle]');
-        if (!button) return;
-        toggleTrackedSignal(decodeURIComponent(button.dataset.signalKey || ''));
-      });
-    }
-
-    const entries = Object.entries((signalHistoryData && signalHistoryData.items) || {})
-      .sort((a, b) => String(b[1].day || '').localeCompare(String(a[1].day || '')));
-    const tracked = entries.filter(([key]) => trackedSignalKeys.has(String(key)));
-    const settled = tracked.filter(([, item]) => item.settled);
-    const wins = settled.filter(([, item]) => item.won === true).length;
-    const accuracy = settled.length ? (100 * wins / settled.length).toFixed(1) : '—';
-    const signalRows = entries.filter(([key], index) => index < 40 || trackedSignalKeys.has(String(key))).map(([key, item]) => {
-      const isTracked = trackedSignalKeys.has(String(key));
-      const state = item.settled
-        ? ((item.score || 'Terminé') + ' · ' + (item.won === true ? 'prédiction correcte' : 'prédiction incorrecte'))
-        : 'Résultat en attente';
-      const signalKey = encodeURIComponent(String(key));
-      return '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid rgba(30,41,59,0.6);font-size:11.5px;">' +
-        '<div style="min-width:0;"><strong>' + (item.home || 'Domicile') + ' – ' + (item.away || 'Extérieur') + '</strong>' +
-        '<div class="helper-text">' + (item.day || '') + ' · ' + (item.league || '') + ' · ' + (item.market || 'Signal') +
-        ' · ' + state + '</div></div>' +
-        '<button type="button" data-signal-toggle data-signal-key="' + signalKey + '" style="flex:none;padding:4px 8px;border-radius:6px;border:1px solid #334155;background:#0f172a;color:#cbd5e1;font-size:10.5px;cursor:pointer;">' +
-        (isTracked ? 'Retirer' : 'Ajouter') + '</button></div>';
-    }).join('');
-
-    box.innerHTML = '<div class="card-header"><span class="card-title">Suivi de simulation des signaux</span></div>' +
-      '<div class="kpi-grid">' +
-      '<div class="kpi-box"><span>Signaux suivis sur cet appareil</span><strong>' + tracked.length + '</strong></div>' +
-      '<div class="kpi-box"><span>Résultats connus · précision</span><strong>' + settled.length + ' · ' + accuracy + (accuracy === '—' ? '' : '%') + ' (' + wins + '/' + settled.length + ')</strong></div>' +
-      '</div>' +
-      '<div class="helper-text" style="margin:5px 0 8px;">Ajoute ou retire les signaux de test. Cette sélection est enregistrée dans ce navigateur et sert uniquement à mesurer les prédictions du modèle.</div>' +
-      (signalRows || '<div class="helper-text">Aucun signal détecté dans l’historique disponible.</div>');
-  }
-
-  async function initClubsAndSettle() {
+  async function initClubsData() {
     try {
       const r1 = await fetch('./data/teams_intel.json');
       if (r1.ok) {
@@ -280,33 +340,28 @@
             leagues.map(l => `<option value="${l}">${l}</option>`).join('');
           lSel.onchange = renderClubsView;
         }
-        document.querySelectorAll('#clubs-subtabs button').forEach(btn => {
-          btn.onclick = () => {
-            activeView = btn.dataset.cview;
-            document.querySelectorAll('#clubs-subtabs button').forEach(b => {
-              b.className = b === btn ? 'btn btn-primary' : 'btn btn-secondary';
-            });
-            renderClubsView();
-          };
-        });
         syncActiveMatchContext(null);
       }
     } catch (e) {}
 
-    try {
-      const r2 = await fetch('./data/picks_history.json', { cache: 'no-cache' });
-      if (r2.ok) {
-        signalHistoryData = await r2.json();
-        if (!signalHistoryData || typeof signalHistoryData.items !== 'object') signalHistoryData = { items: {} };
-        renderSettlementCard();
-      }
-    } catch (e) {
-      renderSettlementCard();
-    }
   }
 
-  
+
   function bindTabSwitch() {
+    const subtabs = document.getElementById('clubs-subtabs');
+    if (subtabs && !subtabs.dataset.bound) {
+      subtabs.dataset.bound = 'true';
+      subtabs.addEventListener('click', event => {
+        const btn = event.target.closest('button[data-cview]');
+        if (!btn || !subtabs.contains(btn)) return;
+        activeView = btn.getAttribute('data-cview') || 'clubs';
+        subtabs.querySelectorAll('button[data-cview]').forEach(item => {
+          item.className = item === btn ? 'btn btn-primary' : 'btn btn-secondary';
+          item.setAttribute('aria-pressed', item === btn ? 'true' : 'false');
+        });
+        renderClubsView();
+      });
+    }
     document.querySelectorAll('.nav-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         const target = btn.getAttribute('data-target');
@@ -316,7 +371,7 @@
           sec.style.display = (sec.id === target) ? 'block' : 'none';
         });
         if (target === 'tab-clubs' && !intelData) {
-          initClubsAndSettle();
+          initClubsData();
         }
       });
     });
@@ -331,7 +386,7 @@
   window.addEventListener('DOMContentLoaded', () => {
     pageBootedAt = Date.now();
     bindTabSwitch();
-    initClubsAndSettle();
+    initClubsData();
     const mSel = document.getElementById('match-select');
     if (mSel) {
       mSel.addEventListener('change', () => {

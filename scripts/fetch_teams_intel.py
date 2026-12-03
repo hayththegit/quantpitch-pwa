@@ -1,5 +1,6 @@
 import datetime
 import json
+import math
 import os
 import re
 import urllib.request
@@ -41,9 +42,6 @@ ELO_DIVISIONS = {
     "Brasileirao Serie A": "BRA", "Liga Profesional": "ARG", "MLS": "USA",
     "Eliteserien": "NOR", "Allsvenskan": "SWE",
 }
-BASE_ELO = 1650.0
-
-
 # League feeds and match feeds often use different display labels for the same club.
 # Strip only standalone association abbreviations at the beginning/end of a name.
 TEAM_LABEL_TOKENS = ("AFC", "FBC", "SSC", "ACF", "CFC", "FC", "CF", "SC", "AC", "AS", "RC", "CD", "UD", "CA", "EC", "CR", "SE")
@@ -85,7 +83,7 @@ def fetch_league_leaders(code):
                 entries.append({
                     "player": ath.get("displayName") or ath.get("shortName") or "N/D",
                     "team": tm.get("displayName") or tm.get("shortDisplayName") or "",
-                    "value": item.get("displayValue") or str(item.get("value", 0)),
+                    "value": item.get("displayValue") if item.get("displayValue") is not None else (str(item.get("value")) if item.get("value") is not None else None),
                 })
             if "goal" in name or "scor" in name:
                 scorers = entries
@@ -103,67 +101,83 @@ def fetch_league_standings(code):
     try:
         data = fetch_json(url)
         children = data.get("children") or [data]
-        for ch in children:
-            entries = ((ch.get("standings") or {}).get("entries")) or []
-            for idx, ent in enumerate(entries, 1):
-                tm = ent.get("team") or {}
-                team = (tm.get("displayName") or tm.get("name") or "").strip()
+        for child in children:
+            entries = ((child.get("standings") or {}).get("entries")) or []
+            for entry in entries:
+                team_obj = entry.get("team") or {}
+                team = (team_obj.get("displayName") or team_obj.get("name") or "").strip()
                 if not team:
                     continue
                 key = norm(team)
                 if key in seen:
                     continue
                 seen.add(key)
-                stats = {s.get("name"): s.get("value") for s in (ent.get("stats") or [])}
-                def as_int(value, fallback=0):
+                stats = {item.get("name"): item.get("value") for item in (entry.get("stats") or [])}
+                def optional_int(value):
                     try:
-                        return int(float(value))
+                        number = float(value)
+                        return int(number) if number.is_integer() else None
                     except (TypeError, ValueError):
-                        return fallback
+                        return None
                 rows.append({
-                    "rank": as_int(stats.get("rank"), idx),
+                    "rank": optional_int(stats.get("rank")),
                     "team": team,
-                    "played": as_int(stats.get("gamesPlayed")),
-                    "points": as_int(stats.get("points")),
-                    "gd": as_int(stats.get("pointDifferential")),
+                    "played": optional_int(stats.get("gamesPlayed")),
+                    "points": optional_int(stats.get("points")),
+                    "gd": optional_int(stats.get("pointDifferential")),
+                    "source": "ESPN",
                 })
-    except Exception:
-        pass
-    return sorted(rows, key=lambda x: (x["rank"], x["team"].casefold()))
+    except Exception as exc:
+        print(f"[WARN] ESPN standings {code} unavailable: {exc}")
+    return sorted(rows, key=lambda row: (row["rank"] is None, row["rank"] or 0, row["team"].casefold()))
+
+def _optional_int(value):
+    try:
+        number = float(value)
+        return int(number) if number.is_integer() and number >= 0 else None
+    except (TypeError, ValueError):
+        return None
+
+
+def _optional_float(value):
+    try:
+        number = float(value)
+        return number if math.isfinite(number) else None
+    except (TypeError, ValueError):
+        return None
 
 
 def build_clubs_from_matches(matches):
     clubs = {}
-    for m in matches:
-        league = m.get("league", "")
-        det = m.get("details") or {}
-        intel = det.get("intel") or {}
+    for match in matches:
+        league = match.get("league", "")
+        details = match.get("details") or {}
+        intel = details.get("intel") or {}
         for side in ("home", "away"):
-            name = (m.get(side) or "").strip()
+            name = (match.get(side) or "").strip()
             if not name:
                 continue
             key = club_key(league, name)
-            goals = det.get(f"{side}_goals") or {}
-            trends = det.get(f"{side}_trends") or {}
-            split = det.get(f"{side}_split") or {}
-            recent = det.get(f"{side}_recent") or []
-            played = int(goals.get("played", goals.get("m", 0)) or 0)
-            gf_total = float(goals.get("scored", goals.get("gf", 0)) or 0)
-            ga_total = float(goals.get("conceded", goals.get("ga", 0)) or 0)
-            denominator = max(1, played)
-            trend_count = max(1, trends.get("n", 0))
+            goals = details.get(f"{side}_goals") or {}
+            trends = details.get(f"{side}_trends") or {}
+            split = details.get(f"{side}_split") or {}
+            recent = details.get(f"{side}_recent") or []
+            played = _optional_int(goals.get("played", goals.get("m"))) or 0
+            gf_total = _optional_float(goals.get("scored", goals.get("gf")))
+            ga_total = _optional_float(goals.get("conceded", goals.get("ga")))
+            trend_count = _optional_int(trends.get("n")) or 0
             candidate = {
                 "team": name,
                 "league": league,
-                "elo": intel.get(f"{side}_elo", BASE_ELO),
-                "adj_ppm": intel.get(f"{side}_adj_ppm", 1.5),
-                "form": det.get(f"{side}_form") or [],
+                "elo": intel.get(f"{side}_elo"),
+                "adj_ppm": intel.get(f"{side}_adj_ppm"),
+                "form": details.get(f"{side}_form") or [],
                 "played": played,
                 "has_history": played > 0,
-                "gf_pg": round(gf_total / denominator, 2),
-                "ga_pg": round(ga_total / denominator, 2),
-                "over25_pct": round(100 * trends.get("over25", 0) / trend_count),
-                "btts_pct": round(100 * trends.get("btts", 0) / trend_count),
+                "gf_pg": round(gf_total / played, 2) if played > 0 and gf_total is not None else None,
+                "ga_pg": round(ga_total / played, 2) if played > 0 and ga_total is not None else None,
+                "over25_pct": round(100 * trends.get("over25", 0) / trend_count) if trend_count else None,
+                "btts_pct": round(100 * trends.get("btts", 0) / trend_count) if trend_count else None,
                 "split_goals": split.get("goals") or {},
                 "recent": recent[:5],
             }
@@ -171,7 +185,6 @@ def build_clubs_from_matches(matches):
             if current is None or played >= int(current.get("played", 0) or 0):
                 clubs[key] = candidate
     return clubs
-
 
 def current_elo_seasons():
     now = datetime.datetime.now(datetime.timezone.utc)
@@ -212,9 +225,8 @@ def resolve_club_elo(team, league, club_elo, csv_elo_maps):
         return round(float(rating), 1), "clubelo"
     rating = lookup_elo(team, csv_elo_maps.get(league, {}), None)
     if rating is not None:
-        return round(float(rating), 1), "csv_history"
-    return BASE_ELO, "base"
-
+        return round(float(rating), 1), "csv_history_estimate"
+    return None, "missing"
 
 def build_club_index(matches, leagues_data, club_elo, csv_elo_maps):
     clubs = build_clubs_from_matches(matches)
@@ -225,25 +237,34 @@ def build_club_index(matches, leagues_data, club_elo, csv_elo_maps):
                 continue
             key = club_key(league, team)
             club = clubs.setdefault(key, {
-                "team": team, "league": league, "adj_ppm": None, "form": [],
+                "team": team, "league": league, "elo": None, "adj_ppm": None, "form": [],
                 "played": 0, "has_history": False, "gf_pg": None, "ga_pg": None,
                 "over25_pct": None, "btts_pct": None, "split_goals": {}, "recent": [],
             })
             club.update({
                 "team": team, "league": league, "rank": row.get("rank"),
-                "table_played": row.get("played", 0), "points": row.get("points", 0),
-                "gd": row.get("gd", 0),
+                "table_played": row.get("played"), "points": row.get("points"), "gd": row.get("gd"),
             })
 
     result = []
     for club in clubs.values():
-        club["elo"], club["elo_source"] = resolve_club_elo(
-            club["team"], club["league"], club_elo, csv_elo_maps
-        )
+        club["elo"], club["elo_source"] = resolve_club_elo(club["team"], club["league"], club_elo, csv_elo_maps)
         club["has_history"] = bool(club.get("played", 0))
+        flags = []
+        if not club["has_history"]:
+            flags.append("match_history_missing")
+        if club["elo"] is None:
+            flags.append("elo_missing")
+        club["quality_flags"] = flags
+        club["data_provenance"] = {
+            "elo": {
+                "source": club["elo_source"],
+                "metric": "club_elo_rating",
+                "initial_rating_prior": 1650 if club["elo_source"] == "csv_history_estimate" else None,
+            }
+        }
         result.append(club)
-    return sorted(result, key=lambda c: (-float(c.get("elo", BASE_ELO)), c["league"].casefold(), c["team"].casefold()))
-
+    return sorted(result, key=lambda club: (club.get("elo") is None, -(club.get("elo") or 0), club["league"].casefold(), club["team"].casefold()))
 
 def main():
     matches = []
@@ -259,6 +280,10 @@ def main():
             "standings": standings,
             "top_scorers": scorers,
             "top_assists": assists,
+            "data_provenance": {
+                "standings": {"source": "ESPN", "available": bool(standings)},
+                "leaders": {"source": "ESPN", "available": bool(scorers or assists)},
+            },
         }
         print(f"[INTEL] {lg}: {len(standings)} clubs | {len(scorers)} buteurs | {len(assists)} passeurs")
 
@@ -266,7 +291,25 @@ def main():
     csv_elo_maps = load_csv_elo_maps(leagues_data, matches, club_elo)
     clubs = build_club_index(matches, leagues_data, club_elo, csv_elo_maps)
     payload = {
+        "schema_version": 2,
         "updated_at": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "data_provenance": {
+            "standings_and_leaders": "ESPN public feeds",
+            "elo_primary": "ClubElo",
+            "elo_fallback": "Estimated from Football-Data.co.uk historical results; Elo initialization prior 1650",
+            "missing_values": "Null when no supported source or sufficient sample is available",
+        },
+        "quality_summary": {
+            "clubs_total": len(clubs),
+            "clubs_with_elo": sum(1 for club in clubs if club.get("elo") is not None),
+            "clubs_without_elo": sum(1 for club in clubs if club.get("elo") is None),
+            "elo_sources": {
+                "clubelo": sum(1 for club in clubs if club.get("elo_source") == "clubelo"),
+                "csv_history_estimate": sum(1 for club in clubs if club.get("elo_source") == "csv_history_estimate"),
+                "missing": sum(1 for club in clubs if club.get("elo_source") == "missing"),
+            },
+            "leagues_with_standings": sum(1 for league in leagues_data.values() if league["standings"]),
+        },
         "clubs": clubs,
         "leagues": leagues_data,
     }
