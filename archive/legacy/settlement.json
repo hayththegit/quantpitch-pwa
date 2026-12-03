@@ -1,21 +1,21 @@
 {
-  "updated_at": "2026-11-30T03:55:53Z",
-  "total_tracked": 1165,
-  "total_settled": 42,
-  "wins_all": 24,
-  "winrate_all": 57.1,
-  "live_settled": 8,
-  "wins_live": 4,
-  "winrate_live": 50.0,
-  "settled_full": 40,
-  "wins_full": 24,
-  "winrate_full": 60.0,
+  "updated_at": "2026-12-02T18:00:22Z",
+  "total_tracked": 1311,
+  "total_settled": 45,
+  "wins_all": 26,
+  "winrate_all": 57.8,
+  "live_settled": 9,
+  "wins_live": 5,
+  "winrate_live": 55.6,
+  "settled_full": 43,
+  "wins_full": 26,
+  "winrate_full": 60.5,
   "by_quality": {
     "full": {
-      "tracked": 1163,
-      "settled": 40,
-      "wins": 24,
-      "winrate": 60.0
+      "tracked": 1309,
+      "settled": 43,
+      "wins": 26,
+      "winrate": 60.5
     },
     "partial": {
       "tracked": 0,
@@ -31,6 +31,45 @@
     }
   },
   "recent_settled": [
+    {
+      "day": "2026-11-30",
+      "league": "Serie A",
+      "home": "Cagliari",
+      "away": "AC Milan",
+      "status": "WATCH_PICK",
+      "market": "2 (AC Milan)",
+      "confidence": 42,
+      "data_quality": "full",
+      "settled": true,
+      "won": true,
+      "score": "0-1"
+    },
+    {
+      "day": "2026-11-30",
+      "league": "Liga Portugal",
+      "home": "Casa Pia",
+      "away": "Braga",
+      "status": "WATCH_PICK",
+      "market": "2 (Braga)",
+      "confidence": 53,
+      "data_quality": "full",
+      "settled": true,
+      "won": false,
+      "score": "1-1"
+    },
+    {
+      "day": "2026-11-30",
+      "league": "Liga Portugal",
+      "home": "Benfica",
+      "away": "FC Famalicao",
+      "status": "LIVE_PICK",
+      "market": "1 (Benfica)",
+      "confidence": 59,
+      "data_quality": "full",
+      "settled": true,
+      "won": true,
+      "score": "4-0"
+    },
     {
       "day": "2026-11-29",
       "league": "Super Lig",
@@ -251,45 +290,6 @@
       "settled": true,
       "won": false,
       "score": "3-0"
-    },
-    {
-      "day": "2026-11-29",
-      "league": "Brasileirao Serie A",
-      "home": "Internacional",
-      "away": "Red Bull Bragantino",
-      "status": "WATCH_PICK",
-      "market": "X2",
-      "confidence": 48,
-      "data_quality": "full",
-      "settled": true,
-      "won": false,
-      "score": "1-0"
-    },
-    {
-      "day": "2026-11-29",
-      "league": "Brasileirao Serie A",
-      "home": "Coritiba",
-      "away": "Flamengo",
-      "status": "WATCH_PICK",
-      "market": "2 (Flamengo)",
-      "confidence": 47,
-      "data_quality": "full",
-      "settled": true,
-      "won": false,
-      "score": "2-2"
-    },
-    {
-      "day": "2026-11-29",
-      "league": "Brasileirao Serie A",
-      "home": "Corinthians",
-      "away": "Grêmio",
-      "status": "WATCH_PICK",
-      "market": "X2",
-      "confidence": 48,
-      "data_quality": "full",
-      "settled": true,
-      "won": false,
-      "score": "3-1"
     }
   ]
 }
