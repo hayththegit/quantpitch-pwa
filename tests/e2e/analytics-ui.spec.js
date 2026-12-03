@@ -38,3 +38,37 @@ test('descriptive analytics interface loads and navigation works', async ({ page
   expect(hasHorizontalOverflow).toBe(false);
   expect(pageErrors).toEqual([]);
 });
+
+
+test('legacy settlement data is not publicly served and match snapshot is descriptive-only', async ({ request }) => {
+  const picksResponse = await request.get('/data/picks_history.json');
+  const settlementResponse = await request.get('/data/settlement.json');
+  expect(picksResponse.status()).toBe(404);
+  expect(settlementResponse.status()).toBe(404);
+  expect((await request.get('/archive/legacy/picks_history.json')).status()).toBe(404);
+  expect((await request.get('/archive/legacy/settlement.json')).status()).toBe(404);
+
+  const matchesResponse = await request.get('/data/matches.json');
+  expect(matchesResponse.ok()).toBeTruthy();
+  const payload = await matchesResponse.json();
+  expect(Array.isArray(payload.matches)).toBeTruthy();
+  expect(payload.matches.length).toBeGreaterThan(0);
+
+  const forbidden = new Set([
+    'pick', 'recommended_market', 'probabilities', 'prediction', 'predictions',
+    'signal', 'league_rho', 'confidence', 'conf_label', 'elo_diff',
+    'home_adj_ppm', 'away_adj_ppm'
+  ]);
+  const findForbidden = (value, path = '$', found = []) => {
+    if (Array.isArray(value)) {
+      value.forEach((child, index) => findForbidden(child, `${path}[${index}]`, found));
+    } else if (value && typeof value === 'object') {
+      Object.entries(value).forEach(([key, child]) => {
+        if (forbidden.has(key)) found.push(`${path}.${key}`);
+        findForbidden(child, `${path}.${key}`, found);
+      });
+    }
+    return found;
+  };
+  expect(findForbidden(payload)).toEqual([]);
+});
