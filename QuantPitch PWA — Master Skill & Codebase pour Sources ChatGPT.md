@@ -74,6 +74,8 @@ A block must remain open if any required test is missing, failing, skipped or un
 
 The active product is descriptive-only. Legacy model, prediction and settlement code must remain disabled or be removed through an explicitly approved change. Legacy data files are inert archives until an authorized cleanup decision is made.
 
+The Lot E migration keeps the historical `picks_history.json` and `settlement.json` artifacts under `archive/legacy/`, outside the published `public/` directory. They are not application inputs, workflow inputs or service-worker assets. The public `matches.json` snapshot must not contain legacy pick, market, confidence, rho, adjusted-PPM or predictive fields. The service-worker cache version must change whenever a public dataset is cleaned so previously cached legacy snapshots are invalidated.
+
 ## Current quality commands
 
 ```bash

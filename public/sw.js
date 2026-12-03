@@ -1,4 +1,4 @@
-const CACHE_NAME = 'quantpitch-v20-descriptive-only';
+const CACHE_NAME = 'quantpitch-v21-descriptive-data-cleanup';
 const ASSETS = [
   './',
   './index.html',
