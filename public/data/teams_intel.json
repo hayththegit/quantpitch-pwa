@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-04T11:26:16Z",
+  "updated_at": "2026-12-04T16:41:39Z",
   "data_provenance": {
     "standings_and_leaders": "ESPN public feeds",
     "elo_primary": "ClubElo",
@@ -9945,6 +9945,85 @@
       }
     },
     {
+      "team": "Fulham",
+      "league": "Premier League",
+      "elo": 1645.8,
+      "adj_ppm": null,
+      "form": [
+        "N",
+        "D",
+        "N",
+        "N",
+        "N"
+      ],
+      "played": 89,
+      "has_history": true,
+      "gf_pg": 1.28,
+      "ga_pg": 1.36,
+      "over25_pct": 20,
+      "btts_pct": 100,
+      "split_goals": {
+        "gf": 49,
+        "ga": 61,
+        "m": 45
+      },
+      "recent": [
+        {
+          "d": "2026-12-03",
+          "opp": "Tottenham",
+          "v": "E",
+          "gf": 1,
+          "ga": 1,
+          "r": "N"
+        },
+        {
+          "d": "2026-11-29",
+          "opp": "Bournemouth",
+          "v": "D",
+          "gf": 1,
+          "ga": 2,
+          "r": "D"
+        },
+        {
+          "d": "2026-11-21",
+          "opp": "Man City",
+          "v": "E",
+          "gf": 1,
+          "ga": 1,
+          "r": "N"
+        },
+        {
+          "d": "2026-11-07",
+          "opp": "Newcastle",
+          "v": "D",
+          "gf": 1,
+          "ga": 1,
+          "r": "N"
+        },
+        {
+          "d": "2026-10-31",
+          "opp": "Aston Villa",
+          "v": "E",
+          "gf": 1,
+          "ga": 1,
+          "r": "N"
+        }
+      ],
+      "rank": 16,
+      "table_played": 13,
+      "points": 12,
+      "gd": -3,
+      "elo_source": "csv_history_estimate",
+      "quality_flags": [],
+      "data_provenance": {
+        "elo": {
+          "source": "csv_history_estimate",
+          "metric": "club_elo_rating",
+          "initial_rating_prior": 1650
+        }
+      }
+    },
+    {
       "team": "San Lorenzo",
       "league": "Liga Profesional",
       "elo": 1645.4,
@@ -9996,85 +10075,6 @@
       "quality_flags": [
         "match_history_missing"
       ],
-      "data_provenance": {
-        "elo": {
-          "source": "csv_history_estimate",
-          "metric": "club_elo_rating",
-          "initial_rating_prior": 1650
-        }
-      }
-    },
-    {
-      "team": "Fulham",
-      "league": "Premier League",
-      "elo": 1644.9,
-      "adj_ppm": null,
-      "form": [
-        "D",
-        "N",
-        "N",
-        "N",
-        "V"
-      ],
-      "played": 88,
-      "has_history": true,
-      "gf_pg": 1.28,
-      "ga_pg": 1.36,
-      "over25_pct": 20,
-      "btts_pct": 80,
-      "split_goals": {
-        "gf": 48,
-        "ga": 60,
-        "m": 44
-      },
-      "recent": [
-        {
-          "d": "2026-11-29",
-          "opp": "Bournemouth",
-          "v": "D",
-          "gf": 1,
-          "ga": 2,
-          "r": "D"
-        },
-        {
-          "d": "2026-11-21",
-          "opp": "Man City",
-          "v": "E",
-          "gf": 1,
-          "ga": 1,
-          "r": "N"
-        },
-        {
-          "d": "2026-11-07",
-          "opp": "Newcastle",
-          "v": "D",
-          "gf": 1,
-          "ga": 1,
-          "r": "N"
-        },
-        {
-          "d": "2026-10-31",
-          "opp": "Aston Villa",
-          "v": "E",
-          "gf": 1,
-          "ga": 1,
-          "r": "N"
-        },
-        {
-          "d": "2026-10-24",
-          "opp": "Coventry",
-          "v": "E",
-          "gf": 1,
-          "ga": 0,
-          "r": "V"
-        }
-      ],
-      "rank": 16,
-      "table_played": 13,
-      "points": 12,
-      "gd": -3,
-      "elo_source": "csv_history_estimate",
-      "quality_flags": [],
       "data_provenance": {
         "elo": {
           "source": "csv_history_estimate",
@@ -12510,29 +12510,67 @@
       }
     },
     {
+      "team": "Platense",
+      "league": "Liga Profesional",
+      "elo": 1622.0,
+      "adj_ppm": null,
+      "form": [],
+      "played": 0,
+      "has_history": false,
+      "gf_pg": null,
+      "ga_pg": null,
+      "over25_pct": null,
+      "btts_pct": null,
+      "split_goals": {},
+      "recent": [],
+      "rank": 10,
+      "table_played": 16,
+      "points": 20,
+      "gd": -2,
+      "elo_source": "csv_history_estimate",
+      "quality_flags": [
+        "match_history_missing"
+      ],
+      "data_provenance": {
+        "elo": {
+          "source": "csv_history_estimate",
+          "metric": "club_elo_rating",
+          "initial_rating_prior": 1650
+        }
+      }
+    },
+    {
       "team": "Tottenham Hotspur",
       "league": "Premier League",
-      "elo": 1622.2,
+      "elo": 1621.3,
       "adj_ppm": null,
       "form": [
+        "N",
         "V",
         "V",
         "D",
-        "V",
         "V"
       ],
-      "played": 88,
+      "played": 89,
       "has_history": true,
       "gf_pg": 1.43,
       "ga_pg": 1.51,
       "over25_pct": 0,
-      "btts_pct": 0,
+      "btts_pct": 20,
       "split_goals": {
         "gf": 60,
         "ga": 61,
         "m": 44
       },
       "recent": [
+        {
+          "d": "2026-12-03",
+          "opp": "Fulham",
+          "v": "D",
+          "gf": 1,
+          "ga": 1,
+          "r": "N"
+        },
         {
           "d": "2026-11-29",
           "opp": "Sunderland",
@@ -12564,14 +12602,6 @@
           "gf": 2,
           "ga": 0,
           "r": "V"
-        },
-        {
-          "d": "2026-10-24",
-          "opp": "Chelsea",
-          "v": "E",
-          "gf": 2,
-          "ga": 0,
-          "r": "V"
         }
       ],
       "rank": 8,
@@ -12580,36 +12610,6 @@
       "gd": 3,
       "elo_source": "csv_history_estimate",
       "quality_flags": [],
-      "data_provenance": {
-        "elo": {
-          "source": "csv_history_estimate",
-          "metric": "club_elo_rating",
-          "initial_rating_prior": 1650
-        }
-      }
-    },
-    {
-      "team": "Platense",
-      "league": "Liga Profesional",
-      "elo": 1622.0,
-      "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
-      "rank": 10,
-      "table_played": 16,
-      "points": 20,
-      "gd": -2,
-      "elo_source": "csv_history_estimate",
-      "quality_flags": [
-        "match_history_missing"
-      ],
       "data_provenance": {
         "elo": {
           "source": "csv_history_estimate",
