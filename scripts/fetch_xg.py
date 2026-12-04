@@ -10,6 +10,10 @@ import time
 import urllib.error
 import unicodedata
 import urllib.request
+try:
+    from scripts.io_utils import write_json_atomic
+except ImportError:  # executed directly from scripts/
+    from io_utils import write_json_atomic
 
 OUT_PATH = "public/data/matches.json"
 FD_API_KEY = os.environ.get("FOOTBALL_DATA_TOKEN", "").strip()
@@ -44,57 +48,14 @@ LEAGUES = [
     {"name": "Allsvenskan",          "fd_v4": None,  "fd_csv": "SWE",  "espn_slug": "swe.1"},
 ]
 
-ALIASES = {
-    "manunited": "manchesterunited",
-    "manutd": "manchesterunited",
-    "mancity": "manchestercity",
-    "nottmforest": "nottinghamforest",
-    "nottingham": "nottinghamforest",
-    "wolves": "wolverhamptonwanderers",
-    "newcastle": "newcastleunited",
-    "tottenham": "tottenhamhotspur",
-    "lafc": "losangelesfc",
-    "spurs": "tottenhamhotspur",
-    "brighton": "brightonhovealbion",
-    "westham": "westhamunited",
-    "athmadrid": "atleticomadrid",
-    "atletico": "atleticomadrid",
-    "athbilbao": "athleticclub",
-    "athleticbilbao": "athleticclub",
-    "sociedad": "realsociedad",
-    "betis": "realbetis",
-    "leverkusen": "bayerleverkusen",
-    "dortmund": "borussiadortmund",
-    "mgladbach": "borussiamonchengladbach",
-    "einfrankfurt": "eintrachtfrankfurt",
-    "inter": "internazionale",
-    "intermilan": "internazionale",
-    "milan": "acmilan",
-    "parissg": "parissaintgermain",
-    "psg": "parissaintgermain",
-    "om": "olympiquedemarseille",
-    "marseille": "olympiquedemarseille",
-    "stetienne": "saintetienne",
-    "spbraga": "sportingbraga",
-    "sportinglisbon": "sportingcp",
-    "parissaintgermain": "psg",
-    "paris": "psg",
-    "deportivoalaves": "alaves",
-    "alaves": "alaves",
-    "athleticbilbao": "athleticclub",
-    "bilbao": "athleticclub",
-    "atleticomadrid": "atleticomadrid",
-    "atlmadrid": "atleticomadrid",
-
-}
+try:
+    from scripts.team_names import team_key as _team_key
+except ImportError:  # executed directly as scripts/fetch_xg.py
+    from team_names import team_key as _team_key
 
 
 def norm_team(name: str) -> str:
-    s = unicodedata.normalize("NFKD", (name or "")).encode("ascii", "ignore").decode("ascii").lower()
-    for token in ("fc ", " fc", "cf ", " cf", "sc ", " sc", "ac ", " ac", "as ", " as", "rc ", "cd ", "ud ", "sd ", "deportivo ", "atletico ", "sporting ", "real "):
-        s = s.replace(token, " ")
-    s = "".join(ch for ch in s if ch.isalnum())
-    return ALIASES.get(s, s)
+    return _team_key(name)
 
 def parse_iso_utc(raw_dt: str) -> str | None:
     if not raw_dt or not isinstance(raw_dt, str):
@@ -222,56 +183,118 @@ UNDERSTAT_SLUGS = {
     "Ligue 1": "Ligue_1",
 }
 
+UNDERSTAT_BASE = "https://understat.com"
+# Per-league diagnostic of the last Understat collection, published in data_provenance.
+UNDERSTAT_STATUS: dict[str, dict] = {}
+
+
+def _understat_season(now_utc: datetime.datetime | None = None) -> int:
+    now_utc = now_utc or datetime.datetime.now(datetime.timezone.utc)
+    return now_utc.year if now_utc.month >= 7 else now_utc.year - 1
+
+
+def _http_get_bytes(url: str, extra_headers: dict | None = None, timeout: int = 15) -> bytes:
+    headers = dict(BASE_HEADERS)
+    if extra_headers:
+        headers.update(extra_headers)
+    req = urllib.request.Request(url, headers=headers)
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        raw = resp.read()
+    if raw[:2] == b"\x1f\x8b":
+        import gzip
+        raw = gzip.decompress(raw)
+    return raw
+
+
+def _understat_teams_from_api(slug: str, season_yr: int):
+    """Understat has loaded its data through AJAX endpoints since December 2025;
+    league pages no longer embed teamsData. Returns teams dict, or None if the
+    answer is not the expected JSON (e.g. a maintenance page)."""
+    url = f"{UNDERSTAT_BASE}/getLeagueData/{slug}/{season_yr}"
+    raw = _http_get_bytes(url, {
+        "X-Requested-With": "XMLHttpRequest",
+        "Referer": f"{UNDERSTAT_BASE}/league/{slug}/{season_yr}",
+        "Accept": "application/json, text/javascript, */*; q=0.01",
+    }, timeout=20)
+    try:
+        payload = json.loads(raw.decode("utf-8", errors="replace"))
+    except ValueError:
+        return None, url
+    teams = payload.get("teams") if isinstance(payload, dict) else None
+    return (teams if isinstance(teams, dict) else None), url
+
+
+def _understat_teams_from_legacy_page(slug: str, season_yr: int):
+    url = f"{UNDERSTAT_BASE}/league/{slug}/{season_yr}"
+    html = http_get_text(url, timeout=14)
+    match = re.search(r"teamsData\s*=\s*JSON\.parse\('([^']+)'\)", html)
+    if not match:
+        return None, url
+    decoded = match.group(1).encode("utf-8").decode("unicode_escape")
+    return json.loads(decoded), url
+
+
+def _understat_pool_from_teams(teams_data: dict, season_yr: int) -> dict:
+    pool = {}
+    for info in teams_data.values():
+        title = info.get("title") or ""
+        history = info.get("history") or []
+        if not title:
+            continue
+        home = {"xg": 0.0, "xga": 0.0, "matches": 0}
+        away = {"xg": 0.0, "xga": 0.0, "matches": 0}
+        for game in history:
+            venue = game.get("h_a")
+            xg_value, xga_value = _finite_number(game.get("xG")), _finite_number(game.get("xGA"))
+            if venue not in ("h", "a") or xg_value is None or xga_value is None or xg_value < 0 or xga_value < 0:
+                continue
+            bucket = home if venue == "h" else away
+            bucket["xg"] += xg_value
+            bucket["xga"] += xga_value
+            bucket["matches"] += 1
+        if not home["matches"] and not away["matches"]:
+            continue
+        pool[norm_team(title)] = {
+            "home_xg": round(home["xg"] / home["matches"], 3) if home["matches"] else None,
+            "home_xga": round(home["xga"] / home["matches"], 3) if home["matches"] else None,
+            "home_matches": home["matches"],
+            "away_xg": round(away["xg"] / away["matches"], 3) if away["matches"] else None,
+            "away_xga": round(away["xga"] / away["matches"], 3) if away["matches"] else None,
+            "away_matches": away["matches"],
+            "source": "Understat",
+            "metric_type": "observed_xg_per_match",
+            "season": season_yr,
+        }
+    return pool
+
+
 def fetch_understat_pool(league_name: str) -> dict:
     slug = UNDERSTAT_SLUGS.get(league_name)
     if not slug:
         return {}
-    now_utc = datetime.datetime.now(datetime.timezone.utc)
-    season_yr = now_utc.year if now_utc.month >= 7 else now_utc.year - 1
-    url = f"https://understat.com/league/{slug}/{season_yr}"
-    try:
-        html = http_get_text(url, timeout=14)
-        match = re.search(r"teamsData\s*=\s*JSON\.parse\('([^']+)'\)", html)
-        if not match:
-            return {}
-        decoded = match.group(1).encode("utf-8").decode("unicode_escape")
-        teams_data = json.loads(decoded)
-        pool = {}
-        for info in teams_data.values():
-            title = info.get("title") or ""
-            history = info.get("history") or []
-            if not title:
-                continue
-            home = {"xg": 0.0, "xga": 0.0, "matches": 0}
-            away = {"xg": 0.0, "xga": 0.0, "matches": 0}
-            for game in history:
-                venue = game.get("h_a")
-                xg_value, xga_value = _finite_number(game.get("xG")), _finite_number(game.get("xGA"))
-                if venue not in ("h", "a") or xg_value is None or xga_value is None or xg_value < 0 or xga_value < 0:
-                    continue
-                bucket = home if venue == "h" else away
-                bucket["xg"] += xg_value
-                bucket["xga"] += xga_value
-                bucket["matches"] += 1
-            if not home["matches"] and not away["matches"]:
-                continue
-            pool[norm_team(title)] = {
-                "home_xg": round(home["xg"] / home["matches"], 3) if home["matches"] else None,
-                "home_xga": round(home["xga"] / home["matches"], 3) if home["matches"] else None,
-                "home_matches": home["matches"],
-                "away_xg": round(away["xg"] / away["matches"], 3) if away["matches"] else None,
-                "away_xga": round(away["xga"] / away["matches"], 3) if away["matches"] else None,
-                "away_matches": away["matches"],
-                "source": "Understat",
-                "metric_type": "observed_xg_per_match",
-                "season": season_yr,
-            }
+    season_yr = _understat_season()
+    status = {"season": season_yr, "status": "payload_not_found", "method": None, "teams": 0}
+    UNDERSTAT_STATUS[league_name] = status
+    errors = []
+    for method, loader in (("ajax_getLeagueData", _understat_teams_from_api), ("legacy_html", _understat_teams_from_legacy_page)):
+        try:
+            teams_data, url = loader(slug, season_yr)
+        except Exception as exc:
+            errors.append(f"{method}:{type(exc).__name__}")
+            continue
+        if not teams_data:
+            continue
+        pool = _understat_pool_from_teams(teams_data, season_yr)
+        status.update({"status": "available" if pool else "no_valid_team_history", "method": method, "url": url, "teams": len(pool)})
         if pool:
-            print(f"[UNDERSTAT] {league_name}: {len(pool)} equipes avec historiques xG observés")
+            print(f"[UNDERSTAT] {league_name}: {len(pool)} equipes avec historiques xG observés ({method})")
         return pool
-    except Exception as exc:
-        print(f"[WARN] Understat {league_name} indisponible: {exc}")
-        return {}
+    if errors:
+        status["errors"] = errors
+        if len(errors) == 2:
+            status["status"] = "error"
+    print(f"[WARN] Understat {league_name} indisponible: {status['status']} {errors}")
+    return {}
 
 def _find_in_pool(team_name: str, pool: dict):
     key = norm_team(team_name)
@@ -486,6 +509,7 @@ def main() -> None:
             "team_metrics_source": "Understat when available; otherwise missing",
             "league_baseline_source": "Football-Data.co.uk observed match goals when available",
             "estimated_metric_definition": "Shot-based scoring proxy is not xG and is never substituted for observed xG.",
+            "understat_status": dict(sorted(UNDERSTAT_STATUS.items())),
         },
         "stats_disclaimer": "xG/xGA are historical Understat observations only. Missing values remain null. League baselines are observed goals per match; shot-based proxies are separate estimates, not xG.",
         "competitions_summary": per_league_counts,
@@ -657,8 +681,7 @@ def main() -> None:
             q_counts["missing"] += 1
             print(f"[WARN] build_details fail sur {m.get('id')} ({m.get('home')} vs {m.get('away')}): {exc}")
     print(f"[QUALITY] full={q_counts['full']} | partial={q_counts['partial']} | missing={q_counts['missing']}")
-    with open(OUT_PATH, "w", encoding="utf-8") as f:
-        json.dump(output_payload, f, indent=2, ensure_ascii=False)
+    write_json_atomic(OUT_PATH, output_payload)
 
     print(f"[DONE] {len(all_matches)} matchs valides ecrits dans {OUT_PATH}.")
 
