@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-03T21:59:50Z",
+  "updated_at": "2026-12-04T11:26:16Z",
   "data_provenance": {
     "standings_and_leaders": "ESPN public feeds",
     "elo_primary": "ClubElo",
@@ -982,36 +982,6 @@
       }
     },
     {
-      "team": "Flamengo",
-      "league": "Brasileirao Serie A",
-      "elo": 1850.5,
-      "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
-      "rank": 1,
-      "table_played": 38,
-      "points": 82,
-      "gd": 43,
-      "elo_source": "csv_history_estimate",
-      "quality_flags": [
-        "match_history_missing"
-      ],
-      "data_provenance": {
-        "elo": {
-          "source": "csv_history_estimate",
-          "metric": "club_elo_rating",
-          "initial_rating_prior": 1650
-        }
-      }
-    },
-    {
       "team": "Celtic",
       "league": "Scottish Premiership",
       "elo": 1845.5,
@@ -1082,6 +1052,36 @@
       "gd": 21,
       "elo_source": "csv_history_estimate",
       "quality_flags": [],
+      "data_provenance": {
+        "elo": {
+          "source": "csv_history_estimate",
+          "metric": "club_elo_rating",
+          "initial_rating_prior": 1650
+        }
+      }
+    },
+    {
+      "team": "Flamengo",
+      "league": "Brasileirao Serie A",
+      "elo": 1842.7,
+      "adj_ppm": null,
+      "form": [],
+      "played": 0,
+      "has_history": false,
+      "gf_pg": null,
+      "ga_pg": null,
+      "over25_pct": null,
+      "btts_pct": null,
+      "split_goals": {},
+      "recent": [],
+      "rank": 1,
+      "table_played": 38,
+      "points": 82,
+      "gd": 43,
+      "elo_source": "csv_history_estimate",
+      "quality_flags": [
+        "match_history_missing"
+      ],
       "data_provenance": {
         "elo": {
           "source": "csv_history_estimate",
@@ -1448,9 +1448,39 @@
       }
     },
     {
+      "team": "Cruzeiro",
+      "league": "Brasileirao Serie A",
+      "elo": 1791.1,
+      "adj_ppm": null,
+      "form": [],
+      "played": 0,
+      "has_history": false,
+      "gf_pg": null,
+      "ga_pg": null,
+      "over25_pct": null,
+      "btts_pct": null,
+      "split_goals": {},
+      "recent": [],
+      "rank": 3,
+      "table_played": 38,
+      "points": 72,
+      "gd": 11,
+      "elo_source": "csv_history_estimate",
+      "quality_flags": [
+        "match_history_missing"
+      ],
+      "data_provenance": {
+        "elo": {
+          "source": "csv_history_estimate",
+          "metric": "club_elo_rating",
+          "initial_rating_prior": 1650
+        }
+      }
+    },
+    {
       "team": "Palmeiras",
       "league": "Brasileirao Serie A",
-      "elo": 1795.8,
+      "elo": 1790.3,
       "adj_ppm": null,
       "form": [],
       "played": 0,
@@ -1679,36 +1709,6 @@
       ],
       "elo_source": "csv_history_estimate",
       "quality_flags": [],
-      "data_provenance": {
-        "elo": {
-          "source": "csv_history_estimate",
-          "metric": "club_elo_rating",
-          "initial_rating_prior": 1650
-        }
-      }
-    },
-    {
-      "team": "Cruzeiro",
-      "league": "Brasileirao Serie A",
-      "elo": 1786.8,
-      "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
-      "rank": 3,
-      "table_played": 38,
-      "points": 72,
-      "gd": 11,
-      "elo_source": "csv_history_estimate",
-      "quality_flags": [
-        "match_history_missing"
-      ],
       "data_provenance": {
         "elo": {
           "source": "csv_history_estimate",
@@ -3375,36 +3375,6 @@
       }
     },
     {
-      "team": "Fluminense",
-      "league": "Brasileirao Serie A",
-      "elo": 1733.0,
-      "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
-      "rank": 4,
-      "table_played": 38,
-      "points": 63,
-      "gd": 13,
-      "elo_source": "csv_history_estimate",
-      "quality_flags": [
-        "match_history_missing"
-      ],
-      "data_provenance": {
-        "elo": {
-          "source": "csv_history_estimate",
-          "metric": "club_elo_rating",
-          "initial_rating_prior": 1650
-        }
-      }
-    },
-    {
       "team": "Argentinos Juniors",
       "league": "Liga Profesional",
       "elo": 1731.6,
@@ -4310,6 +4280,36 @@
       }
     },
     {
+      "team": "Fluminense",
+      "league": "Brasileirao Serie A",
+      "elo": 1722.0,
+      "adj_ppm": null,
+      "form": [],
+      "played": 0,
+      "has_history": false,
+      "gf_pg": null,
+      "ga_pg": null,
+      "over25_pct": null,
+      "btts_pct": null,
+      "split_goals": {},
+      "recent": [],
+      "rank": 4,
+      "table_played": 38,
+      "points": 63,
+      "gd": 13,
+      "elo_source": "csv_history_estimate",
+      "quality_flags": [
+        "match_history_missing"
+      ],
+      "data_provenance": {
+        "elo": {
+          "source": "csv_history_estimate",
+          "metric": "club_elo_rating",
+          "initial_rating_prior": 1650
+        }
+      }
+    },
+    {
       "team": "Charlotte FC",
       "league": "MLS",
       "elo": 1719.6,
@@ -4915,36 +4915,6 @@
       }
     },
     {
-      "team": "Philadelphia Union",
-      "league": "MLS",
-      "elo": 1707.2,
-      "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
-      "rank": 6,
-      "table_played": 34,
-      "points": 50,
-      "gd": 14,
-      "elo_source": "csv_history_estimate",
-      "quality_flags": [
-        "match_history_missing"
-      ],
-      "data_provenance": {
-        "elo": {
-          "source": "csv_history_estimate",
-          "metric": "club_elo_rating",
-          "initial_rating_prior": 1650
-        }
-      }
-    },
-    {
       "team": "SK Brann",
       "league": "Eliteserien",
       "elo": 1707.1,
@@ -5159,6 +5129,36 @@
       }
     },
     {
+      "team": "Bahia",
+      "league": "Brasileirao Serie A",
+      "elo": 1702.7,
+      "adj_ppm": null,
+      "form": [],
+      "played": 0,
+      "has_history": false,
+      "gf_pg": null,
+      "ga_pg": null,
+      "over25_pct": null,
+      "btts_pct": null,
+      "split_goals": {},
+      "recent": [],
+      "rank": 5,
+      "table_played": 38,
+      "points": 60,
+      "gd": 6,
+      "elo_source": "csv_history_estimate",
+      "quality_flags": [
+        "match_history_missing"
+      ],
+      "data_provenance": {
+        "elo": {
+          "source": "csv_history_estimate",
+          "metric": "club_elo_rating",
+          "initial_rating_prior": 1650
+        }
+      }
+    },
+    {
       "team": "Burnley",
       "league": "Championship",
       "elo": 1702.1,
@@ -5285,6 +5285,36 @@
       "table_played": 13,
       "points": 29,
       "gd": 13,
+      "elo_source": "csv_history_estimate",
+      "quality_flags": [
+        "match_history_missing"
+      ],
+      "data_provenance": {
+        "elo": {
+          "source": "csv_history_estimate",
+          "metric": "club_elo_rating",
+          "initial_rating_prior": 1650
+        }
+      }
+    },
+    {
+      "team": "Santos",
+      "league": "Brasileirao Serie A",
+      "elo": 1699.4,
+      "adj_ppm": null,
+      "form": [],
+      "played": 0,
+      "has_history": false,
+      "gf_pg": null,
+      "ga_pg": null,
+      "over25_pct": null,
+      "btts_pct": null,
+      "split_goals": {},
+      "recent": [],
+      "rank": 7,
+      "table_played": 38,
+      "points": 56,
+      "gd": 5,
       "elo_source": "csv_history_estimate",
       "quality_flags": [
         "match_history_missing"
@@ -5527,9 +5557,9 @@
       }
     },
     {
-      "team": "Bahia",
-      "league": "Brasileirao Serie A",
-      "elo": 1695.4,
+      "team": "Philadelphia Union",
+      "league": "MLS",
+      "elo": 1697.4,
       "adj_ppm": null,
       "form": [],
       "played": 0,
@@ -5540,10 +5570,10 @@
       "btts_pct": null,
       "split_goals": {},
       "recent": [],
-      "rank": 5,
-      "table_played": 38,
-      "points": 60,
-      "gd": 6,
+      "rank": 6,
+      "table_played": 34,
+      "points": 50,
+      "gd": 14,
       "elo_source": "csv_history_estimate",
       "quality_flags": [
         "match_history_missing"
@@ -5683,36 +5713,6 @@
       "table_played": 16,
       "points": 26,
       "gd": 4,
-      "elo_source": "csv_history_estimate",
-      "quality_flags": [
-        "match_history_missing"
-      ],
-      "data_provenance": {
-        "elo": {
-          "source": "csv_history_estimate",
-          "metric": "club_elo_rating",
-          "initial_rating_prior": 1650
-        }
-      }
-    },
-    {
-      "team": "Santos",
-      "league": "Brasileirao Serie A",
-      "elo": 1692.1,
-      "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
-      "rank": 7,
-      "table_played": 38,
-      "points": 56,
-      "gd": 5,
       "elo_source": "csv_history_estimate",
       "quality_flags": [
         "match_history_missing"
@@ -7199,36 +7199,6 @@
       }
     },
     {
-      "team": "Mirassol",
-      "league": "Brasileirao Serie A",
-      "elo": 1673.2,
-      "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
-      "rank": 15,
-      "table_played": 38,
-      "points": 44,
-      "gd": -8,
-      "elo_source": "csv_history_estimate",
-      "quality_flags": [
-        "match_history_missing"
-      ],
-      "data_provenance": {
-        "elo": {
-          "source": "csv_history_estimate",
-          "metric": "club_elo_rating",
-          "initial_rating_prior": 1650
-        }
-      }
-    },
-    {
       "team": "Kasimpasa",
       "league": "Super Lig",
       "elo": 1672.5,
@@ -7635,6 +7605,85 @@
       }
     },
     {
+      "team": "New England Revolution",
+      "league": "MLS",
+      "elo": 1669.4,
+      "adj_ppm": null,
+      "form": [
+        "V",
+        "D",
+        "V",
+        "D",
+        "D"
+      ],
+      "played": 105,
+      "has_history": true,
+      "gf_pg": 1.33,
+      "ga_pg": 1.66,
+      "over25_pct": 40,
+      "btts_pct": 40,
+      "split_goals": {
+        "gf": 74,
+        "ga": 76,
+        "m": 53
+      },
+      "recent": [
+        {
+          "d": "2026-12-03",
+          "opp": "Philadelphia Union",
+          "v": "D",
+          "gf": 2,
+          "ga": 1,
+          "r": "V"
+        },
+        {
+          "d": "2026-11-28",
+          "opp": "Philadelphia Union",
+          "v": "E",
+          "gf": 0,
+          "ga": 1,
+          "r": "D"
+        },
+        {
+          "d": "2026-11-21",
+          "opp": "Philadelphia Union",
+          "v": "D",
+          "gf": 2,
+          "ga": 0,
+          "r": "V"
+        },
+        {
+          "d": "2026-11-07",
+          "opp": "Orlando City",
+          "v": "E",
+          "gf": 0,
+          "ga": 1,
+          "r": "D"
+        },
+        {
+          "d": "2026-11-02",
+          "opp": "Inter Miami",
+          "v": "D",
+          "gf": 1,
+          "ga": 2,
+          "r": "D"
+        }
+      ],
+      "rank": 3,
+      "table_played": 34,
+      "points": 58,
+      "gd": 8,
+      "elo_source": "csv_history_estimate",
+      "quality_flags": [],
+      "data_provenance": {
+        "elo": {
+          "source": "csv_history_estimate",
+          "metric": "club_elo_rating",
+          "initial_rating_prior": 1650
+        }
+      }
+    },
+    {
       "team": "Brest",
       "league": "Ligue 1",
       "elo": 1668.6,
@@ -7849,6 +7898,36 @@
       }
     },
     {
+      "team": "Vasco da Gama",
+      "league": "Brasileirao Serie A",
+      "elo": 1667.5,
+      "adj_ppm": null,
+      "form": [],
+      "played": 0,
+      "has_history": false,
+      "gf_pg": null,
+      "ga_pg": null,
+      "over25_pct": null,
+      "btts_pct": null,
+      "split_goals": {},
+      "recent": [],
+      "rank": 9,
+      "table_played": 38,
+      "points": 53,
+      "gd": 0,
+      "elo_source": "csv_history_estimate",
+      "quality_flags": [
+        "match_history_missing"
+      ],
+      "data_provenance": {
+        "elo": {
+          "source": "csv_history_estimate",
+          "metric": "club_elo_rating",
+          "initial_rating_prior": 1650
+        }
+      }
+    },
+    {
       "team": "Chicago Fire FC",
       "league": "MLS",
       "elo": 1666.4,
@@ -7866,6 +7945,36 @@
       "table_played": 34,
       "points": 55,
       "gd": 10,
+      "elo_source": "csv_history_estimate",
+      "quality_flags": [
+        "match_history_missing"
+      ],
+      "data_provenance": {
+        "elo": {
+          "source": "csv_history_estimate",
+          "metric": "club_elo_rating",
+          "initial_rating_prior": 1650
+        }
+      }
+    },
+    {
+      "team": "St. Louis CITY SC",
+      "league": "MLS",
+      "elo": 1666.1,
+      "adj_ppm": null,
+      "form": [],
+      "played": 0,
+      "has_history": false,
+      "gf_pg": null,
+      "ga_pg": null,
+      "over25_pct": null,
+      "btts_pct": null,
+      "split_goals": {},
+      "recent": [],
+      "rank": 3,
+      "table_played": 34,
+      "points": 54,
+      "gd": 11,
       "elo_source": "csv_history_estimate",
       "quality_flags": [
         "match_history_missing"
@@ -7975,6 +8084,36 @@
       "table_played": 16,
       "points": 22,
       "gd": -2,
+      "elo_source": "csv_history_estimate",
+      "quality_flags": [
+        "match_history_missing"
+      ],
+      "data_provenance": {
+        "elo": {
+          "source": "csv_history_estimate",
+          "metric": "club_elo_rating",
+          "initial_rating_prior": 1650
+        }
+      }
+    },
+    {
+      "team": "Mirassol",
+      "league": "Brasileirao Serie A",
+      "elo": 1663.4,
+      "adj_ppm": null,
+      "form": [],
+      "played": 0,
+      "has_history": false,
+      "gf_pg": null,
+      "ga_pg": null,
+      "over25_pct": null,
+      "btts_pct": null,
+      "split_goals": {},
+      "recent": [],
+      "rank": 15,
+      "table_played": 38,
+      "points": 44,
+      "gd": -8,
       "elo_source": "csv_history_estimate",
       "quality_flags": [
         "match_history_missing"
@@ -8578,36 +8717,6 @@
       }
     },
     {
-      "team": "Vasco da Gama",
-      "league": "Brasileirao Serie A",
-      "elo": 1660.1,
-      "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
-      "rank": 9,
-      "table_played": 38,
-      "points": 53,
-      "gd": 0,
-      "elo_source": "csv_history_estimate",
-      "quality_flags": [
-        "match_history_missing"
-      ],
-      "data_provenance": {
-        "elo": {
-          "source": "csv_history_estimate",
-          "metric": "club_elo_rating",
-          "initial_rating_prior": 1650
-        }
-      }
-    },
-    {
       "team": "Rayo Vallecano",
       "league": "La Liga",
       "elo": 1659.9,
@@ -8676,85 +8785,6 @@
       "table_played": 13,
       "points": 15,
       "gd": -6,
-      "elo_source": "csv_history_estimate",
-      "quality_flags": [],
-      "data_provenance": {
-        "elo": {
-          "source": "csv_history_estimate",
-          "metric": "club_elo_rating",
-          "initial_rating_prior": 1650
-        }
-      }
-    },
-    {
-      "team": "New England Revolution",
-      "league": "MLS",
-      "elo": 1659.6,
-      "adj_ppm": null,
-      "form": [
-        "D",
-        "V",
-        "D",
-        "D",
-        "V"
-      ],
-      "played": 104,
-      "has_history": true,
-      "gf_pg": 1.33,
-      "ga_pg": 1.66,
-      "over25_pct": 40,
-      "btts_pct": 40,
-      "split_goals": {
-        "gf": 72,
-        "ga": 75,
-        "m": 52
-      },
-      "recent": [
-        {
-          "d": "2026-11-28",
-          "opp": "Philadelphia Union",
-          "v": "E",
-          "gf": 0,
-          "ga": 1,
-          "r": "D"
-        },
-        {
-          "d": "2026-11-21",
-          "opp": "Philadelphia Union",
-          "v": "D",
-          "gf": 2,
-          "ga": 0,
-          "r": "V"
-        },
-        {
-          "d": "2026-11-07",
-          "opp": "Orlando City",
-          "v": "E",
-          "gf": 0,
-          "ga": 1,
-          "r": "D"
-        },
-        {
-          "d": "2026-11-02",
-          "opp": "Inter Miami",
-          "v": "D",
-          "gf": 1,
-          "ga": 2,
-          "r": "D"
-        },
-        {
-          "d": "2026-10-28",
-          "opp": "New York Red Bulls",
-          "v": "D",
-          "gf": 3,
-          "ga": 2,
-          "r": "V"
-        }
-      ],
-      "rank": 3,
-      "table_played": 34,
-      "points": 58,
-      "gd": 8,
       "elo_source": "csv_history_estimate",
       "quality_flags": [],
       "data_provenance": {
@@ -8980,66 +9010,6 @@
       }
     },
     {
-      "team": "St. Louis CITY SC",
-      "league": "MLS",
-      "elo": 1657.9,
-      "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
-      "rank": 3,
-      "table_played": 34,
-      "points": 54,
-      "gd": 11,
-      "elo_source": "csv_history_estimate",
-      "quality_flags": [
-        "match_history_missing"
-      ],
-      "data_provenance": {
-        "elo": {
-          "source": "csv_history_estimate",
-          "metric": "club_elo_rating",
-          "initial_rating_prior": 1650
-        }
-      }
-    },
-    {
-      "team": "Athletico Paranaense",
-      "league": "Brasileirao Serie A",
-      "elo": 1656.8,
-      "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
-      "rank": 6,
-      "table_played": 38,
-      "points": 58,
-      "gd": 6,
-      "elo_source": "csv_history_estimate",
-      "quality_flags": [
-        "match_history_missing"
-      ],
-      "data_provenance": {
-        "elo": {
-          "source": "csv_history_estimate",
-          "metric": "club_elo_rating",
-          "initial_rating_prior": 1650
-        }
-      }
-    },
-    {
       "team": "Nice",
       "league": "Ligue 1",
       "elo": 1656.1,
@@ -9224,36 +9194,6 @@
       }
     },
     {
-      "team": "Houston Dynamo FC",
-      "league": "MLS",
-      "elo": 1655.0,
-      "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
-      "rank": 5,
-      "table_played": 34,
-      "points": 51,
-      "gd": 0,
-      "elo_source": "csv_history_estimate",
-      "quality_flags": [
-        "match_history_missing"
-      ],
-      "data_provenance": {
-        "elo": {
-          "source": "csv_history_estimate",
-          "metric": "club_elo_rating",
-          "initial_rating_prior": 1650
-        }
-      }
-    },
-    {
       "team": "Hibernian",
       "league": "Scottish Premiership",
       "elo": 1654.9,
@@ -9284,9 +9224,9 @@
       }
     },
     {
-      "team": "Atlético-MG",
+      "team": "Athletico Paranaense",
       "league": "Brasileirao Serie A",
-      "elo": 1654.5,
+      "elo": 1654.8,
       "adj_ppm": null,
       "form": [],
       "played": 0,
@@ -9297,10 +9237,10 @@
       "btts_pct": null,
       "split_goals": {},
       "recent": [],
-      "rank": 10,
+      "rank": 6,
       "table_played": 38,
-      "points": 52,
-      "gd": 1,
+      "points": 58,
+      "gd": 6,
       "elo_source": "csv_history_estimate",
       "quality_flags": [
         "match_history_missing"
@@ -9331,6 +9271,36 @@
       "table_played": 30,
       "points": 48,
       "gd": 1,
+      "elo_source": "csv_history_estimate",
+      "quality_flags": [
+        "match_history_missing"
+      ],
+      "data_provenance": {
+        "elo": {
+          "source": "csv_history_estimate",
+          "metric": "club_elo_rating",
+          "initial_rating_prior": 1650
+        }
+      }
+    },
+    {
+      "team": "Red Bull Bragantino",
+      "league": "Brasileirao Serie A",
+      "elo": 1652.9,
+      "adj_ppm": null,
+      "form": [],
+      "played": 0,
+      "has_history": false,
+      "gf_pg": null,
+      "ga_pg": null,
+      "over25_pct": null,
+      "btts_pct": null,
+      "split_goals": {},
+      "recent": [],
+      "rank": 8,
+      "table_played": 38,
+      "points": 53,
+      "gd": 5,
       "elo_source": "csv_history_estimate",
       "quality_flags": [
         "match_history_missing"
@@ -9746,9 +9716,9 @@
       }
     },
     {
-      "team": "LA Galaxy",
+      "team": "San Jose Earthquakes",
       "league": "MLS",
-      "elo": 1650.0,
+      "elo": 1650.9,
       "adj_ppm": null,
       "form": [],
       "played": 0,
@@ -9759,40 +9729,10 @@
       "btts_pct": null,
       "split_goals": {},
       "recent": [],
-      "rank": 11,
+      "rank": 4,
       "table_played": 34,
-      "points": 44,
-      "gd": -7,
-      "elo_source": "csv_history_estimate",
-      "quality_flags": [
-        "match_history_missing"
-      ],
-      "data_provenance": {
-        "elo": {
-          "source": "csv_history_estimate",
-          "metric": "club_elo_rating",
-          "initial_rating_prior": 1650
-        }
-      }
-    },
-    {
-      "team": "LAFC",
-      "league": "MLS",
-      "elo": 1650.0,
-      "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
-      "rank": 6,
-      "table_played": 34,
-      "points": 47,
-      "gd": 12,
+      "points": 52,
+      "gd": 6,
       "elo_source": "csv_history_estimate",
       "quality_flags": [
         "match_history_missing"
@@ -9836,9 +9776,9 @@
       }
     },
     {
-      "team": "Botafogo",
+      "team": "Atlético-MG",
       "league": "Brasileirao Serie A",
-      "elo": 1649.4,
+      "elo": 1647.2,
       "adj_ppm": null,
       "form": [],
       "played": 0,
@@ -9849,10 +9789,40 @@
       "btts_pct": null,
       "split_goals": {},
       "recent": [],
-      "rank": 17,
+      "rank": 10,
       "table_played": 38,
-      "points": 43,
-      "gd": -16,
+      "points": 52,
+      "gd": 1,
+      "elo_source": "csv_history_estimate",
+      "quality_flags": [
+        "match_history_missing"
+      ],
+      "data_provenance": {
+        "elo": {
+          "source": "csv_history_estimate",
+          "metric": "club_elo_rating",
+          "initial_rating_prior": 1650
+        }
+      }
+    },
+    {
+      "team": "Corinthians",
+      "league": "Brasileirao Serie A",
+      "elo": 1647.1,
+      "adj_ppm": null,
+      "form": [],
+      "played": 0,
+      "has_history": false,
+      "gf_pg": null,
+      "ga_pg": null,
+      "over25_pct": null,
+      "btts_pct": null,
+      "split_goals": {},
+      "recent": [],
+      "rank": 12,
+      "table_played": 38,
+      "points": 47,
+      "gd": 3,
       "elo_source": "csv_history_estimate",
       "quality_flags": [
         "match_history_missing"
@@ -9936,6 +9906,36 @@
       "gd": 0,
       "elo_source": "csv_history_estimate",
       "quality_flags": [],
+      "data_provenance": {
+        "elo": {
+          "source": "csv_history_estimate",
+          "metric": "club_elo_rating",
+          "initial_rating_prior": 1650
+        }
+      }
+    },
+    {
+      "team": "Houston Dynamo FC",
+      "league": "MLS",
+      "elo": 1646.2,
+      "adj_ppm": null,
+      "form": [],
+      "played": 0,
+      "has_history": false,
+      "gf_pg": null,
+      "ga_pg": null,
+      "over25_pct": null,
+      "btts_pct": null,
+      "split_goals": {},
+      "recent": [],
+      "rank": 5,
+      "table_played": 34,
+      "points": 51,
+      "gd": 0,
+      "elo_source": "csv_history_estimate",
+      "quality_flags": [
+        "match_history_missing"
+      ],
       "data_provenance": {
         "elo": {
           "source": "csv_history_estimate",
@@ -10298,6 +10298,36 @@
       }
     },
     {
+      "team": "São Paulo",
+      "league": "Brasileirao Serie A",
+      "elo": 1643.0,
+      "adj_ppm": null,
+      "form": [],
+      "played": 0,
+      "has_history": false,
+      "gf_pg": null,
+      "ga_pg": null,
+      "over25_pct": null,
+      "btts_pct": null,
+      "split_goals": {},
+      "recent": [],
+      "rank": 11,
+      "table_played": 38,
+      "points": 49,
+      "gd": 1,
+      "elo_source": "csv_history_estimate",
+      "quality_flags": [
+        "match_history_missing"
+      ],
+      "data_provenance": {
+        "elo": {
+          "source": "csv_history_estimate",
+          "metric": "club_elo_rating",
+          "initial_rating_prior": 1650
+        }
+      }
+    },
+    {
       "team": "Çorum FK",
       "league": "Super Lig",
       "elo": 1643.0,
@@ -10516,8 +10546,8 @@
       }
     },
     {
-      "team": "San Jose Earthquakes",
-      "league": "MLS",
+      "team": "Botafogo",
+      "league": "Brasileirao Serie A",
       "elo": 1642.1,
       "adj_ppm": null,
       "form": [],
@@ -10529,40 +10559,10 @@
       "btts_pct": null,
       "split_goals": {},
       "recent": [],
-      "rank": 4,
-      "table_played": 34,
-      "points": 52,
-      "gd": 6,
-      "elo_source": "csv_history_estimate",
-      "quality_flags": [
-        "match_history_missing"
-      ],
-      "data_provenance": {
-        "elo": {
-          "source": "csv_history_estimate",
-          "metric": "club_elo_rating",
-          "initial_rating_prior": 1650
-        }
-      }
-    },
-    {
-      "team": "Red Bull Bragantino",
-      "league": "Brasileirao Serie A",
-      "elo": 1641.9,
-      "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
-      "rank": 8,
+      "rank": 17,
       "table_played": 38,
-      "points": 53,
-      "gd": 5,
+      "points": 43,
+      "gd": -16,
       "elo_source": "csv_history_estimate",
       "quality_flags": [
         "match_history_missing"
@@ -10576,9 +10576,9 @@
       }
     },
     {
-      "team": "São Paulo",
-      "league": "Brasileirao Serie A",
-      "elo": 1641.0,
+      "team": "LA Galaxy",
+      "league": "MLS",
+      "elo": 1641.8,
       "adj_ppm": null,
       "form": [],
       "played": 0,
@@ -10590,9 +10590,69 @@
       "split_goals": {},
       "recent": [],
       "rank": 11,
+      "table_played": 34,
+      "points": 44,
+      "gd": -7,
+      "elo_source": "csv_history_estimate",
+      "quality_flags": [
+        "match_history_missing"
+      ],
+      "data_provenance": {
+        "elo": {
+          "source": "csv_history_estimate",
+          "metric": "club_elo_rating",
+          "initial_rating_prior": 1650
+        }
+      }
+    },
+    {
+      "team": "LAFC",
+      "league": "MLS",
+      "elo": 1641.8,
+      "adj_ppm": null,
+      "form": [],
+      "played": 0,
+      "has_history": false,
+      "gf_pg": null,
+      "ga_pg": null,
+      "over25_pct": null,
+      "btts_pct": null,
+      "split_goals": {},
+      "recent": [],
+      "rank": 6,
+      "table_played": 34,
+      "points": 47,
+      "gd": 12,
+      "elo_source": "csv_history_estimate",
+      "quality_flags": [
+        "match_history_missing"
+      ],
+      "data_provenance": {
+        "elo": {
+          "source": "csv_history_estimate",
+          "metric": "club_elo_rating",
+          "initial_rating_prior": 1650
+        }
+      }
+    },
+    {
+      "team": "Coritiba",
+      "league": "Brasileirao Serie A",
+      "elo": 1641.1,
+      "adj_ppm": null,
+      "form": [],
+      "played": 0,
+      "has_history": false,
+      "gf_pg": null,
+      "ga_pg": null,
+      "over25_pct": null,
+      "btts_pct": null,
+      "split_goals": {},
+      "recent": [],
+      "rank": 13,
       "table_played": 38,
-      "points": 49,
-      "gd": 1,
+      "points": 47,
+      "gd": -11,
       "elo_source": "csv_history_estimate",
       "quality_flags": [
         "match_history_missing"
@@ -11267,36 +11327,6 @@
       }
     },
     {
-      "team": "Corinthians",
-      "league": "Brasileirao Serie A",
-      "elo": 1637.0,
-      "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
-      "rank": 12,
-      "table_played": 38,
-      "points": 47,
-      "gd": 3,
-      "elo_source": "csv_history_estimate",
-      "quality_flags": [
-        "match_history_missing"
-      ],
-      "data_provenance": {
-        "elo": {
-          "source": "csv_history_estimate",
-          "metric": "club_elo_rating",
-          "initial_rating_prior": 1650
-        }
-      }
-    },
-    {
       "team": "Zulte-Waregem",
       "league": "Jupiler Pro League",
       "elo": 1636.8,
@@ -11511,36 +11541,6 @@
       }
     },
     {
-      "team": "Coritiba",
-      "league": "Brasileirao Serie A",
-      "elo": 1635.6,
-      "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
-      "rank": 13,
-      "table_played": 38,
-      "points": 47,
-      "gd": -11,
-      "elo_source": "csv_history_estimate",
-      "quality_flags": [
-        "match_history_missing"
-      ],
-      "data_provenance": {
-        "elo": {
-          "source": "csv_history_estimate",
-          "metric": "club_elo_rating",
-          "initial_rating_prior": 1650
-        }
-      }
-    },
-    {
       "team": "Alverca",
       "league": "Liga Portugal",
       "elo": 1635.5,
@@ -11611,6 +11611,36 @@
       "gd": 0,
       "elo_source": "csv_history_estimate",
       "quality_flags": [],
+      "data_provenance": {
+        "elo": {
+          "source": "csv_history_estimate",
+          "metric": "club_elo_rating",
+          "initial_rating_prior": 1650
+        }
+      }
+    },
+    {
+      "team": "Grêmio",
+      "league": "Brasileirao Serie A",
+      "elo": 1634.3,
+      "adj_ppm": null,
+      "form": [],
+      "played": 0,
+      "has_history": false,
+      "gf_pg": null,
+      "ga_pg": null,
+      "over25_pct": null,
+      "btts_pct": null,
+      "split_goals": {},
+      "recent": [],
+      "rank": 16,
+      "table_played": 38,
+      "points": 44,
+      "gd": -8,
+      "elo_source": "csv_history_estimate",
+      "quality_flags": [
+        "match_history_missing"
+      ],
       "data_provenance": {
         "elo": {
           "source": "csv_history_estimate",
@@ -12217,66 +12247,6 @@
       }
     },
     {
-      "team": "Grêmio",
-      "league": "Brasileirao Serie A",
-      "elo": 1624.5,
-      "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
-      "rank": 16,
-      "table_played": 38,
-      "points": 44,
-      "gd": -8,
-      "elo_source": "csv_history_estimate",
-      "quality_flags": [
-        "match_history_missing"
-      ],
-      "data_provenance": {
-        "elo": {
-          "source": "csv_history_estimate",
-          "metric": "club_elo_rating",
-          "initial_rating_prior": 1650
-        }
-      }
-    },
-    {
-      "team": "Vitória",
-      "league": "Brasileirao Serie A",
-      "elo": 1623.7,
-      "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
-      "rank": 14,
-      "table_played": 38,
-      "points": 44,
-      "gd": -16,
-      "elo_source": "csv_history_estimate",
-      "quality_flags": [
-        "match_history_missing"
-      ],
-      "data_provenance": {
-        "elo": {
-          "source": "csv_history_estimate",
-          "metric": "club_elo_rating",
-          "initial_rating_prior": 1650
-        }
-      }
-    },
-    {
       "team": "Bolton Wanderers",
       "league": "Championship",
       "elo": 1623.7,
@@ -12679,36 +12649,6 @@
       }
     },
     {
-      "team": "Internacional",
-      "league": "Brasileirao Serie A",
-      "elo": 1618.4,
-      "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
-      "rank": 18,
-      "table_played": 38,
-      "points": 41,
-      "gd": -8,
-      "elo_source": "csv_history_estimate",
-      "quality_flags": [
-        "match_history_missing"
-      ],
-      "data_provenance": {
-        "elo": {
-          "source": "csv_history_estimate",
-          "metric": "club_elo_rating",
-          "initial_rating_prior": 1650
-        }
-      }
-    },
-    {
       "team": "PEC Zwolle",
       "league": "Eredivisie",
       "elo": 1617.2,
@@ -12946,6 +12886,36 @@
       }
     },
     {
+      "team": "Vitória",
+      "league": "Brasileirao Serie A",
+      "elo": 1616.3,
+      "adj_ppm": null,
+      "form": [],
+      "played": 0,
+      "has_history": false,
+      "gf_pg": null,
+      "ga_pg": null,
+      "over25_pct": null,
+      "btts_pct": null,
+      "split_goals": {},
+      "recent": [],
+      "rank": 14,
+      "table_played": 38,
+      "points": 44,
+      "gd": -16,
+      "elo_source": "csv_history_estimate",
+      "quality_flags": [
+        "match_history_missing"
+      ],
+      "data_provenance": {
+        "elo": {
+          "source": "csv_history_estimate",
+          "metric": "club_elo_rating",
+          "initial_rating_prior": 1650
+        }
+      }
+    },
+    {
       "team": "KFUM Oslo",
       "league": "Eliteserien",
       "elo": 1616.2,
@@ -13158,6 +13128,36 @@
       "table_played": 28,
       "points": 31,
       "gd": -13,
+      "elo_source": "csv_history_estimate",
+      "quality_flags": [
+        "match_history_missing"
+      ],
+      "data_provenance": {
+        "elo": {
+          "source": "csv_history_estimate",
+          "metric": "club_elo_rating",
+          "initial_rating_prior": 1650
+        }
+      }
+    },
+    {
+      "team": "Internacional",
+      "league": "Brasileirao Serie A",
+      "elo": 1614.1,
+      "adj_ppm": null,
+      "form": [],
+      "played": 0,
+      "has_history": false,
+      "gf_pg": null,
+      "ga_pg": null,
+      "over25_pct": null,
+      "btts_pct": null,
+      "split_goals": {},
+      "recent": [],
+      "rank": 18,
+      "table_played": 38,
+      "points": 41,
+      "gd": -8,
       "elo_source": "csv_history_estimate",
       "quality_flags": [
         "match_history_missing"
@@ -15241,36 +15241,6 @@
       }
     },
     {
-      "team": "Remo",
-      "league": "Brasileirao Serie A",
-      "elo": 1586.9,
-      "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
-      "rank": 19,
-      "table_played": 38,
-      "points": 32,
-      "gd": -25,
-      "elo_source": "csv_history_estimate",
-      "quality_flags": [
-        "match_history_missing"
-      ],
-      "data_provenance": {
-        "elo": {
-          "source": "csv_history_estimate",
-          "metric": "club_elo_rating",
-          "initial_rating_prior": 1650
-        }
-      }
-    },
-    {
       "team": "Halmstads BK",
       "league": "Allsvenskan",
       "elo": 1586.5,
@@ -15912,6 +15882,36 @@
       "gd": -8,
       "elo_source": "csv_history_estimate",
       "quality_flags": [],
+      "data_provenance": {
+        "elo": {
+          "source": "csv_history_estimate",
+          "metric": "club_elo_rating",
+          "initial_rating_prior": 1650
+        }
+      }
+    },
+    {
+      "team": "Remo",
+      "league": "Brasileirao Serie A",
+      "elo": 1576.8,
+      "adj_ppm": null,
+      "form": [],
+      "played": 0,
+      "has_history": false,
+      "gf_pg": null,
+      "ga_pg": null,
+      "over25_pct": null,
+      "btts_pct": null,
+      "split_goals": {},
+      "recent": [],
+      "rank": 19,
+      "table_played": 38,
+      "points": 32,
+      "gd": -25,
+      "elo_source": "csv_history_estimate",
+      "quality_flags": [
+        "match_history_missing"
+      ],
       "data_provenance": {
         "elo": {
           "source": "csv_history_estimate",
@@ -17142,6 +17142,36 @@
       }
     },
     {
+      "team": "Chapecoense",
+      "league": "Brasileirao Serie A",
+      "elo": 1553.9,
+      "adj_ppm": null,
+      "form": [],
+      "played": 0,
+      "has_history": false,
+      "gf_pg": null,
+      "ga_pg": null,
+      "over25_pct": null,
+      "btts_pct": null,
+      "split_goals": {},
+      "recent": [],
+      "rank": 20,
+      "table_played": 38,
+      "points": 25,
+      "gd": -37,
+      "elo_source": "csv_history_estimate",
+      "quality_flags": [
+        "match_history_missing"
+      ],
+      "data_provenance": {
+        "elo": {
+          "source": "csv_history_estimate",
+          "metric": "club_elo_rating",
+          "initial_rating_prior": 1650
+        }
+      }
+    },
+    {
       "team": "Angers",
       "league": "Ligue 1",
       "elo": 1553.9,
@@ -17354,36 +17384,6 @@
       "table_played": 16,
       "points": 9,
       "gd": -13,
-      "elo_source": "csv_history_estimate",
-      "quality_flags": [
-        "match_history_missing"
-      ],
-      "data_provenance": {
-        "elo": {
-          "source": "csv_history_estimate",
-          "metric": "club_elo_rating",
-          "initial_rating_prior": 1650
-        }
-      }
-    },
-    {
-      "team": "Chapecoense",
-      "league": "Brasileirao Serie A",
-      "elo": 1546.1,
-      "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
-      "rank": 20,
-      "table_played": 38,
-      "points": 25,
-      "gd": -37,
       "elo_source": "csv_history_estimate",
       "quality_flags": [
         "match_history_missing"
