@@ -12,6 +12,8 @@ on:
       - "scripts/fetch_xg.py"
       - "scripts/fetch_teams_intel.py"
       - "scripts/match_details.py"
+      - "scripts/team_names.py"
+      - "scripts/io_utils.py"
       - ".github/workflows/update-xg.yml"
 
 permissions:
@@ -36,6 +38,12 @@ jobs:
 
       - name: Fetch club intelligence, standings and top scorers
         run: python3 scripts/fetch_teams_intel.py
+
+      - name: Validate before publishing
+        run: |
+          python -m unittest discover -s tests
+          python -m json.tool public/data/matches.json > /dev/null
+          python -m json.tool public/data/teams_intel.json > /dev/null
 
       - name: Commit updated football data
         run: |

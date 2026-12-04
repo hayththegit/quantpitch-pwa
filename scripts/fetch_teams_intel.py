@@ -4,6 +4,10 @@ import math
 import os
 import re
 import urllib.request
+try:
+    from scripts.io_utils import write_json_atomic
+except ImportError:  # executed directly from scripts/
+    from io_utils import write_json_atomic
 
 try:
     from match_details import compute_csv_elo, fetch_club_elo, load_history, lookup_elo, norm
@@ -314,8 +318,7 @@ def main():
         "leagues": leagues_data,
     }
     os.makedirs(os.path.dirname(OUT_PATH), exist_ok=True)
-    with open(OUT_PATH, "w", encoding="utf-8") as f:
-        json.dump(payload, f, indent=2, ensure_ascii=False)
+    write_json_atomic(OUT_PATH, payload)
     print(f"[DONE] {len(clubs)} profils clubs ecrits dans {OUT_PATH}")
 
 
