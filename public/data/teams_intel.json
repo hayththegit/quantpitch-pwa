@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-07T03:57:23Z",
+  "updated_at": "2026-12-07T21:26:17Z",
   "data_provenance": {
     "standings_and_leaders": "ESPN public feeds",
     "elo_primary": "ClubElo",
@@ -5138,8 +5138,8 @@
       "split_goals": {},
       "recent": [],
       "rank": 10,
-      "table_played": 13,
-      "points": 18,
+      "table_played": 14,
+      "points": 19,
       "gd": 3,
       "elo_source": "csv_history_estimate",
       "quality_flags": [
@@ -6722,9 +6722,9 @@
       "btts_pct": null,
       "split_goals": {},
       "recent": [],
-      "rank": 8,
-      "table_played": 13,
-      "points": 23,
+      "rank": 7,
+      "table_played": 14,
+      "points": 24,
       "gd": 6,
       "elo_source": "csv_history_estimate",
       "quality_flags": [
@@ -7879,7 +7879,7 @@
       "btts_pct": null,
       "split_goals": {},
       "recent": [],
-      "rank": 7,
+      "rank": 8,
       "table_played": 14,
       "points": 24,
       "gd": 5,
@@ -12155,7 +12155,7 @@
           "r": "N"
         }
       ],
-      "rank": 16,
+      "rank": 17,
       "table_played": 13,
       "points": 9,
       "gd": -12,
@@ -12373,23 +12373,72 @@
       "league": "Serie A",
       "elo": 1614.9,
       "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
+      "form": [
+        "D",
+        "D",
+        "V",
+        "D",
+        "D"
+      ],
+      "played": 89,
+      "has_history": true,
+      "gf_pg": 1.01,
+      "ga_pg": 1.43,
+      "over25_pct": 40,
+      "btts_pct": 40,
+      "split_goals": {
+        "gf": 41,
+        "ga": 71,
+        "m": 45
+      },
+      "recent": [
+        {
+          "d": "2026-11-30",
+          "opp": "Milan",
+          "v": "D",
+          "gf": 0,
+          "ga": 1,
+          "r": "D"
+        },
+        {
+          "d": "2026-11-21",
+          "opp": "Como",
+          "v": "E",
+          "gf": 0,
+          "ga": 2,
+          "r": "D"
+        },
+        {
+          "d": "2026-11-07",
+          "opp": "Frosinone",
+          "v": "D",
+          "gf": 1,
+          "ga": 0,
+          "r": "V"
+        },
+        {
+          "d": "2026-11-01",
+          "opp": "Lazio",
+          "v": "E",
+          "gf": 1,
+          "ga": 2,
+          "r": "D"
+        },
+        {
+          "d": "2026-10-27",
+          "opp": "Roma",
+          "v": "E",
+          "gf": 2,
+          "ga": 4,
+          "r": "D"
+        }
+      ],
       "rank": 12,
       "table_played": 13,
       "points": 16,
       "gd": -8,
       "elo_source": "csv_history_estimate",
-      "quality_flags": [
-        "match_history_missing"
-      ],
+      "quality_flags": [],
       "data_provenance": {
         "elo": {
           "source": "csv_history_estimate",
@@ -13802,10 +13851,10 @@
       "btts_pct": null,
       "split_goals": {},
       "recent": [],
-      "rank": 17,
-      "table_played": 13,
+      "rank": 18,
+      "table_played": 14,
       "points": 9,
-      "gd": -15,
+      "gd": -16,
       "elo_source": "csv_history_estimate",
       "quality_flags": [
         "match_history_missing"
@@ -14256,7 +14305,7 @@
       "btts_pct": null,
       "split_goals": {},
       "recent": [],
-      "rank": 18,
+      "rank": 19,
       "table_played": 14,
       "points": 9,
       "gd": -16,
@@ -14639,7 +14688,7 @@
       "btts_pct": null,
       "split_goals": {},
       "recent": [],
-      "rank": 19,
+      "rank": 20,
       "table_played": 14,
       "points": 8,
       "gd": -16,
@@ -16511,10 +16560,10 @@
           "r": "D"
         }
       ],
-      "rank": 20,
-      "table_played": 13,
-      "points": 7,
-      "gd": -17,
+      "rank": 16,
+      "table_played": 14,
+      "points": 10,
+      "gd": -16,
       "elo_source": "csv_history_estimate",
       "quality_flags": [],
       "data_provenance": {
@@ -21128,9 +21177,19 @@
           "value": "Matches: 14, Goals: 7"
         },
         {
+          "player": "Thierno Barry",
+          "team": "Everton",
+          "value": "Matches: 14, Goals: 7"
+        },
+        {
           "player": "Alexander Isak",
           "team": "Liverpool",
           "value": "Matches: 13, Goals: 7"
+        },
+        {
+          "player": "Harvey Barnes",
+          "team": "Newcastle United",
+          "value": "Matches: 14, Goals: 6"
         },
         {
           "player": "Evanilson",
@@ -21143,22 +21202,17 @@
           "value": "Matches: 14, Goals: 6"
         },
         {
-          "player": "Harvey Barnes",
-          "team": "Newcastle United",
-          "value": "Matches: 13, Goals: 6"
-        },
-        {
           "player": "Oliver McBurnie",
           "team": "Hull City",
-          "value": "Matches: 13, Goals: 6"
-        },
-        {
-          "player": "Thierno Barry",
-          "team": "Everton",
           "value": "Matches: 13, Goals: 6"
         }
       ],
       "top_assists": [
+        {
+          "player": "Declan Rice",
+          "team": "Arsenal",
+          "value": "Matches: 13, Assists: 6"
+        },
         {
           "player": "Evanilson",
           "team": "AFC Bournemouth",
@@ -21168,11 +21222,6 @@
           "player": "Florian Wirtz",
           "team": "Liverpool",
           "value": "Matches: 14, Assists: 5"
-        },
-        {
-          "player": "Declan Rice",
-          "team": "Arsenal",
-          "value": "Matches: 12, Assists: 5"
         },
         {
           "player": "Pascal Gross",
@@ -21383,7 +21432,7 @@
         {
           "player": "Kylian Mbappé",
           "team": "Real Madrid",
-          "value": "Matches: 15, Goals: 14"
+          "value": "Matches: 16, Goals: 14"
         },
         {
           "player": "Lamine Yamal",
@@ -21398,7 +21447,7 @@
         {
           "player": "Ante Budimir",
           "team": "Osasuna",
-          "value": "Matches: 14, Goals: 9"
+          "value": "Matches: 15, Goals: 10"
         },
         {
           "player": "Roberto Fernández",
@@ -21411,9 +21460,9 @@
           "value": "Matches: 13, Goals: 8"
         },
         {
-          "player": "Sergio Camello",
-          "team": "Rayo Vallecano",
-          "value": "Matches: 14, Goals: 7"
+          "player": "Álex Baena",
+          "team": "Atlético Madrid",
+          "value": "Matches: 16, Goals: 7"
         }
       ],
       "top_assists": [
@@ -21430,7 +21479,7 @@
         {
           "player": "Arda Güler",
           "team": "Real Madrid",
-          "value": "Matches: 15, Assists: 6"
+          "value": "Matches: 16, Assists: 6"
         },
         {
           "player": "Alberto Moleiro",
@@ -21443,18 +21492,18 @@
           "value": "Matches: 13, Assists: 6"
         },
         {
+          "player": "Julián Álvarez",
+          "team": "Atlético Madrid",
+          "value": "Matches: 12, Assists: 6"
+        },
+        {
+          "player": "Javier Guerra",
+          "team": "Valencia",
+          "value": "Matches: 15, Assists: 5"
+        },
+        {
           "player": "Mikel Oyarzabal",
           "team": "Real Sociedad",
-          "value": "Matches: 15, Assists: 5"
-        },
-        {
-          "player": "Anthony Gordon",
-          "team": "Barcelona",
-          "value": "Matches: 15, Assists: 5"
-        },
-        {
-          "player": "Mariano Díaz",
-          "team": "Alavés",
           "value": "Matches: 15, Assists: 5"
         }
       ],
@@ -21653,8 +21702,8 @@
           "value": "Matches: 12, Goals: 6"
         },
         {
-          "player": "Igor Matanovic",
-          "team": "SC Freiburg",
+          "player": "Felix Nmecha",
+          "team": "Borussia Dortmund",
           "value": "Matches: 12, Goals: 6"
         }
       ],
@@ -21835,6 +21884,14 @@
         },
         {
           "rank": 16,
+          "team": "Venezia",
+          "played": 14,
+          "points": 10,
+          "gd": -16,
+          "source": "ESPN"
+        },
+        {
+          "rank": 17,
           "team": "Fiorentina",
           "played": 13,
           "points": 9,
@@ -21842,16 +21899,8 @@
           "source": "ESPN"
         },
         {
-          "rank": 17,
-          "team": "Sassuolo",
-          "played": 13,
-          "points": 9,
-          "gd": -15,
-          "source": "ESPN"
-        },
-        {
           "rank": 18,
-          "team": "Udinese",
+          "team": "Sassuolo",
           "played": 14,
           "points": 9,
           "gd": -16,
@@ -21859,18 +21908,18 @@
         },
         {
           "rank": 19,
-          "team": "Parma",
+          "team": "Udinese",
           "played": 14,
-          "points": 8,
+          "points": 9,
           "gd": -16,
           "source": "ESPN"
         },
         {
           "rank": 20,
-          "team": "Venezia",
-          "played": 13,
-          "points": 7,
-          "gd": -17,
+          "team": "Parma",
+          "played": 14,
+          "points": 8,
+          "gd": -16,
           "source": "ESPN"
         }
       ],
@@ -21886,6 +21935,11 @@
           "value": "Matches: 13, Goals: 12"
         },
         {
+          "player": "Nikola Krstovic",
+          "team": "Atalanta",
+          "value": "Matches: 14, Goals: 9"
+        },
+        {
           "player": "Marcus Thuram",
           "team": "Internazionale",
           "value": "Matches: 13, Goals: 9"
@@ -21894,11 +21948,6 @@
           "player": "Pio Esposito",
           "team": "Internazionale",
           "value": "Matches: 14, Goals: 8"
-        },
-        {
-          "player": "Nikola Krstovic",
-          "team": "Atalanta",
-          "value": "Matches: 13, Goals: 8"
         },
         {
           "player": "Antonio Raimondo",
@@ -21913,24 +21962,29 @@
         {
           "player": "Milutin Osmajic",
           "team": "Genoa",
-          "value": "Matches: 12, Goals: 6"
+          "value": "Matches: 13, Goals: 6"
         }
       ],
       "top_assists": [
         {
           "player": "Mattia Zaccagni",
           "team": "Lazio",
-          "value": "Matches: 11, Assists: 7"
+          "value": "Matches: 12, Assists: 7"
         },
         {
           "player": "Nicola Zalewski",
           "team": "Atalanta",
-          "value": "Matches: 11, Assists: 7"
+          "value": "Matches: 12, Assists: 7"
         },
         {
           "player": "Adrien Rabiot",
           "team": "AC Milan",
-          "value": "Matches: 11, Assists: 6"
+          "value": "Matches: 12, Assists: 6"
+        },
+        {
+          "player": "Tijjani Noslin",
+          "team": "Lazio",
+          "value": "Matches: 13, Assists: 5"
         },
         {
           "player": "Wesley",
@@ -21951,11 +22005,6 @@
           "player": "Romano Schmid",
           "team": "Frosinone",
           "value": "Matches: 14, Assists: 4"
-        },
-        {
-          "player": "Yan Couto",
-          "team": "Como",
-          "value": "Matches: 13, Assists: 4"
         }
       ],
       "data_provenance": {
@@ -22118,29 +22167,34 @@
       ],
       "top_scorers": [
         {
+          "player": "Esteban Lepaul",
+          "team": "Stade Rennais",
+          "value": "Matches: 10, Goals: 11"
+        },
+        {
+          "player": "Amine Gouiri",
+          "team": "Marseille",
+          "value": "Matches: 13, Goals: 9"
+        },
+        {
           "player": "Lassine Sinayoko",
           "team": "Paris FC",
           "value": "Matches: 12, Goals: 9"
         },
         {
-          "player": "Amine Gouiri",
-          "team": "Marseille",
-          "value": "Matches: 12, Goals: 9"
-        },
-        {
           "player": "Elye Wahi",
           "team": "Nice",
-          "value": "Matches: 11, Goals: 9"
-        },
-        {
-          "player": "Esteban Lepaul",
-          "team": "Stade Rennais",
-          "value": "Matches: 9, Goals: 9"
+          "value": "Matches: 12, Goals: 9"
         },
         {
           "player": "Cameron Archer",
           "team": "AJ Auxerre",
           "value": "Matches: 11, Goals: 7"
+        },
+        {
+          "player": "Ludovic Ajorque",
+          "team": "Brest",
+          "value": "Matches: 13, Goals: 6"
         },
         {
           "player": "Louis Mafouta",
@@ -22151,11 +22205,6 @@
           "player": "Ferran Torres",
           "team": "Paris Saint-Germain",
           "value": "Matches: 13, Goals: 6"
-        },
-        {
-          "player": "Casper Tengstedt",
-          "team": "Toulouse",
-          "value": "Matches: 11, Goals: 6"
         }
       ],
       "top_assists": [
@@ -22175,28 +22224,28 @@
           "value": "Matches: 12, Assists: 5"
         },
         {
+          "player": "Amine Gouiri",
+          "team": "Marseille",
+          "value": "Matches: 13, Assists: 4"
+        },
+        {
+          "player": "Jonathan Clauss",
+          "team": "Nice",
+          "value": "Matches: 13, Assists: 4"
+        },
+        {
           "player": "Gessime Yassine",
           "team": "Strasbourg",
           "value": "Matches: 13, Assists: 4"
         },
         {
-          "player": "Amine Gouiri",
-          "team": "Marseille",
-          "value": "Matches: 12, Assists: 4"
+          "player": "Corentin Tolisso",
+          "team": "Lyon",
+          "value": "Matches: 13, Assists: 4"
         },
         {
-          "player": "Jonathan Clauss",
-          "team": "Nice",
-          "value": "Matches: 12, Assists: 4"
-        },
-        {
-          "player": "Branco van den Boomen",
-          "team": "Angers",
-          "value": "Matches: 13, Assists: 3"
-        },
-        {
-          "player": "Vanderson",
-          "team": "AS Monaco",
+          "player": "Zachary Athekame",
+          "team": "Lyon",
           "value": "Matches: 13, Assists: 3"
         }
       ],
@@ -22377,43 +22426,53 @@
         {
           "player": "Wout Weghorst",
           "team": "FC Twente",
-          "value": "Matches: 14, Goals: 9"
+          "value": "Matches: 15, Goals: 9"
         },
         {
           "player": "Sören Tengstedt",
           "team": "Go Ahead Eagles",
+          "value": "Matches: 15, Goals: 9"
+        },
+        {
+          "player": "Tolu Arokodare",
+          "team": "Ajax Amsterdam",
           "value": "Matches: 14, Goals: 9"
+        },
+        {
+          "player": "Rafik El Arguioui",
+          "team": "SC Cambuur",
+          "value": "Matches: 15, Goals: 8"
         },
         {
           "player": "Milan Zonneveld",
           "team": "Sparta Rotterdam",
           "value": "Matches: 15, Goals: 8"
-        },
-        {
-          "player": "Artem Stepanov",
-          "team": "FC Utrecht",
-          "value": "Matches: 11, Goals: 8"
-        },
-        {
-          "player": "Mexx Meerdink",
-          "team": "AZ Alkmaar",
-          "value": "Matches: 15, Goals: 7"
         }
       ],
       "top_assists": [
         {
           "player": "Oscar Gloukh",
           "team": "Ajax Amsterdam",
-          "value": "Matches: 14, Assists: 7"
+          "value": "Matches: 15, Assists: 8"
         },
         {
           "player": "Sondre Ørjasaeter",
           "team": "FC Twente",
-          "value": "Matches: 13, Assists: 7"
+          "value": "Matches: 14, Assists: 7"
+        },
+        {
+          "player": "Jacob Trenskow",
+          "team": "Heerenveen",
+          "value": "Matches: 15, Assists: 5"
         },
         {
           "player": "Givairo Read",
           "team": "Feyenoord Rotterdam",
+          "value": "Matches: 15, Assists: 5"
+        },
+        {
+          "player": "Mathis Suray",
+          "team": "Go Ahead Eagles",
           "value": "Matches: 15, Assists: 5"
         },
         {
@@ -22430,16 +22489,6 @@
           "player": "Evan Rottier",
           "team": "ADO Den Haag",
           "value": "Matches: 14, Assists: 5"
-        },
-        {
-          "player": "Esmir Bajraktarevic",
-          "team": "PSV Eindhoven",
-          "value": "Matches: 11, Assists: 5"
-        },
-        {
-          "player": "Pelle Clement",
-          "team": "FC Groningen",
-          "value": "Matches: 15, Assists: 4"
         }
       ],
       "data_provenance": {
@@ -22617,6 +22666,11 @@
           "value": "Matches: 13, Goals: 8"
         },
         {
+          "player": "Georgios Koutsias",
+          "team": "FC Famalicao",
+          "value": "Matches: 13, Goals: 7"
+        },
+        {
           "player": "Gabri Veiga",
           "team": "FC Porto",
           "value": "Matches: 13, Goals: 7"
@@ -22632,14 +22686,9 @@
           "value": "Matches: 13, Goals: 6"
         },
         {
-          "player": "Pau Víctor",
-          "team": "Braga",
-          "value": "Matches: 13, Goals: 5"
-        },
-        {
           "player": "Leandro Antonetti",
           "team": "Estrela",
-          "value": "Matches: 12, Goals: 5"
+          "value": "Matches: 13, Goals: 5"
         }
       ],
       "top_assists": [
@@ -22679,8 +22728,8 @@
           "value": "Matches: 13, Assists: 4"
         },
         {
-          "player": "Gabri Veiga",
-          "team": "FC Porto",
+          "player": "Cihan Kahraman",
+          "team": "Académico de Viseu",
           "value": "Matches: 13, Assists: 4"
         }
       ],
@@ -23196,6 +23245,11 @@
           "value": "Matches: 18, Assists: 6"
         },
         {
+          "player": "Lucas Pires",
+          "team": "Burnley",
+          "value": "Matches: 15, Assists: 6"
+        },
+        {
           "player": "Amario Cozier-Duberry",
           "team": "Middlesbrough",
           "value": "Matches: 14, Assists: 6"
@@ -23209,11 +23263,6 @@
           "player": "Arne Engels",
           "team": "West Ham United",
           "value": "Matches: 18, Assists: 5"
-        },
-        {
-          "player": "Mathias Kvistgaarden",
-          "team": "Norwich City",
-          "value": "Matches: 16, Assists: 5"
         }
       ],
       "data_provenance": {
@@ -23473,18 +23522,18 @@
         },
         {
           "rank": 7,
-          "team": "Kocaelispor",
+          "team": "Kasimpasa",
           "played": 14,
           "points": 24,
-          "gd": 5,
+          "gd": 6,
           "source": "ESPN"
         },
         {
           "rank": 8,
-          "team": "Kasimpasa",
-          "played": 13,
-          "points": 23,
-          "gd": 6,
+          "team": "Kocaelispor",
+          "played": 14,
+          "points": 24,
+          "gd": 5,
           "source": "ESPN"
         },
         {
@@ -23498,8 +23547,8 @@
         {
           "rank": 10,
           "team": "Goztepe",
-          "played": 13,
-          "points": 18,
+          "played": 14,
+          "points": 19,
           "gd": 3,
           "source": "ESPN"
         },
@@ -23570,14 +23619,19 @@
       ],
       "top_scorers": [
         {
+          "player": "Dusan Vlahovic",
+          "team": "Besiktas",
+          "value": "Matches: 12, Goals: 13"
+        },
+        {
           "player": "Gift Orban",
           "team": "Amed SFK",
           "value": "Matches: 14, Goals: 12"
         },
         {
-          "player": "Dusan Vlahovic",
-          "team": "Besiktas",
-          "value": "Matches: 11, Goals: 12"
+          "player": "Mohamed Salah",
+          "team": "Trabzonspor",
+          "value": "Matches: 14, Goals: 10"
         },
         {
           "player": "Eldor Shomurodov",
@@ -23587,11 +23641,6 @@
         {
           "player": "Adrian Benedyczak",
           "team": "Kasimpasa",
-          "value": "Matches: 13, Goals: 9"
-        },
-        {
-          "player": "Mohamed Salah",
-          "team": "Trabzonspor",
           "value": "Matches: 13, Goals: 9"
         },
         {
@@ -23605,8 +23654,8 @@
           "value": "Matches: 8, Goals: 9"
         },
         {
-          "player": "Vedat Muriqi",
-          "team": "Fenerbahce",
+          "player": "Jesús Ramírez",
+          "team": "Çorum FK",
           "value": "Matches: 14, Goals: 7"
         }
       ],
@@ -23624,7 +23673,7 @@
         {
           "player": "Ernest Muçi",
           "team": "Trabzonspor",
-          "value": "Matches: 12, Assists: 6"
+          "value": "Matches: 13, Assists: 6"
         },
         {
           "player": "Ivan Brnic",
@@ -23632,24 +23681,24 @@
           "value": "Matches: 12, Assists: 6"
         },
         {
+          "player": "Leandro Trossard",
+          "team": "Besiktas",
+          "value": "Matches: 13, Assists: 5"
+        },
+        {
           "player": "Kerem Aktürkoglu",
           "team": "Fenerbahce",
           "value": "Matches: 13, Assists: 5"
         },
         {
-          "player": "Gift Orban",
-          "team": "Amed SFK",
+          "player": "Mohamed Salah",
+          "team": "Trabzonspor",
           "value": "Matches: 14, Assists: 4"
         },
         {
-          "player": "Mohamed Salah",
-          "team": "Trabzonspor",
-          "value": "Matches: 13, Assists: 4"
-        },
-        {
-          "player": "Deniz Turuc",
-          "team": "Konyaspor",
-          "value": "Matches: 13, Assists: 4"
+          "player": "Gift Orban",
+          "team": "Amed SFK",
+          "value": "Matches: 14, Assists: 4"
         }
       ],
       "data_provenance": {
@@ -24223,7 +24272,7 @@
           "value": "Matches: 16, Assists: 5"
         },
         {
-          "player": "Julián Palacio",
+          "player": "Julián Palacios",
           "team": "Unión (Santa Fe)",
           "value": "Matches: 15, Assists: 5"
         },
@@ -24747,16 +24796,16 @@
         {
           "player": "Leander Alvheim",
           "team": "Kristiansund BK",
-          "value": "Matches: 26, Goals: 13"
-        },
-        {
-          "player": "Mathias Christensen",
-          "team": "Aalesund",
-          "value": "Matches: 28, Goals: 12"
+          "value": "Matches: 27, Goals: 13"
         },
         {
           "player": "Heine Larsen",
           "team": "Tromso",
+          "value": "Matches: 29, Goals: 12"
+        },
+        {
+          "player": "Mathias Christensen",
+          "team": "Aalesund",
           "value": "Matches: 28, Goals: 12"
         },
         {
@@ -24794,7 +24843,7 @@
         {
           "player": "Ruben Jenssen",
           "team": "Tromso",
-          "value": "Matches: 27, Assists: 8"
+          "value": "Matches: 28, Assists: 8"
         },
         {
           "player": "Ole Selnaes",
