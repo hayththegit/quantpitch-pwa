@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-08T08:00:59Z",
+  "updated_at": "2026-12-08T20:02:46Z",
   "data_provenance": {
     "standings_and_leaders": "ESPN public feeds",
     "elo_primary": "ClubElo",
@@ -448,6 +448,36 @@
       }
     },
     {
+      "team": "Bodo/Glimt",
+      "league": "Eliteserien",
+      "elo": 1880.6,
+      "adj_ppm": null,
+      "form": [],
+      "played": 0,
+      "has_history": false,
+      "gf_pg": null,
+      "ga_pg": null,
+      "over25_pct": null,
+      "btts_pct": null,
+      "split_goals": {},
+      "recent": [],
+      "rank": 1,
+      "table_played": 29,
+      "points": 71,
+      "gd": 51,
+      "elo_source": "csv_history_estimate",
+      "quality_flags": [
+        "match_history_missing"
+      ],
+      "data_provenance": {
+        "elo": {
+          "source": "csv_history_estimate",
+          "metric": "club_elo_rating",
+          "initial_rating_prior": 1650
+        }
+      }
+    },
+    {
       "team": "Union St.-Gilloise",
       "league": "Jupiler Pro League",
       "elo": 1879.7,
@@ -465,36 +495,6 @@
       "table_played": 13,
       "points": 35,
       "gd": 26,
-      "elo_source": "csv_history_estimate",
-      "quality_flags": [
-        "match_history_missing"
-      ],
-      "data_provenance": {
-        "elo": {
-          "source": "csv_history_estimate",
-          "metric": "club_elo_rating",
-          "initial_rating_prior": 1650
-        }
-      }
-    },
-    {
-      "team": "Bodo/Glimt",
-      "league": "Eliteserien",
-      "elo": 1876.1,
-      "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
-      "rank": 1,
-      "table_played": 29,
-      "points": 71,
-      "gd": 51,
       "elo_source": "csv_history_estimate",
       "quality_flags": [
         "match_history_missing"
@@ -619,7 +619,7 @@
     {
       "team": "Viking FK",
       "league": "Eliteserien",
-      "elo": 1857.0,
+      "elo": 1863.6,
       "adj_ppm": null,
       "form": [],
       "played": 0,
@@ -1143,36 +1143,6 @@
       }
     },
     {
-      "team": "Boca Juniors",
-      "league": "Liga Profesional",
-      "elo": 1799.8,
-      "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
-      "rank": 2,
-      "table_played": 16,
-      "points": 33,
-      "gd": 10,
-      "elo_source": "csv_history_estimate",
-      "quality_flags": [
-        "match_history_missing"
-      ],
-      "data_provenance": {
-        "elo": {
-          "source": "csv_history_estimate",
-          "metric": "club_elo_rating",
-          "initial_rating_prior": 1650
-        }
-      }
-    },
-    {
       "team": "Hammarby IF",
       "league": "Allsvenskan",
       "elo": 1796.3,
@@ -1338,6 +1308,36 @@
       }
     },
     {
+      "team": "Boca Juniors",
+      "league": "Liga Profesional",
+      "elo": 1790.6,
+      "adj_ppm": null,
+      "form": [],
+      "played": 0,
+      "has_history": false,
+      "gf_pg": null,
+      "ga_pg": null,
+      "over25_pct": null,
+      "btts_pct": null,
+      "split_goals": {},
+      "recent": [],
+      "rank": 2,
+      "table_played": 16,
+      "points": 33,
+      "gd": 10,
+      "elo_source": "csv_history_estimate",
+      "quality_flags": [
+        "match_history_missing"
+      ],
+      "data_provenance": {
+        "elo": {
+          "source": "csv_history_estimate",
+          "metric": "club_elo_rating",
+          "initial_rating_prior": 1650
+        }
+      }
+    },
+    {
       "team": "Palmeiras",
       "league": "Brasileirao Serie A",
       "elo": 1790.3,
@@ -1447,6 +1447,36 @@
       }
     },
     {
+      "team": "Rosario Central",
+      "league": "Liga Profesional",
+      "elo": 1780.8,
+      "adj_ppm": null,
+      "form": [],
+      "played": 0,
+      "has_history": false,
+      "gf_pg": null,
+      "ga_pg": null,
+      "over25_pct": null,
+      "btts_pct": null,
+      "split_goals": {},
+      "recent": [],
+      "rank": 1,
+      "table_played": 16,
+      "points": 34,
+      "gd": 14,
+      "elo_source": "csv_history_estimate",
+      "quality_flags": [
+        "match_history_missing"
+      ],
+      "data_provenance": {
+        "elo": {
+          "source": "csv_history_estimate",
+          "metric": "club_elo_rating",
+          "initial_rating_prior": 1650
+        }
+      }
+    },
+    {
       "team": "Como",
       "league": "Serie A",
       "elo": 1773.3,
@@ -1543,36 +1573,6 @@
       ],
       "elo_source": "csv_history_estimate",
       "quality_flags": [],
-      "data_provenance": {
-        "elo": {
-          "source": "csv_history_estimate",
-          "metric": "club_elo_rating",
-          "initial_rating_prior": 1650
-        }
-      }
-    },
-    {
-      "team": "Rosario Central",
-      "league": "Liga Profesional",
-      "elo": 1771.6,
-      "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
-      "rank": 1,
-      "table_played": 16,
-      "points": 34,
-      "gd": 14,
-      "elo_source": "csv_history_estimate",
-      "quality_flags": [
-        "match_history_missing"
-      ],
       "data_provenance": {
         "elo": {
           "source": "csv_history_estimate",
@@ -1927,6 +1927,36 @@
       }
     },
     {
+      "team": "Vancouver Whitecaps",
+      "league": "MLS",
+      "elo": 1761.8,
+      "adj_ppm": null,
+      "form": [],
+      "played": 0,
+      "has_history": false,
+      "gf_pg": null,
+      "ga_pg": null,
+      "over25_pct": null,
+      "btts_pct": null,
+      "split_goals": {},
+      "recent": [],
+      "rank": 1,
+      "table_played": 34,
+      "points": 64,
+      "gd": 40,
+      "elo_source": "csv_history_estimate",
+      "quality_flags": [
+        "match_history_missing"
+      ],
+      "data_provenance": {
+        "elo": {
+          "source": "csv_history_estimate",
+          "metric": "club_elo_rating",
+          "initial_rating_prior": 1650
+        }
+      }
+    },
+    {
       "team": "Feyenoord Rotterdam",
       "league": "Eredivisie",
       "elo": 1761.3,
@@ -2102,36 +2132,6 @@
       "table_played": 34,
       "points": 77,
       "gd": 46,
-      "elo_source": "csv_history_estimate",
-      "quality_flags": [
-        "match_history_missing"
-      ],
-      "data_provenance": {
-        "elo": {
-          "source": "csv_history_estimate",
-          "metric": "club_elo_rating",
-          "initial_rating_prior": 1650
-        }
-      }
-    },
-    {
-      "team": "Vancouver Whitecaps",
-      "league": "MLS",
-      "elo": 1756.1,
-      "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
-      "rank": 1,
-      "table_played": 34,
-      "points": 64,
-      "gd": 40,
       "elo_source": "csv_history_estimate",
       "quality_flags": [
         "match_history_missing"
@@ -2619,6 +2619,36 @@
       }
     },
     {
+      "team": "River Plate",
+      "league": "Liga Profesional",
+      "elo": 1746.4,
+      "adj_ppm": null,
+      "form": [],
+      "played": 0,
+      "has_history": false,
+      "gf_pg": null,
+      "ga_pg": null,
+      "over25_pct": null,
+      "btts_pct": null,
+      "split_goals": {},
+      "recent": [],
+      "rank": 4,
+      "table_played": 16,
+      "points": 26,
+      "gd": 7,
+      "elo_source": "csv_history_estimate",
+      "quality_flags": [
+        "match_history_missing"
+      ],
+      "data_provenance": {
+        "elo": {
+          "source": "csv_history_estimate",
+          "metric": "club_elo_rating",
+          "initial_rating_prior": 1650
+        }
+      }
+    },
+    {
       "team": "Djurgården",
       "league": "Allsvenskan",
       "elo": 1744.9,
@@ -2636,36 +2666,6 @@
       "table_played": 30,
       "points": 55,
       "gd": 29,
-      "elo_source": "csv_history_estimate",
-      "quality_flags": [
-        "match_history_missing"
-      ],
-      "data_provenance": {
-        "elo": {
-          "source": "csv_history_estimate",
-          "metric": "club_elo_rating",
-          "initial_rating_prior": 1650
-        }
-      }
-    },
-    {
-      "team": "Rosenborg",
-      "league": "Eliteserien",
-      "elo": 1743.9,
-      "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
-      "rank": 3,
-      "table_played": 29,
-      "points": 51,
-      "gd": 22,
       "elo_source": "csv_history_estimate",
       "quality_flags": [
         "match_history_missing"
@@ -2784,6 +2784,36 @@
       }
     },
     {
+      "team": "Rosenborg",
+      "league": "Eliteserien",
+      "elo": 1742.1,
+      "adj_ppm": null,
+      "form": [],
+      "played": 0,
+      "has_history": false,
+      "gf_pg": null,
+      "ga_pg": null,
+      "over25_pct": null,
+      "btts_pct": null,
+      "split_goals": {},
+      "recent": [],
+      "rank": 3,
+      "table_played": 29,
+      "points": 51,
+      "gd": 22,
+      "elo_source": "csv_history_estimate",
+      "quality_flags": [
+        "match_history_missing"
+      ],
+      "data_provenance": {
+        "elo": {
+          "source": "csv_history_estimate",
+          "metric": "club_elo_rating",
+          "initial_rating_prior": 1650
+        }
+      }
+    },
+    {
       "team": "IK Sirius",
       "league": "Allsvenskan",
       "elo": 1742.0,
@@ -2831,36 +2861,6 @@
       "table_played": 34,
       "points": 60,
       "gd": 21,
-      "elo_source": "csv_history_estimate",
-      "quality_flags": [
-        "match_history_missing"
-      ],
-      "data_provenance": {
-        "elo": {
-          "source": "csv_history_estimate",
-          "metric": "club_elo_rating",
-          "initial_rating_prior": 1650
-        }
-      }
-    },
-    {
-      "team": "River Plate",
-      "league": "Liga Profesional",
-      "elo": 1739.1,
-      "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
-      "rank": 4,
-      "table_played": 16,
-      "points": 26,
-      "gd": 7,
       "elo_source": "csv_history_estimate",
       "quality_flags": [
         "match_history_missing"
@@ -3539,9 +3539,9 @@
       }
     },
     {
-      "team": "FC Cincinnati",
+      "team": "Charlotte FC",
       "league": "MLS",
-      "elo": 1724.1,
+      "elo": 1728.2,
       "adj_ppm": null,
       "form": [],
       "played": 0,
@@ -3552,10 +3552,10 @@
       "btts_pct": null,
       "split_goals": {},
       "recent": [],
-      "rank": 9,
+      "rank": 5,
       "table_played": 34,
-      "points": 46,
-      "gd": -8,
+      "points": 54,
+      "gd": 15,
       "elo_source": "csv_history_estimate",
       "quality_flags": [
         "match_history_missing"
@@ -3862,36 +3862,6 @@
       }
     },
     {
-      "team": "Charlotte FC",
-      "league": "MLS",
-      "elo": 1719.6,
-      "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
-      "rank": 5,
-      "table_played": 34,
-      "points": 54,
-      "gd": 15,
-      "elo_source": "csv_history_estimate",
-      "quality_flags": [
-        "match_history_missing"
-      ],
-      "data_provenance": {
-        "elo": {
-          "source": "csv_history_estimate",
-          "metric": "club_elo_rating",
-          "initial_rating_prior": 1650
-        }
-      }
-    },
-    {
       "team": "Brighton & Hove Albion",
       "league": "Premier League",
       "elo": 1715.9,
@@ -3962,6 +3932,36 @@
       "gd": 16,
       "elo_source": "csv_history_estimate",
       "quality_flags": [],
+      "data_provenance": {
+        "elo": {
+          "source": "csv_history_estimate",
+          "metric": "club_elo_rating",
+          "initial_rating_prior": 1650
+        }
+      }
+    },
+    {
+      "team": "FC Cincinnati",
+      "league": "MLS",
+      "elo": 1715.5,
+      "adj_ppm": null,
+      "form": [],
+      "played": 0,
+      "has_history": false,
+      "gf_pg": null,
+      "ga_pg": null,
+      "over25_pct": null,
+      "btts_pct": null,
+      "split_goals": {},
+      "recent": [],
+      "rank": 9,
+      "table_played": 34,
+      "points": 46,
+      "gd": -8,
+      "elo_source": "csv_history_estimate",
+      "quality_flags": [
+        "match_history_missing"
+      ],
       "data_provenance": {
         "elo": {
           "source": "csv_history_estimate",
@@ -4093,6 +4093,36 @@
       "table_played": 16,
       "points": 28,
       "gd": 8,
+      "elo_source": "csv_history_estimate",
+      "quality_flags": [
+        "match_history_missing"
+      ],
+      "data_provenance": {
+        "elo": {
+          "source": "csv_history_estimate",
+          "metric": "club_elo_rating",
+          "initial_rating_prior": 1650
+        }
+      }
+    },
+    {
+      "team": "Tromso",
+      "league": "Eliteserien",
+      "elo": 1712.9,
+      "adj_ppm": null,
+      "form": [],
+      "played": 0,
+      "has_history": false,
+      "gf_pg": null,
+      "ga_pg": null,
+      "over25_pct": null,
+      "btts_pct": null,
+      "split_goals": {},
+      "recent": [],
+      "rank": 5,
+      "table_played": 29,
+      "points": 47,
+      "gd": 9,
       "elo_source": "csv_history_estimate",
       "quality_flags": [
         "match_history_missing"
@@ -4264,36 +4294,6 @@
       }
     },
     {
-      "team": "FC Dallas",
-      "league": "MLS",
-      "elo": 1711.8,
-      "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
-      "rank": 2,
-      "table_played": 34,
-      "points": 58,
-      "gd": 11,
-      "elo_source": "csv_history_estimate",
-      "quality_flags": [
-        "match_history_missing"
-      ],
-      "data_provenance": {
-        "elo": {
-          "source": "csv_history_estimate",
-          "metric": "club_elo_rating",
-          "initial_rating_prior": 1650
-        }
-      }
-    },
-    {
       "team": "GAIS",
       "league": "Allsvenskan",
       "elo": 1711.7,
@@ -4433,36 +4433,6 @@
       }
     },
     {
-      "team": "Columbus Crew",
-      "league": "MLS",
-      "elo": 1709.0,
-      "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
-      "rank": 7,
-      "table_played": 34,
-      "points": 47,
-      "gd": 7,
-      "elo_source": "csv_history_estimate",
-      "quality_flags": [
-        "match_history_missing"
-      ],
-      "data_provenance": {
-        "elo": {
-          "source": "csv_history_estimate",
-          "metric": "club_elo_rating",
-          "initial_rating_prior": 1650
-        }
-      }
-    },
-    {
       "team": "Atalanta",
       "league": "Serie A",
       "elo": 1709.0,
@@ -4559,66 +4529,6 @@
       ],
       "elo_source": "csv_history_estimate",
       "quality_flags": [],
-      "data_provenance": {
-        "elo": {
-          "source": "csv_history_estimate",
-          "metric": "club_elo_rating",
-          "initial_rating_prior": 1650
-        }
-      }
-    },
-    {
-      "team": "Tromso",
-      "league": "Eliteserien",
-      "elo": 1707.3,
-      "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
-      "rank": 5,
-      "table_played": 29,
-      "points": 47,
-      "gd": 9,
-      "elo_source": "csv_history_estimate",
-      "quality_flags": [
-        "match_history_missing"
-      ],
-      "data_provenance": {
-        "elo": {
-          "source": "csv_history_estimate",
-          "metric": "club_elo_rating",
-          "initial_rating_prior": 1650
-        }
-      }
-    },
-    {
-      "team": "SK Brann",
-      "league": "Eliteserien",
-      "elo": 1707.1,
-      "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
-      "rank": 7,
-      "table_played": 29,
-      "points": 39,
-      "gd": 5,
-      "elo_source": "csv_history_estimate",
-      "quality_flags": [
-        "match_history_missing"
-      ],
       "data_provenance": {
         "elo": {
           "source": "csv_history_estimate",
@@ -4962,6 +4872,36 @@
       }
     },
     {
+      "team": "Columbus Crew",
+      "league": "MLS",
+      "elo": 1699.4,
+      "adj_ppm": null,
+      "form": [],
+      "played": 0,
+      "has_history": false,
+      "gf_pg": null,
+      "ga_pg": null,
+      "over25_pct": null,
+      "btts_pct": null,
+      "split_goals": {},
+      "recent": [],
+      "rank": 7,
+      "table_played": 34,
+      "points": 47,
+      "gd": 7,
+      "elo_source": "csv_history_estimate",
+      "quality_flags": [
+        "match_history_missing"
+      ],
+      "data_provenance": {
+        "elo": {
+          "source": "csv_history_estimate",
+          "metric": "club_elo_rating",
+          "initial_rating_prior": 1650
+        }
+      }
+    },
+    {
       "team": "West Bromwich Albion",
       "league": "Championship",
       "elo": 1699.3,
@@ -5101,6 +5041,36 @@
       }
     },
     {
+      "team": "FC Dallas",
+      "league": "MLS",
+      "elo": 1699.0,
+      "adj_ppm": null,
+      "form": [],
+      "played": 0,
+      "has_history": false,
+      "gf_pg": null,
+      "ga_pg": null,
+      "over25_pct": null,
+      "btts_pct": null,
+      "split_goals": {},
+      "recent": [],
+      "rank": 2,
+      "table_played": 34,
+      "points": 58,
+      "gd": 11,
+      "elo_source": "csv_history_estimate",
+      "quality_flags": [
+        "match_history_missing"
+      ],
+      "data_provenance": {
+        "elo": {
+          "source": "csv_history_estimate",
+          "metric": "club_elo_rating",
+          "initial_rating_prior": 1650
+        }
+      }
+    },
+    {
       "team": "Malmö FF",
       "league": "Allsvenskan",
       "elo": 1698.9,
@@ -5118,66 +5088,6 @@
       "table_played": 30,
       "points": 43,
       "gd": 6,
-      "elo_source": "csv_history_estimate",
-      "quality_flags": [
-        "match_history_missing"
-      ],
-      "data_provenance": {
-        "elo": {
-          "source": "csv_history_estimate",
-          "metric": "club_elo_rating",
-          "initial_rating_prior": 1650
-        }
-      }
-    },
-    {
-      "team": "Independiente",
-      "league": "Liga Profesional",
-      "elo": 1698.6,
-      "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
-      "rank": 7,
-      "table_played": 16,
-      "points": 23,
-      "gd": -1,
-      "elo_source": "csv_history_estimate",
-      "quality_flags": [
-        "match_history_missing"
-      ],
-      "data_provenance": {
-        "elo": {
-          "source": "csv_history_estimate",
-          "metric": "club_elo_rating",
-          "initial_rating_prior": 1650
-        }
-      }
-    },
-    {
-      "team": "Independiente Rivadavia",
-      "league": "Liga Profesional",
-      "elo": 1698.6,
-      "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
-      "rank": 7,
-      "table_played": 16,
-      "points": 23,
-      "gd": -3,
       "elo_source": "csv_history_estimate",
       "quality_flags": [
         "match_history_missing"
@@ -5458,6 +5368,36 @@
       }
     },
     {
+      "team": "SK Brann",
+      "league": "Eliteserien",
+      "elo": 1696.0,
+      "adj_ppm": null,
+      "form": [],
+      "played": 0,
+      "has_history": false,
+      "gf_pg": null,
+      "ga_pg": null,
+      "over25_pct": null,
+      "btts_pct": null,
+      "split_goals": {},
+      "recent": [],
+      "rank": 7,
+      "table_played": 29,
+      "points": 39,
+      "gd": 5,
+      "elo_source": "csv_history_estimate",
+      "quality_flags": [
+        "match_history_missing"
+      ],
+      "data_provenance": {
+        "elo": {
+          "source": "csv_history_estimate",
+          "metric": "club_elo_rating",
+          "initial_rating_prior": 1650
+        }
+      }
+    },
+    {
       "team": "FC Famalicao",
       "league": "Liga Portugal",
       "elo": 1694.4,
@@ -5584,6 +5524,66 @@
       "table_played": 16,
       "points": 26,
       "gd": 4,
+      "elo_source": "csv_history_estimate",
+      "quality_flags": [
+        "match_history_missing"
+      ],
+      "data_provenance": {
+        "elo": {
+          "source": "csv_history_estimate",
+          "metric": "club_elo_rating",
+          "initial_rating_prior": 1650
+        }
+      }
+    },
+    {
+      "team": "Independiente",
+      "league": "Liga Profesional",
+      "elo": 1691.3,
+      "adj_ppm": null,
+      "form": [],
+      "played": 0,
+      "has_history": false,
+      "gf_pg": null,
+      "ga_pg": null,
+      "over25_pct": null,
+      "btts_pct": null,
+      "split_goals": {},
+      "recent": [],
+      "rank": 7,
+      "table_played": 16,
+      "points": 23,
+      "gd": -1,
+      "elo_source": "csv_history_estimate",
+      "quality_flags": [
+        "match_history_missing"
+      ],
+      "data_provenance": {
+        "elo": {
+          "source": "csv_history_estimate",
+          "metric": "club_elo_rating",
+          "initial_rating_prior": 1650
+        }
+      }
+    },
+    {
+      "team": "Independiente Rivadavia",
+      "league": "Liga Profesional",
+      "elo": 1691.3,
+      "adj_ppm": null,
+      "form": [],
+      "played": 0,
+      "has_history": false,
+      "gf_pg": null,
+      "ga_pg": null,
+      "over25_pct": null,
+      "btts_pct": null,
+      "split_goals": {},
+      "recent": [],
+      "rank": 7,
+      "table_played": 16,
+      "points": 23,
+      "gd": -3,
       "elo_source": "csv_history_estimate",
       "quality_flags": [
         "match_history_missing"
@@ -6266,36 +6266,6 @@
       }
     },
     {
-      "team": "Molde",
-      "league": "Eliteserien",
-      "elo": 1679.6,
-      "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
-      "rank": 6,
-      "table_played": 29,
-      "points": 44,
-      "gd": 15,
-      "elo_source": "csv_history_estimate",
-      "quality_flags": [
-        "match_history_missing"
-      ],
-      "data_provenance": {
-        "elo": {
-          "source": "csv_history_estimate",
-          "metric": "club_elo_rating",
-          "initial_rating_prior": 1650
-        }
-      }
-    },
-    {
       "team": "Hull City",
       "league": "Premier League",
       "elo": 1679.5,
@@ -6366,6 +6336,66 @@
       "gd": 5,
       "elo_source": "csv_history_estimate",
       "quality_flags": [],
+      "data_provenance": {
+        "elo": {
+          "source": "csv_history_estimate",
+          "metric": "club_elo_rating",
+          "initial_rating_prior": 1650
+        }
+      }
+    },
+    {
+      "team": "New England Revolution",
+      "league": "MLS",
+      "elo": 1679.0,
+      "adj_ppm": null,
+      "form": [],
+      "played": 0,
+      "has_history": false,
+      "gf_pg": null,
+      "ga_pg": null,
+      "over25_pct": null,
+      "btts_pct": null,
+      "split_goals": {},
+      "recent": [],
+      "rank": 3,
+      "table_played": 34,
+      "points": 58,
+      "gd": 8,
+      "elo_source": "csv_history_estimate",
+      "quality_flags": [
+        "match_history_missing"
+      ],
+      "data_provenance": {
+        "elo": {
+          "source": "csv_history_estimate",
+          "metric": "club_elo_rating",
+          "initial_rating_prior": 1650
+        }
+      }
+    },
+    {
+      "team": "St. Louis CITY SC",
+      "league": "MLS",
+      "elo": 1678.9,
+      "adj_ppm": null,
+      "form": [],
+      "played": 0,
+      "has_history": false,
+      "gf_pg": null,
+      "ga_pg": null,
+      "over25_pct": null,
+      "btts_pct": null,
+      "split_goals": {},
+      "recent": [],
+      "rank": 3,
+      "table_played": 34,
+      "points": 54,
+      "gd": 11,
+      "elo_source": "csv_history_estimate",
+      "quality_flags": [
+        "match_history_missing"
+      ],
       "data_provenance": {
         "elo": {
           "source": "csv_history_estimate",
@@ -6732,9 +6762,9 @@
       }
     },
     {
-      "team": "Lillestrom",
+      "team": "Molde",
       "league": "Eliteserien",
-      "elo": 1672.1,
+      "elo": 1673.0,
       "adj_ppm": null,
       "form": [],
       "played": 0,
@@ -6745,10 +6775,10 @@
       "btts_pct": null,
       "split_goals": {},
       "recent": [],
-      "rank": 4,
+      "rank": 6,
       "table_played": 29,
-      "points": 51,
-      "gd": 4,
+      "points": 44,
+      "gd": 15,
       "elo_source": "csv_history_estimate",
       "quality_flags": [
         "match_history_missing"
@@ -6809,36 +6839,6 @@
       "table_played": 30,
       "points": 39,
       "gd": -13,
-      "elo_source": "csv_history_estimate",
-      "quality_flags": [
-        "match_history_missing"
-      ],
-      "data_provenance": {
-        "elo": {
-          "source": "csv_history_estimate",
-          "metric": "club_elo_rating",
-          "initial_rating_prior": 1650
-        }
-      }
-    },
-    {
-      "team": "New England Revolution",
-      "league": "MLS",
-      "elo": 1669.4,
-      "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
-      "rank": 3,
-      "table_played": 34,
-      "points": 58,
-      "gd": 8,
       "elo_source": "csv_history_estimate",
       "quality_flags": [
         "match_history_missing"
@@ -7087,36 +7087,6 @@
       "table_played": 34,
       "points": 55,
       "gd": 10,
-      "elo_source": "csv_history_estimate",
-      "quality_flags": [
-        "match_history_missing"
-      ],
-      "data_provenance": {
-        "elo": {
-          "source": "csv_history_estimate",
-          "metric": "club_elo_rating",
-          "initial_rating_prior": 1650
-        }
-      }
-    },
-    {
-      "team": "St. Louis CITY SC",
-      "league": "MLS",
-      "elo": 1666.1,
-      "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
-      "rank": 3,
-      "table_played": 34,
-      "points": 54,
-      "gd": 11,
       "elo_source": "csv_history_estimate",
       "quality_flags": [
         "match_history_missing"
@@ -7590,6 +7560,36 @@
       "table_played": 14,
       "points": 24,
       "gd": 5,
+      "elo_source": "csv_history_estimate",
+      "quality_flags": [
+        "match_history_missing"
+      ],
+      "data_provenance": {
+        "elo": {
+          "source": "csv_history_estimate",
+          "metric": "club_elo_rating",
+          "initial_rating_prior": 1650
+        }
+      }
+    },
+    {
+      "team": "Lillestrom",
+      "league": "Eliteserien",
+      "elo": 1661.5,
+      "adj_ppm": null,
+      "form": [],
+      "played": 0,
+      "has_history": false,
+      "gf_pg": null,
+      "ga_pg": null,
+      "over25_pct": null,
+      "btts_pct": null,
+      "split_goals": {},
+      "recent": [],
+      "rank": 4,
+      "table_played": 29,
+      "points": 51,
+      "gd": 4,
       "elo_source": "csv_history_estimate",
       "quality_flags": [
         "match_history_missing"
@@ -8094,36 +8094,6 @@
       "gd": -3,
       "elo_source": "csv_history_estimate",
       "quality_flags": [],
-      "data_provenance": {
-        "elo": {
-          "source": "csv_history_estimate",
-          "metric": "club_elo_rating",
-          "initial_rating_prior": 1650
-        }
-      }
-    },
-    {
-      "team": "Fredrikstad",
-      "league": "Eliteserien",
-      "elo": 1658.8,
-      "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
-      "rank": 9,
-      "table_played": 29,
-      "points": 34,
-      "gd": -15,
-      "elo_source": "csv_history_estimate",
-      "quality_flags": [
-        "match_history_missing"
-      ],
       "data_provenance": {
         "elo": {
           "source": "csv_history_estimate",
@@ -9019,36 +8989,6 @@
       }
     },
     {
-      "team": "San Jose Earthquakes",
-      "league": "MLS",
-      "elo": 1650.9,
-      "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
-      "rank": 4,
-      "table_played": 34,
-      "points": 52,
-      "gd": 6,
-      "elo_source": "csv_history_estimate",
-      "quality_flags": [
-        "match_history_missing"
-      ],
-      "data_provenance": {
-        "elo": {
-          "source": "csv_history_estimate",
-          "metric": "club_elo_rating",
-          "initial_rating_prior": 1650
-        }
-      }
-    },
-    {
       "team": "Valencia",
       "league": "La Liga",
       "elo": 1649.9,
@@ -9355,6 +9295,36 @@
       "table_played": 17,
       "points": 17,
       "gd": -5,
+      "elo_source": "csv_history_estimate",
+      "quality_flags": [
+        "match_history_missing"
+      ],
+      "data_provenance": {
+        "elo": {
+          "source": "csv_history_estimate",
+          "metric": "club_elo_rating",
+          "initial_rating_prior": 1650
+        }
+      }
+    },
+    {
+      "team": "Fredrikstad",
+      "league": "Eliteserien",
+      "elo": 1649.2,
+      "adj_ppm": null,
+      "form": [],
+      "played": 0,
+      "has_history": false,
+      "gf_pg": null,
+      "ga_pg": null,
+      "over25_pct": null,
+      "btts_pct": null,
+      "split_goals": {},
+      "recent": [],
+      "rank": 9,
+      "table_played": 29,
+      "points": 34,
+      "gd": -15,
       "elo_source": "csv_history_estimate",
       "quality_flags": [
         "match_history_missing"
@@ -9920,6 +9890,36 @@
       }
     },
     {
+      "team": "San Jose Earthquakes",
+      "league": "MLS",
+      "elo": 1645.2,
+      "adj_ppm": null,
+      "form": [],
+      "played": 0,
+      "has_history": false,
+      "gf_pg": null,
+      "ga_pg": null,
+      "over25_pct": null,
+      "btts_pct": null,
+      "split_goals": {},
+      "recent": [],
+      "rank": 4,
+      "table_played": 34,
+      "points": 52,
+      "gd": 6,
+      "elo_source": "csv_history_estimate",
+      "quality_flags": [
+        "match_history_missing"
+      ],
+      "data_provenance": {
+        "elo": {
+          "source": "csv_history_estimate",
+          "metric": "club_elo_rating",
+          "initial_rating_prior": 1650
+        }
+      }
+    },
+    {
       "team": "San Diego FC",
       "league": "MLS",
       "elo": 1644.6,
@@ -10442,6 +10442,36 @@
       }
     },
     {
+      "team": "Sandefjord",
+      "league": "Eliteserien",
+      "elo": 1641.6,
+      "adj_ppm": null,
+      "form": [],
+      "played": 0,
+      "has_history": false,
+      "gf_pg": null,
+      "ga_pg": null,
+      "over25_pct": null,
+      "btts_pct": null,
+      "split_goals": {},
+      "recent": [],
+      "rank": 13,
+      "table_played": 29,
+      "points": 31,
+      "gd": -8,
+      "elo_source": "csv_history_estimate",
+      "quality_flags": [
+        "match_history_missing"
+      ],
+      "data_provenance": {
+        "elo": {
+          "source": "csv_history_estimate",
+          "metric": "club_elo_rating",
+          "initial_rating_prior": 1650
+        }
+      }
+    },
+    {
       "team": "Coritiba",
       "league": "Brasileirao Serie A",
       "elo": 1641.1,
@@ -10459,36 +10489,6 @@
       "table_played": 38,
       "points": 47,
       "gd": -11,
-      "elo_source": "csv_history_estimate",
-      "quality_flags": [
-        "match_history_missing"
-      ],
-      "data_provenance": {
-        "elo": {
-          "source": "csv_history_estimate",
-          "metric": "club_elo_rating",
-          "initial_rating_prior": 1650
-        }
-      }
-    },
-    {
-      "team": "Sandefjord",
-      "league": "Eliteserien",
-      "elo": 1640.9,
-      "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
-      "rank": 13,
-      "table_played": 29,
-      "points": 31,
-      "gd": -8,
       "elo_source": "csv_history_estimate",
       "quality_flags": [
         "match_history_missing"
@@ -11526,7 +11526,7 @@
     {
       "team": "Vålerenga",
       "league": "Eliteserien",
-      "elo": 1626.4,
+      "elo": 1628.2,
       "adj_ppm": null,
       "form": [],
       "played": 0,
@@ -11729,6 +11729,66 @@
       "gd": 3,
       "elo_source": "csv_history_estimate",
       "quality_flags": [],
+      "data_provenance": {
+        "elo": {
+          "source": "csv_history_estimate",
+          "metric": "club_elo_rating",
+          "initial_rating_prior": 1650
+        }
+      }
+    },
+    {
+      "team": "KFUM Oslo",
+      "league": "Eliteserien",
+      "elo": 1625.8,
+      "adj_ppm": null,
+      "form": [],
+      "played": 0,
+      "has_history": false,
+      "gf_pg": null,
+      "ga_pg": null,
+      "over25_pct": null,
+      "btts_pct": null,
+      "split_goals": {},
+      "recent": [],
+      "rank": 10,
+      "table_played": 29,
+      "points": 34,
+      "gd": -19,
+      "elo_source": "csv_history_estimate",
+      "quality_flags": [
+        "match_history_missing"
+      ],
+      "data_provenance": {
+        "elo": {
+          "source": "csv_history_estimate",
+          "metric": "club_elo_rating",
+          "initial_rating_prior": 1650
+        }
+      }
+    },
+    {
+      "team": "Sarpsborg FK",
+      "league": "Eliteserien",
+      "elo": 1625.8,
+      "adj_ppm": null,
+      "form": [],
+      "played": 0,
+      "has_history": false,
+      "gf_pg": null,
+      "ga_pg": null,
+      "over25_pct": null,
+      "btts_pct": null,
+      "split_goals": {},
+      "recent": [],
+      "rank": 8,
+      "table_played": 29,
+      "points": 34,
+      "gd": -12,
+      "elo_source": "csv_history_estimate",
+      "quality_flags": [
+        "match_history_missing"
+      ],
       "data_provenance": {
         "elo": {
           "source": "csv_history_estimate",
@@ -12253,36 +12313,6 @@
       }
     },
     {
-      "team": "KFUM Oslo",
-      "league": "Eliteserien",
-      "elo": 1616.2,
-      "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
-      "rank": 10,
-      "table_played": 29,
-      "points": 34,
-      "gd": -19,
-      "elo_source": "csv_history_estimate",
-      "quality_flags": [
-        "match_history_missing"
-      ],
-      "data_provenance": {
-        "elo": {
-          "source": "csv_history_estimate",
-          "metric": "club_elo_rating",
-          "initial_rating_prior": 1650
-        }
-      }
-    },
-    {
       "team": "Colorado Rapids",
       "league": "MLS",
       "elo": 1616.0,
@@ -12330,36 +12360,6 @@
       "table_played": 13,
       "points": 14,
       "gd": -7,
-      "elo_source": "csv_history_estimate",
-      "quality_flags": [
-        "match_history_missing"
-      ],
-      "data_provenance": {
-        "elo": {
-          "source": "csv_history_estimate",
-          "metric": "club_elo_rating",
-          "initial_rating_prior": 1650
-        }
-      }
-    },
-    {
-      "team": "Sarpsborg FK",
-      "league": "Eliteserien",
-      "elo": 1614.7,
-      "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
-      "rank": 8,
-      "table_played": 29,
-      "points": 34,
-      "gd": -12,
       "elo_source": "csv_history_estimate",
       "quality_flags": [
         "match_history_missing"
@@ -12891,6 +12891,36 @@
       }
     },
     {
+      "team": "Kristiansund BK",
+      "league": "Eliteserien",
+      "elo": 1606.4,
+      "adj_ppm": null,
+      "form": [],
+      "played": 0,
+      "has_history": false,
+      "gf_pg": null,
+      "ga_pg": null,
+      "over25_pct": null,
+      "btts_pct": null,
+      "split_goals": {},
+      "recent": [],
+      "rank": 14,
+      "table_played": 29,
+      "points": 30,
+      "gd": -19,
+      "elo_source": "csv_history_estimate",
+      "quality_flags": [
+        "match_history_missing"
+      ],
+      "data_provenance": {
+        "elo": {
+          "source": "csv_history_estimate",
+          "metric": "club_elo_rating",
+          "initial_rating_prior": 1650
+        }
+      }
+    },
+    {
       "team": "IF Brommapojkarna",
       "league": "Allsvenskan",
       "elo": 1606.2,
@@ -13297,36 +13327,6 @@
       }
     },
     {
-      "team": "Aalesund",
-      "league": "Eliteserien",
-      "elo": 1603.8,
-      "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
-      "rank": 15,
-      "table_played": 29,
-      "points": 25,
-      "gd": -19,
-      "elo_source": "csv_history_estimate",
-      "quality_flags": [
-        "match_history_missing"
-      ],
-      "data_provenance": {
-        "elo": {
-          "source": "csv_history_estimate",
-          "metric": "club_elo_rating",
-          "initial_rating_prior": 1650
-        }
-      }
-    },
-    {
       "team": "Sarmiento (Junín)",
       "league": "Liga Profesional",
       "elo": 1603.8,
@@ -13631,9 +13631,9 @@
       }
     },
     {
-      "team": "IK Start",
+      "team": "Aalesund",
       "league": "Eliteserien",
-      "elo": 1599.7,
+      "elo": 1599.3,
       "adj_ppm": null,
       "form": [],
       "played": 0,
@@ -13644,10 +13644,10 @@
       "btts_pct": null,
       "split_goals": {},
       "recent": [],
-      "rank": 16,
+      "rank": 15,
       "table_played": 29,
       "points": 25,
-      "gd": -35,
+      "gd": -19,
       "elo_source": "csv_history_estimate",
       "quality_flags": [
         "match_history_missing"
@@ -13875,36 +13875,6 @@
       }
     },
     {
-      "team": "Kristiansund BK",
-      "league": "Eliteserien",
-      "elo": 1595.8,
-      "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
-      "rank": 14,
-      "table_played": 29,
-      "points": 30,
-      "gd": -19,
-      "elo_source": "csv_history_estimate",
-      "quality_flags": [
-        "match_history_missing"
-      ],
-      "data_provenance": {
-        "elo": {
-          "source": "csv_history_estimate",
-          "metric": "club_elo_rating",
-          "initial_rating_prior": 1650
-        }
-      }
-    },
-    {
       "team": "Sparta Rotterdam",
       "league": "Eredivisie",
       "elo": 1595.2,
@@ -14054,6 +14024,36 @@
       "gd": -13,
       "elo_source": "csv_history_estimate",
       "quality_flags": [],
+      "data_provenance": {
+        "elo": {
+          "source": "csv_history_estimate",
+          "metric": "club_elo_rating",
+          "initial_rating_prior": 1650
+        }
+      }
+    },
+    {
+      "team": "IK Start",
+      "league": "Eliteserien",
+      "elo": 1594.1,
+      "adj_ppm": null,
+      "form": [],
+      "played": 0,
+      "has_history": false,
+      "gf_pg": null,
+      "ga_pg": null,
+      "over25_pct": null,
+      "btts_pct": null,
+      "split_goals": {},
+      "recent": [],
+      "rank": 16,
+      "table_played": 29,
+      "points": 25,
+      "gd": -35,
+      "elo_source": "csv_history_estimate",
+      "quality_flags": [
+        "match_history_missing"
+      ],
       "data_provenance": {
         "elo": {
           "source": "csv_history_estimate",
@@ -17300,7 +17300,7 @@
         "m": 0
       },
       "recent": [],
-      "rank": 25,
+      "rank": 26,
       "table_played": 5,
       "points": 5,
       "gd": 2,
@@ -17366,7 +17366,7 @@
       "btts_pct": null,
       "split_goals": {},
       "recent": [],
-      "rank": 18,
+      "rank": 19,
       "table_played": 5,
       "points": 7,
       "gd": 1,
@@ -17436,7 +17436,7 @@
         "m": 0
       },
       "recent": [],
-      "rank": 15,
+      "rank": 16,
       "table_played": 5,
       "points": 8,
       "gd": 6,
@@ -17467,7 +17467,7 @@
       "btts_pct": null,
       "split_goals": {},
       "recent": [],
-      "rank": 20,
+      "rank": 22,
       "table_played": 5,
       "points": 7,
       "gd": -4,
@@ -17758,7 +17758,7 @@
         "m": 0
       },
       "recent": [],
-      "rank": 22,
+      "rank": 24,
       "table_played": 5,
       "points": 6,
       "gd": 0,
@@ -17789,7 +17789,7 @@
       "btts_pct": null,
       "split_goals": {},
       "recent": [],
-      "rank": 16,
+      "rank": 17,
       "table_played": 5,
       "points": 8,
       "gd": -4,
@@ -17856,9 +17856,9 @@
       },
       "recent": [],
       "rank": 32,
-      "table_played": 5,
+      "table_played": 6,
       "points": 3,
-      "gd": -8,
+      "gd": -9,
       "elo_source": "missing",
       "quality_flags": [
         "match_history_missing",
@@ -18049,7 +18049,7 @@
         "m": 0
       },
       "recent": [],
-      "rank": 21,
+      "rank": 23,
       "table_played": 5,
       "points": 6,
       "gd": 0,
@@ -18247,7 +18247,7 @@
         "m": 0
       },
       "recent": [],
-      "rank": 19,
+      "rank": 20,
       "table_played": 5,
       "points": 7,
       "gd": 0,
@@ -18476,7 +18476,7 @@
         "m": 0
       },
       "recent": [],
-      "rank": 23,
+      "rank": 25,
       "table_played": 5,
       "points": 6,
       "gd": -4,
@@ -18582,9 +18582,9 @@
       },
       "recent": [],
       "rank": 33,
-      "table_played": 5,
+      "table_played": 6,
       "points": 3,
-      "gd": -9,
+      "gd": -11,
       "elo_source": "missing",
       "quality_flags": [
         "match_history_missing",
@@ -18612,7 +18612,7 @@
       "btts_pct": null,
       "split_goals": {},
       "recent": [],
-      "rank": 26,
+      "rank": 27,
       "table_played": 5,
       "points": 4,
       "gd": -1,
@@ -18810,7 +18810,7 @@
         "m": 0
       },
       "recent": [],
-      "rank": 17,
+      "rank": 18,
       "table_played": 5,
       "points": 7,
       "gd": 1,
@@ -18845,10 +18845,10 @@
         "m": 0
       },
       "recent": [],
-      "rank": 27,
-      "table_played": 5,
-      "points": 4,
-      "gd": -3,
+      "rank": 21,
+      "table_played": 6,
+      "points": 7,
+      "gd": -2,
       "elo_source": "missing",
       "quality_flags": [
         "match_history_missing",
@@ -18880,10 +18880,10 @@
         "m": 0
       },
       "recent": [],
-      "rank": 24,
-      "table_played": 5,
-      "points": 6,
-      "gd": -5,
+      "rank": 15,
+      "table_played": 6,
+      "points": 9,
+      "gd": -3,
       "elo_source": "missing",
       "quality_flags": [
         "match_history_missing",
@@ -22013,9 +22013,9 @@
           "value": "Matches: 14, Goals: 7"
         },
         {
-          "player": "Milutin Osmajic",
-          "team": "Genoa",
-          "value": "Matches: 13, Goals: 6"
+          "player": "Mateo Pellegrino",
+          "team": "Fiorentina",
+          "value": "Matches: 14, Goals: 6"
         }
       ],
       "top_assists": [
@@ -23442,7 +23442,7 @@
         {
           "player": "Ryan Naderi",
           "team": "Rangers",
-          "value": "Matches: 15, Goals: 9"
+          "value": "Matches: 16, Goals: 11"
         },
         {
           "player": "Jacob Murrell",
@@ -23492,12 +23492,17 @@
           "value": "Matches: 12, Assists: 5"
         },
         {
+          "player": "Djeidi Gassama",
+          "team": "Rangers",
+          "value": "Matches: 17, Assists: 4"
+        },
+        {
           "player": "Cláudio Braga",
           "team": "Heart of Midlothian",
           "value": "Matches: 16, Assists: 4"
         },
         {
-          "player": "Djeidi Gassama",
+          "player": "Ryan Naderi",
           "team": "Rangers",
           "value": "Matches: 16, Assists: 4"
         },
@@ -23505,11 +23510,6 @@
           "player": "Sabah Kerjota",
           "team": "Heart of Midlothian",
           "value": "Matches: 16, Assists: 4"
-        },
-        {
-          "player": "Ryan Naderi",
-          "team": "Rangers",
-          "value": "Matches: 15, Assists: 4"
         }
       ],
       "data_provenance": {
@@ -23687,14 +23687,14 @@
           "value": "Matches: 14, Goals: 10"
         },
         {
-          "player": "Eldor Shomurodov",
-          "team": "Istanbul Basaksehir",
+          "player": "Adrian Benedyczak",
+          "team": "Kasimpasa",
           "value": "Matches: 14, Goals: 9"
         },
         {
-          "player": "Adrian Benedyczak",
-          "team": "Kasimpasa",
-          "value": "Matches: 13, Goals: 9"
+          "player": "Eldor Shomurodov",
+          "team": "Istanbul Basaksehir",
+          "value": "Matches: 14, Goals: 9"
         },
         {
           "player": "Mason Greenwood",
@@ -25267,6 +25267,14 @@
         },
         {
           "rank": 15,
+          "team": "Villarreal",
+          "played": 6,
+          "points": 9,
+          "gd": -3,
+          "source": "ESPN"
+        },
+        {
+          "rank": 16,
           "team": "Bayern Munich",
           "played": 5,
           "points": 8,
@@ -25274,7 +25282,7 @@
           "source": "ESPN"
         },
         {
-          "rank": 16,
+          "rank": 17,
           "team": "Fenerbahce",
           "played": 5,
           "points": 8,
@@ -25282,7 +25290,7 @@
           "source": "ESPN"
         },
         {
-          "rank": 17,
+          "rank": 18,
           "team": "VfB Stuttgart",
           "played": 5,
           "points": 7,
@@ -25290,7 +25298,7 @@
           "source": "ESPN"
         },
         {
-          "rank": 18,
+          "rank": 19,
           "team": "Atlético Madrid",
           "played": 5,
           "points": 7,
@@ -25298,7 +25306,7 @@
           "source": "ESPN"
         },
         {
-          "rank": 19,
+          "rank": 20,
           "team": "Manchester United",
           "played": 5,
           "points": 7,
@@ -25306,7 +25314,15 @@
           "source": "ESPN"
         },
         {
-          "rank": 20,
+          "rank": 21,
+          "team": "Viking FK",
+          "played": 6,
+          "points": 7,
+          "gd": -2,
+          "source": "ESPN"
+        },
+        {
+          "rank": 22,
           "team": "Bodo/Glimt",
           "played": 5,
           "points": 7,
@@ -25314,7 +25330,7 @@
           "source": "ESPN"
         },
         {
-          "rank": 21,
+          "rank": 23,
           "team": "LASK Linz",
           "played": 5,
           "points": 6,
@@ -25322,7 +25338,7 @@
           "source": "ESPN"
         },
         {
-          "rank": 22,
+          "rank": 24,
           "team": "FC Porto",
           "played": 5,
           "points": 6,
@@ -25330,7 +25346,7 @@
           "source": "ESPN"
         },
         {
-          "rank": 23,
+          "rank": 25,
           "team": "RB Leipzig",
           "played": 5,
           "points": 6,
@@ -25338,15 +25354,7 @@
           "source": "ESPN"
         },
         {
-          "rank": 24,
-          "team": "Villarreal",
-          "played": 5,
-          "points": 6,
-          "gd": -5,
-          "source": "ESPN"
-        },
-        {
-          "rank": 25,
+          "rank": 26,
           "team": "AS Roma",
           "played": 5,
           "points": 5,
@@ -25354,19 +25362,11 @@
           "source": "ESPN"
         },
         {
-          "rank": 26,
+          "rank": 27,
           "team": "Shakhtar Donetsk",
           "played": 5,
           "points": 4,
           "gd": -1,
-          "source": "ESPN"
-        },
-        {
-          "rank": 27,
-          "team": "Viking FK",
-          "played": 5,
-          "points": 4,
-          "gd": -3,
           "source": "ESPN"
         },
         {
@@ -25404,17 +25404,17 @@
         {
           "rank": 32,
           "team": "Feyenoord Rotterdam",
-          "played": 5,
+          "played": 6,
           "points": 3,
-          "gd": -8,
+          "gd": -9,
           "source": "ESPN"
         },
         {
           "rank": 33,
           "team": "Sabah FK",
-          "played": 5,
+          "played": 6,
           "points": 3,
-          "gd": -9,
+          "gd": -11,
           "source": "ESPN"
         },
         {
