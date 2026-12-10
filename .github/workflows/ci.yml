@@ -5,16 +5,26 @@ on:
   push:
     branches:
       - main
+  # Data commits pushed by the sync job use GITHUB_TOKEN, which does not
+  # trigger push workflows: validate them explicitly after each sync.
+  workflow_run:
+    workflows: ["Daily Football Data Sync"]
+    types: [completed]
+    branches: [main]
 
 permissions:
   contents: read
 
 jobs:
   quality:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-24.04
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          # After a sync, test the data commit it just pushed (tip of main).
+          ref: ${{ github.event_name == 'workflow_run' && 'main' || '' }}
 
       - name: Set up Python
         uses: actions/setup-python@v5
