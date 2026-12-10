@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-09T23:05:38Z",
+  "updated_at": "2026-12-10T11:01:33Z",
   "data_provenance": {
     "standings_and_leaders": "ESPN public feeds",
     "elo_primary": "ClubElo",
@@ -452,23 +452,72 @@
       "league": "Eliteserien",
       "elo": 1880.6,
       "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
+      "form": [
+        "V",
+        "V",
+        "V",
+        "V",
+        "V"
+      ],
+      "played": 89,
+      "has_history": true,
+      "gf_pg": 2.62,
+      "ga_pg": 0.96,
+      "over25_pct": 80,
+      "btts_pct": 60,
+      "split_goals": {
+        "gf": 137,
+        "ga": 36,
+        "m": 44
+      },
+      "recent": [
+        {
+          "d": "2026-12-05",
+          "opp": "Aalesund",
+          "v": "E",
+          "gf": 4,
+          "ga": 1,
+          "r": "V"
+        },
+        {
+          "d": "2026-11-28",
+          "opp": "KFUM Oslo",
+          "v": "D",
+          "gf": 6,
+          "ga": 0,
+          "r": "V"
+        },
+        {
+          "d": "2026-11-20",
+          "opp": "Molde",
+          "v": "E",
+          "gf": 4,
+          "ga": 2,
+          "r": "V"
+        },
+        {
+          "d": "2026-11-08",
+          "opp": "Tromso",
+          "v": "E",
+          "gf": 2,
+          "ga": 0,
+          "r": "V"
+        },
+        {
+          "d": "2026-10-30",
+          "opp": "Viking",
+          "v": "D",
+          "gf": 3,
+          "ga": 2,
+          "r": "V"
+        }
+      ],
       "rank": 1,
       "table_played": 29,
       "points": 71,
       "gd": 51,
       "elo_source": "csv_history_estimate",
-      "quality_flags": [
-        "match_history_missing"
-      ],
+      "quality_flags": [],
       "data_provenance": {
         "elo": {
           "source": "csv_history_estimate",
@@ -621,23 +670,72 @@
       "league": "Eliteserien",
       "elo": 1863.6,
       "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
+      "form": [
+        "V",
+        "V",
+        "D",
+        "V",
+        "D"
+      ],
+      "played": 89,
+      "has_history": true,
+      "gf_pg": 2.48,
+      "ga_pg": 1.24,
+      "over25_pct": 100,
+      "btts_pct": 100,
+      "split_goals": {
+        "gf": 133,
+        "ga": 49,
+        "m": 44
+      },
+      "recent": [
+        {
+          "d": "2026-12-04",
+          "opp": "Molde",
+          "v": "E",
+          "gf": 5,
+          "ga": 3,
+          "r": "V"
+        },
+        {
+          "d": "2026-11-29",
+          "opp": "Valerenga",
+          "v": "D",
+          "gf": 7,
+          "ga": 2,
+          "r": "V"
+        },
+        {
+          "d": "2026-11-21",
+          "opp": "Tromso",
+          "v": "E",
+          "gf": 2,
+          "ga": 3,
+          "r": "D"
+        },
+        {
+          "d": "2026-11-08",
+          "opp": "KFUM Oslo",
+          "v": "D",
+          "gf": 5,
+          "ga": 1,
+          "r": "V"
+        },
+        {
+          "d": "2026-10-30",
+          "opp": "Bodo/Glimt",
+          "v": "E",
+          "gf": 2,
+          "ga": 3,
+          "r": "D"
+        }
+      ],
       "rank": 2,
       "table_played": 29,
       "points": 68,
       "gd": 48,
       "elo_source": "csv_history_estimate",
-      "quality_flags": [
-        "match_history_missing"
-      ],
+      "quality_flags": [],
       "data_provenance": {
         "elo": {
           "source": "csv_history_estimate",
@@ -2935,23 +3033,72 @@
       "league": "Eliteserien",
       "elo": 1742.1,
       "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
+      "form": [
+        "N",
+        "V",
+        "N",
+        "V",
+        "V"
+      ],
+      "played": 89,
+      "has_history": true,
+      "gf_pg": 1.76,
+      "ga_pg": 1.34,
+      "over25_pct": 100,
+      "btts_pct": 80,
+      "split_goals": {
+        "gf": 87,
+        "ga": 42,
+        "m": 44
+      },
+      "recent": [
+        {
+          "d": "2026-12-05",
+          "opp": "Valerenga",
+          "v": "E",
+          "gf": 3,
+          "ga": 3,
+          "r": "N"
+        },
+        {
+          "d": "2026-11-28",
+          "opp": "Molde",
+          "v": "D",
+          "gf": 2,
+          "ga": 1,
+          "r": "V"
+        },
+        {
+          "d": "2026-11-22",
+          "opp": "Aalesund",
+          "v": "E",
+          "gf": 2,
+          "ga": 2,
+          "r": "N"
+        },
+        {
+          "d": "2026-11-07",
+          "opp": "Start",
+          "v": "D",
+          "gf": 4,
+          "ga": 1,
+          "r": "V"
+        },
+        {
+          "d": "2026-10-31",
+          "opp": "Fredrikstad",
+          "v": "E",
+          "gf": 3,
+          "ga": 0,
+          "r": "V"
+        }
+      ],
       "rank": 3,
       "table_played": 29,
       "points": 51,
       "gd": 22,
       "elo_source": "csv_history_estimate",
-      "quality_flags": [
-        "match_history_missing"
-      ],
+      "quality_flags": [],
       "data_provenance": {
         "elo": {
           "source": "csv_history_estimate",
@@ -4306,23 +4453,72 @@
       "league": "Eliteserien",
       "elo": 1712.9,
       "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
+      "form": [
+        "V",
+        "N",
+        "V",
+        "D",
+        "D"
+      ],
+      "played": 89,
+      "has_history": true,
+      "gf_pg": 1.54,
+      "ga_pg": 1.39,
+      "over25_pct": 80,
+      "btts_pct": 40,
+      "split_goals": {
+        "gf": 59,
+        "ga": 76,
+        "m": 44
+      },
+      "recent": [
+        {
+          "d": "2026-12-06",
+          "opp": "Start",
+          "v": "D",
+          "gf": 5,
+          "ga": 0,
+          "r": "V"
+        },
+        {
+          "d": "2026-11-29",
+          "opp": "Sandefjord",
+          "v": "E",
+          "gf": 2,
+          "ga": 2,
+          "r": "N"
+        },
+        {
+          "d": "2026-11-21",
+          "opp": "Viking",
+          "v": "D",
+          "gf": 3,
+          "ga": 2,
+          "r": "V"
+        },
+        {
+          "d": "2026-11-08",
+          "opp": "Bodo/Glimt",
+          "v": "D",
+          "gf": 0,
+          "ga": 2,
+          "r": "D"
+        },
+        {
+          "d": "2026-11-01",
+          "opp": "Valerenga",
+          "v": "E",
+          "gf": 0,
+          "ga": 4,
+          "r": "D"
+        }
+      ],
       "rank": 5,
       "table_played": 29,
       "points": 47,
       "gd": 9,
       "elo_source": "csv_history_estimate",
-      "quality_flags": [
-        "match_history_missing"
-      ],
+      "quality_flags": [],
       "data_provenance": {
         "elo": {
           "source": "csv_history_estimate",
@@ -5489,23 +5685,72 @@
       "league": "Eliteserien",
       "elo": 1696.0,
       "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
+      "form": [
+        "D",
+        "V",
+        "V",
+        "N",
+        "V"
+      ],
+      "played": 89,
+      "has_history": true,
+      "gf_pg": 1.85,
+      "ga_pg": 1.45,
+      "over25_pct": 80,
+      "btts_pct": 80,
+      "split_goals": {
+        "gf": 82,
+        "ga": 53,
+        "m": 44
+      },
+      "recent": [
+        {
+          "d": "2026-12-06",
+          "opp": "Sarpsborg 08",
+          "v": "E",
+          "gf": 2,
+          "ga": 3,
+          "r": "D"
+        },
+        {
+          "d": "2026-11-29",
+          "opp": "Kristiansund",
+          "v": "D",
+          "gf": 2,
+          "ga": 0,
+          "r": "V"
+        },
+        {
+          "d": "2026-11-22",
+          "opp": "KFUM Oslo",
+          "v": "E",
+          "gf": 4,
+          "ga": 3,
+          "r": "V"
+        },
+        {
+          "d": "2026-11-08",
+          "opp": "Fredrikstad",
+          "v": "E",
+          "gf": 2,
+          "ga": 2,
+          "r": "N"
+        },
+        {
+          "d": "2026-11-01",
+          "opp": "Molde",
+          "v": "D",
+          "gf": 3,
+          "ga": 2,
+          "r": "V"
+        }
+      ],
       "rank": 7,
       "table_played": 29,
       "points": 39,
       "gd": 5,
       "elo_source": "csv_history_estimate",
-      "quality_flags": [
-        "match_history_missing"
-      ],
+      "quality_flags": [],
       "data_provenance": {
         "elo": {
           "source": "csv_history_estimate",
@@ -6902,23 +7147,72 @@
       "league": "Eliteserien",
       "elo": 1673.0,
       "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
+      "form": [
+        "D",
+        "D",
+        "D",
+        "N",
+        "D"
+      ],
+      "played": 89,
+      "has_history": true,
+      "gf_pg": 2.02,
+      "ga_pg": 1.49,
+      "over25_pct": 100,
+      "btts_pct": 100,
+      "split_goals": {
+        "gf": 72,
+        "ga": 67,
+        "m": 44
+      },
+      "recent": [
+        {
+          "d": "2026-12-04",
+          "opp": "Viking",
+          "v": "D",
+          "gf": 3,
+          "ga": 5,
+          "r": "D"
+        },
+        {
+          "d": "2026-11-28",
+          "opp": "Rosenborg",
+          "v": "E",
+          "gf": 1,
+          "ga": 2,
+          "r": "D"
+        },
+        {
+          "d": "2026-11-20",
+          "opp": "Bodo/Glimt",
+          "v": "D",
+          "gf": 2,
+          "ga": 4,
+          "r": "D"
+        },
+        {
+          "d": "2026-11-08",
+          "opp": "Sandefjord",
+          "v": "E",
+          "gf": 5,
+          "ga": 5,
+          "r": "N"
+        },
+        {
+          "d": "2026-11-01",
+          "opp": "Brann",
+          "v": "E",
+          "gf": 2,
+          "ga": 3,
+          "r": "D"
+        }
+      ],
       "rank": 6,
       "table_played": 29,
       "points": 44,
       "gd": 15,
       "elo_source": "csv_history_estimate",
-      "quality_flags": [
-        "match_history_missing"
-      ],
+      "quality_flags": [],
       "data_provenance": {
         "elo": {
           "source": "csv_history_estimate",
@@ -7841,23 +8135,72 @@
       "league": "Eliteserien",
       "elo": 1661.5,
       "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
+      "form": [
+        "D",
+        "V",
+        "V",
+        "V",
+        "V"
+      ],
+      "played": 59,
+      "has_history": true,
+      "gf_pg": 1.29,
+      "ga_pg": 1.73,
+      "over25_pct": 40,
+      "btts_pct": 20,
+      "split_goals": {
+        "gf": 43,
+        "ga": 51,
+        "m": 29
+      },
+      "recent": [
+        {
+          "d": "2026-12-06",
+          "opp": "Kristiansund",
+          "v": "E",
+          "gf": 0,
+          "ga": 4,
+          "r": "D"
+        },
+        {
+          "d": "2026-11-30",
+          "opp": "HamKam",
+          "v": "D",
+          "gf": 2,
+          "ga": 0,
+          "r": "V"
+        },
+        {
+          "d": "2026-11-22",
+          "opp": "Sarpsborg 08",
+          "v": "E",
+          "gf": 2,
+          "ga": 0,
+          "r": "V"
+        },
+        {
+          "d": "2026-11-08",
+          "opp": "Aalesund",
+          "v": "D",
+          "gf": 3,
+          "ga": 2,
+          "r": "V"
+        },
+        {
+          "d": "2026-11-01",
+          "opp": "Start",
+          "v": "E",
+          "gf": 1,
+          "ga": 0,
+          "r": "V"
+        }
+      ],
       "rank": 4,
       "table_played": 29,
       "points": 51,
       "gd": 4,
       "elo_source": "csv_history_estimate",
-      "quality_flags": [
-        "match_history_missing"
-      ],
+      "quality_flags": [],
       "data_provenance": {
         "elo": {
           "source": "csv_history_estimate",
@@ -9625,23 +9968,72 @@
       "league": "Eliteserien",
       "elo": 1649.2,
       "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
+      "form": [
+        "D",
+        "V",
+        "N",
+        "N",
+        "D"
+      ],
+      "played": 89,
+      "has_history": true,
+      "gf_pg": 1.27,
+      "ga_pg": 1.36,
+      "over25_pct": 80,
+      "btts_pct": 60,
+      "split_goals": {
+        "gf": 63,
+        "ga": 51,
+        "m": 44
+      },
+      "recent": [
+        {
+          "d": "2026-12-06",
+          "opp": "KFUM Oslo",
+          "v": "E",
+          "gf": 1,
+          "ga": 2,
+          "r": "D"
+        },
+        {
+          "d": "2026-11-29",
+          "opp": "Aalesund",
+          "v": "D",
+          "gf": 4,
+          "ga": 3,
+          "r": "V"
+        },
+        {
+          "d": "2026-11-21",
+          "opp": "HamKam",
+          "v": "E",
+          "gf": 0,
+          "ga": 0,
+          "r": "N"
+        },
+        {
+          "d": "2026-11-08",
+          "opp": "Brann",
+          "v": "D",
+          "gf": 2,
+          "ga": 2,
+          "r": "N"
+        },
+        {
+          "d": "2026-10-31",
+          "opp": "Rosenborg",
+          "v": "D",
+          "gf": 0,
+          "ga": 3,
+          "r": "D"
+        }
+      ],
       "rank": 9,
       "table_played": 29,
       "points": 34,
       "gd": -15,
       "elo_source": "csv_history_estimate",
-      "quality_flags": [
-        "match_history_missing"
-      ],
+      "quality_flags": [],
       "data_provenance": {
         "elo": {
           "source": "csv_history_estimate",
@@ -10812,23 +11204,72 @@
       "league": "Eliteserien",
       "elo": 1641.6,
       "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
+      "form": [
+        "N",
+        "N",
+        "N",
+        "N",
+        "V"
+      ],
+      "played": 89,
+      "has_history": true,
+      "gf_pg": 1.51,
+      "ga_pg": 1.51,
+      "over25_pct": 100,
+      "btts_pct": 100,
+      "split_goals": {
+        "gf": 71,
+        "ga": 52,
+        "m": 44
+      },
+      "recent": [
+        {
+          "d": "2026-12-06",
+          "opp": "HamKam",
+          "v": "E",
+          "gf": 3,
+          "ga": 3,
+          "r": "N"
+        },
+        {
+          "d": "2026-11-29",
+          "opp": "Tromso",
+          "v": "D",
+          "gf": 2,
+          "ga": 2,
+          "r": "N"
+        },
+        {
+          "d": "2026-11-22",
+          "opp": "Kristiansund",
+          "v": "E",
+          "gf": 2,
+          "ga": 2,
+          "r": "N"
+        },
+        {
+          "d": "2026-11-08",
+          "opp": "Molde",
+          "v": "D",
+          "gf": 5,
+          "ga": 5,
+          "r": "N"
+        },
+        {
+          "d": "2026-10-31",
+          "opp": "Aalesund",
+          "v": "E",
+          "gf": 4,
+          "ga": 3,
+          "r": "V"
+        }
+      ],
       "rank": 13,
       "table_played": 29,
       "points": 31,
       "gd": -8,
       "elo_source": "csv_history_estimate",
-      "quality_flags": [
-        "match_history_missing"
-      ],
+      "quality_flags": [],
       "data_provenance": {
         "elo": {
           "source": "csv_history_estimate",
@@ -11920,23 +12361,72 @@
       "league": "Eliteserien",
       "elo": 1628.2,
       "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
+      "form": [
+        "N",
+        "D",
+        "D",
+        "D",
+        "V"
+      ],
+      "played": 59,
+      "has_history": true,
+      "gf_pg": 1.66,
+      "ga_pg": 1.9,
+      "over25_pct": 80,
+      "btts_pct": 60,
+      "split_goals": {
+        "gf": 36,
+        "ga": 66,
+        "m": 29
+      },
+      "recent": [
+        {
+          "d": "2026-12-05",
+          "opp": "Rosenborg",
+          "v": "D",
+          "gf": 3,
+          "ga": 3,
+          "r": "N"
+        },
+        {
+          "d": "2026-11-29",
+          "opp": "Viking",
+          "v": "E",
+          "gf": 2,
+          "ga": 7,
+          "r": "D"
+        },
+        {
+          "d": "2026-11-21",
+          "opp": "Start",
+          "v": "D",
+          "gf": 1,
+          "ga": 2,
+          "r": "D"
+        },
+        {
+          "d": "2026-11-09",
+          "opp": "Kristiansund",
+          "v": "E",
+          "gf": 0,
+          "ga": 1,
+          "r": "D"
+        },
+        {
+          "d": "2026-11-01",
+          "opp": "Tromso",
+          "v": "D",
+          "gf": 4,
+          "ga": 0,
+          "r": "V"
+        }
+      ],
       "rank": 11,
       "table_played": 29,
       "points": 33,
       "gd": -10,
       "elo_source": "csv_history_estimate",
-      "quality_flags": [
-        "match_history_missing"
-      ],
+      "quality_flags": [],
       "data_provenance": {
         "elo": {
           "source": "csv_history_estimate",
@@ -12183,23 +12673,72 @@
       "league": "Eliteserien",
       "elo": 1625.8,
       "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
+      "form": [
+        "V",
+        "D",
+        "D",
+        "D",
+        "N"
+      ],
+      "played": 89,
+      "has_history": true,
+      "gf_pg": 1.29,
+      "ga_pg": 1.51,
+      "over25_pct": 100,
+      "btts_pct": 80,
+      "split_goals": {
+        "gf": 53,
+        "ga": 71,
+        "m": 44
+      },
+      "recent": [
+        {
+          "d": "2026-12-06",
+          "opp": "Fredrikstad",
+          "v": "D",
+          "gf": 2,
+          "ga": 1,
+          "r": "V"
+        },
+        {
+          "d": "2026-11-28",
+          "opp": "Bodo/Glimt",
+          "v": "E",
+          "gf": 0,
+          "ga": 6,
+          "r": "D"
+        },
+        {
+          "d": "2026-11-22",
+          "opp": "Brann",
+          "v": "D",
+          "gf": 3,
+          "ga": 4,
+          "r": "D"
+        },
+        {
+          "d": "2026-11-08",
+          "opp": "Viking",
+          "v": "E",
+          "gf": 1,
+          "ga": 5,
+          "r": "D"
+        },
+        {
+          "d": "2026-11-01",
+          "opp": "HamKam",
+          "v": "D",
+          "gf": 2,
+          "ga": 2,
+          "r": "N"
+        }
+      ],
       "rank": 10,
       "table_played": 29,
       "points": 34,
       "gd": -19,
       "elo_source": "csv_history_estimate",
-      "quality_flags": [
-        "match_history_missing"
-      ],
+      "quality_flags": [],
       "data_provenance": {
         "elo": {
           "source": "csv_history_estimate",
@@ -12213,23 +12752,72 @@
       "league": "Eliteserien",
       "elo": 1625.8,
       "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
+      "form": [
+        "V",
+        "D",
+        "D",
+        "D",
+        "D"
+      ],
+      "played": 89,
+      "has_history": true,
+      "gf_pg": 1.43,
+      "ga_pg": 1.72,
+      "over25_pct": 80,
+      "btts_pct": 60,
+      "split_goals": {
+        "gf": 66,
+        "ga": 75,
+        "m": 44
+      },
+      "recent": [
+        {
+          "d": "2026-12-06",
+          "opp": "Brann",
+          "v": "D",
+          "gf": 3,
+          "ga": 2,
+          "r": "V"
+        },
+        {
+          "d": "2026-11-29",
+          "opp": "Start",
+          "v": "E",
+          "gf": 1,
+          "ga": 2,
+          "r": "D"
+        },
+        {
+          "d": "2026-11-22",
+          "opp": "Lillestrom",
+          "v": "D",
+          "gf": 0,
+          "ga": 2,
+          "r": "D"
+        },
+        {
+          "d": "2026-11-08",
+          "opp": "HamKam",
+          "v": "E",
+          "gf": 0,
+          "ga": 3,
+          "r": "D"
+        },
+        {
+          "d": "2026-11-01",
+          "opp": "Kristiansund",
+          "v": "D",
+          "gf": 2,
+          "ga": 4,
+          "r": "D"
+        }
+      ],
       "rank": 8,
       "table_played": 29,
       "points": 34,
       "gd": -12,
       "elo_source": "csv_history_estimate",
-      "quality_flags": [
-        "match_history_missing"
-      ],
+      "quality_flags": [],
       "data_provenance": {
         "elo": {
           "source": "csv_history_estimate",
@@ -13336,23 +13924,72 @@
       "league": "Eliteserien",
       "elo": 1606.4,
       "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
+      "form": [
+        "V",
+        "D",
+        "N",
+        "V",
+        "V"
+      ],
+      "played": 89,
+      "has_history": true,
+      "gf_pg": 1.18,
+      "ga_pg": 1.79,
+      "over25_pct": 60,
+      "btts_pct": 40,
+      "split_goals": {
+        "gf": 44,
+        "ga": 90,
+        "m": 44
+      },
+      "recent": [
+        {
+          "d": "2026-12-06",
+          "opp": "Lillestrom",
+          "v": "D",
+          "gf": 4,
+          "ga": 0,
+          "r": "V"
+        },
+        {
+          "d": "2026-11-29",
+          "opp": "Brann",
+          "v": "E",
+          "gf": 0,
+          "ga": 2,
+          "r": "D"
+        },
+        {
+          "d": "2026-11-22",
+          "opp": "Sandefjord",
+          "v": "D",
+          "gf": 2,
+          "ga": 2,
+          "r": "N"
+        },
+        {
+          "d": "2026-11-09",
+          "opp": "Valerenga",
+          "v": "D",
+          "gf": 1,
+          "ga": 0,
+          "r": "V"
+        },
+        {
+          "d": "2026-11-01",
+          "opp": "Sarpsborg 08",
+          "v": "E",
+          "gf": 4,
+          "ga": 2,
+          "r": "V"
+        }
+      ],
       "rank": 14,
       "table_played": 29,
       "points": 30,
       "gd": -19,
       "elo_source": "csv_history_estimate",
-      "quality_flags": [
-        "match_history_missing"
-      ],
+      "quality_flags": [],
       "data_provenance": {
         "elo": {
           "source": "csv_history_estimate",
@@ -14125,23 +14762,72 @@
       "league": "Eliteserien",
       "elo": 1599.3,
       "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
+      "form": [
+        "D",
+        "D",
+        "N",
+        "D",
+        "D"
+      ],
+      "played": 29,
+      "has_history": true,
+      "gf_pg": 1.76,
+      "ga_pg": 2.41,
+      "over25_pct": 100,
+      "btts_pct": 100,
+      "split_goals": {
+        "gf": 21,
+        "ga": 30,
+        "m": 14
+      },
+      "recent": [
+        {
+          "d": "2026-12-05",
+          "opp": "Bodo/Glimt",
+          "v": "D",
+          "gf": 1,
+          "ga": 4,
+          "r": "D"
+        },
+        {
+          "d": "2026-11-29",
+          "opp": "Fredrikstad",
+          "v": "E",
+          "gf": 3,
+          "ga": 4,
+          "r": "D"
+        },
+        {
+          "d": "2026-11-22",
+          "opp": "Rosenborg",
+          "v": "D",
+          "gf": 2,
+          "ga": 2,
+          "r": "N"
+        },
+        {
+          "d": "2026-11-08",
+          "opp": "Lillestrom",
+          "v": "E",
+          "gf": 2,
+          "ga": 3,
+          "r": "D"
+        },
+        {
+          "d": "2026-10-31",
+          "opp": "Sandefjord",
+          "v": "D",
+          "gf": 3,
+          "ga": 4,
+          "r": "D"
+        }
+      ],
       "rank": 15,
       "table_played": 29,
       "points": 25,
       "gd": -19,
       "elo_source": "csv_history_estimate",
-      "quality_flags": [
-        "match_history_missing"
-      ],
+      "quality_flags": [],
       "data_provenance": {
         "elo": {
           "source": "csv_history_estimate",
@@ -14527,23 +15213,72 @@
       "league": "Eliteserien",
       "elo": 1594.1,
       "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
+      "form": [
+        "D",
+        "V",
+        "V",
+        "D",
+        "D"
+      ],
+      "played": 29,
+      "has_history": true,
+      "gf_pg": 1.07,
+      "ga_pg": 2.28,
+      "over25_pct": 80,
+      "btts_pct": 60,
+      "split_goals": {
+        "gf": 17,
+        "ga": 21,
+        "m": 14
+      },
+      "recent": [
+        {
+          "d": "2026-12-06",
+          "opp": "Tromso",
+          "v": "E",
+          "gf": 0,
+          "ga": 5,
+          "r": "D"
+        },
+        {
+          "d": "2026-11-29",
+          "opp": "Sarpsborg 08",
+          "v": "D",
+          "gf": 2,
+          "ga": 1,
+          "r": "V"
+        },
+        {
+          "d": "2026-11-21",
+          "opp": "Valerenga",
+          "v": "E",
+          "gf": 2,
+          "ga": 1,
+          "r": "V"
+        },
+        {
+          "d": "2026-11-07",
+          "opp": "Rosenborg",
+          "v": "E",
+          "gf": 1,
+          "ga": 4,
+          "r": "D"
+        },
+        {
+          "d": "2026-11-01",
+          "opp": "Lillestrom",
+          "v": "D",
+          "gf": 0,
+          "ga": 1,
+          "r": "D"
+        }
+      ],
       "rank": 16,
       "table_played": 29,
       "points": 25,
       "gd": -35,
       "elo_source": "csv_history_estimate",
-      "quality_flags": [
-        "match_history_missing"
-      ],
+      "quality_flags": [],
       "data_provenance": {
         "elo": {
           "source": "csv_history_estimate",
@@ -19623,7 +20358,11 @@
       "ga_pg": null,
       "over25_pct": null,
       "btts_pct": null,
-      "split_goals": {},
+      "split_goals": {
+        "gf": 0,
+        "ga": 0,
+        "m": 0
+      },
       "recent": [],
       "rank": 12,
       "table_played": 29,
@@ -22148,6 +22887,11 @@
           "value": "Matches: 16, Assists: 6"
         },
         {
+          "player": "Álex Berenguer",
+          "team": "Athletic Club",
+          "value": "Matches: 15, Assists: 6"
+        },
+        {
           "player": "Alberto Moleiro",
           "team": "Villarreal",
           "value": "Matches: 15, Assists: 6"
@@ -22165,11 +22909,6 @@
         {
           "player": "Javier Guerra",
           "team": "Valencia",
-          "value": "Matches: 15, Assists: 5"
-        },
-        {
-          "player": "Mikel Oyarzabal",
-          "team": "Real Sociedad",
           "value": "Matches: 15, Assists: 5"
         }
       ],
@@ -23876,7 +24615,7 @@
         {
           "player": "Cyle Larin",
           "team": "Southampton",
-          "value": "Matches: 15, Goals: 8"
+          "value": "Matches: 16, Goals: 8"
         },
         {
           "player": "Fernando López",
@@ -23898,6 +24637,11 @@
         {
           "player": "Finn Azaz",
           "team": "Southampton",
+          "value": "Matches: 20, Assists: 6"
+        },
+        {
+          "player": "Rio Cardines",
+          "team": "Bristol City",
           "value": "Matches: 19, Assists: 6"
         },
         {
@@ -23906,18 +24650,13 @@
           "value": "Matches: 19, Assists: 6"
         },
         {
-          "player": "Rio Cardines",
-          "team": "Bristol City",
-          "value": "Matches: 18, Assists: 6"
+          "player": "Lucas Pires",
+          "team": "Burnley",
+          "value": "Matches: 16, Assists: 6"
         },
         {
           "player": "Amario Cozier-Duberry",
           "team": "Middlesbrough",
-          "value": "Matches: 15, Assists: 6"
-        },
-        {
-          "player": "Lucas Pires",
-          "team": "Burnley",
           "value": "Matches: 15, Assists: 6"
         },
         {
@@ -26057,6 +26796,11 @@
       ],
       "top_scorers": [
         {
+          "player": "Kylian Mbappé",
+          "team": "Real Madrid",
+          "value": "Matches: 6, Goals: 8"
+        },
+        {
           "player": "Nicolo Tresoldi",
           "team": "Club Brugge",
           "value": "Matches: 6, Goals: 6"
@@ -26067,18 +26811,13 @@
           "value": "Matches: 6, Goals: 6"
         },
         {
-          "player": "Erling Haaland",
-          "team": "Manchester City",
-          "value": "Matches: 5, Goals: 6"
-        },
-        {
-          "player": "Kylian Mbappé",
-          "team": "Real Madrid",
-          "value": "Matches: 5, Goals: 6"
-        },
-        {
           "player": "Tasos Douvikas",
           "team": "Como",
+          "value": "Matches: 6, Goals: 6"
+        },
+        {
+          "player": "Erling Haaland",
+          "team": "Manchester City",
           "value": "Matches: 5, Goals: 6"
         },
         {
@@ -26087,21 +26826,21 @@
           "value": "Matches: 6, Goals: 5"
         },
         {
+          "player": "Serhou Guirassy",
+          "team": "Borussia Dortmund",
+          "value": "Matches: 6, Goals: 5"
+        },
+        {
           "player": "Raphinha",
           "team": "Barcelona",
           "value": "Matches: 5, Goals: 5"
-        },
-        {
-          "player": "Bruno Fernandes",
-          "team": "Manchester United",
-          "value": "Matches: 6, Goals: 4"
         }
       ],
       "top_assists": [
         {
           "player": "Nico Paz",
           "team": "Como",
-          "value": "Matches: 5, Assists: 5"
+          "value": "Matches: 6, Assists: 5"
         },
         {
           "player": "Zlatko Tripic",
@@ -26114,14 +26853,14 @@
           "value": "Matches: 4, Assists: 4"
         },
         {
-          "player": "Brahim Díaz",
+          "player": "Arda Güler",
           "team": "Real Madrid",
           "value": "Matches: 4, Assists: 4"
         },
         {
-          "player": "Arda Güler",
+          "player": "Brahim Díaz",
           "team": "Real Madrid",
-          "value": "Matches: 3, Assists: 4"
+          "value": "Matches: 4, Assists: 4"
         },
         {
           "player": "Carlos Forbs",
@@ -26129,13 +26868,13 @@
           "value": "Matches: 6, Assists: 3"
         },
         {
-          "player": "Matìas Soulè",
-          "team": "AS Roma",
+          "player": "Florian Thauvin",
+          "team": "Lens",
           "value": "Matches: 6, Assists: 3"
         },
         {
-          "player": "Maghnes Akliouche",
-          "team": "Paris Saint-Germain",
+          "player": "Matìas Soulè",
+          "team": "AS Roma",
           "value": "Matches: 6, Assists: 3"
         }
       ],
