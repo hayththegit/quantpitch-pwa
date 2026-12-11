@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-11T01:06:11Z",
+  "updated_at": "2026-12-11T11:54:52Z",
   "data_provenance": {
     "standings_and_leaders": "ESPN public feeds",
     "elo_primary": "ClubElo",
@@ -25533,7 +25533,7 @@
           "value": "Matches: 16, Assists: 5"
         },
         {
-          "player": "Julián Palacios",
+          "player": "Julián Palacio",
           "team": "Unión (Santa Fe)",
           "value": "Matches: 15, Assists: 5"
         },
@@ -27040,84 +27040,84 @@
         {
           "player": "Bryan Linssen",
           "team": "NEC Nijmegen",
-          "value": "Matches: 5, Goals: 5"
-        },
-        {
-          "player": "Alphadjo Cissè",
-          "team": "AC Milan",
-          "value": "Matches: 5, Goals: 4"
+          "value": "Matches: 6, Goals: 6"
         },
         {
           "player": "Camilo Durán",
           "team": "Celtic",
-          "value": "Matches: 5, Goals: 4"
+          "value": "Matches: 6, Goals: 5"
+        },
+        {
+          "player": "Randal Kolo Muani",
+          "team": "Juventus",
+          "value": "Matches: 6, Goals: 5"
+        },
+        {
+          "player": "Alphadjo Cissè",
+          "team": "AC Milan",
+          "value": "Matches: 6, Goals: 4"
+        },
+        {
+          "player": "Taxiarchis Fountas",
+          "team": "OFI Crete",
+          "value": "Matches: 6, Goals: 4"
         },
         {
           "player": "Oumar Diakité",
           "team": "SK Sturm Graz",
-          "value": "Matches: 5, Goals: 4"
+          "value": "Matches: 6, Goals: 4"
         },
         {
-          "player": "Rayan",
-          "team": "AFC Bournemouth",
-          "value": "Matches: 5, Goals: 4"
+          "player": "Fisnik Asllani",
+          "team": "TSG Hoffenheim",
+          "value": "Matches: 6, Goals: 4"
         },
         {
           "player": "Dion Drena Beljo",
           "team": "Dinamo Zagreb",
-          "value": "Matches: 4, Goals: 4"
-        },
-        {
-          "player": "Kristoffer Zachariassen",
-          "team": "Ferencvaros",
-          "value": "Matches: 5, Goals: 3"
-        },
-        {
-          "player": "Tjaronn Chery",
-          "team": "NEC Nijmegen",
-          "value": "Matches: 5, Goals: 3"
+          "value": "Matches: 5, Goals: 4"
         }
       ],
       "top_assists": [
         {
-          "player": "Louis Patris",
-          "team": "Union St.-Gilloise",
-          "value": "Matches: 5, Assists: 3"
-        },
-        {
-          "player": "Javier Vazquez",
-          "team": "Torreense",
-          "value": "Matches: 5, Assists: 3"
-        },
-        {
-          "player": "Kristoffer Zachariassen",
-          "team": "Ferencvaros",
-          "value": "Matches: 5, Assists: 3"
-        },
-        {
           "player": "Mikel Oyarzabal",
           "team": "Real Sociedad",
-          "value": "Matches: 5, Assists: 3"
+          "value": "Matches: 6, Assists: 4"
         },
         {
           "player": "Omari Hutchinson",
           "team": "AC Milan",
-          "value": "Matches: 5, Assists: 3"
+          "value": "Matches: 6, Assists: 4"
+        },
+        {
+          "player": "Nicolaos Athanasiou",
+          "team": "OFI Crete",
+          "value": "Matches: 6, Assists: 3"
+        },
+        {
+          "player": "Louis Patris",
+          "team": "Union St.-Gilloise",
+          "value": "Matches: 6, Assists: 3"
+        },
+        {
+          "player": "Javier Vazquez",
+          "team": "Torreense",
+          "value": "Matches: 6, Assists: 3"
+        },
+        {
+          "player": "Kristoffer Zachariassen",
+          "team": "Ferencvaros",
+          "value": "Matches: 6, Assists: 3"
         },
         {
           "player": "Tim Lemperle",
           "team": "TSG Hoffenheim",
-          "value": "Matches: 5, Assists: 3"
-        },
-        {
-          "player": "Andrej Kramaric",
-          "team": "TSG Hoffenheim",
-          "value": "Matches: 5, Assists: 3"
+          "value": "Matches: 6, Assists: 3"
         },
         {
           "player": "Junior Olaitan",
           "team": "Besiktas",
-          "value": "Matches: 5, Assists: 3"
+          "value": "Matches: 6, Assists: 3"
         }
       ],
       "data_provenance": {
