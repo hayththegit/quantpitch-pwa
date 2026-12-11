@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-10T10:59:12Z",
+  "updated_at": "2026-12-11T01:04:09Z",
   "source": "ESPN Scoreboard + football-data.org v4",
   "data_provenance": {
     "fixture_sources": [
@@ -21,8 +21,8 @@
     "Eredivisie": 172,
     "Liga Portugal": 190,
     "Jupiler Pro League": 1,
-    "Champions League": 36,
-    "Europa League": 18,
+    "Champions League": 45,
+    "Europa League": 0,
     "Championship": 313,
     "Scottish Premiership": 3,
     "Super Lig": 1,
@@ -34,14 +34,14 @@
   },
   "matches": [
     {
-      "id": "espn-401915494",
-      "league": "Europa League",
-      "kickoff_utc": "2026-12-10T17:45:00Z",
-      "kickoff": "2026-12-10 17:45",
-      "status": "STATUS_SCHEDULED",
-      "home": "AZ Alkmaar",
-      "away": "SK Sturm Graz",
-      "fixture_source": "ESPN Scoreboard",
+      "id": "fd4-575422",
+      "league": "Champions League",
+      "kickoff_utc": "2026-12-09T17:45:00Z",
+      "kickoff": "2026-12-09 17:45",
+      "status": "TIMED",
+      "home": "Real Betis Balompié",
+      "away": "Como 1907",
+      "fixture_source": "football-data.org v4",
       "home_xg": null,
       "home_xga": null,
       "away_xg": null,
@@ -59,8 +59,8 @@
       },
       "data_provenance": {
         "fixture": {
-          "source": "ESPN Scoreboard",
-          "source_id": "401915494"
+          "source": "football-data.org v4",
+          "source_id": "575422"
         },
         "team_metrics": {
           "metric": "observed_xg_per_match",
@@ -167,14 +167,14 @@
       "overall_quality": "partial_or_missing"
     },
     {
-      "id": "espn-401915511",
-      "league": "Europa League",
-      "kickoff_utc": "2026-12-10T17:45:00Z",
-      "kickoff": "2026-12-10 17:45",
-      "status": "STATUS_SCHEDULED",
-      "home": "Anderlecht",
-      "away": "TSG Hoffenheim",
-      "fixture_source": "ESPN Scoreboard",
+      "id": "fd4-575423",
+      "league": "Champions League",
+      "kickoff_utc": "2026-12-09T17:45:00Z",
+      "kickoff": "2026-12-09 17:45",
+      "status": "TIMED",
+      "home": "ŠK Slovan Bratislava",
+      "away": "FK Shakhtar Donetsk",
+      "fixture_source": "football-data.org v4",
       "home_xg": null,
       "home_xga": null,
       "away_xg": null,
@@ -192,8 +192,8 @@
       },
       "data_provenance": {
         "fixture": {
-          "source": "ESPN Scoreboard",
-          "source_id": "401915511"
+          "source": "football-data.org v4",
+          "source_id": "575423"
         },
         "team_metrics": {
           "metric": "observed_xg_per_match",
@@ -300,14 +300,14 @@
       "overall_quality": "partial_or_missing"
     },
     {
-      "id": "espn-401915500",
-      "league": "Europa League",
-      "kickoff_utc": "2026-12-10T17:45:00Z",
-      "kickoff": "2026-12-10 17:45",
-      "status": "STATUS_SCHEDULED",
-      "home": "Ararat-Armenia",
-      "away": "NEC Nijmegen",
-      "fixture_source": "ESPN Scoreboard",
+      "id": "fd4-575280",
+      "league": "Champions League",
+      "kickoff_utc": "2026-12-09T20:00:00Z",
+      "kickoff": "2026-12-09 20:00",
+      "status": "TIMED",
+      "home": "Arsenal FC",
+      "away": "Real Madrid CF",
+      "fixture_source": "football-data.org v4",
       "home_xg": null,
       "home_xga": null,
       "away_xg": null,
@@ -325,8 +325,8 @@
       },
       "data_provenance": {
         "fixture": {
-          "source": "ESPN Scoreboard",
-          "source_id": "401915500"
+          "source": "football-data.org v4",
+          "source_id": "575280"
         },
         "team_metrics": {
           "metric": "observed_xg_per_match",
@@ -433,14 +433,14 @@
       "overall_quality": "partial_or_missing"
     },
     {
-      "id": "espn-401915499",
-      "league": "Europa League",
-      "kickoff_utc": "2026-12-10T17:45:00Z",
-      "kickoff": "2026-12-10 17:45",
-      "status": "STATUS_SCHEDULED",
-      "home": "Hapoel Be'er",
-      "away": "Juventus",
-      "fixture_source": "ESPN Scoreboard",
+      "id": "fd4-575286",
+      "league": "Champions League",
+      "kickoff_utc": "2026-12-09T20:00:00Z",
+      "kickoff": "2026-12-09 20:00",
+      "status": "TIMED",
+      "home": "Borussia Dortmund",
+      "away": "FC Internazionale Milano",
+      "fixture_source": "football-data.org v4",
       "home_xg": null,
       "home_xga": null,
       "away_xg": null,
@@ -458,8 +458,8 @@
       },
       "data_provenance": {
         "fixture": {
-          "source": "ESPN Scoreboard",
-          "source_id": "401915499"
+          "source": "football-data.org v4",
+          "source_id": "575286"
         },
         "team_metrics": {
           "metric": "observed_xg_per_match",
@@ -566,14 +566,14 @@
       "overall_quality": "partial_or_missing"
     },
     {
-      "id": "espn-401915496",
-      "league": "Europa League",
-      "kickoff_utc": "2026-12-10T17:45:00Z",
-      "kickoff": "2026-12-10 17:45",
-      "status": "STATUS_SCHEDULED",
-      "home": "Jagiellonia Bialystok",
-      "away": "Crystal Palace",
-      "fixture_source": "ESPN Scoreboard",
+      "id": "fd4-575317",
+      "league": "Champions League",
+      "kickoff_utc": "2026-12-09T20:00:00Z",
+      "kickoff": "2026-12-09 20:00",
+      "status": "TIMED",
+      "home": "LASK Linz",
+      "away": "Fenerbahçe SK",
+      "fixture_source": "football-data.org v4",
       "home_xg": null,
       "home_xga": null,
       "away_xg": null,
@@ -591,8 +591,8 @@
       },
       "data_provenance": {
         "fixture": {
-          "source": "ESPN Scoreboard",
-          "source_id": "401915496"
+          "source": "football-data.org v4",
+          "source_id": "575317"
         },
         "team_metrics": {
           "metric": "observed_xg_per_match",
@@ -699,14 +699,14 @@
       "overall_quality": "partial_or_missing"
     },
     {
-      "id": "espn-401915495",
-      "league": "Europa League",
-      "kickoff_utc": "2026-12-10T17:45:00Z",
-      "kickoff": "2026-12-10 17:45",
-      "status": "STATUS_SCHEDULED",
-      "home": "Marseille",
-      "away": "Celta Vigo",
-      "fixture_source": "ESPN Scoreboard",
+      "id": "fd4-575295",
+      "league": "Champions League",
+      "kickoff_utc": "2026-12-09T20:00:00Z",
+      "kickoff": "2026-12-09 20:00",
+      "status": "TIMED",
+      "home": "Liverpool FC",
+      "away": "FC Porto",
+      "fixture_source": "football-data.org v4",
       "home_xg": null,
       "home_xga": null,
       "away_xg": null,
@@ -724,8 +724,8 @@
       },
       "data_provenance": {
         "fixture": {
-          "source": "ESPN Scoreboard",
-          "source_id": "401915495"
+          "source": "football-data.org v4",
+          "source_id": "575295"
         },
         "team_metrics": {
           "metric": "observed_xg_per_match",
@@ -832,14 +832,14 @@
       "overall_quality": "partial_or_missing"
     },
     {
-      "id": "espn-401915487",
-      "league": "Europa League",
-      "kickoff_utc": "2026-12-10T17:45:00Z",
-      "kickoff": "2026-12-10 17:45",
-      "status": "STATUS_SCHEDULED",
-      "home": "NK Celje",
-      "away": "Olympiacos",
-      "fixture_source": "ESPN Scoreboard",
+      "id": "fd4-575290",
+      "league": "Champions League",
+      "kickoff_utc": "2026-12-09T20:00:00Z",
+      "kickoff": "2026-12-09 20:00",
+      "status": "TIMED",
+      "home": "PSV",
+      "away": "Club Atlético de Madrid",
+      "fixture_source": "football-data.org v4",
       "home_xg": null,
       "home_xga": null,
       "away_xg": null,
@@ -857,8 +857,8 @@
       },
       "data_provenance": {
         "fixture": {
-          "source": "ESPN Scoreboard",
-          "source_id": "401915487"
+          "source": "football-data.org v4",
+          "source_id": "575290"
         },
         "team_metrics": {
           "metric": "observed_xg_per_match",
@@ -965,14 +965,14 @@
       "overall_quality": "partial_or_missing"
     },
     {
-      "id": "espn-401915498",
-      "league": "Europa League",
-      "kickoff_utc": "2026-12-10T17:45:00Z",
-      "kickoff": "2026-12-10 17:45",
-      "status": "STATUS_SCHEDULED",
-      "home": "Omonia Nicosia",
-      "away": "Celtic",
-      "fixture_source": "ESPN Scoreboard",
+      "id": "fd4-575315",
+      "league": "Champions League",
+      "kickoff_utc": "2026-12-09T20:00:00Z",
+      "kickoff": "2026-12-09 20:00",
+      "status": "TIMED",
+      "home": "Racing Club de Lens",
+      "away": "FK Bodø/Glimt",
+      "fixture_source": "football-data.org v4",
       "home_xg": null,
       "home_xga": null,
       "away_xg": null,
@@ -990,8 +990,8 @@
       },
       "data_provenance": {
         "fixture": {
-          "source": "ESPN Scoreboard",
-          "source_id": "401915498"
+          "source": "football-data.org v4",
+          "source_id": "575315"
         },
         "team_metrics": {
           "metric": "observed_xg_per_match",
@@ -1098,14 +1098,14 @@
       "overall_quality": "partial_or_missing"
     },
     {
-      "id": "espn-401915497",
-      "league": "Europa League",
-      "kickoff_utc": "2026-12-10T17:45:00Z",
-      "kickoff": "2026-12-10 17:45",
-      "status": "STATUS_SCHEDULED",
-      "home": "Stade Rennais",
-      "away": "Dinamo Zagreb",
-      "fixture_source": "ESPN Scoreboard",
+      "id": "fd4-575322",
+      "league": "Champions League",
+      "kickoff_utc": "2026-12-09T20:00:00Z",
+      "kickoff": "2026-12-09 20:00",
+      "status": "TIMED",
+      "home": "VfB Stuttgart",
+      "away": "Lille OSC",
+      "fixture_source": "football-data.org v4",
       "home_xg": null,
       "home_xga": null,
       "away_xg": null,
@@ -1123,1205 +1123,8 @@
       },
       "data_provenance": {
         "fixture": {
-          "source": "ESPN Scoreboard",
-          "source_id": "401915497"
-        },
-        "team_metrics": {
-          "metric": "observed_xg_per_match",
-          "home": {
-            "source": null,
-            "season": null,
-            "sample_matches": 0
-          },
-          "away": {
-            "source": null,
-            "season": null,
-            "sample_matches": 0
-          }
-        },
-        "league_baseline": {
-          "metric": "observed_goals_per_match",
-          "source": null,
-          "sample_matches": 0,
-          "invalid_rows": 0,
-          "division": null,
-          "seasons": [
-            "2627",
-            "2526"
-          ],
-          "url": null
-        },
-        "history": {
-          "source": "Football-Data.co.uk",
-          "status": "not_loaded",
-          "valid_matches": 0,
-          "invalid_dates": 0
-        }
-      },
-      "quality_flags": [
-        "away_history_missing",
-        "away_observed_xg_missing",
-        "history_matches_missing",
-        "home_history_missing",
-        "home_observed_xg_missing",
-        "league_away_baseline_missing",
-        "league_home_baseline_missing"
-      ],
-      "details": {
-        "home_form": [],
-        "away_form": [],
-        "home_goals": {
-          "gf": 0,
-          "ga": 0,
-          "m": 0
-        },
-        "away_goals": {
-          "gf": 0,
-          "ga": 0,
-          "m": 0
-        },
-        "home_trends": {
-          "n": 0,
-          "over25": 0,
-          "btts": 0
-        },
-        "away_trends": {
-          "n": 0,
-          "over25": 0,
-          "btts": 0
-        },
-        "home_split": {
-          "form": [],
-          "goals": {
-            "gf": 0,
-            "ga": 0,
-            "m": 0
-          },
-          "trends": {
-            "n": 0,
-            "over25": 0,
-            "btts": 0
-          }
-        },
-        "away_split": {
-          "form": [],
-          "goals": {
-            "gf": 0,
-            "ga": 0,
-            "m": 0
-          },
-          "trends": {
-            "n": 0,
-            "over25": 0,
-            "btts": 0
-          }
-        },
-        "home_recent": [],
-        "away_recent": [],
-        "h2h": [],
-        "intel": {
-          "home_elo": null,
-          "away_elo": null,
-          "home_ppm": null,
-          "away_ppm": null
-        }
-      },
-      "history_quality": "missing",
-      "data_quality": "missing",
-      "overall_quality": "partial_or_missing"
-    },
-    {
-      "id": "espn-401915493",
-      "league": "Europa League",
-      "kickoff_utc": "2026-12-10T20:00:00Z",
-      "kickoff": "2026-12-10 20:00",
-      "status": "STATUS_SCHEDULED",
-      "home": "AC Milan",
-      "away": "Sunderland",
-      "fixture_source": "ESPN Scoreboard",
-      "home_xg": null,
-      "home_xga": null,
-      "away_xg": null,
-      "away_xga": null,
-      "league_home": null,
-      "league_away": null,
-      "stats_mode": "missing",
-      "estimated_metrics": {
-        "home_shot_based_scoring_proxy": null,
-        "home_sample_matches": null,
-        "away_shot_based_scoring_proxy": null,
-        "away_sample_matches": null,
-        "metric_type": "shot_based_scoring_proxy_not_xg",
-        "source": null
-      },
-      "data_provenance": {
-        "fixture": {
-          "source": "ESPN Scoreboard",
-          "source_id": "401915493"
-        },
-        "team_metrics": {
-          "metric": "observed_xg_per_match",
-          "home": {
-            "source": null,
-            "season": null,
-            "sample_matches": 0
-          },
-          "away": {
-            "source": null,
-            "season": null,
-            "sample_matches": 0
-          }
-        },
-        "league_baseline": {
-          "metric": "observed_goals_per_match",
-          "source": null,
-          "sample_matches": 0,
-          "invalid_rows": 0,
-          "division": null,
-          "seasons": [
-            "2627",
-            "2526"
-          ],
-          "url": null
-        },
-        "history": {
-          "source": "Football-Data.co.uk",
-          "status": "not_loaded",
-          "valid_matches": 0,
-          "invalid_dates": 0
-        }
-      },
-      "quality_flags": [
-        "away_history_missing",
-        "away_observed_xg_missing",
-        "history_matches_missing",
-        "home_history_missing",
-        "home_observed_xg_missing",
-        "league_away_baseline_missing",
-        "league_home_baseline_missing"
-      ],
-      "details": {
-        "home_form": [],
-        "away_form": [],
-        "home_goals": {
-          "gf": 0,
-          "ga": 0,
-          "m": 0
-        },
-        "away_goals": {
-          "gf": 0,
-          "ga": 0,
-          "m": 0
-        },
-        "home_trends": {
-          "n": 0,
-          "over25": 0,
-          "btts": 0
-        },
-        "away_trends": {
-          "n": 0,
-          "over25": 0,
-          "btts": 0
-        },
-        "home_split": {
-          "form": [],
-          "goals": {
-            "gf": 0,
-            "ga": 0,
-            "m": 0
-          },
-          "trends": {
-            "n": 0,
-            "over25": 0,
-            "btts": 0
-          }
-        },
-        "away_split": {
-          "form": [],
-          "goals": {
-            "gf": 0,
-            "ga": 0,
-            "m": 0
-          },
-          "trends": {
-            "n": 0,
-            "over25": 0,
-            "btts": 0
-          }
-        },
-        "home_recent": [],
-        "away_recent": [],
-        "h2h": [],
-        "intel": {
-          "home_elo": null,
-          "away_elo": null,
-          "home_ppm": null,
-          "away_ppm": null
-        }
-      },
-      "history_quality": "missing",
-      "data_quality": "missing",
-      "overall_quality": "partial_or_missing"
-    },
-    {
-      "id": "espn-401915488",
-      "league": "Europa League",
-      "kickoff_utc": "2026-12-10T20:00:00Z",
-      "kickoff": "2026-12-10 20:00",
-      "status": "STATUS_SCHEDULED",
-      "home": "AFC Bournemouth",
-      "away": "Viktoria Plzen",
-      "fixture_source": "ESPN Scoreboard",
-      "home_xg": null,
-      "home_xga": null,
-      "away_xg": null,
-      "away_xga": null,
-      "league_home": null,
-      "league_away": null,
-      "stats_mode": "missing",
-      "estimated_metrics": {
-        "home_shot_based_scoring_proxy": null,
-        "home_sample_matches": null,
-        "away_shot_based_scoring_proxy": null,
-        "away_sample_matches": null,
-        "metric_type": "shot_based_scoring_proxy_not_xg",
-        "source": null
-      },
-      "data_provenance": {
-        "fixture": {
-          "source": "ESPN Scoreboard",
-          "source_id": "401915488"
-        },
-        "team_metrics": {
-          "metric": "observed_xg_per_match",
-          "home": {
-            "source": null,
-            "season": null,
-            "sample_matches": 0
-          },
-          "away": {
-            "source": null,
-            "season": null,
-            "sample_matches": 0
-          }
-        },
-        "league_baseline": {
-          "metric": "observed_goals_per_match",
-          "source": null,
-          "sample_matches": 0,
-          "invalid_rows": 0,
-          "division": null,
-          "seasons": [
-            "2627",
-            "2526"
-          ],
-          "url": null
-        },
-        "history": {
-          "source": "Football-Data.co.uk",
-          "status": "not_loaded",
-          "valid_matches": 0,
-          "invalid_dates": 0
-        }
-      },
-      "quality_flags": [
-        "away_history_missing",
-        "away_observed_xg_missing",
-        "history_matches_missing",
-        "home_history_missing",
-        "home_observed_xg_missing",
-        "league_away_baseline_missing",
-        "league_home_baseline_missing"
-      ],
-      "details": {
-        "home_form": [],
-        "away_form": [],
-        "home_goals": {
-          "gf": 0,
-          "ga": 0,
-          "m": 0
-        },
-        "away_goals": {
-          "gf": 0,
-          "ga": 0,
-          "m": 0
-        },
-        "home_trends": {
-          "n": 0,
-          "over25": 0,
-          "btts": 0
-        },
-        "away_trends": {
-          "n": 0,
-          "over25": 0,
-          "btts": 0
-        },
-        "home_split": {
-          "form": [],
-          "goals": {
-            "gf": 0,
-            "ga": 0,
-            "m": 0
-          },
-          "trends": {
-            "n": 0,
-            "over25": 0,
-            "btts": 0
-          }
-        },
-        "away_split": {
-          "form": [],
-          "goals": {
-            "gf": 0,
-            "ga": 0,
-            "m": 0
-          },
-          "trends": {
-            "n": 0,
-            "over25": 0,
-            "btts": 0
-          }
-        },
-        "home_recent": [],
-        "away_recent": [],
-        "h2h": [],
-        "intel": {
-          "home_elo": null,
-          "away_elo": null,
-          "home_ppm": null,
-          "away_ppm": null
-        }
-      },
-      "history_quality": "missing",
-      "data_quality": "missing",
-      "overall_quality": "partial_or_missing"
-    },
-    {
-      "id": "espn-401915492",
-      "league": "Europa League",
-      "kickoff_utc": "2026-12-10T20:00:00Z",
-      "kickoff": "2026-12-10 20:00",
-      "status": "STATUS_SCHEDULED",
-      "home": "Bayer Leverkusen",
-      "away": "Besiktas",
-      "fixture_source": "ESPN Scoreboard",
-      "home_xg": null,
-      "home_xga": null,
-      "away_xg": null,
-      "away_xga": null,
-      "league_home": null,
-      "league_away": null,
-      "stats_mode": "missing",
-      "estimated_metrics": {
-        "home_shot_based_scoring_proxy": null,
-        "home_sample_matches": null,
-        "away_shot_based_scoring_proxy": null,
-        "away_sample_matches": null,
-        "metric_type": "shot_based_scoring_proxy_not_xg",
-        "source": null
-      },
-      "data_provenance": {
-        "fixture": {
-          "source": "ESPN Scoreboard",
-          "source_id": "401915492"
-        },
-        "team_metrics": {
-          "metric": "observed_xg_per_match",
-          "home": {
-            "source": null,
-            "season": null,
-            "sample_matches": 0
-          },
-          "away": {
-            "source": null,
-            "season": null,
-            "sample_matches": 0
-          }
-        },
-        "league_baseline": {
-          "metric": "observed_goals_per_match",
-          "source": null,
-          "sample_matches": 0,
-          "invalid_rows": 0,
-          "division": null,
-          "seasons": [
-            "2627",
-            "2526"
-          ],
-          "url": null
-        },
-        "history": {
-          "source": "Football-Data.co.uk",
-          "status": "not_loaded",
-          "valid_matches": 0,
-          "invalid_dates": 0
-        }
-      },
-      "quality_flags": [
-        "away_history_missing",
-        "away_observed_xg_missing",
-        "history_matches_missing",
-        "home_history_missing",
-        "home_observed_xg_missing",
-        "league_away_baseline_missing",
-        "league_home_baseline_missing"
-      ],
-      "details": {
-        "home_form": [],
-        "away_form": [],
-        "home_goals": {
-          "gf": 0,
-          "ga": 0,
-          "m": 0
-        },
-        "away_goals": {
-          "gf": 0,
-          "ga": 0,
-          "m": 0
-        },
-        "home_trends": {
-          "n": 0,
-          "over25": 0,
-          "btts": 0
-        },
-        "away_trends": {
-          "n": 0,
-          "over25": 0,
-          "btts": 0
-        },
-        "home_split": {
-          "form": [],
-          "goals": {
-            "gf": 0,
-            "ga": 0,
-            "m": 0
-          },
-          "trends": {
-            "n": 0,
-            "over25": 0,
-            "btts": 0
-          }
-        },
-        "away_split": {
-          "form": [],
-          "goals": {
-            "gf": 0,
-            "ga": 0,
-            "m": 0
-          },
-          "trends": {
-            "n": 0,
-            "over25": 0,
-            "btts": 0
-          }
-        },
-        "home_recent": [],
-        "away_recent": [],
-        "h2h": [],
-        "intel": {
-          "home_elo": null,
-          "away_elo": null,
-          "home_ppm": null,
-          "away_ppm": null
-        }
-      },
-      "history_quality": "missing",
-      "data_quality": "missing",
-      "overall_quality": "partial_or_missing"
-    },
-    {
-      "id": "espn-401915491",
-      "league": "Europa League",
-      "kickoff_utc": "2026-12-10T20:00:00Z",
-      "kickoff": "2026-12-10 20:00",
-      "status": "STATUS_SCHEDULED",
-      "home": "Benfica",
-      "away": "OFI Crete",
-      "fixture_source": "ESPN Scoreboard",
-      "home_xg": null,
-      "home_xga": null,
-      "away_xg": null,
-      "away_xga": null,
-      "league_home": null,
-      "league_away": null,
-      "stats_mode": "missing",
-      "estimated_metrics": {
-        "home_shot_based_scoring_proxy": null,
-        "home_sample_matches": null,
-        "away_shot_based_scoring_proxy": null,
-        "away_sample_matches": null,
-        "metric_type": "shot_based_scoring_proxy_not_xg",
-        "source": null
-      },
-      "data_provenance": {
-        "fixture": {
-          "source": "ESPN Scoreboard",
-          "source_id": "401915491"
-        },
-        "team_metrics": {
-          "metric": "observed_xg_per_match",
-          "home": {
-            "source": null,
-            "season": null,
-            "sample_matches": 0
-          },
-          "away": {
-            "source": null,
-            "season": null,
-            "sample_matches": 0
-          }
-        },
-        "league_baseline": {
-          "metric": "observed_goals_per_match",
-          "source": null,
-          "sample_matches": 0,
-          "invalid_rows": 0,
-          "division": null,
-          "seasons": [
-            "2627",
-            "2526"
-          ],
-          "url": null
-        },
-        "history": {
-          "source": "Football-Data.co.uk",
-          "status": "not_loaded",
-          "valid_matches": 0,
-          "invalid_dates": 0
-        }
-      },
-      "quality_flags": [
-        "away_history_missing",
-        "away_observed_xg_missing",
-        "history_matches_missing",
-        "home_history_missing",
-        "home_observed_xg_missing",
-        "league_away_baseline_missing",
-        "league_home_baseline_missing"
-      ],
-      "details": {
-        "home_form": [],
-        "away_form": [],
-        "home_goals": {
-          "gf": 0,
-          "ga": 0,
-          "m": 0
-        },
-        "away_goals": {
-          "gf": 0,
-          "ga": 0,
-          "m": 0
-        },
-        "home_trends": {
-          "n": 0,
-          "over25": 0,
-          "btts": 0
-        },
-        "away_trends": {
-          "n": 0,
-          "over25": 0,
-          "btts": 0
-        },
-        "home_split": {
-          "form": [],
-          "goals": {
-            "gf": 0,
-            "ga": 0,
-            "m": 0
-          },
-          "trends": {
-            "n": 0,
-            "over25": 0,
-            "btts": 0
-          }
-        },
-        "away_split": {
-          "form": [],
-          "goals": {
-            "gf": 0,
-            "ga": 0,
-            "m": 0
-          },
-          "trends": {
-            "n": 0,
-            "over25": 0,
-            "btts": 0
-          }
-        },
-        "home_recent": [],
-        "away_recent": [],
-        "h2h": [],
-        "intel": {
-          "home_elo": null,
-          "away_elo": null,
-          "home_ppm": null,
-          "away_ppm": null
-        }
-      },
-      "history_quality": "missing",
-      "data_quality": "missing",
-      "overall_quality": "partial_or_missing"
-    },
-    {
-      "id": "espn-401915486",
-      "league": "Europa League",
-      "kickoff_utc": "2026-12-10T20:00:00Z",
-      "kickoff": "2026-12-10 20:00",
-      "status": "STATUS_SCHEDULED",
-      "home": "Lech Poznan",
-      "away": "Ferencvaros",
-      "fixture_source": "ESPN Scoreboard",
-      "home_xg": null,
-      "home_xga": null,
-      "away_xg": null,
-      "away_xga": null,
-      "league_home": null,
-      "league_away": null,
-      "stats_mode": "missing",
-      "estimated_metrics": {
-        "home_shot_based_scoring_proxy": null,
-        "home_sample_matches": null,
-        "away_shot_based_scoring_proxy": null,
-        "away_sample_matches": null,
-        "metric_type": "shot_based_scoring_proxy_not_xg",
-        "source": null
-      },
-      "data_provenance": {
-        "fixture": {
-          "source": "ESPN Scoreboard",
-          "source_id": "401915486"
-        },
-        "team_metrics": {
-          "metric": "observed_xg_per_match",
-          "home": {
-            "source": null,
-            "season": null,
-            "sample_matches": 0
-          },
-          "away": {
-            "source": null,
-            "season": null,
-            "sample_matches": 0
-          }
-        },
-        "league_baseline": {
-          "metric": "observed_goals_per_match",
-          "source": null,
-          "sample_matches": 0,
-          "invalid_rows": 0,
-          "division": null,
-          "seasons": [
-            "2627",
-            "2526"
-          ],
-          "url": null
-        },
-        "history": {
-          "source": "Football-Data.co.uk",
-          "status": "not_loaded",
-          "valid_matches": 0,
-          "invalid_dates": 0
-        }
-      },
-      "quality_flags": [
-        "away_history_missing",
-        "away_observed_xg_missing",
-        "history_matches_missing",
-        "home_history_missing",
-        "home_observed_xg_missing",
-        "league_away_baseline_missing",
-        "league_home_baseline_missing"
-      ],
-      "details": {
-        "home_form": [],
-        "away_form": [],
-        "home_goals": {
-          "gf": 0,
-          "ga": 0,
-          "m": 0
-        },
-        "away_goals": {
-          "gf": 0,
-          "ga": 0,
-          "m": 0
-        },
-        "home_trends": {
-          "n": 0,
-          "over25": 0,
-          "btts": 0
-        },
-        "away_trends": {
-          "n": 0,
-          "over25": 0,
-          "btts": 0
-        },
-        "home_split": {
-          "form": [],
-          "goals": {
-            "gf": 0,
-            "ga": 0,
-            "m": 0
-          },
-          "trends": {
-            "n": 0,
-            "over25": 0,
-            "btts": 0
-          }
-        },
-        "away_split": {
-          "form": [],
-          "goals": {
-            "gf": 0,
-            "ga": 0,
-            "m": 0
-          },
-          "trends": {
-            "n": 0,
-            "over25": 0,
-            "btts": 0
-          }
-        },
-        "home_recent": [],
-        "away_recent": [],
-        "h2h": [],
-        "intel": {
-          "home_elo": null,
-          "away_elo": null,
-          "home_ppm": null,
-          "away_ppm": null
-        }
-      },
-      "history_quality": "missing",
-      "data_quality": "missing",
-      "overall_quality": "partial_or_missing"
-    },
-    {
-      "id": "espn-401915510",
-      "league": "Europa League",
-      "kickoff_utc": "2026-12-10T20:00:00Z",
-      "kickoff": "2026-12-10 20:00",
-      "status": "STATUS_SCHEDULED",
-      "home": "Levski Sofia",
-      "away": "Lillestrom",
-      "fixture_source": "ESPN Scoreboard",
-      "home_xg": null,
-      "home_xga": null,
-      "away_xg": null,
-      "away_xga": null,
-      "league_home": null,
-      "league_away": null,
-      "stats_mode": "missing",
-      "estimated_metrics": {
-        "home_shot_based_scoring_proxy": null,
-        "home_sample_matches": null,
-        "away_shot_based_scoring_proxy": null,
-        "away_sample_matches": null,
-        "metric_type": "shot_based_scoring_proxy_not_xg",
-        "source": null
-      },
-      "data_provenance": {
-        "fixture": {
-          "source": "ESPN Scoreboard",
-          "source_id": "401915510"
-        },
-        "team_metrics": {
-          "metric": "observed_xg_per_match",
-          "home": {
-            "source": null,
-            "season": null,
-            "sample_matches": 0
-          },
-          "away": {
-            "source": null,
-            "season": null,
-            "sample_matches": 0
-          }
-        },
-        "league_baseline": {
-          "metric": "observed_goals_per_match",
-          "source": null,
-          "sample_matches": 0,
-          "invalid_rows": 0,
-          "division": null,
-          "seasons": [
-            "2627",
-            "2526"
-          ],
-          "url": null
-        },
-        "history": {
-          "source": "Football-Data.co.uk",
-          "status": "not_loaded",
-          "valid_matches": 0,
-          "invalid_dates": 0
-        }
-      },
-      "quality_flags": [
-        "away_history_missing",
-        "away_observed_xg_missing",
-        "history_matches_missing",
-        "home_history_missing",
-        "home_observed_xg_missing",
-        "league_away_baseline_missing",
-        "league_home_baseline_missing"
-      ],
-      "details": {
-        "home_form": [],
-        "away_form": [],
-        "home_goals": {
-          "gf": 0,
-          "ga": 0,
-          "m": 0
-        },
-        "away_goals": {
-          "gf": 0,
-          "ga": 0,
-          "m": 0
-        },
-        "home_trends": {
-          "n": 0,
-          "over25": 0,
-          "btts": 0
-        },
-        "away_trends": {
-          "n": 0,
-          "over25": 0,
-          "btts": 0
-        },
-        "home_split": {
-          "form": [],
-          "goals": {
-            "gf": 0,
-            "ga": 0,
-            "m": 0
-          },
-          "trends": {
-            "n": 0,
-            "over25": 0,
-            "btts": 0
-          }
-        },
-        "away_split": {
-          "form": [],
-          "goals": {
-            "gf": 0,
-            "ga": 0,
-            "m": 0
-          },
-          "trends": {
-            "n": 0,
-            "over25": 0,
-            "btts": 0
-          }
-        },
-        "home_recent": [],
-        "away_recent": [],
-        "h2h": [],
-        "intel": {
-          "home_elo": null,
-          "away_elo": null,
-          "home_ppm": null,
-          "away_ppm": null
-        }
-      },
-      "history_quality": "missing",
-      "data_quality": "missing",
-      "overall_quality": "partial_or_missing"
-    },
-    {
-      "id": "espn-401915485",
-      "league": "Europa League",
-      "kickoff_utc": "2026-12-10T20:00:00Z",
-      "kickoff": "2026-12-10 20:00",
-      "status": "STATUS_SCHEDULED",
-      "home": "Lyon",
-      "away": "Union St.-Gilloise",
-      "fixture_source": "ESPN Scoreboard",
-      "home_xg": null,
-      "home_xga": null,
-      "away_xg": null,
-      "away_xga": null,
-      "league_home": null,
-      "league_away": null,
-      "stats_mode": "missing",
-      "estimated_metrics": {
-        "home_shot_based_scoring_proxy": null,
-        "home_sample_matches": null,
-        "away_shot_based_scoring_proxy": null,
-        "away_sample_matches": null,
-        "metric_type": "shot_based_scoring_proxy_not_xg",
-        "source": null
-      },
-      "data_provenance": {
-        "fixture": {
-          "source": "ESPN Scoreboard",
-          "source_id": "401915485"
-        },
-        "team_metrics": {
-          "metric": "observed_xg_per_match",
-          "home": {
-            "source": null,
-            "season": null,
-            "sample_matches": 0
-          },
-          "away": {
-            "source": null,
-            "season": null,
-            "sample_matches": 0
-          }
-        },
-        "league_baseline": {
-          "metric": "observed_goals_per_match",
-          "source": null,
-          "sample_matches": 0,
-          "invalid_rows": 0,
-          "division": null,
-          "seasons": [
-            "2627",
-            "2526"
-          ],
-          "url": null
-        },
-        "history": {
-          "source": "Football-Data.co.uk",
-          "status": "not_loaded",
-          "valid_matches": 0,
-          "invalid_dates": 0
-        }
-      },
-      "quality_flags": [
-        "away_history_missing",
-        "away_observed_xg_missing",
-        "history_matches_missing",
-        "home_history_missing",
-        "home_observed_xg_missing",
-        "league_away_baseline_missing",
-        "league_home_baseline_missing"
-      ],
-      "details": {
-        "home_form": [],
-        "away_form": [],
-        "home_goals": {
-          "gf": 0,
-          "ga": 0,
-          "m": 0
-        },
-        "away_goals": {
-          "gf": 0,
-          "ga": 0,
-          "m": 0
-        },
-        "home_trends": {
-          "n": 0,
-          "over25": 0,
-          "btts": 0
-        },
-        "away_trends": {
-          "n": 0,
-          "over25": 0,
-          "btts": 0
-        },
-        "home_split": {
-          "form": [],
-          "goals": {
-            "gf": 0,
-            "ga": 0,
-            "m": 0
-          },
-          "trends": {
-            "n": 0,
-            "over25": 0,
-            "btts": 0
-          }
-        },
-        "away_split": {
-          "form": [],
-          "goals": {
-            "gf": 0,
-            "ga": 0,
-            "m": 0
-          },
-          "trends": {
-            "n": 0,
-            "over25": 0,
-            "btts": 0
-          }
-        },
-        "home_recent": [],
-        "away_recent": [],
-        "h2h": [],
-        "intel": {
-          "home_elo": null,
-          "away_elo": null,
-          "home_ppm": null,
-          "away_ppm": null
-        }
-      },
-      "history_quality": "missing",
-      "data_quality": "missing",
-      "overall_quality": "partial_or_missing"
-    },
-    {
-      "id": "espn-401915489",
-      "league": "Europa League",
-      "kickoff_utc": "2026-12-10T20:00:00Z",
-      "kickoff": "2026-12-10 20:00",
-      "status": "STATUS_SCHEDULED",
-      "home": "RB Salzburg",
-      "away": "Sparta Prague",
-      "fixture_source": "ESPN Scoreboard",
-      "home_xg": null,
-      "home_xga": null,
-      "away_xg": null,
-      "away_xga": null,
-      "league_home": null,
-      "league_away": null,
-      "stats_mode": "missing",
-      "estimated_metrics": {
-        "home_shot_based_scoring_proxy": null,
-        "home_sample_matches": null,
-        "away_shot_based_scoring_proxy": null,
-        "away_sample_matches": null,
-        "metric_type": "shot_based_scoring_proxy_not_xg",
-        "source": null
-      },
-      "data_provenance": {
-        "fixture": {
-          "source": "ESPN Scoreboard",
-          "source_id": "401915489"
-        },
-        "team_metrics": {
-          "metric": "observed_xg_per_match",
-          "home": {
-            "source": null,
-            "season": null,
-            "sample_matches": 0
-          },
-          "away": {
-            "source": null,
-            "season": null,
-            "sample_matches": 0
-          }
-        },
-        "league_baseline": {
-          "metric": "observed_goals_per_match",
-          "source": null,
-          "sample_matches": 0,
-          "invalid_rows": 0,
-          "division": null,
-          "seasons": [
-            "2627",
-            "2526"
-          ],
-          "url": null
-        },
-        "history": {
-          "source": "Football-Data.co.uk",
-          "status": "not_loaded",
-          "valid_matches": 0,
-          "invalid_dates": 0
-        }
-      },
-      "quality_flags": [
-        "away_history_missing",
-        "away_observed_xg_missing",
-        "history_matches_missing",
-        "home_history_missing",
-        "home_observed_xg_missing",
-        "league_away_baseline_missing",
-        "league_home_baseline_missing"
-      ],
-      "details": {
-        "home_form": [],
-        "away_form": [],
-        "home_goals": {
-          "gf": 0,
-          "ga": 0,
-          "m": 0
-        },
-        "away_goals": {
-          "gf": 0,
-          "ga": 0,
-          "m": 0
-        },
-        "home_trends": {
-          "n": 0,
-          "over25": 0,
-          "btts": 0
-        },
-        "away_trends": {
-          "n": 0,
-          "over25": 0,
-          "btts": 0
-        },
-        "home_split": {
-          "form": [],
-          "goals": {
-            "gf": 0,
-            "ga": 0,
-            "m": 0
-          },
-          "trends": {
-            "n": 0,
-            "over25": 0,
-            "btts": 0
-          }
-        },
-        "away_split": {
-          "form": [],
-          "goals": {
-            "gf": 0,
-            "ga": 0,
-            "m": 0
-          },
-          "trends": {
-            "n": 0,
-            "over25": 0,
-            "btts": 0
-          }
-        },
-        "home_recent": [],
-        "away_recent": [],
-        "h2h": [],
-        "intel": {
-          "home_elo": null,
-          "away_elo": null,
-          "home_ppm": null,
-          "away_ppm": null
-        }
-      },
-      "history_quality": "missing",
-      "data_quality": "missing",
-      "overall_quality": "partial_or_missing"
-    },
-    {
-      "id": "espn-401915490",
-      "league": "Europa League",
-      "kickoff_utc": "2026-12-10T20:00:00Z",
-      "kickoff": "2026-12-10 20:00",
-      "status": "STATUS_SCHEDULED",
-      "home": "Real Sociedad",
-      "away": "Torreense",
-      "fixture_source": "ESPN Scoreboard",
-      "home_xg": null,
-      "home_xga": null,
-      "away_xg": null,
-      "away_xga": null,
-      "league_home": null,
-      "league_away": null,
-      "stats_mode": "missing",
-      "estimated_metrics": {
-        "home_shot_based_scoring_proxy": null,
-        "home_sample_matches": null,
-        "away_shot_based_scoring_proxy": null,
-        "away_sample_matches": null,
-        "metric_type": "shot_based_scoring_proxy_not_xg",
-        "source": null
-      },
-      "data_provenance": {
-        "fixture": {
-          "source": "ESPN Scoreboard",
-          "source_id": "401915490"
+          "source": "football-data.org v4",
+          "source_id": "575322"
         },
         "team_metrics": {
           "metric": "observed_xg_per_match",
