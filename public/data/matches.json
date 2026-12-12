@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-12T01:08:51Z",
+  "updated_at": "2026-12-12T12:03:46Z",
   "source": "ESPN Scoreboard + football-data.org v4",
   "data_provenance": {
     "fixture_sources": [
@@ -14,18 +14,18 @@
   "stats_disclaimer": "xG/xGA are historical Understat observations only. Missing values remain null. League baselines are observed goals per match; shot-based proxies are separate estimates, not xG.",
   "competitions_summary": {
     "Premier League": 240,
-    "La Liga": 228,
-    "Bundesliga": 197,
-    "Serie A": 240,
-    "Ligue 1": 188,
+    "La Liga": 231,
+    "Bundesliga": 200,
+    "Serie A": 242,
+    "Ligue 1": 191,
     "Eredivisie": 172,
-    "Liga Portugal": 189,
-    "Jupiler Pro League": 0,
+    "Liga Portugal": 193,
+    "Jupiler Pro League": 4,
     "Champions League": 36,
     "Europa League": 0,
-    "Championship": 312,
+    "Championship": 313,
     "Scottish Premiership": 3,
-    "Super Lig": 0,
+    "Super Lig": 3,
     "Brasileirao Serie A": 0,
     "Liga Profesional": 1,
     "MLS": 2,
@@ -34,25 +34,25 @@
   },
   "matches": [
     {
-      "id": "fd4-558491",
-      "league": "Serie A",
-      "kickoff_utc": "2026-12-11T19:45:00Z",
-      "kickoff": "2026-12-11 19:45",
+      "id": "fd4-565888",
+      "league": "Bundesliga",
+      "kickoff_utc": "2026-12-11T19:30:00Z",
+      "kickoff": "2026-12-11 19:30",
       "status": "TIMED",
-      "home": "Udinese Calcio",
-      "away": "Frosinone Calcio",
+      "home": "Hamburger SV",
+      "away": "FC Schalke 04",
       "fixture_source": "football-data.org v4",
       "home_xg": null,
       "home_xga": null,
       "away_xg": null,
       "away_xga": null,
-      "league_home": 1.7,
-      "league_away": 1.393,
+      "league_home": 2.083,
+      "league_away": 1.343,
       "stats_mode": "missing",
       "estimated_metrics": {
-        "home_shot_based_scoring_proxy": 1.424,
-        "home_sample_matches": 7,
-        "away_shot_based_scoring_proxy": 2.107,
+        "home_shot_based_scoring_proxy": 1.55,
+        "home_sample_matches": 5,
+        "away_shot_based_scoring_proxy": 1.432,
         "away_sample_matches": 6,
         "metric_type": "shot_based_scoring_proxy_not_xg",
         "source": "Football-Data.co.uk"
@@ -60,7 +60,7 @@
       "data_provenance": {
         "fixture": {
           "source": "football-data.org v4",
-          "source_id": "558491"
+          "source_id": "565888"
         },
         "team_metrics": {
           "metric": "observed_xg_per_match",
@@ -78,30 +78,30 @@
         "league_baseline": {
           "metric": "observed_goals_per_match",
           "source": "Football-Data.co.uk",
-          "sample_matches": 140,
+          "sample_matches": 108,
           "invalid_rows": 0,
-          "division": "I1",
+          "division": "D1",
           "seasons": [
             "2627",
             "2526"
           ],
-          "url": "https://www.football-data.co.uk/mmz4281/2627/I1.csv"
+          "url": "https://www.football-data.co.uk/mmz4281/2627/D1.csv"
         },
         "history": {
           "source": "Football-Data.co.uk",
-          "division": "I1",
+          "division": "D1",
           "urls_attempted": [
-            "https://www.football-data.co.uk/mmz4281/2627/I1.csv",
-            "https://www.football-data.co.uk/mmz4281/2526/I1.csv",
-            "https://www.football-data.co.uk/mmz4281/2425/I1.csv"
+            "https://www.football-data.co.uk/mmz4281/2627/D1.csv",
+            "https://www.football-data.co.uk/mmz4281/2526/D1.csv",
+            "https://www.football-data.co.uk/mmz4281/2425/D1.csv"
           ],
           "urls_succeeded": [
-            "https://www.football-data.co.uk/mmz4281/2627/I1.csv",
-            "https://www.football-data.co.uk/mmz4281/2526/I1.csv",
-            "https://www.football-data.co.uk/mmz4281/2425/I1.csv"
+            "https://www.football-data.co.uk/mmz4281/2627/D1.csv",
+            "https://www.football-data.co.uk/mmz4281/2526/D1.csv",
+            "https://www.football-data.co.uk/mmz4281/2425/D1.csv"
           ],
-          "rows_received": 900,
-          "valid_matches": 900,
+          "rows_received": 720,
+          "valid_matches": 720,
           "invalid_dates": 0,
           "invalid_scores": 0,
           "status": "available"
@@ -113,56 +113,56 @@
       ],
       "details": {
         "home_form": [
+          "V",
+          "N",
           "D",
           "V",
+          "D"
+        ],
+        "away_form": [
+          "D",
+          "D",
           "N",
           "D",
           "D"
         ],
-        "away_form": [
-          "N",
-          "V",
-          "D",
-          "D",
-          "V"
-        ],
         "home_goals": {
-          "played": 90,
-          "scored": 100,
-          "conceded": 134
+          "played": 46,
+          "scored": 52,
+          "conceded": 79
         },
         "away_goals": {
-          "played": 14,
-          "scored": 32,
-          "conceded": 24
+          "played": 12,
+          "scored": 6,
+          "conceded": 20
         },
         "home_trends": {
           "n": 5,
-          "over25": 3,
+          "over25": 4,
           "btts": 3
         },
         "away_trends": {
           "n": 5,
-          "over25": 3,
+          "over25": 2,
           "btts": 2
         },
         "home_split": {
           "form": [
+            "N",
             "V",
-            "D",
-            "D",
-            "D",
+            "V",
+            "V",
             "D"
           ],
           "goals": {
-            "gf": 45,
-            "ga": 62,
-            "m": 45
+            "gf": 31,
+            "ga": 29,
+            "m": 22
           },
           "trends": {
             "n": 5,
-            "over25": 2,
-            "btts": 1
+            "over25": 3,
+            "btts": 2
           }
         },
         "away_split": {
@@ -171,47 +171,89 @@
             "D",
             "N",
             "D",
-            "N"
+            "V"
           ],
           "goals": {
-            "gf": 9,
-            "ga": 14,
+            "gf": 6,
+            "ga": 16,
             "m": 6
           },
           "trends": {
             "n": 5,
-            "over25": 3,
-            "btts": 3
+            "over25": 4,
+            "btts": 4
           }
         },
         "home_recent": [
           {
-            "d": "2026-12-06",
-            "opp": "Juventus",
+            "d": "2026-12-05",
+            "opp": "Union Berlin",
+            "v": "E",
+            "gf": 2,
+            "ga": 1,
+            "r": "V"
+          },
+          {
+            "d": "2026-11-28",
+            "opp": "Bayern Munich",
+            "v": "D",
+            "gf": 0,
+            "ga": 0,
+            "r": "N"
+          },
+          {
+            "d": "2026-11-22",
+            "opp": "Werder Bremen",
             "v": "E",
             "gf": 0,
             "ga": 4,
             "r": "D"
           },
           {
-            "d": "2026-11-29",
-            "opp": "Fiorentina",
+            "d": "2026-11-06",
+            "opp": "M'gladbach",
             "v": "D",
-            "gf": 1,
-            "ga": 0,
+            "gf": 3,
+            "ga": 1,
             "r": "V"
           },
           {
-            "d": "2026-11-22",
-            "opp": "Bologna",
+            "d": "2026-11-01",
+            "opp": "Ein Frankfurt",
             "v": "E",
             "gf": 1,
+            "ga": 3,
+            "r": "D"
+          }
+        ],
+        "away_recent": [
+          {
+            "d": "2026-12-06",
+            "opp": "Dortmund",
+            "v": "D",
+            "gf": 0,
             "ga": 1,
+            "r": "D"
+          },
+          {
+            "d": "2026-11-28",
+            "opp": "Paderborn",
+            "v": "E",
+            "gf": 1,
+            "ga": 8,
+            "r": "D"
+          },
+          {
+            "d": "2026-11-21",
+            "opp": "Stuttgart",
+            "v": "D",
+            "gf": 0,
+            "ga": 0,
             "r": "N"
           },
           {
-            "d": "2026-11-06",
-            "opp": "Venezia",
+            "d": "2026-11-08",
+            "opp": "Hoffenheim",
             "v": "E",
             "gf": 1,
             "ga": 2,
@@ -219,61 +261,19 @@
           },
           {
             "d": "2026-10-31",
-            "opp": "Roma",
+            "opp": "RB Leipzig",
             "v": "D",
-            "gf": 2,
-            "ga": 5,
-            "r": "D"
-          }
-        ],
-        "away_recent": [
-          {
-            "d": "2026-12-05",
-            "opp": "Inter",
-            "v": "D",
-            "gf": 4,
-            "ga": 4,
-            "r": "N"
-          },
-          {
-            "d": "2026-11-28",
-            "opp": "Parma",
-            "v": "D",
-            "gf": 3,
-            "ga": 0,
-            "r": "V"
-          },
-          {
-            "d": "2026-11-22",
-            "opp": "Milan",
-            "v": "E",
-            "gf": 1,
-            "ga": 5,
-            "r": "D"
-          },
-          {
-            "d": "2026-11-07",
-            "opp": "Cagliari",
-            "v": "E",
             "gf": 0,
-            "ga": 1,
+            "ga": 2,
             "r": "D"
-          },
-          {
-            "d": "2026-11-01",
-            "opp": "Torino",
-            "v": "D",
-            "gf": 2,
-            "ga": 0,
-            "r": "V"
           }
         ],
         "h2h": [],
         "intel": {
-          "home_elo": 1585,
-          "away_elo": 1682,
-          "home_ppm": 0.8,
-          "away_ppm": 1.4
+          "home_elo": 1638,
+          "away_elo": 1607,
+          "home_ppm": 1.4,
+          "away_ppm": 0.2
         }
       },
       "history_quality": "full",
@@ -781,6 +781,500 @@
         "intel": {
           "home_elo": 1599,
           "away_elo": 1649,
+          "home_ppm": 0.2,
+          "away_ppm": 1.6
+        }
+      },
+      "history_quality": "full",
+      "data_quality": "full",
+      "overall_quality": "partial_or_missing"
+    },
+    {
+      "id": "fd4-567375",
+      "league": "Liga Portugal",
+      "kickoff_utc": "2026-12-11T20:15:00Z",
+      "kickoff": "2026-12-11 20:15",
+      "status": "TIMED",
+      "home": "Académico de Viseu FC",
+      "away": "FC Arouca",
+      "fixture_source": "football-data.org v4",
+      "home_xg": null,
+      "home_xga": null,
+      "away_xg": null,
+      "away_xga": null,
+      "league_home": 1.345,
+      "league_away": 1.362,
+      "stats_mode": "missing",
+      "estimated_metrics": {
+        "home_shot_based_scoring_proxy": null,
+        "home_sample_matches": null,
+        "away_shot_based_scoring_proxy": 1.103,
+        "away_sample_matches": 7,
+        "metric_type": "shot_based_scoring_proxy_not_xg",
+        "source": "Football-Data.co.uk"
+      },
+      "data_provenance": {
+        "fixture": {
+          "source": "football-data.org v4",
+          "source_id": "567375"
+        },
+        "team_metrics": {
+          "metric": "observed_xg_per_match",
+          "home": {
+            "source": null,
+            "season": null,
+            "sample_matches": 0
+          },
+          "away": {
+            "source": null,
+            "season": null,
+            "sample_matches": 0
+          }
+        },
+        "league_baseline": {
+          "metric": "observed_goals_per_match",
+          "source": "Football-Data.co.uk",
+          "sample_matches": 116,
+          "invalid_rows": 0,
+          "division": "P1",
+          "seasons": [
+            "2627",
+            "2526"
+          ],
+          "url": "https://www.football-data.co.uk/mmz4281/2627/P1.csv"
+        },
+        "history": {
+          "source": "Football-Data.co.uk",
+          "division": "P1",
+          "urls_attempted": [
+            "https://www.football-data.co.uk/mmz4281/2627/P1.csv",
+            "https://www.football-data.co.uk/mmz4281/2526/P1.csv",
+            "https://www.football-data.co.uk/mmz4281/2425/P1.csv"
+          ],
+          "urls_succeeded": [
+            "https://www.football-data.co.uk/mmz4281/2627/P1.csv",
+            "https://www.football-data.co.uk/mmz4281/2526/P1.csv",
+            "https://www.football-data.co.uk/mmz4281/2425/P1.csv"
+          ],
+          "rows_received": 728,
+          "valid_matches": 728,
+          "invalid_dates": 0,
+          "invalid_scores": 0,
+          "status": "available"
+        }
+      },
+      "quality_flags": [
+        "away_observed_xg_missing",
+        "home_observed_xg_missing"
+      ],
+      "details": {
+        "home_form": [
+          "D",
+          "D",
+          "D",
+          "V",
+          "V"
+        ],
+        "away_form": [
+          "D",
+          "N",
+          "D",
+          "V",
+          "V"
+        ],
+        "home_goals": {
+          "played": 13,
+          "scored": 17,
+          "conceded": 18
+        },
+        "away_goals": {
+          "played": 81,
+          "scored": 97,
+          "conceded": 124
+        },
+        "home_trends": {
+          "n": 5,
+          "over25": 4,
+          "btts": 4
+        },
+        "away_trends": {
+          "n": 5,
+          "over25": 1,
+          "btts": 1
+        },
+        "home_split": {
+          "form": [
+            "D",
+            "V",
+            "V",
+            "V",
+            "D"
+          ],
+          "goals": {
+            "gf": 7,
+            "ga": 9,
+            "m": 6
+          },
+          "trends": {
+            "n": 5,
+            "over25": 5,
+            "btts": 4
+          }
+        },
+        "away_split": {
+          "form": [
+            "D",
+            "D",
+            "V",
+            "N",
+            "N"
+          ],
+          "goals": {
+            "gf": 45,
+            "ga": 72,
+            "m": 41
+          },
+          "trends": {
+            "n": 5,
+            "over25": 2,
+            "btts": 2
+          }
+        },
+        "home_recent": [
+          {
+            "d": "2026-12-06",
+            "opp": "Famalicao",
+            "v": "E",
+            "gf": 1,
+            "ga": 3,
+            "r": "D"
+          },
+          {
+            "d": "2026-11-28",
+            "opp": "Alverca",
+            "v": "D",
+            "gf": 1,
+            "ga": 2,
+            "r": "D"
+          },
+          {
+            "d": "2026-11-08",
+            "opp": "Nacional",
+            "v": "E",
+            "gf": 0,
+            "ga": 1,
+            "r": "D"
+          },
+          {
+            "d": "2026-11-01",
+            "opp": "Rio Ave",
+            "v": "D",
+            "gf": 2,
+            "ga": 1,
+            "r": "V"
+          },
+          {
+            "d": "2026-10-25",
+            "opp": "Sp Lisbon",
+            "v": "E",
+            "gf": 2,
+            "ga": 1,
+            "r": "V"
+          }
+        ],
+        "away_recent": [
+          {
+            "d": "2026-12-05",
+            "opp": "Sp Braga",
+            "v": "E",
+            "gf": 2,
+            "ga": 3,
+            "r": "D"
+          },
+          {
+            "d": "2026-11-28",
+            "opp": "Rio Ave",
+            "v": "D",
+            "gf": 0,
+            "ga": 0,
+            "r": "N"
+          },
+          {
+            "d": "2026-11-06",
+            "opp": "Famalicao",
+            "v": "E",
+            "gf": 0,
+            "ga": 1,
+            "r": "D"
+          },
+          {
+            "d": "2026-11-01",
+            "opp": "Nacional",
+            "v": "D",
+            "gf": 1,
+            "ga": 0,
+            "r": "V"
+          },
+          {
+            "d": "2026-10-24",
+            "opp": "Alverca",
+            "v": "E",
+            "gf": 1,
+            "ga": 0,
+            "r": "V"
+          }
+        ],
+        "h2h": [],
+        "intel": {
+          "home_elo": 1664,
+          "away_elo": 1657,
+          "home_ppm": 1.2,
+          "away_ppm": 1.4
+        }
+      },
+      "history_quality": "full",
+      "data_quality": "full",
+      "overall_quality": "partial_or_missing"
+    },
+    {
+      "id": "espn-401888221",
+      "league": "Super Lig",
+      "kickoff_utc": "2026-12-12T10:30:00Z",
+      "kickoff": "2026-12-12 10:30",
+      "status": "STATUS_SECOND_HALF",
+      "home": "Erzurum BB",
+      "away": "Kasimpasa",
+      "fixture_source": "ESPN Scoreboard",
+      "home_xg": null,
+      "home_xga": null,
+      "away_xg": null,
+      "away_xga": null,
+      "league_home": 1.698,
+      "league_away": 1.341,
+      "stats_mode": "missing",
+      "estimated_metrics": {
+        "home_shot_based_scoring_proxy": null,
+        "home_sample_matches": null,
+        "away_shot_based_scoring_proxy": 1.473,
+        "away_sample_matches": 7,
+        "metric_type": "shot_based_scoring_proxy_not_xg",
+        "source": "Football-Data.co.uk"
+      },
+      "data_provenance": {
+        "fixture": {
+          "source": "ESPN Scoreboard",
+          "source_id": "401888221"
+        },
+        "team_metrics": {
+          "metric": "observed_xg_per_match",
+          "home": {
+            "source": null,
+            "season": null,
+            "sample_matches": 0
+          },
+          "away": {
+            "source": null,
+            "season": null,
+            "sample_matches": 0
+          }
+        },
+        "league_baseline": {
+          "metric": "observed_goals_per_match",
+          "source": "Football-Data.co.uk",
+          "sample_matches": 126,
+          "invalid_rows": 0,
+          "division": "T1",
+          "seasons": [
+            "2627",
+            "2526"
+          ],
+          "url": "https://www.football-data.co.uk/mmz4281/2627/T1.csv"
+        },
+        "history": {
+          "source": "Football-Data.co.uk",
+          "division": "T1",
+          "urls_attempted": [
+            "https://www.football-data.co.uk/mmz4281/2627/T1.csv",
+            "https://www.football-data.co.uk/mmz4281/2526/T1.csv",
+            "https://www.football-data.co.uk/mmz4281/2425/T1.csv"
+          ],
+          "urls_succeeded": [
+            "https://www.football-data.co.uk/mmz4281/2627/T1.csv",
+            "https://www.football-data.co.uk/mmz4281/2526/T1.csv",
+            "https://www.football-data.co.uk/mmz4281/2425/T1.csv"
+          ],
+          "rows_received": 774,
+          "valid_matches": 774,
+          "invalid_dates": 0,
+          "invalid_scores": 0,
+          "status": "available"
+        }
+      },
+      "quality_flags": [
+        "away_observed_xg_missing",
+        "home_observed_xg_missing"
+      ],
+      "details": {
+        "home_form": [
+          "N",
+          "D",
+          "D",
+          "D",
+          "D"
+        ],
+        "away_form": [
+          "N",
+          "D",
+          "V",
+          "V",
+          "N"
+        ],
+        "home_goals": {
+          "played": 14,
+          "scored": 12,
+          "conceded": 23
+        },
+        "away_goals": {
+          "played": 84,
+          "scored": 117,
+          "conceded": 128
+        },
+        "home_trends": {
+          "n": 5,
+          "over25": 4,
+          "btts": 3
+        },
+        "away_trends": {
+          "n": 5,
+          "over25": 3,
+          "btts": 4
+        },
+        "home_split": {
+          "form": [
+            "N",
+            "D",
+            "D",
+            "V",
+            "V"
+          ],
+          "goals": {
+            "gf": 7,
+            "ga": 10,
+            "m": 7
+          },
+          "trends": {
+            "n": 5,
+            "over25": 2,
+            "btts": 2
+          }
+        },
+        "away_split": {
+          "form": [
+            "D",
+            "V",
+            "V",
+            "D",
+            "V"
+          ],
+          "goals": {
+            "gf": 59,
+            "ga": 68,
+            "m": 42
+          },
+          "trends": {
+            "n": 5,
+            "over25": 3,
+            "btts": 3
+          }
+        },
+        "home_recent": [
+          {
+            "d": "2026-12-06",
+            "opp": "Kocaelispor",
+            "v": "D",
+            "gf": 2,
+            "ga": 2,
+            "r": "N"
+          },
+          {
+            "d": "2026-11-29",
+            "opp": "Fenerbahce",
+            "v": "E",
+            "gf": 0,
+            "ga": 3,
+            "r": "D"
+          },
+          {
+            "d": "2026-11-22",
+            "opp": "Goztep",
+            "v": "D",
+            "gf": 0,
+            "ga": 1,
+            "r": "D"
+          },
+          {
+            "d": "2026-11-08",
+            "opp": "Rizespor",
+            "v": "E",
+            "gf": 1,
+            "ga": 2,
+            "r": "D"
+          },
+          {
+            "d": "2026-10-31",
+            "opp": "Corum",
+            "v": "D",
+            "gf": 1,
+            "ga": 3,
+            "r": "D"
+          }
+        ],
+        "away_recent": [
+          {
+            "d": "2026-12-07",
+            "opp": "Goztep",
+            "v": "D",
+            "gf": 1,
+            "ga": 1,
+            "r": "N"
+          },
+          {
+            "d": "2026-11-27",
+            "opp": "Rizespor",
+            "v": "E",
+            "gf": 2,
+            "ga": 3,
+            "r": "D"
+          },
+          {
+            "d": "2026-11-22",
+            "opp": "Alanyaspor",
+            "v": "D",
+            "gf": 2,
+            "ga": 1,
+            "r": "V"
+          },
+          {
+            "d": "2026-11-06",
+            "opp": "Gaziantep",
+            "v": "E",
+            "gf": 2,
+            "ga": 0,
+            "r": "V"
+          },
+          {
+            "d": "2026-11-01",
+            "opp": "Besiktas",
+            "v": "D",
+            "gf": 2,
+            "ga": 2,
+            "r": "N"
+          }
+        ],
+        "h2h": [],
+        "intel": {
+          "home_elo": 1631,
+          "away_elo": 1672,
           "home_ppm": 0.2,
           "away_ppm": 1.6
         }
@@ -1537,6 +2031,268 @@
       "overall_quality": "partial_or_missing"
     },
     {
+      "id": "espn-401882771",
+      "league": "La Liga",
+      "kickoff_utc": "2026-12-12T13:00:00Z",
+      "kickoff": "2026-12-12 13:00",
+      "status": "STATUS_SCHEDULED",
+      "home": "Levante",
+      "away": "Alavés",
+      "fixture_source": "ESPN Scoreboard",
+      "home_xg": null,
+      "home_xga": null,
+      "away_xg": null,
+      "away_xga": null,
+      "league_home": 1.618,
+      "league_away": 1.434,
+      "stats_mode": "missing",
+      "estimated_metrics": {
+        "home_shot_based_scoring_proxy": 2.32,
+        "home_sample_matches": 7,
+        "away_shot_based_scoring_proxy": 1.256,
+        "away_sample_matches": 7,
+        "metric_type": "shot_based_scoring_proxy_not_xg",
+        "source": "Football-Data.co.uk"
+      },
+      "data_provenance": {
+        "fixture": {
+          "source": "ESPN Scoreboard",
+          "source_id": "401882771"
+        },
+        "team_metrics": {
+          "metric": "observed_xg_per_match",
+          "home": {
+            "source": null,
+            "season": null,
+            "sample_matches": 0
+          },
+          "away": {
+            "source": null,
+            "season": null,
+            "sample_matches": 0
+          }
+        },
+        "league_baseline": {
+          "metric": "observed_goals_per_match",
+          "source": "Football-Data.co.uk",
+          "sample_matches": 152,
+          "invalid_rows": 0,
+          "division": "SP1",
+          "seasons": [
+            "2627",
+            "2526"
+          ],
+          "url": "https://www.football-data.co.uk/mmz4281/2627/SP1.csv"
+        },
+        "history": {
+          "source": "Football-Data.co.uk",
+          "division": "SP1",
+          "urls_attempted": [
+            "https://www.football-data.co.uk/mmz4281/2627/SP1.csv",
+            "https://www.football-data.co.uk/mmz4281/2526/SP1.csv",
+            "https://www.football-data.co.uk/mmz4281/2425/SP1.csv"
+          ],
+          "urls_succeeded": [
+            "https://www.football-data.co.uk/mmz4281/2627/SP1.csv",
+            "https://www.football-data.co.uk/mmz4281/2526/SP1.csv",
+            "https://www.football-data.co.uk/mmz4281/2425/SP1.csv"
+          ],
+          "rows_received": 912,
+          "valid_matches": 912,
+          "invalid_dates": 0,
+          "invalid_scores": 0,
+          "status": "available"
+        }
+      },
+      "quality_flags": [
+        "away_observed_xg_missing",
+        "home_observed_xg_missing"
+      ],
+      "details": {
+        "home_form": [
+          "D",
+          "D",
+          "N",
+          "N",
+          "D"
+        ],
+        "away_form": [
+          "N",
+          "V",
+          "V",
+          "N",
+          "D"
+        ],
+        "home_goals": {
+          "played": 53,
+          "scored": 66,
+          "conceded": 88
+        },
+        "away_goals": {
+          "played": 91,
+          "scored": 104,
+          "conceded": 125
+        },
+        "home_trends": {
+          "n": 5,
+          "over25": 2,
+          "btts": 3
+        },
+        "away_trends": {
+          "n": 5,
+          "over25": 4,
+          "btts": 4
+        },
+        "home_split": {
+          "form": [
+            "D",
+            "N",
+            "D",
+            "V",
+            "N"
+          ],
+          "goals": {
+            "gf": 41,
+            "ga": 44,
+            "m": 26
+          },
+          "trends": {
+            "n": 5,
+            "over25": 3,
+            "btts": 4
+          }
+        },
+        "away_split": {
+          "form": [
+            "V",
+            "N",
+            "D",
+            "D",
+            "N"
+          ],
+          "goals": {
+            "gf": 49,
+            "ga": 74,
+            "m": 45
+          },
+          "trends": {
+            "n": 5,
+            "over25": 3,
+            "btts": 3
+          }
+        },
+        "home_recent": [
+          {
+            "d": "2026-12-05",
+            "opp": "Vallecano",
+            "v": "E",
+            "gf": 1,
+            "ga": 2,
+            "r": "D"
+          },
+          {
+            "d": "2026-11-27",
+            "opp": "Santander",
+            "v": "D",
+            "gf": 1,
+            "ga": 3,
+            "r": "D"
+          },
+          {
+            "d": "2026-11-23",
+            "opp": "Elche",
+            "v": "D",
+            "gf": 1,
+            "ga": 1,
+            "r": "N"
+          },
+          {
+            "d": "2026-11-08",
+            "opp": "Celta",
+            "v": "E",
+            "gf": 0,
+            "ga": 0,
+            "r": "N"
+          },
+          {
+            "d": "2026-10-31",
+            "opp": "Ath Madrid",
+            "v": "D",
+            "gf": 0,
+            "ga": 2,
+            "r": "D"
+          }
+        ],
+        "away_recent": [
+          {
+            "d": "2026-12-04",
+            "opp": "Espanol",
+            "v": "D",
+            "gf": 2,
+            "ga": 2,
+            "r": "N"
+          },
+          {
+            "d": "2026-11-28",
+            "opp": "Real Madrid",
+            "v": "E",
+            "gf": 2,
+            "ga": 1,
+            "r": "V"
+          },
+          {
+            "d": "2026-11-21",
+            "opp": "La Coruna",
+            "v": "D",
+            "gf": 3,
+            "ga": 1,
+            "r": "V"
+          },
+          {
+            "d": "2026-11-06",
+            "opp": "Sevilla",
+            "v": "E",
+            "gf": 0,
+            "ga": 0,
+            "r": "N"
+          },
+          {
+            "d": "2026-10-31",
+            "opp": "Barcelona",
+            "v": "E",
+            "gf": 1,
+            "ga": 6,
+            "r": "D"
+          }
+        ],
+        "h2h": [
+          {
+            "d": "2026-02-27",
+            "h": "Levante",
+            "a": "Alaves",
+            "hg": 2,
+            "ag": 0
+          },
+          {
+            "d": "2025-08-16",
+            "h": "Alaves",
+            "a": "Levante",
+            "hg": 2,
+            "ag": 1
+          }
+        ],
+        "intel": {
+          "home_elo": 1606,
+          "away_elo": 1640,
+          "home_ppm": 0.4,
+          "away_ppm": 1.6
+        }
+      },
+      "history_quality": "full",
+      "data_quality": "full",
+      "overall_quality": "partial_or_missing"
+    },
+    {
       "id": "fd4-564782",
       "league": "La Liga",
       "kickoff_utc": "2026-12-12T13:00:00Z",
@@ -1792,6 +2548,544 @@
           "away_elo": 1640,
           "home_ppm": 0.4,
           "away_ppm": 1.6
+        }
+      },
+      "history_quality": "full",
+      "data_quality": "full",
+      "overall_quality": "partial_or_missing"
+    },
+    {
+      "id": "espn-401888226",
+      "league": "Super Lig",
+      "kickoff_utc": "2026-12-12T13:00:00Z",
+      "kickoff": "2026-12-12 13:00",
+      "status": "STATUS_SCHEDULED",
+      "home": "Alanyaspor",
+      "away": "Samsunspor",
+      "fixture_source": "ESPN Scoreboard",
+      "home_xg": null,
+      "home_xga": null,
+      "away_xg": null,
+      "away_xga": null,
+      "league_home": 1.698,
+      "league_away": 1.341,
+      "stats_mode": "missing",
+      "estimated_metrics": {
+        "home_shot_based_scoring_proxy": 1.247,
+        "home_sample_matches": 6,
+        "away_shot_based_scoring_proxy": 1.417,
+        "away_sample_matches": 7,
+        "metric_type": "shot_based_scoring_proxy_not_xg",
+        "source": "Football-Data.co.uk"
+      },
+      "data_provenance": {
+        "fixture": {
+          "source": "ESPN Scoreboard",
+          "source_id": "401888226"
+        },
+        "team_metrics": {
+          "metric": "observed_xg_per_match",
+          "home": {
+            "source": null,
+            "season": null,
+            "sample_matches": 0
+          },
+          "away": {
+            "source": null,
+            "season": null,
+            "sample_matches": 0
+          }
+        },
+        "league_baseline": {
+          "metric": "observed_goals_per_match",
+          "source": "Football-Data.co.uk",
+          "sample_matches": 126,
+          "invalid_rows": 0,
+          "division": "T1",
+          "seasons": [
+            "2627",
+            "2526"
+          ],
+          "url": "https://www.football-data.co.uk/mmz4281/2627/T1.csv"
+        },
+        "history": {
+          "source": "Football-Data.co.uk",
+          "division": "T1",
+          "urls_attempted": [
+            "https://www.football-data.co.uk/mmz4281/2627/T1.csv",
+            "https://www.football-data.co.uk/mmz4281/2526/T1.csv",
+            "https://www.football-data.co.uk/mmz4281/2425/T1.csv"
+          ],
+          "urls_succeeded": [
+            "https://www.football-data.co.uk/mmz4281/2627/T1.csv",
+            "https://www.football-data.co.uk/mmz4281/2526/T1.csv",
+            "https://www.football-data.co.uk/mmz4281/2425/T1.csv"
+          ],
+          "rows_received": 774,
+          "valid_matches": 774,
+          "invalid_dates": 0,
+          "invalid_scores": 0,
+          "status": "available"
+        }
+      },
+      "quality_flags": [
+        "away_observed_xg_missing",
+        "home_observed_xg_missing"
+      ],
+      "details": {
+        "home_form": [
+          "N",
+          "D",
+          "D",
+          "D",
+          "D"
+        ],
+        "away_form": [
+          "D",
+          "V",
+          "D",
+          "V",
+          "D"
+        ],
+        "home_goals": {
+          "played": 84,
+          "scored": 96,
+          "conceded": 114
+        },
+        "away_goals": {
+          "played": 84,
+          "scored": 118,
+          "conceded": 121
+        },
+        "home_trends": {
+          "n": 5,
+          "over25": 3,
+          "btts": 3
+        },
+        "away_trends": {
+          "n": 5,
+          "over25": 4,
+          "btts": 4
+        },
+        "home_split": {
+          "form": [
+            "D",
+            "D",
+            "D",
+            "N",
+            "N"
+          ],
+          "goals": {
+            "gf": 54,
+            "ga": 46,
+            "m": 41
+          },
+          "trends": {
+            "n": 5,
+            "over25": 3,
+            "btts": 3
+          }
+        },
+        "away_split": {
+          "form": [
+            "D",
+            "D",
+            "D",
+            "D",
+            "D"
+          ],
+          "goals": {
+            "gf": 55,
+            "ga": 67,
+            "m": 42
+          },
+          "trends": {
+            "n": 5,
+            "over25": 4,
+            "btts": 4
+          }
+        },
+        "home_recent": [
+          {
+            "d": "2026-12-05",
+            "opp": "Amedspor",
+            "v": "E",
+            "gf": 1,
+            "ga": 1,
+            "r": "N"
+          },
+          {
+            "d": "2026-11-27",
+            "opp": "Konyaspor",
+            "v": "D",
+            "gf": 1,
+            "ga": 2,
+            "r": "D"
+          },
+          {
+            "d": "2026-11-22",
+            "opp": "Kasimpasa",
+            "v": "E",
+            "gf": 1,
+            "ga": 2,
+            "r": "D"
+          },
+          {
+            "d": "2026-11-08",
+            "opp": "Trabzonspor",
+            "v": "D",
+            "gf": 0,
+            "ga": 2,
+            "r": "D"
+          },
+          {
+            "d": "2026-11-02",
+            "opp": "Genclerbirligi",
+            "v": "E",
+            "gf": 0,
+            "ga": 5,
+            "r": "D"
+          }
+        ],
+        "away_recent": [
+          {
+            "d": "2026-12-06",
+            "opp": "Besiktas",
+            "v": "E",
+            "gf": 2,
+            "ga": 6,
+            "r": "D"
+          },
+          {
+            "d": "2026-11-28",
+            "opp": "Genclerbirligi",
+            "v": "D",
+            "gf": 3,
+            "ga": 1,
+            "r": "V"
+          },
+          {
+            "d": "2026-11-21",
+            "opp": "Galatasaray",
+            "v": "E",
+            "gf": 1,
+            "ga": 2,
+            "r": "D"
+          },
+          {
+            "d": "2026-11-07",
+            "opp": "Konyaspor",
+            "v": "D",
+            "gf": 1,
+            "ga": 0,
+            "r": "V"
+          },
+          {
+            "d": "2026-11-01",
+            "opp": "Buyuksehyr",
+            "v": "E",
+            "gf": 2,
+            "ga": 5,
+            "r": "D"
+          }
+        ],
+        "h2h": [
+          {
+            "d": "2026-04-27",
+            "h": "Alanyaspor",
+            "a": "Samsunspor",
+            "hg": 2,
+            "ag": 3
+          },
+          {
+            "d": "2025-12-01",
+            "h": "Samsunspor",
+            "a": "Alanyaspor",
+            "hg": 1,
+            "ag": 1
+          },
+          {
+            "d": "2025-04-21",
+            "h": "Alanyaspor",
+            "a": "Samsunspor",
+            "hg": 1,
+            "ag": 0
+          },
+          {
+            "d": "2024-11-24",
+            "h": "Samsunspor",
+            "a": "Alanyaspor",
+            "hg": 1,
+            "ag": 1
+          }
+        ],
+        "intel": {
+          "home_elo": 1602,
+          "away_elo": 1647,
+          "home_ppm": 0.2,
+          "away_ppm": 1.2
+        }
+      },
+      "history_quality": "full",
+      "data_quality": "full",
+      "overall_quality": "partial_or_missing"
+    },
+    {
+      "id": "espn-401874820",
+      "league": "Serie A",
+      "kickoff_utc": "2026-12-12T14:00:00Z",
+      "kickoff": "2026-12-12 14:00",
+      "status": "STATUS_SCHEDULED",
+      "home": "Cagliari",
+      "away": "Venezia",
+      "fixture_source": "ESPN Scoreboard",
+      "home_xg": null,
+      "home_xga": null,
+      "away_xg": null,
+      "away_xga": null,
+      "league_home": 1.7,
+      "league_away": 1.393,
+      "stats_mode": "missing",
+      "estimated_metrics": {
+        "home_shot_based_scoring_proxy": 0.993,
+        "home_sample_matches": 6,
+        "away_shot_based_scoring_proxy": 1.032,
+        "away_sample_matches": 6,
+        "metric_type": "shot_based_scoring_proxy_not_xg",
+        "source": "Football-Data.co.uk"
+      },
+      "data_provenance": {
+        "fixture": {
+          "source": "ESPN Scoreboard",
+          "source_id": "401874820"
+        },
+        "team_metrics": {
+          "metric": "observed_xg_per_match",
+          "home": {
+            "source": null,
+            "season": null,
+            "sample_matches": 0
+          },
+          "away": {
+            "source": null,
+            "season": null,
+            "sample_matches": 0
+          }
+        },
+        "league_baseline": {
+          "metric": "observed_goals_per_match",
+          "source": "Football-Data.co.uk",
+          "sample_matches": 140,
+          "invalid_rows": 0,
+          "division": "I1",
+          "seasons": [
+            "2627",
+            "2526"
+          ],
+          "url": "https://www.football-data.co.uk/mmz4281/2627/I1.csv"
+        },
+        "history": {
+          "source": "Football-Data.co.uk",
+          "division": "I1",
+          "urls_attempted": [
+            "https://www.football-data.co.uk/mmz4281/2627/I1.csv",
+            "https://www.football-data.co.uk/mmz4281/2526/I1.csv",
+            "https://www.football-data.co.uk/mmz4281/2425/I1.csv"
+          ],
+          "urls_succeeded": [
+            "https://www.football-data.co.uk/mmz4281/2627/I1.csv",
+            "https://www.football-data.co.uk/mmz4281/2526/I1.csv",
+            "https://www.football-data.co.uk/mmz4281/2425/I1.csv"
+          ],
+          "rows_received": 900,
+          "valid_matches": 900,
+          "invalid_dates": 0,
+          "invalid_scores": 0,
+          "status": "available"
+        }
+      },
+      "quality_flags": [
+        "away_observed_xg_missing",
+        "home_observed_xg_missing"
+      ],
+      "details": {
+        "home_form": [
+          "D",
+          "D",
+          "D",
+          "V",
+          "D"
+        ],
+        "away_form": [
+          "V",
+          "N",
+          "D",
+          "V",
+          "D"
+        ],
+        "home_goals": {
+          "played": 90,
+          "scored": 91,
+          "conceded": 130
+        },
+        "away_goals": {
+          "played": 52,
+          "scored": 42,
+          "conceded": 82
+        },
+        "home_trends": {
+          "n": 5,
+          "over25": 2,
+          "btts": 2
+        },
+        "away_trends": {
+          "n": 5,
+          "over25": 3,
+          "btts": 2
+        },
+        "home_split": {
+          "form": [
+            "D",
+            "V",
+            "D",
+            "N",
+            "V"
+          ],
+          "goals": {
+            "gf": 49,
+            "ga": 56,
+            "m": 44
+          },
+          "trends": {
+            "n": 5,
+            "over25": 0,
+            "btts": 1
+          }
+        },
+        "away_split": {
+          "form": [
+            "D",
+            "D",
+            "D",
+            "D",
+            "D"
+          ],
+          "goals": {
+            "gf": 18,
+            "ga": 48,
+            "m": 25
+          },
+          "trends": {
+            "n": 5,
+            "over25": 3,
+            "btts": 2
+          }
+        },
+        "home_recent": [
+          {
+            "d": "2026-12-07",
+            "opp": "Fiorentina",
+            "v": "E",
+            "gf": 1,
+            "ga": 3,
+            "r": "D"
+          },
+          {
+            "d": "2026-11-30",
+            "opp": "Milan",
+            "v": "D",
+            "gf": 0,
+            "ga": 1,
+            "r": "D"
+          },
+          {
+            "d": "2026-11-21",
+            "opp": "Como",
+            "v": "E",
+            "gf": 0,
+            "ga": 2,
+            "r": "D"
+          },
+          {
+            "d": "2026-11-07",
+            "opp": "Frosinone",
+            "v": "D",
+            "gf": 1,
+            "ga": 0,
+            "r": "V"
+          },
+          {
+            "d": "2026-11-01",
+            "opp": "Lazio",
+            "v": "E",
+            "gf": 1,
+            "ga": 2,
+            "r": "D"
+          }
+        ],
+        "away_recent": [
+          {
+            "d": "2026-12-07",
+            "opp": "Sassuolo",
+            "v": "D",
+            "gf": 2,
+            "ga": 1,
+            "r": "V"
+          },
+          {
+            "d": "2026-11-27",
+            "opp": "Bologna",
+            "v": "D",
+            "gf": 0,
+            "ga": 0,
+            "r": "N"
+          },
+          {
+            "d": "2026-11-22",
+            "opp": "Juventus",
+            "v": "E",
+            "gf": 0,
+            "ga": 4,
+            "r": "D"
+          },
+          {
+            "d": "2026-11-06",
+            "opp": "Udinese",
+            "v": "D",
+            "gf": 2,
+            "ga": 1,
+            "r": "V"
+          },
+          {
+            "d": "2026-11-01",
+            "opp": "Como",
+            "v": "E",
+            "gf": 0,
+            "ga": 1,
+            "r": "D"
+          }
+        ],
+        "h2h": [
+          {
+            "d": "2025-05-18",
+            "h": "Cagliari",
+            "a": "Venezia",
+            "hg": 3,
+            "ag": 0
+          },
+          {
+            "d": "2024-12-22",
+            "h": "Venezia",
+            "a": "Cagliari",
+            "hg": 2,
+            "ag": 1
+          }
+        ],
+        "intel": {
+          "home_elo": 1606,
+          "away_elo": 1549,
+          "home_ppm": 0.6,
+          "away_ppm": 1.4
         }
       },
       "history_quality": "full",
@@ -2599,6 +3893,201 @@
       "overall_quality": "partial_or_missing"
     },
     {
+      "id": "espn-401884703",
+      "league": "Bundesliga",
+      "kickoff_utc": "2026-12-12T14:30:00Z",
+      "kickoff": "2026-12-12 14:30",
+      "status": "STATUS_SCHEDULED",
+      "home": "FC Cologne",
+      "away": "RB Leipzig",
+      "fixture_source": "ESPN Scoreboard",
+      "home_xg": null,
+      "home_xga": null,
+      "away_xg": null,
+      "away_xga": null,
+      "league_home": 2.083,
+      "league_away": 1.343,
+      "stats_mode": "missing",
+      "estimated_metrics": {
+        "home_shot_based_scoring_proxy": null,
+        "home_sample_matches": null,
+        "away_shot_based_scoring_proxy": 2.257,
+        "away_sample_matches": 6,
+        "metric_type": "shot_based_scoring_proxy_not_xg",
+        "source": "Football-Data.co.uk"
+      },
+      "data_provenance": {
+        "fixture": {
+          "source": "ESPN Scoreboard",
+          "source_id": "401884703"
+        },
+        "team_metrics": {
+          "metric": "observed_xg_per_match",
+          "home": {
+            "source": null,
+            "season": null,
+            "sample_matches": 0
+          },
+          "away": {
+            "source": null,
+            "season": null,
+            "sample_matches": 0
+          }
+        },
+        "league_baseline": {
+          "metric": "observed_goals_per_match",
+          "source": "Football-Data.co.uk",
+          "sample_matches": 108,
+          "invalid_rows": 0,
+          "division": "D1",
+          "seasons": [
+            "2627",
+            "2526"
+          ],
+          "url": "https://www.football-data.co.uk/mmz4281/2627/D1.csv"
+        },
+        "history": {
+          "source": "Football-Data.co.uk",
+          "division": "D1",
+          "urls_attempted": [
+            "https://www.football-data.co.uk/mmz4281/2627/D1.csv",
+            "https://www.football-data.co.uk/mmz4281/2526/D1.csv",
+            "https://www.football-data.co.uk/mmz4281/2425/D1.csv"
+          ],
+          "urls_succeeded": [
+            "https://www.football-data.co.uk/mmz4281/2627/D1.csv",
+            "https://www.football-data.co.uk/mmz4281/2526/D1.csv",
+            "https://www.football-data.co.uk/mmz4281/2425/D1.csv"
+          ],
+          "rows_received": 720,
+          "valid_matches": 720,
+          "invalid_dates": 0,
+          "invalid_scores": 0,
+          "status": "available"
+        }
+      },
+      "quality_flags": [
+        "away_observed_xg_missing",
+        "home_history_missing",
+        "home_observed_xg_missing"
+      ],
+      "details": {
+        "home_form": [],
+        "away_form": [
+          "D",
+          "N",
+          "V",
+          "V",
+          "V"
+        ],
+        "home_goals": {
+          "gf": 0,
+          "ga": 0,
+          "m": 0
+        },
+        "away_goals": {
+          "played": 80,
+          "scored": 154,
+          "conceded": 114
+        },
+        "home_trends": {
+          "n": 0,
+          "over25": 0,
+          "btts": 0
+        },
+        "away_trends": {
+          "n": 5,
+          "over25": 4,
+          "btts": 4
+        },
+        "home_split": {
+          "form": [],
+          "goals": {
+            "gf": 0,
+            "ga": 0,
+            "m": 0
+          },
+          "trends": {
+            "n": 0,
+            "over25": 0,
+            "btts": 0
+          }
+        },
+        "away_split": {
+          "form": [
+            "N",
+            "V",
+            "V",
+            "D",
+            "D"
+          ],
+          "goals": {
+            "gf": 57,
+            "ga": 66,
+            "m": 40
+          },
+          "trends": {
+            "n": 5,
+            "over25": 3,
+            "btts": 3
+          }
+        },
+        "home_recent": [],
+        "away_recent": [
+          {
+            "d": "2026-12-05",
+            "opp": "Mainz",
+            "v": "D",
+            "gf": 1,
+            "ga": 3,
+            "r": "D"
+          },
+          {
+            "d": "2026-11-29",
+            "opp": "Freiburg",
+            "v": "E",
+            "gf": 2,
+            "ga": 2,
+            "r": "N"
+          },
+          {
+            "d": "2026-11-21",
+            "opp": "Union Berlin",
+            "v": "E",
+            "gf": 5,
+            "ga": 1,
+            "r": "V"
+          },
+          {
+            "d": "2026-11-07",
+            "opp": "Augsburg",
+            "v": "D",
+            "gf": 5,
+            "ga": 2,
+            "r": "V"
+          },
+          {
+            "d": "2026-10-31",
+            "opp": "Schalke 04",
+            "v": "E",
+            "gf": 2,
+            "ga": 0,
+            "r": "V"
+          }
+        ],
+        "h2h": [],
+        "intel": {
+          "home_elo": null,
+          "away_elo": 1738,
+          "home_ppm": null,
+          "away_ppm": 2.0
+        }
+      },
+      "history_quality": "partial",
+      "data_quality": "partial",
+      "overall_quality": "partial_or_missing"
+    },
+    {
       "id": "fd4-565884",
       "league": "Bundesliga",
       "kickoff_utc": "2026-12-12T14:30:00Z",
@@ -2626,6 +4115,253 @@
         "fixture": {
           "source": "football-data.org v4",
           "source_id": "565884"
+        },
+        "team_metrics": {
+          "metric": "observed_xg_per_match",
+          "home": {
+            "source": null,
+            "season": null,
+            "sample_matches": 0
+          },
+          "away": {
+            "source": null,
+            "season": null,
+            "sample_matches": 0
+          }
+        },
+        "league_baseline": {
+          "metric": "observed_goals_per_match",
+          "source": "Football-Data.co.uk",
+          "sample_matches": 108,
+          "invalid_rows": 0,
+          "division": "D1",
+          "seasons": [
+            "2627",
+            "2526"
+          ],
+          "url": "https://www.football-data.co.uk/mmz4281/2627/D1.csv"
+        },
+        "history": {
+          "source": "Football-Data.co.uk",
+          "division": "D1",
+          "urls_attempted": [
+            "https://www.football-data.co.uk/mmz4281/2627/D1.csv",
+            "https://www.football-data.co.uk/mmz4281/2526/D1.csv",
+            "https://www.football-data.co.uk/mmz4281/2425/D1.csv"
+          ],
+          "urls_succeeded": [
+            "https://www.football-data.co.uk/mmz4281/2627/D1.csv",
+            "https://www.football-data.co.uk/mmz4281/2526/D1.csv",
+            "https://www.football-data.co.uk/mmz4281/2425/D1.csv"
+          ],
+          "rows_received": 720,
+          "valid_matches": 720,
+          "invalid_dates": 0,
+          "invalid_scores": 0,
+          "status": "available"
+        }
+      },
+      "quality_flags": [
+        "away_observed_xg_missing",
+        "home_observed_xg_missing"
+      ],
+      "details": {
+        "home_form": [
+          "D",
+          "V",
+          "D",
+          "N",
+          "N"
+        ],
+        "away_form": [
+          "V",
+          "D",
+          "D",
+          "D",
+          "V"
+        ],
+        "home_goals": {
+          "played": 12,
+          "scored": 16,
+          "conceded": 17
+        },
+        "away_goals": {
+          "played": 12,
+          "scored": 22,
+          "conceded": 26
+        },
+        "home_trends": {
+          "n": 5,
+          "over25": 3,
+          "btts": 2
+        },
+        "away_trends": {
+          "n": 5,
+          "over25": 4,
+          "btts": 3
+        },
+        "home_split": {
+          "form": [
+            "V",
+            "N",
+            "V",
+            "D",
+            "V"
+          ],
+          "goals": {
+            "gf": 14,
+            "ga": 7,
+            "m": 6
+          },
+          "trends": {
+            "n": 5,
+            "over25": 3,
+            "btts": 3
+          }
+        },
+        "away_split": {
+          "form": [
+            "D",
+            "D",
+            "D",
+            "D",
+            "N"
+          ],
+          "goals": {
+            "gf": 5,
+            "ga": 15,
+            "m": 6
+          },
+          "trends": {
+            "n": 5,
+            "over25": 3,
+            "btts": 1
+          }
+        },
+        "home_recent": [
+          {
+            "d": "2026-12-04",
+            "opp": "Bayern Munich",
+            "v": "E",
+            "gf": 0,
+            "ga": 1,
+            "r": "D"
+          },
+          {
+            "d": "2026-11-28",
+            "opp": "Schalke 04",
+            "v": "D",
+            "gf": 8,
+            "ga": 1,
+            "r": "V"
+          },
+          {
+            "d": "2026-11-21",
+            "opp": "Leverkusen",
+            "v": "E",
+            "gf": 0,
+            "ga": 4,
+            "r": "D"
+          },
+          {
+            "d": "2026-11-07",
+            "opp": "Ein Frankfurt",
+            "v": "D",
+            "gf": 2,
+            "ga": 2,
+            "r": "N"
+          },
+          {
+            "d": "2026-10-31",
+            "opp": "M'gladbach",
+            "v": "E",
+            "gf": 0,
+            "ga": 0,
+            "r": "N"
+          }
+        ],
+        "away_recent": [
+          {
+            "d": "2026-12-06",
+            "opp": "Stuttgart",
+            "v": "D",
+            "gf": 5,
+            "ga": 2,
+            "r": "V"
+          },
+          {
+            "d": "2026-11-28",
+            "opp": "FC Koln",
+            "v": "E",
+            "gf": 0,
+            "ga": 5,
+            "r": "D"
+          },
+          {
+            "d": "2026-11-21",
+            "opp": "Freiburg",
+            "v": "D",
+            "gf": 0,
+            "ga": 1,
+            "r": "D"
+          },
+          {
+            "d": "2026-11-07",
+            "opp": "Dortmund",
+            "v": "E",
+            "gf": 1,
+            "ga": 2,
+            "r": "D"
+          },
+          {
+            "d": "2026-10-30",
+            "opp": "Mainz",
+            "v": "D",
+            "gf": 4,
+            "ga": 1,
+            "r": "V"
+          }
+        ],
+        "h2h": [],
+        "intel": {
+          "home_elo": 1644,
+          "away_elo": 1651,
+          "home_ppm": 1.0,
+          "away_ppm": 1.2
+        }
+      },
+      "history_quality": "full",
+      "data_quality": "full",
+      "overall_quality": "partial_or_missing"
+    },
+    {
+      "id": "espn-401884701",
+      "league": "Bundesliga",
+      "kickoff_utc": "2026-12-12T14:30:00Z",
+      "kickoff": "2026-12-12 14:30",
+      "status": "STATUS_SCHEDULED",
+      "home": "SC Paderborn 07",
+      "away": "SV Elversberg",
+      "fixture_source": "ESPN Scoreboard",
+      "home_xg": null,
+      "home_xga": null,
+      "away_xg": null,
+      "away_xga": null,
+      "league_home": 2.083,
+      "league_away": 1.343,
+      "stats_mode": "missing",
+      "estimated_metrics": {
+        "home_shot_based_scoring_proxy": 2.353,
+        "home_sample_matches": 6,
+        "away_shot_based_scoring_proxy": 1.39,
+        "away_sample_matches": 6,
+        "metric_type": "shot_based_scoring_proxy_not_xg",
+        "source": "Football-Data.co.uk"
+      },
+      "data_provenance": {
+        "fixture": {
+          "source": "ESPN Scoreboard",
+          "source_id": "401884701"
         },
         "team_metrics": {
           "metric": "observed_xg_per_match",
@@ -3638,6 +5374,268 @@
           "away_elo": 1744,
           "home_ppm": 0.8,
           "away_ppm": 1.6
+        }
+      },
+      "history_quality": "full",
+      "data_quality": "full",
+      "overall_quality": "partial_or_missing"
+    },
+    {
+      "id": "espn-401880097",
+      "league": "Championship",
+      "kickoff_utc": "2026-12-12T15:00:00Z",
+      "kickoff": "2026-12-12 15:00",
+      "status": "STATUS_SCHEDULED",
+      "home": "Charlton Athletic",
+      "away": "Swansea City",
+      "fixture_source": "ESPN Scoreboard",
+      "home_xg": null,
+      "home_xga": null,
+      "away_xg": null,
+      "away_xga": null,
+      "league_home": 1.596,
+      "league_away": 1.242,
+      "stats_mode": "missing",
+      "estimated_metrics": {
+        "home_shot_based_scoring_proxy": 1.556,
+        "home_sample_matches": 10,
+        "away_shot_based_scoring_proxy": 1.636,
+        "away_sample_matches": 10,
+        "metric_type": "shot_based_scoring_proxy_not_xg",
+        "source": "Football-Data.co.uk"
+      },
+      "data_provenance": {
+        "fixture": {
+          "source": "ESPN Scoreboard",
+          "source_id": "401880097"
+        },
+        "team_metrics": {
+          "metric": "observed_xg_per_match",
+          "home": {
+            "source": null,
+            "season": null,
+            "sample_matches": 0
+          },
+          "away": {
+            "source": null,
+            "season": null,
+            "sample_matches": 0
+          }
+        },
+        "league_baseline": {
+          "metric": "observed_goals_per_match",
+          "source": "Football-Data.co.uk",
+          "sample_matches": 240,
+          "invalid_rows": 0,
+          "division": "E1",
+          "seasons": [
+            "2627",
+            "2526"
+          ],
+          "url": "https://www.football-data.co.uk/mmz4281/2627/E1.csv"
+        },
+        "history": {
+          "source": "Football-Data.co.uk",
+          "division": "E1",
+          "urls_attempted": [
+            "https://www.football-data.co.uk/mmz4281/2627/E1.csv",
+            "https://www.football-data.co.uk/mmz4281/2526/E1.csv",
+            "https://www.football-data.co.uk/mmz4281/2425/E1.csv"
+          ],
+          "urls_succeeded": [
+            "https://www.football-data.co.uk/mmz4281/2627/E1.csv",
+            "https://www.football-data.co.uk/mmz4281/2526/E1.csv",
+            "https://www.football-data.co.uk/mmz4281/2425/E1.csv"
+          ],
+          "rows_received": 1344,
+          "valid_matches": 1344,
+          "invalid_dates": 0,
+          "invalid_scores": 0,
+          "status": "available"
+        }
+      },
+      "quality_flags": [
+        "away_observed_xg_missing",
+        "home_observed_xg_missing"
+      ],
+      "details": {
+        "home_form": [
+          "D",
+          "V",
+          "D",
+          "V",
+          "D"
+        ],
+        "away_form": [
+          "D",
+          "V",
+          "V",
+          "D",
+          "N"
+        ],
+        "home_goals": {
+          "played": 66,
+          "scored": 64,
+          "conceded": 87
+        },
+        "away_goals": {
+          "played": 112,
+          "scored": 141,
+          "conceded": 141
+        },
+        "home_trends": {
+          "n": 5,
+          "over25": 3,
+          "btts": 2
+        },
+        "away_trends": {
+          "n": 5,
+          "over25": 5,
+          "btts": 4
+        },
+        "home_split": {
+          "form": [
+            "V",
+            "V",
+            "V",
+            "D",
+            "D"
+          ],
+          "goals": {
+            "gf": 36,
+            "ga": 34,
+            "m": 33
+          },
+          "trends": {
+            "n": 5,
+            "over25": 4,
+            "btts": 3
+          }
+        },
+        "away_split": {
+          "form": [
+            "V",
+            "D",
+            "D",
+            "D",
+            "D"
+          ],
+          "goals": {
+            "gf": 57,
+            "ga": 83,
+            "m": 56
+          },
+          "trends": {
+            "n": 5,
+            "over25": 5,
+            "btts": 4
+          }
+        },
+        "home_recent": [
+          {
+            "d": "2026-12-08",
+            "opp": "Wrexham",
+            "v": "E",
+            "gf": 0,
+            "ga": 2,
+            "r": "D"
+          },
+          {
+            "d": "2026-12-05",
+            "opp": "Birmingham",
+            "v": "D",
+            "gf": 2,
+            "ga": 1,
+            "r": "V"
+          },
+          {
+            "d": "2026-11-28",
+            "opp": "Blackburn",
+            "v": "E",
+            "gf": 0,
+            "ga": 1,
+            "r": "D"
+          },
+          {
+            "d": "2026-11-24",
+            "opp": "Lincoln",
+            "v": "D",
+            "gf": 4,
+            "ga": 0,
+            "r": "V"
+          },
+          {
+            "d": "2026-11-21",
+            "opp": "Wolves",
+            "v": "E",
+            "gf": 1,
+            "ga": 2,
+            "r": "D"
+          }
+        ],
+        "away_recent": [
+          {
+            "d": "2026-12-08",
+            "opp": "Bolton",
+            "v": "D",
+            "gf": 1,
+            "ga": 2,
+            "r": "D"
+          },
+          {
+            "d": "2026-12-05",
+            "opp": "Bristol City",
+            "v": "E",
+            "gf": 4,
+            "ga": 2,
+            "r": "V"
+          },
+          {
+            "d": "2026-11-29",
+            "opp": "Cardiff",
+            "v": "D",
+            "gf": 3,
+            "ga": 0,
+            "r": "V"
+          },
+          {
+            "d": "2026-11-24",
+            "opp": "Middlesbrough",
+            "v": "E",
+            "gf": 1,
+            "ga": 2,
+            "r": "D"
+          },
+          {
+            "d": "2026-11-21",
+            "opp": "West Brom",
+            "v": "D",
+            "gf": 2,
+            "ga": 2,
+            "r": "N"
+          }
+        ],
+        "h2h": [
+          {
+            "d": "2026-05-02",
+            "h": "Swansea",
+            "a": "Charlton",
+            "hg": 3,
+            "ag": 1
+          },
+          {
+            "d": "2025-11-01",
+            "h": "Charlton",
+            "a": "Swansea",
+            "hg": 1,
+            "ag": 1
+          }
+        ],
+        "intel": {
+          "home_elo": 1584,
+          "away_elo": 1672,
+          "home_ppm": 1.2,
+          "away_ppm": 1.4
         }
       },
       "history_quality": "full",
@@ -4870,6 +6868,253 @@
       },
       "history_quality": "partial",
       "data_quality": "partial",
+      "overall_quality": "partial_or_missing"
+    },
+    {
+      "id": "espn-401878923",
+      "league": "Jupiler Pro League",
+      "kickoff_utc": "2026-12-12T15:00:00Z",
+      "kickoff": "2026-12-12 15:00",
+      "status": "STATUS_SCHEDULED",
+      "home": "KV Kortrijk",
+      "away": "Lommel SK",
+      "fixture_source": "ESPN Scoreboard",
+      "home_xg": null,
+      "home_xga": null,
+      "away_xg": null,
+      "away_xga": null,
+      "league_home": 1.795,
+      "league_away": 1.333,
+      "stats_mode": "missing",
+      "estimated_metrics": {
+        "home_shot_based_scoring_proxy": 1.073,
+        "home_sample_matches": 6,
+        "away_shot_based_scoring_proxy": 1.63,
+        "away_sample_matches": 6,
+        "metric_type": "shot_based_scoring_proxy_not_xg",
+        "source": "Football-Data.co.uk"
+      },
+      "data_provenance": {
+        "fixture": {
+          "source": "ESPN Scoreboard",
+          "source_id": "401878923"
+        },
+        "team_metrics": {
+          "metric": "observed_xg_per_match",
+          "home": {
+            "source": null,
+            "season": null,
+            "sample_matches": 0
+          },
+          "away": {
+            "source": null,
+            "season": null,
+            "sample_matches": 0
+          }
+        },
+        "league_baseline": {
+          "metric": "observed_goals_per_match",
+          "source": "Football-Data.co.uk",
+          "sample_matches": 117,
+          "invalid_rows": 0,
+          "division": "B1",
+          "seasons": [
+            "2627",
+            "2526"
+          ],
+          "url": "https://www.football-data.co.uk/mmz4281/2627/B1.csv"
+        },
+        "history": {
+          "source": "Football-Data.co.uk",
+          "division": "B1",
+          "urls_attempted": [
+            "https://www.football-data.co.uk/mmz4281/2627/B1.csv",
+            "https://www.football-data.co.uk/mmz4281/2526/B1.csv",
+            "https://www.football-data.co.uk/mmz4281/2425/B1.csv"
+          ],
+          "urls_succeeded": [
+            "https://www.football-data.co.uk/mmz4281/2627/B1.csv",
+            "https://www.football-data.co.uk/mmz4281/2526/B1.csv",
+            "https://www.football-data.co.uk/mmz4281/2425/B1.csv"
+          ],
+          "rows_received": 740,
+          "valid_matches": 740,
+          "invalid_dates": 0,
+          "invalid_scores": 0,
+          "status": "available"
+        }
+      },
+      "quality_flags": [
+        "away_observed_xg_missing",
+        "home_observed_xg_missing"
+      ],
+      "details": {
+        "home_form": [
+          "N",
+          "D",
+          "D",
+          "D",
+          "N"
+        ],
+        "away_form": [
+          "D",
+          "D",
+          "N",
+          "V",
+          "N"
+        ],
+        "home_goals": {
+          "played": 49,
+          "scored": 46,
+          "conceded": 89
+        },
+        "away_goals": {
+          "played": 13,
+          "scored": 16,
+          "conceded": 16
+        },
+        "home_trends": {
+          "n": 5,
+          "over25": 2,
+          "btts": 3
+        },
+        "away_trends": {
+          "n": 5,
+          "over25": 3,
+          "btts": 3
+        },
+        "home_split": {
+          "form": [
+            "D",
+            "D",
+            "V",
+            "D",
+            "D"
+          ],
+          "goals": {
+            "gf": 24,
+            "ga": 38,
+            "m": 24
+          },
+          "trends": {
+            "n": 5,
+            "over25": 2,
+            "btts": 2
+          }
+        },
+        "away_split": {
+          "form": [
+            "N",
+            "N",
+            "V",
+            "D",
+            "V"
+          ],
+          "goals": {
+            "gf": 9,
+            "ga": 11,
+            "m": 6
+          },
+          "trends": {
+            "n": 5,
+            "over25": 4,
+            "btts": 3
+          }
+        },
+        "home_recent": [
+          {
+            "d": "2026-11-27",
+            "opp": "Oud-Heverlee Leuven",
+            "v": "E",
+            "gf": 2,
+            "ga": 2,
+            "r": "N"
+          },
+          {
+            "d": "2026-11-22",
+            "opp": "St. Gilloise",
+            "v": "D",
+            "gf": 0,
+            "ga": 1,
+            "r": "D"
+          },
+          {
+            "d": "2026-11-08",
+            "opp": "Gent",
+            "v": "E",
+            "gf": 0,
+            "ga": 1,
+            "r": "D"
+          },
+          {
+            "d": "2026-11-04",
+            "opp": "Mechelen",
+            "v": "D",
+            "gf": 1,
+            "ga": 3,
+            "r": "D"
+          },
+          {
+            "d": "2026-10-31",
+            "opp": "Standard",
+            "v": "E",
+            "gf": 1,
+            "ga": 1,
+            "r": "N"
+          }
+        ],
+        "away_recent": [
+          {
+            "d": "2026-11-28",
+            "opp": "Waregem",
+            "v": "D",
+            "gf": 0,
+            "ga": 1,
+            "r": "D"
+          },
+          {
+            "d": "2026-11-22",
+            "opp": "Standard",
+            "v": "D",
+            "gf": 1,
+            "ga": 2,
+            "r": "D"
+          },
+          {
+            "d": "2026-11-07",
+            "opp": "Antwerp",
+            "v": "E",
+            "gf": 2,
+            "ga": 2,
+            "r": "N"
+          },
+          {
+            "d": "2026-11-01",
+            "opp": "Gent",
+            "v": "D",
+            "gf": 2,
+            "ga": 0,
+            "r": "V"
+          },
+          {
+            "d": "2026-10-24",
+            "opp": "Oud-Heverlee Leuven",
+            "v": "E",
+            "gf": 2,
+            "ga": 2,
+            "r": "N"
+          }
+        ],
+        "h2h": [],
+        "intel": {
+          "home_elo": 1547,
+          "away_elo": 1642,
+          "home_ppm": 0.4,
+          "away_ppm": 1.0
+        }
+      },
+      "history_quality": "full",
+      "data_quality": "full",
       "overall_quality": "partial_or_missing"
     },
     {
@@ -6515,6 +8760,282 @@
       "overall_quality": "partial_or_missing"
     },
     {
+      "id": "espn-401882767",
+      "league": "La Liga",
+      "kickoff_utc": "2026-12-12T15:15:00Z",
+      "kickoff": "2026-12-12 15:15",
+      "status": "STATUS_SCHEDULED",
+      "home": "Villarreal",
+      "away": "Rayo Vallecano",
+      "fixture_source": "ESPN Scoreboard",
+      "home_xg": null,
+      "home_xga": null,
+      "away_xg": null,
+      "away_xga": null,
+      "league_home": 1.618,
+      "league_away": 1.434,
+      "stats_mode": "missing",
+      "estimated_metrics": {
+        "home_shot_based_scoring_proxy": 2.151,
+        "home_sample_matches": 7,
+        "away_shot_based_scoring_proxy": 1.454,
+        "away_sample_matches": 7,
+        "metric_type": "shot_based_scoring_proxy_not_xg",
+        "source": "Football-Data.co.uk"
+      },
+      "data_provenance": {
+        "fixture": {
+          "source": "ESPN Scoreboard",
+          "source_id": "401882767"
+        },
+        "team_metrics": {
+          "metric": "observed_xg_per_match",
+          "home": {
+            "source": null,
+            "season": null,
+            "sample_matches": 0
+          },
+          "away": {
+            "source": null,
+            "season": null,
+            "sample_matches": 0
+          }
+        },
+        "league_baseline": {
+          "metric": "observed_goals_per_match",
+          "source": "Football-Data.co.uk",
+          "sample_matches": 152,
+          "invalid_rows": 0,
+          "division": "SP1",
+          "seasons": [
+            "2627",
+            "2526"
+          ],
+          "url": "https://www.football-data.co.uk/mmz4281/2627/SP1.csv"
+        },
+        "history": {
+          "source": "Football-Data.co.uk",
+          "division": "SP1",
+          "urls_attempted": [
+            "https://www.football-data.co.uk/mmz4281/2627/SP1.csv",
+            "https://www.football-data.co.uk/mmz4281/2526/SP1.csv",
+            "https://www.football-data.co.uk/mmz4281/2425/SP1.csv"
+          ],
+          "urls_succeeded": [
+            "https://www.football-data.co.uk/mmz4281/2627/SP1.csv",
+            "https://www.football-data.co.uk/mmz4281/2526/SP1.csv",
+            "https://www.football-data.co.uk/mmz4281/2425/SP1.csv"
+          ],
+          "rows_received": 912,
+          "valid_matches": 912,
+          "invalid_dates": 0,
+          "invalid_scores": 0,
+          "status": "available"
+        }
+      },
+      "quality_flags": [
+        "away_observed_xg_missing",
+        "home_observed_xg_missing"
+      ],
+      "details": {
+        "home_form": [
+          "V",
+          "V",
+          "D",
+          "V",
+          "D"
+        ],
+        "away_form": [
+          "V",
+          "V",
+          "D",
+          "D",
+          "V"
+        ],
+        "home_goals": {
+          "played": 91,
+          "scored": 167,
+          "conceded": 117
+        },
+        "away_goals": {
+          "played": 91,
+          "scored": 100,
+          "conceded": 117
+        },
+        "home_trends": {
+          "n": 5,
+          "over25": 3,
+          "btts": 3
+        },
+        "away_trends": {
+          "n": 5,
+          "over25": 2,
+          "btts": 1
+        },
+        "home_split": {
+          "form": [
+            "V",
+            "V",
+            "D",
+            "N",
+            "V"
+          ],
+          "goals": {
+            "gf": 102,
+            "ga": 54,
+            "m": 45
+          },
+          "trends": {
+            "n": 5,
+            "over25": 2,
+            "btts": 2
+          }
+        },
+        "away_split": {
+          "form": [
+            "V",
+            "D",
+            "N",
+            "N",
+            "D"
+          ],
+          "goals": {
+            "gf": 41,
+            "ga": 62,
+            "m": 45
+          },
+          "trends": {
+            "n": 5,
+            "over25": 1,
+            "btts": 3
+          }
+        },
+        "home_recent": [
+          {
+            "d": "2026-12-05",
+            "opp": "Sociedad",
+            "v": "D",
+            "gf": 3,
+            "ga": 1,
+            "r": "V"
+          },
+          {
+            "d": "2026-11-29",
+            "opp": "Celta",
+            "v": "E",
+            "gf": 2,
+            "ga": 1,
+            "r": "V"
+          },
+          {
+            "d": "2026-11-22",
+            "opp": "Barcelona",
+            "v": "E",
+            "gf": 2,
+            "ga": 3,
+            "r": "D"
+          },
+          {
+            "d": "2026-11-08",
+            "opp": "Getafe",
+            "v": "D",
+            "gf": 2,
+            "ga": 0,
+            "r": "V"
+          },
+          {
+            "d": "2026-10-30",
+            "opp": "Espanol",
+            "v": "D",
+            "gf": 0,
+            "ga": 1,
+            "r": "D"
+          }
+        ],
+        "away_recent": [
+          {
+            "d": "2026-12-05",
+            "opp": "Levante",
+            "v": "D",
+            "gf": 2,
+            "ga": 1,
+            "r": "V"
+          },
+          {
+            "d": "2026-11-28",
+            "opp": "Betis",
+            "v": "E",
+            "gf": 1,
+            "ga": 0,
+            "r": "V"
+          },
+          {
+            "d": "2026-11-21",
+            "opp": "Valencia",
+            "v": "D",
+            "gf": 0,
+            "ga": 1,
+            "r": "D"
+          },
+          {
+            "d": "2026-11-08",
+            "opp": "Sociedad",
+            "v": "E",
+            "gf": 0,
+            "ga": 1,
+            "r": "D"
+          },
+          {
+            "d": "2026-10-31",
+            "opp": "Celta",
+            "v": "D",
+            "gf": 3,
+            "ga": 0,
+            "r": "V"
+          }
+        ],
+        "h2h": [
+          {
+            "d": "2026-05-17",
+            "h": "Vallecano",
+            "a": "Villarreal",
+            "hg": 2,
+            "ag": 0
+          },
+          {
+            "d": "2025-11-01",
+            "h": "Villarreal",
+            "a": "Vallecano",
+            "hg": 4,
+            "ag": 0
+          },
+          {
+            "d": "2025-02-22",
+            "h": "Vallecano",
+            "a": "Villarreal",
+            "hg": 0,
+            "ag": 1
+          },
+          {
+            "d": "2024-12-18",
+            "h": "Villarreal",
+            "a": "Vallecano",
+            "hg": 1,
+            "ag": 1
+          }
+        ],
+        "intel": {
+          "home_elo": 1733,
+          "away_elo": 1657,
+          "home_ppm": 1.8,
+          "away_ppm": 1.8
+        }
+      },
+      "history_quality": "full",
+      "data_quality": "full",
+      "overall_quality": "partial_or_missing"
+    },
+    {
       "id": "fd4-564784",
       "league": "La Liga",
       "kickoff_utc": "2026-12-12T15:15:00Z",
@@ -6986,6 +9507,282 @@
       "overall_quality": "partial_or_missing"
     },
     {
+      "id": "espn-401885373",
+      "league": "Liga Portugal",
+      "kickoff_utc": "2026-12-12T15:30:00Z",
+      "kickoff": "2026-12-12 15:30",
+      "status": "STATUS_SCHEDULED",
+      "home": "Estoril",
+      "away": "Santa Clara",
+      "fixture_source": "ESPN Scoreboard",
+      "home_xg": null,
+      "home_xga": null,
+      "away_xg": null,
+      "away_xga": null,
+      "league_home": 1.345,
+      "league_away": 1.362,
+      "stats_mode": "missing",
+      "estimated_metrics": {
+        "home_shot_based_scoring_proxy": 1.467,
+        "home_sample_matches": 6,
+        "away_shot_based_scoring_proxy": 1.492,
+        "away_sample_matches": 6,
+        "metric_type": "shot_based_scoring_proxy_not_xg",
+        "source": "Football-Data.co.uk"
+      },
+      "data_provenance": {
+        "fixture": {
+          "source": "ESPN Scoreboard",
+          "source_id": "401885373"
+        },
+        "team_metrics": {
+          "metric": "observed_xg_per_match",
+          "home": {
+            "source": null,
+            "season": null,
+            "sample_matches": 0
+          },
+          "away": {
+            "source": null,
+            "season": null,
+            "sample_matches": 0
+          }
+        },
+        "league_baseline": {
+          "metric": "observed_goals_per_match",
+          "source": "Football-Data.co.uk",
+          "sample_matches": 116,
+          "invalid_rows": 0,
+          "division": "P1",
+          "seasons": [
+            "2627",
+            "2526"
+          ],
+          "url": "https://www.football-data.co.uk/mmz4281/2627/P1.csv"
+        },
+        "history": {
+          "source": "Football-Data.co.uk",
+          "division": "P1",
+          "urls_attempted": [
+            "https://www.football-data.co.uk/mmz4281/2627/P1.csv",
+            "https://www.football-data.co.uk/mmz4281/2526/P1.csv",
+            "https://www.football-data.co.uk/mmz4281/2425/P1.csv"
+          ],
+          "urls_succeeded": [
+            "https://www.football-data.co.uk/mmz4281/2627/P1.csv",
+            "https://www.football-data.co.uk/mmz4281/2526/P1.csv",
+            "https://www.football-data.co.uk/mmz4281/2425/P1.csv"
+          ],
+          "rows_received": 728,
+          "valid_matches": 728,
+          "invalid_dates": 0,
+          "invalid_scores": 0,
+          "status": "available"
+        }
+      },
+      "quality_flags": [
+        "away_observed_xg_missing",
+        "home_observed_xg_missing"
+      ],
+      "details": {
+        "home_form": [
+          "N",
+          "D",
+          "D",
+          "D",
+          "D"
+        ],
+        "away_form": [
+          "N",
+          "V",
+          "D",
+          "V",
+          "D"
+        ],
+        "home_goals": {
+          "played": 80,
+          "scored": 108,
+          "conceded": 133
+        },
+        "away_goals": {
+          "played": 81,
+          "scored": 88,
+          "conceded": 83
+        },
+        "home_trends": {
+          "n": 5,
+          "over25": 4,
+          "btts": 3
+        },
+        "away_trends": {
+          "n": 5,
+          "over25": 3,
+          "btts": 3
+        },
+        "home_split": {
+          "form": [
+            "N",
+            "D",
+            "D",
+            "N",
+            "D"
+          ],
+          "goals": {
+            "gf": 55,
+            "ga": 57,
+            "m": 40
+          },
+          "trends": {
+            "n": 5,
+            "over25": 2,
+            "btts": 2
+          }
+        },
+        "away_split": {
+          "form": [
+            "V",
+            "V",
+            "V",
+            "V",
+            "N"
+          ],
+          "goals": {
+            "gf": 42,
+            "ga": 44,
+            "m": 40
+          },
+          "trends": {
+            "n": 5,
+            "over25": 1,
+            "btts": 2
+          }
+        },
+        "home_recent": [
+          {
+            "d": "2026-12-06",
+            "opp": "Guimaraes",
+            "v": "D",
+            "gf": 0,
+            "ga": 0,
+            "r": "N"
+          },
+          {
+            "d": "2026-11-29",
+            "opp": "Gil Vicente",
+            "v": "E",
+            "gf": 1,
+            "ga": 4,
+            "r": "D"
+          },
+          {
+            "d": "2026-10-31",
+            "opp": "Porto",
+            "v": "E",
+            "gf": 0,
+            "ga": 4,
+            "r": "D"
+          },
+          {
+            "d": "2026-10-25",
+            "opp": "Moreirense",
+            "v": "D",
+            "gf": 1,
+            "ga": 3,
+            "r": "D"
+          },
+          {
+            "d": "2026-10-10",
+            "opp": "Academico Viseu",
+            "v": "E",
+            "gf": 1,
+            "ga": 2,
+            "r": "D"
+          }
+        ],
+        "away_recent": [
+          {
+            "d": "2026-12-05",
+            "opp": "Porto",
+            "v": "D",
+            "gf": 2,
+            "ga": 2,
+            "r": "N"
+          },
+          {
+            "d": "2026-11-28",
+            "opp": "Moreirense",
+            "v": "E",
+            "gf": 2,
+            "ga": 0,
+            "r": "V"
+          },
+          {
+            "d": "2026-11-08",
+            "opp": "Gil Vicente",
+            "v": "D",
+            "gf": 1,
+            "ga": 2,
+            "r": "D"
+          },
+          {
+            "d": "2026-11-01",
+            "opp": "Maritimo",
+            "v": "E",
+            "gf": 2,
+            "ga": 0,
+            "r": "V"
+          },
+          {
+            "d": "2026-10-26",
+            "opp": "Benfica",
+            "v": "D",
+            "gf": 1,
+            "ga": 2,
+            "r": "D"
+          }
+        ],
+        "h2h": [
+          {
+            "d": "2026-01-31",
+            "h": "Santa Clara",
+            "a": "Estoril",
+            "hg": 2,
+            "ag": 4
+          },
+          {
+            "d": "2025-09-06",
+            "h": "Estoril",
+            "a": "Santa Clara",
+            "hg": 0,
+            "ag": 1
+          },
+          {
+            "d": "2025-01-18",
+            "h": "Santa Clara",
+            "a": "Estoril",
+            "hg": 2,
+            "ag": 3
+          },
+          {
+            "d": "2024-08-11",
+            "h": "Estoril",
+            "a": "Santa Clara",
+            "hg": 1,
+            "ag": 4
+          }
+        ],
+        "intel": {
+          "home_elo": 1558,
+          "away_elo": 1688,
+          "home_ppm": 0.2,
+          "away_ppm": 1.4
+        }
+      },
+      "history_quality": "full",
+      "data_quality": "full",
+      "overall_quality": "partial_or_missing"
+    },
+    {
       "id": "fd4-567380",
       "league": "Liga Portugal",
       "kickoff_utc": "2026-12-12T15:30:00Z",
@@ -7262,6 +10059,282 @@
       "overall_quality": "partial_or_missing"
     },
     {
+      "id": "espn-401888227",
+      "league": "Super Lig",
+      "kickoff_utc": "2026-12-12T16:00:00Z",
+      "kickoff": "2026-12-12 16:00",
+      "status": "STATUS_SCHEDULED",
+      "home": "Eyupspor",
+      "away": "Galatasaray",
+      "fixture_source": "ESPN Scoreboard",
+      "home_xg": null,
+      "home_xga": null,
+      "away_xg": null,
+      "away_xga": null,
+      "league_home": 1.698,
+      "league_away": 1.341,
+      "stats_mode": "missing",
+      "estimated_metrics": {
+        "home_shot_based_scoring_proxy": 1.013,
+        "home_sample_matches": 7,
+        "away_shot_based_scoring_proxy": 2.033,
+        "away_sample_matches": 6,
+        "metric_type": "shot_based_scoring_proxy_not_xg",
+        "source": "Football-Data.co.uk"
+      },
+      "data_provenance": {
+        "fixture": {
+          "source": "ESPN Scoreboard",
+          "source_id": "401888227"
+        },
+        "team_metrics": {
+          "metric": "observed_xg_per_match",
+          "home": {
+            "source": null,
+            "season": null,
+            "sample_matches": 0
+          },
+          "away": {
+            "source": null,
+            "season": null,
+            "sample_matches": 0
+          }
+        },
+        "league_baseline": {
+          "metric": "observed_goals_per_match",
+          "source": "Football-Data.co.uk",
+          "sample_matches": 126,
+          "invalid_rows": 0,
+          "division": "T1",
+          "seasons": [
+            "2627",
+            "2526"
+          ],
+          "url": "https://www.football-data.co.uk/mmz4281/2627/T1.csv"
+        },
+        "history": {
+          "source": "Football-Data.co.uk",
+          "division": "T1",
+          "urls_attempted": [
+            "https://www.football-data.co.uk/mmz4281/2627/T1.csv",
+            "https://www.football-data.co.uk/mmz4281/2526/T1.csv",
+            "https://www.football-data.co.uk/mmz4281/2425/T1.csv"
+          ],
+          "urls_succeeded": [
+            "https://www.football-data.co.uk/mmz4281/2627/T1.csv",
+            "https://www.football-data.co.uk/mmz4281/2526/T1.csv",
+            "https://www.football-data.co.uk/mmz4281/2425/T1.csv"
+          ],
+          "rows_received": 774,
+          "valid_matches": 774,
+          "invalid_dates": 0,
+          "invalid_scores": 0,
+          "status": "available"
+        }
+      },
+      "quality_flags": [
+        "away_observed_xg_missing",
+        "home_observed_xg_missing"
+      ],
+      "details": {
+        "home_form": [
+          "N",
+          "D",
+          "D",
+          "D",
+          "D"
+        ],
+        "away_form": [
+          "V",
+          "N",
+          "V",
+          "V",
+          "V"
+        ],
+        "home_goals": {
+          "played": 84,
+          "scored": 89,
+          "conceded": 131
+        },
+        "away_goals": {
+          "played": 84,
+          "scored": 201,
+          "conceded": 80
+        },
+        "home_trends": {
+          "n": 5,
+          "over25": 2,
+          "btts": 2
+        },
+        "away_trends": {
+          "n": 5,
+          "over25": 4,
+          "btts": 4
+        },
+        "home_split": {
+          "form": [
+            "D",
+            "D",
+            "D",
+            "D",
+            "D"
+          ],
+          "goals": {
+            "gf": 55,
+            "ga": 60,
+            "m": 42
+          },
+          "trends": {
+            "n": 5,
+            "over25": 2,
+            "btts": 1
+          }
+        },
+        "away_split": {
+          "form": [
+            "N",
+            "V",
+            "V",
+            "D",
+            "V"
+          ],
+          "goals": {
+            "gf": 89,
+            "ga": 39,
+            "m": 41
+          },
+          "trends": {
+            "n": 5,
+            "over25": 3,
+            "btts": 2
+          }
+        },
+        "home_recent": [
+          {
+            "d": "2026-12-06",
+            "opp": "Genclerbirligi",
+            "v": "E",
+            "gf": 0,
+            "ga": 0,
+            "r": "N"
+          },
+          {
+            "d": "2026-11-29",
+            "opp": "Buyuksehyr",
+            "v": "D",
+            "gf": 1,
+            "ga": 5,
+            "r": "D"
+          },
+          {
+            "d": "2026-11-22",
+            "opp": "Trabzonspor",
+            "v": "E",
+            "gf": 0,
+            "ga": 1,
+            "r": "D"
+          },
+          {
+            "d": "2026-11-07",
+            "opp": "Kocaelispor",
+            "v": "D",
+            "gf": 0,
+            "ga": 2,
+            "r": "D"
+          },
+          {
+            "d": "2026-11-01",
+            "opp": "Amedspor",
+            "v": "E",
+            "gf": 1,
+            "ga": 5,
+            "r": "D"
+          }
+        ],
+        "away_recent": [
+          {
+            "d": "2026-12-04",
+            "opp": "Rizespor",
+            "v": "D",
+            "gf": 3,
+            "ga": 2,
+            "r": "V"
+          },
+          {
+            "d": "2026-11-30",
+            "opp": "Besiktas",
+            "v": "E",
+            "gf": 1,
+            "ga": 1,
+            "r": "N"
+          },
+          {
+            "d": "2026-11-21",
+            "opp": "Samsunspor",
+            "v": "D",
+            "gf": 2,
+            "ga": 1,
+            "r": "V"
+          },
+          {
+            "d": "2026-11-07",
+            "opp": "Amedspor",
+            "v": "D",
+            "gf": 4,
+            "ga": 3,
+            "r": "V"
+          },
+          {
+            "d": "2026-10-30",
+            "opp": "Konyaspor",
+            "v": "E",
+            "gf": 4,
+            "ga": 0,
+            "r": "V"
+          }
+        ],
+        "h2h": [
+          {
+            "d": "2026-02-13",
+            "h": "Galatasaray",
+            "a": "Eyupspor",
+            "hg": 5,
+            "ag": 1
+          },
+          {
+            "d": "2025-09-13",
+            "h": "Eyupspor",
+            "a": "Galatasaray",
+            "hg": 0,
+            "ag": 2
+          },
+          {
+            "d": "2025-04-27",
+            "h": "Eyupspor",
+            "a": "Galatasaray",
+            "hg": 1,
+            "ag": 5
+          },
+          {
+            "d": "2024-12-01",
+            "h": "Galatasaray",
+            "a": "Eyupspor",
+            "hg": 2,
+            "ag": 2
+          }
+        ],
+        "intel": {
+          "home_elo": 1539,
+          "away_elo": 1887,
+          "home_ppm": 0.2,
+          "away_ppm": 2.6
+        }
+      },
+      "history_quality": "full",
+      "data_quality": "full",
+      "overall_quality": "partial_or_missing"
+    },
+    {
       "id": "fd4-559596",
       "league": "Ligue 1",
       "kickoff_utc": "2026-12-12T16:15:00Z",
@@ -7524,6 +10597,268 @@
       "overall_quality": "partial_or_missing"
     },
     {
+      "id": "espn-401874982",
+      "league": "Serie A",
+      "kickoff_utc": "2026-12-12T17:00:00Z",
+      "kickoff": "2026-12-12 17:00",
+      "status": "STATUS_SCHEDULED",
+      "home": "Lecce",
+      "away": "Sassuolo",
+      "fixture_source": "ESPN Scoreboard",
+      "home_xg": null,
+      "home_xga": null,
+      "away_xg": null,
+      "away_xga": null,
+      "league_home": 1.7,
+      "league_away": 1.393,
+      "stats_mode": "missing",
+      "estimated_metrics": {
+        "home_shot_based_scoring_proxy": 1.585,
+        "home_sample_matches": 6,
+        "away_shot_based_scoring_proxy": 1.493,
+        "away_sample_matches": 7,
+        "metric_type": "shot_based_scoring_proxy_not_xg",
+        "source": "Football-Data.co.uk"
+      },
+      "data_provenance": {
+        "fixture": {
+          "source": "ESPN Scoreboard",
+          "source_id": "401874982"
+        },
+        "team_metrics": {
+          "metric": "observed_xg_per_match",
+          "home": {
+            "source": null,
+            "season": null,
+            "sample_matches": 0
+          },
+          "away": {
+            "source": null,
+            "season": null,
+            "sample_matches": 0
+          }
+        },
+        "league_baseline": {
+          "metric": "observed_goals_per_match",
+          "source": "Football-Data.co.uk",
+          "sample_matches": 140,
+          "invalid_rows": 0,
+          "division": "I1",
+          "seasons": [
+            "2627",
+            "2526"
+          ],
+          "url": "https://www.football-data.co.uk/mmz4281/2627/I1.csv"
+        },
+        "history": {
+          "source": "Football-Data.co.uk",
+          "division": "I1",
+          "urls_attempted": [
+            "https://www.football-data.co.uk/mmz4281/2627/I1.csv",
+            "https://www.football-data.co.uk/mmz4281/2526/I1.csv",
+            "https://www.football-data.co.uk/mmz4281/2425/I1.csv"
+          ],
+          "urls_succeeded": [
+            "https://www.football-data.co.uk/mmz4281/2627/I1.csv",
+            "https://www.football-data.co.uk/mmz4281/2526/I1.csv",
+            "https://www.football-data.co.uk/mmz4281/2425/I1.csv"
+          ],
+          "rows_received": 900,
+          "valid_matches": 900,
+          "invalid_dates": 0,
+          "invalid_scores": 0,
+          "status": "available"
+        }
+      },
+      "quality_flags": [
+        "away_observed_xg_missing",
+        "home_observed_xg_missing"
+      ],
+      "details": {
+        "home_form": [
+          "V",
+          "D",
+          "D",
+          "N",
+          "D"
+        ],
+        "away_form": [
+          "D",
+          "N",
+          "D",
+          "D",
+          "D"
+        ],
+        "home_goals": {
+          "played": 90,
+          "scored": 69,
+          "conceded": 135
+        },
+        "away_goals": {
+          "played": 52,
+          "scored": 63,
+          "conceded": 83
+        },
+        "home_trends": {
+          "n": 5,
+          "over25": 3,
+          "btts": 3
+        },
+        "away_trends": {
+          "n": 5,
+          "over25": 3,
+          "btts": 2
+        },
+        "home_split": {
+          "form": [
+            "D",
+            "D",
+            "D",
+            "D",
+            "V"
+          ],
+          "goals": {
+            "gf": 32,
+            "ga": 69,
+            "m": 44
+          },
+          "trends": {
+            "n": 5,
+            "over25": 4,
+            "btts": 4
+          }
+        },
+        "away_split": {
+          "form": [
+            "D",
+            "D",
+            "D",
+            "D",
+            "D"
+          ],
+          "goals": {
+            "gf": 28,
+            "ga": 41,
+            "m": 26
+          },
+          "trends": {
+            "n": 5,
+            "over25": 4,
+            "btts": 3
+          }
+        },
+        "home_recent": [
+          {
+            "d": "2026-12-05",
+            "opp": "Napoli",
+            "v": "E",
+            "gf": 1,
+            "ga": 0,
+            "r": "V"
+          },
+          {
+            "d": "2026-11-30",
+            "opp": "Atalanta",
+            "v": "D",
+            "gf": 1,
+            "ga": 2,
+            "r": "D"
+          },
+          {
+            "d": "2026-11-21",
+            "opp": "Lazio",
+            "v": "E",
+            "gf": 0,
+            "ga": 3,
+            "r": "D"
+          },
+          {
+            "d": "2026-11-07",
+            "opp": "Torino",
+            "v": "E",
+            "gf": 1,
+            "ga": 1,
+            "r": "N"
+          },
+          {
+            "d": "2026-11-01",
+            "opp": "Genoa",
+            "v": "D",
+            "gf": 1,
+            "ga": 2,
+            "r": "D"
+          }
+        ],
+        "away_recent": [
+          {
+            "d": "2026-12-07",
+            "opp": "Venezia",
+            "v": "E",
+            "gf": 1,
+            "ga": 2,
+            "r": "D"
+          },
+          {
+            "d": "2026-11-29",
+            "opp": "Napoli",
+            "v": "D",
+            "gf": 0,
+            "ga": 0,
+            "r": "N"
+          },
+          {
+            "d": "2026-11-22",
+            "opp": "Genoa",
+            "v": "D",
+            "gf": 0,
+            "ga": 2,
+            "r": "D"
+          },
+          {
+            "d": "2026-11-07",
+            "opp": "Roma",
+            "v": "E",
+            "gf": 0,
+            "ga": 3,
+            "r": "D"
+          },
+          {
+            "d": "2026-11-02",
+            "opp": "Fiorentina",
+            "v": "D",
+            "gf": 2,
+            "ga": 4,
+            "r": "D"
+          }
+        ],
+        "h2h": [
+          {
+            "d": "2026-05-17",
+            "h": "Sassuolo",
+            "a": "Lecce",
+            "hg": 2,
+            "ag": 3
+          },
+          {
+            "d": "2025-10-18",
+            "h": "Lecce",
+            "a": "Sassuolo",
+            "hg": 0,
+            "ag": 0
+          }
+        ],
+        "intel": {
+          "home_elo": 1571,
+          "away_elo": 1589,
+          "home_ppm": 0.8,
+          "away_ppm": 0.2
+        }
+      },
+      "history_quality": "full",
+      "data_quality": "full",
+      "overall_quality": "partial_or_missing"
+    },
+    {
       "id": "fd4-558492",
       "league": "Serie A",
       "kickoff_utc": "2026-12-12T17:00:00Z",
@@ -7779,6 +11114,268 @@
           "away_elo": 1589,
           "home_ppm": 0.8,
           "away_ppm": 0.2
+        }
+      },
+      "history_quality": "full",
+      "data_quality": "full",
+      "overall_quality": "partial_or_missing"
+    },
+    {
+      "id": "espn-401878922",
+      "league": "Jupiler Pro League",
+      "kickoff_utc": "2026-12-12T17:15:00Z",
+      "kickoff": "2026-12-12 17:15",
+      "status": "STATUS_SCHEDULED",
+      "home": "RAAL La Louvière",
+      "away": "Antwerp",
+      "fixture_source": "ESPN Scoreboard",
+      "home_xg": null,
+      "home_xga": null,
+      "away_xg": null,
+      "away_xga": null,
+      "league_home": 1.795,
+      "league_away": 1.333,
+      "stats_mode": "missing",
+      "estimated_metrics": {
+        "home_shot_based_scoring_proxy": 1.868,
+        "home_sample_matches": 6,
+        "away_shot_based_scoring_proxy": 1.627,
+        "away_sample_matches": 6,
+        "metric_type": "shot_based_scoring_proxy_not_xg",
+        "source": "Football-Data.co.uk"
+      },
+      "data_provenance": {
+        "fixture": {
+          "source": "ESPN Scoreboard",
+          "source_id": "401878922"
+        },
+        "team_metrics": {
+          "metric": "observed_xg_per_match",
+          "home": {
+            "source": null,
+            "season": null,
+            "sample_matches": 0
+          },
+          "away": {
+            "source": null,
+            "season": null,
+            "sample_matches": 0
+          }
+        },
+        "league_baseline": {
+          "metric": "observed_goals_per_match",
+          "source": "Football-Data.co.uk",
+          "sample_matches": 117,
+          "invalid_rows": 0,
+          "division": "B1",
+          "seasons": [
+            "2627",
+            "2526"
+          ],
+          "url": "https://www.football-data.co.uk/mmz4281/2627/B1.csv"
+        },
+        "history": {
+          "source": "Football-Data.co.uk",
+          "division": "B1",
+          "urls_attempted": [
+            "https://www.football-data.co.uk/mmz4281/2627/B1.csv",
+            "https://www.football-data.co.uk/mmz4281/2526/B1.csv",
+            "https://www.football-data.co.uk/mmz4281/2425/B1.csv"
+          ],
+          "urls_succeeded": [
+            "https://www.football-data.co.uk/mmz4281/2627/B1.csv",
+            "https://www.football-data.co.uk/mmz4281/2526/B1.csv",
+            "https://www.football-data.co.uk/mmz4281/2425/B1.csv"
+          ],
+          "rows_received": 740,
+          "valid_matches": 740,
+          "invalid_dates": 0,
+          "invalid_scores": 0,
+          "status": "available"
+        }
+      },
+      "quality_flags": [
+        "away_observed_xg_missing",
+        "home_observed_xg_missing"
+      ],
+      "details": {
+        "home_form": [
+          "V",
+          "D",
+          "D",
+          "D",
+          "V"
+        ],
+        "away_form": [
+          "D",
+          "N",
+          "N",
+          "D",
+          "V"
+        ],
+        "home_goals": {
+          "played": 48,
+          "scored": 49,
+          "conceded": 75
+        },
+        "away_goals": {
+          "played": 93,
+          "scored": 120,
+          "conceded": 125
+        },
+        "home_trends": {
+          "n": 5,
+          "over25": 3,
+          "btts": 1
+        },
+        "away_trends": {
+          "n": 5,
+          "over25": 4,
+          "btts": 3
+        },
+        "home_split": {
+          "form": [
+            "D",
+            "V",
+            "D",
+            "V",
+            "N"
+          ],
+          "goals": {
+            "gf": 26,
+            "ga": 29,
+            "m": 24
+          },
+          "trends": {
+            "n": 5,
+            "over25": 4,
+            "btts": 2
+          }
+        },
+        "away_split": {
+          "form": [
+            "N",
+            "D",
+            "D",
+            "D",
+            "D"
+          ],
+          "goals": {
+            "gf": 45,
+            "ga": 56,
+            "m": 46
+          },
+          "trends": {
+            "n": 5,
+            "over25": 4,
+            "btts": 4
+          }
+        },
+        "home_recent": [
+          {
+            "d": "2026-11-28",
+            "opp": "Westerlo",
+            "v": "E",
+            "gf": 2,
+            "ga": 0,
+            "r": "V"
+          },
+          {
+            "d": "2026-11-21",
+            "opp": "Genk",
+            "v": "E",
+            "gf": 0,
+            "ga": 3,
+            "r": "D"
+          },
+          {
+            "d": "2026-11-07",
+            "opp": "Cercle Brugge",
+            "v": "D",
+            "gf": 0,
+            "ga": 1,
+            "r": "D"
+          },
+          {
+            "d": "2026-11-01",
+            "opp": "Charleroi",
+            "v": "E",
+            "gf": 2,
+            "ga": 5,
+            "r": "D"
+          },
+          {
+            "d": "2026-10-24",
+            "opp": "Waregem",
+            "v": "D",
+            "gf": 3,
+            "ga": 0,
+            "r": "V"
+          }
+        ],
+        "away_recent": [
+          {
+            "d": "2026-11-29",
+            "opp": "Anderlecht",
+            "v": "D",
+            "gf": 0,
+            "ga": 1,
+            "r": "D"
+          },
+          {
+            "d": "2026-11-21",
+            "opp": "Waregem",
+            "v": "E",
+            "gf": 2,
+            "ga": 2,
+            "r": "N"
+          },
+          {
+            "d": "2026-11-07",
+            "opp": "Lommel SK",
+            "v": "D",
+            "gf": 2,
+            "ga": 2,
+            "r": "N"
+          },
+          {
+            "d": "2026-11-01",
+            "opp": "Cercle Brugge",
+            "v": "E",
+            "gf": 1,
+            "ga": 2,
+            "r": "D"
+          },
+          {
+            "d": "2026-10-24",
+            "opp": "Charleroi",
+            "v": "D",
+            "gf": 3,
+            "ga": 0,
+            "r": "V"
+          }
+        ],
+        "h2h": [
+          {
+            "d": "2026-03-06",
+            "h": "RAAL La Louviere",
+            "a": "Antwerp",
+            "hg": 0,
+            "ag": 0
+          },
+          {
+            "d": "2025-11-08",
+            "h": "Antwerp",
+            "a": "RAAL La Louviere",
+            "hg": 3,
+            "ag": 1
+          }
+        ],
+        "intel": {
+          "home_elo": 1563,
+          "away_elo": 1605,
+          "home_ppm": 1.2,
+          "away_ppm": 1.0
         }
       },
       "history_quality": "full",
@@ -9027,6 +12624,1038 @@
       "overall_quality": "partial_or_missing"
     },
     {
+      "id": "espn-401885371",
+      "league": "Liga Portugal",
+      "kickoff_utc": "2026-12-12T18:00:00Z",
+      "kickoff": "2026-12-12 18:00",
+      "status": "STATUS_SCHEDULED",
+      "home": "Maritimo",
+      "away": "Rio Ave",
+      "fixture_source": "ESPN Scoreboard",
+      "home_xg": null,
+      "home_xga": null,
+      "away_xg": null,
+      "away_xga": null,
+      "league_home": 1.345,
+      "league_away": 1.362,
+      "stats_mode": "missing",
+      "estimated_metrics": {
+        "home_shot_based_scoring_proxy": 1.267,
+        "home_sample_matches": 6,
+        "away_shot_based_scoring_proxy": 0.883,
+        "away_sample_matches": 6,
+        "metric_type": "shot_based_scoring_proxy_not_xg",
+        "source": "Football-Data.co.uk"
+      },
+      "data_provenance": {
+        "fixture": {
+          "source": "ESPN Scoreboard",
+          "source_id": "401885371"
+        },
+        "team_metrics": {
+          "metric": "observed_xg_per_match",
+          "home": {
+            "source": null,
+            "season": null,
+            "sample_matches": 0
+          },
+          "away": {
+            "source": null,
+            "season": null,
+            "sample_matches": 0
+          }
+        },
+        "league_baseline": {
+          "metric": "observed_goals_per_match",
+          "source": "Football-Data.co.uk",
+          "sample_matches": 116,
+          "invalid_rows": 0,
+          "division": "P1",
+          "seasons": [
+            "2627",
+            "2526"
+          ],
+          "url": "https://www.football-data.co.uk/mmz4281/2627/P1.csv"
+        },
+        "history": {
+          "source": "Football-Data.co.uk",
+          "division": "P1",
+          "urls_attempted": [
+            "https://www.football-data.co.uk/mmz4281/2627/P1.csv",
+            "https://www.football-data.co.uk/mmz4281/2526/P1.csv",
+            "https://www.football-data.co.uk/mmz4281/2425/P1.csv"
+          ],
+          "urls_succeeded": [
+            "https://www.football-data.co.uk/mmz4281/2627/P1.csv",
+            "https://www.football-data.co.uk/mmz4281/2526/P1.csv",
+            "https://www.football-data.co.uk/mmz4281/2425/P1.csv"
+          ],
+          "rows_received": 728,
+          "valid_matches": 728,
+          "invalid_dates": 0,
+          "invalid_scores": 0,
+          "status": "available"
+        }
+      },
+      "quality_flags": [
+        "away_observed_xg_missing",
+        "home_observed_xg_missing"
+      ],
+      "details": {
+        "home_form": [
+          "D",
+          "D",
+          "D",
+          "D",
+          "D"
+        ],
+        "away_form": [
+          "N",
+          "N",
+          "D",
+          "D",
+          "D"
+        ],
+        "home_goals": {
+          "played": 12,
+          "scored": 12,
+          "conceded": 26
+        },
+        "away_goals": {
+          "played": 81,
+          "scored": 85,
+          "conceded": 138
+        },
+        "home_trends": {
+          "n": 5,
+          "over25": 4,
+          "btts": 3
+        },
+        "away_trends": {
+          "n": 5,
+          "over25": 3,
+          "btts": 2
+        },
+        "home_split": {
+          "form": [
+            "D",
+            "D",
+            "D",
+            "D",
+            "N"
+          ],
+          "goals": {
+            "gf": 5,
+            "ga": 11,
+            "m": 6
+          },
+          "trends": {
+            "n": 5,
+            "over25": 4,
+            "btts": 3
+          }
+        },
+        "away_split": {
+          "form": [
+            "N",
+            "D",
+            "D",
+            "D",
+            "V"
+          ],
+          "goals": {
+            "gf": 35,
+            "ga": 67,
+            "m": 40
+          },
+          "trends": {
+            "n": 5,
+            "over25": 2,
+            "btts": 1
+          }
+        },
+        "home_recent": [
+          {
+            "d": "2026-12-04",
+            "opp": "Sp Lisbon",
+            "v": "E",
+            "gf": 2,
+            "ga": 3,
+            "r": "D"
+          },
+          {
+            "d": "2026-11-27",
+            "opp": "Nacional",
+            "v": "D",
+            "gf": 1,
+            "ga": 2,
+            "r": "D"
+          },
+          {
+            "d": "2026-11-01",
+            "opp": "Santa Clara",
+            "v": "D",
+            "gf": 0,
+            "ga": 2,
+            "r": "D"
+          },
+          {
+            "d": "2026-10-23",
+            "opp": "Guimaraes",
+            "v": "E",
+            "gf": 0,
+            "ga": 5,
+            "r": "D"
+          },
+          {
+            "d": "2026-10-10",
+            "opp": "Porto",
+            "v": "D",
+            "gf": 1,
+            "ga": 2,
+            "r": "D"
+          }
+        ],
+        "away_recent": [
+          {
+            "d": "2026-12-06",
+            "opp": "Casa Pia",
+            "v": "D",
+            "gf": 2,
+            "ga": 2,
+            "r": "N"
+          },
+          {
+            "d": "2026-11-28",
+            "opp": "Arouca",
+            "v": "E",
+            "gf": 0,
+            "ga": 0,
+            "r": "N"
+          },
+          {
+            "d": "2026-11-08",
+            "opp": "Sp Braga",
+            "v": "D",
+            "gf": 0,
+            "ga": 1,
+            "r": "D"
+          },
+          {
+            "d": "2026-11-01",
+            "opp": "Academico Viseu",
+            "v": "E",
+            "gf": 1,
+            "ga": 2,
+            "r": "D"
+          },
+          {
+            "d": "2026-10-25",
+            "opp": "Famalicao",
+            "v": "D",
+            "gf": 0,
+            "ga": 4,
+            "r": "D"
+          }
+        ],
+        "h2h": [],
+        "intel": {
+          "home_elo": 1603,
+          "away_elo": 1568,
+          "home_ppm": 0.0,
+          "away_ppm": 0.4
+        }
+      },
+      "history_quality": "full",
+      "data_quality": "full",
+      "overall_quality": "partial_or_missing"
+    },
+    {
+      "id": "espn-401878921",
+      "league": "Jupiler Pro League",
+      "kickoff_utc": "2026-12-12T19:45:00Z",
+      "kickoff": "2026-12-12 19:45",
+      "status": "STATUS_SCHEDULED",
+      "home": "Waasland-Beveren",
+      "away": "Cercle Brugge KSV",
+      "fixture_source": "ESPN Scoreboard",
+      "home_xg": null,
+      "home_xga": null,
+      "away_xg": null,
+      "away_xga": null,
+      "league_home": 1.795,
+      "league_away": 1.333,
+      "stats_mode": "missing",
+      "estimated_metrics": {
+        "home_shot_based_scoring_proxy": 1.645,
+        "home_sample_matches": 6,
+        "away_shot_based_scoring_proxy": 1.438,
+        "away_sample_matches": 6,
+        "metric_type": "shot_based_scoring_proxy_not_xg",
+        "source": "Football-Data.co.uk"
+      },
+      "data_provenance": {
+        "fixture": {
+          "source": "ESPN Scoreboard",
+          "source_id": "401878921"
+        },
+        "team_metrics": {
+          "metric": "observed_xg_per_match",
+          "home": {
+            "source": null,
+            "season": null,
+            "sample_matches": 0
+          },
+          "away": {
+            "source": null,
+            "season": null,
+            "sample_matches": 0
+          }
+        },
+        "league_baseline": {
+          "metric": "observed_goals_per_match",
+          "source": "Football-Data.co.uk",
+          "sample_matches": 117,
+          "invalid_rows": 0,
+          "division": "B1",
+          "seasons": [
+            "2627",
+            "2526"
+          ],
+          "url": "https://www.football-data.co.uk/mmz4281/2627/B1.csv"
+        },
+        "history": {
+          "source": "Football-Data.co.uk",
+          "division": "B1",
+          "urls_attempted": [
+            "https://www.football-data.co.uk/mmz4281/2627/B1.csv",
+            "https://www.football-data.co.uk/mmz4281/2526/B1.csv",
+            "https://www.football-data.co.uk/mmz4281/2425/B1.csv"
+          ],
+          "urls_succeeded": [
+            "https://www.football-data.co.uk/mmz4281/2627/B1.csv",
+            "https://www.football-data.co.uk/mmz4281/2526/B1.csv",
+            "https://www.football-data.co.uk/mmz4281/2425/B1.csv"
+          ],
+          "rows_received": 740,
+          "valid_matches": 740,
+          "invalid_dates": 0,
+          "invalid_scores": 0,
+          "status": "available"
+        }
+      },
+      "quality_flags": [
+        "away_observed_xg_missing",
+        "home_observed_xg_missing"
+      ],
+      "details": {
+        "home_form": [
+          "N",
+          "V",
+          "D",
+          "D",
+          "N"
+        ],
+        "away_form": [
+          "V",
+          "V",
+          "V",
+          "V",
+          "D"
+        ],
+        "home_goals": {
+          "played": 13,
+          "scored": 14,
+          "conceded": 23
+        },
+        "away_goals": {
+          "played": 85,
+          "scored": 110,
+          "conceded": 138
+        },
+        "home_trends": {
+          "n": 5,
+          "over25": 3,
+          "btts": 2
+        },
+        "away_trends": {
+          "n": 5,
+          "over25": 3,
+          "btts": 3
+        },
+        "home_split": {
+          "form": [
+            "V",
+            "D",
+            "D",
+            "V",
+            "V"
+          ],
+          "goals": {
+            "gf": 9,
+            "ga": 5,
+            "m": 6
+          },
+          "trends": {
+            "n": 5,
+            "over25": 3,
+            "btts": 2
+          }
+        },
+        "away_split": {
+          "form": [
+            "V",
+            "D",
+            "D",
+            "N",
+            "D"
+          ],
+          "goals": {
+            "gf": 52,
+            "ga": 70,
+            "m": 42
+          },
+          "trends": {
+            "n": 5,
+            "over25": 2,
+            "btts": 3
+          }
+        },
+        "home_recent": [
+          {
+            "d": "2026-11-28",
+            "opp": "Charleroi",
+            "v": "E",
+            "gf": 0,
+            "ga": 0,
+            "r": "N"
+          },
+          {
+            "d": "2026-11-22",
+            "opp": "Gent",
+            "v": "D",
+            "gf": 1,
+            "ga": 0,
+            "r": "V"
+          },
+          {
+            "d": "2026-11-06",
+            "opp": "Standard",
+            "v": "E",
+            "gf": 0,
+            "ga": 3,
+            "r": "D"
+          },
+          {
+            "d": "2026-10-31",
+            "opp": "St. Gilloise",
+            "v": "D",
+            "gf": 1,
+            "ga": 2,
+            "r": "D"
+          },
+          {
+            "d": "2026-10-24",
+            "opp": "Westerlo",
+            "v": "E",
+            "gf": 4,
+            "ga": 4,
+            "r": "N"
+          }
+        ],
+        "away_recent": [
+          {
+            "d": "2026-11-28",
+            "opp": "Mechelen",
+            "v": "D",
+            "gf": 3,
+            "ga": 1,
+            "r": "V"
+          },
+          {
+            "d": "2026-11-20",
+            "opp": "Westerlo",
+            "v": "D",
+            "gf": 1,
+            "ga": 0,
+            "r": "V"
+          },
+          {
+            "d": "2026-11-07",
+            "opp": "RAAL La Louviere",
+            "v": "E",
+            "gf": 1,
+            "ga": 0,
+            "r": "V"
+          },
+          {
+            "d": "2026-11-01",
+            "opp": "Antwerp",
+            "v": "D",
+            "gf": 2,
+            "ga": 1,
+            "r": "V"
+          },
+          {
+            "d": "2026-10-25",
+            "opp": "St. Gilloise",
+            "v": "E",
+            "gf": 2,
+            "ga": 5,
+            "r": "D"
+          }
+        ],
+        "h2h": [],
+        "intel": {
+          "home_elo": 1633,
+          "away_elo": 1611,
+          "home_ppm": 1.0,
+          "away_ppm": 2.4
+        }
+      },
+      "history_quality": "full",
+      "data_quality": "full",
+      "overall_quality": "partial_or_missing"
+    },
+    {
+      "id": "espn-401878920",
+      "league": "Jupiler Pro League",
+      "kickoff_utc": "2026-12-12T19:45:00Z",
+      "kickoff": "2026-12-12 19:45",
+      "status": "STATUS_SCHEDULED",
+      "home": "Zulte-Waregem",
+      "away": "Standard Liege",
+      "fixture_source": "ESPN Scoreboard",
+      "home_xg": null,
+      "home_xga": null,
+      "away_xg": null,
+      "away_xga": null,
+      "league_home": 1.795,
+      "league_away": 1.333,
+      "stats_mode": "missing",
+      "estimated_metrics": {
+        "home_shot_based_scoring_proxy": 1.89,
+        "home_sample_matches": 6,
+        "away_shot_based_scoring_proxy": 1.872,
+        "away_sample_matches": 6,
+        "metric_type": "shot_based_scoring_proxy_not_xg",
+        "source": "Football-Data.co.uk"
+      },
+      "data_provenance": {
+        "fixture": {
+          "source": "ESPN Scoreboard",
+          "source_id": "401878920"
+        },
+        "team_metrics": {
+          "metric": "observed_xg_per_match",
+          "home": {
+            "source": null,
+            "season": null,
+            "sample_matches": 0
+          },
+          "away": {
+            "source": null,
+            "season": null,
+            "sample_matches": 0
+          }
+        },
+        "league_baseline": {
+          "metric": "observed_goals_per_match",
+          "source": "Football-Data.co.uk",
+          "sample_matches": 117,
+          "invalid_rows": 0,
+          "division": "B1",
+          "seasons": [
+            "2627",
+            "2526"
+          ],
+          "url": "https://www.football-data.co.uk/mmz4281/2627/B1.csv"
+        },
+        "history": {
+          "source": "Football-Data.co.uk",
+          "division": "B1",
+          "urls_attempted": [
+            "https://www.football-data.co.uk/mmz4281/2627/B1.csv",
+            "https://www.football-data.co.uk/mmz4281/2526/B1.csv",
+            "https://www.football-data.co.uk/mmz4281/2425/B1.csv"
+          ],
+          "urls_succeeded": [
+            "https://www.football-data.co.uk/mmz4281/2627/B1.csv",
+            "https://www.football-data.co.uk/mmz4281/2526/B1.csv",
+            "https://www.football-data.co.uk/mmz4281/2425/B1.csv"
+          ],
+          "rows_received": 740,
+          "valid_matches": 740,
+          "invalid_dates": 0,
+          "invalid_scores": 0,
+          "status": "available"
+        }
+      },
+      "quality_flags": [
+        "away_observed_xg_missing",
+        "home_observed_xg_missing"
+      ],
+      "details": {
+        "home_form": [
+          "V",
+          "N",
+          "D",
+          "D",
+          "D"
+        ],
+        "away_form": [
+          "V",
+          "V",
+          "V",
+          "N",
+          "D"
+        ],
+        "home_goals": {
+          "played": 49,
+          "scored": 69,
+          "conceded": 75
+        },
+        "away_goals": {
+          "played": 93,
+          "scored": 94,
+          "conceded": 107
+        },
+        "home_trends": {
+          "n": 5,
+          "over25": 4,
+          "btts": 3
+        },
+        "away_trends": {
+          "n": 5,
+          "over25": 4,
+          "btts": 4
+        },
+        "home_split": {
+          "form": [
+            "N",
+            "D",
+            "D",
+            "D",
+            "V"
+          ],
+          "goals": {
+            "gf": 37,
+            "ga": 32,
+            "m": 24
+          },
+          "trends": {
+            "n": 5,
+            "over25": 3,
+            "btts": 2
+          }
+        },
+        "away_split": {
+          "form": [
+            "V",
+            "D",
+            "D",
+            "D",
+            "V"
+          ],
+          "goals": {
+            "gf": 49,
+            "ga": 62,
+            "m": 46
+          },
+          "trends": {
+            "n": 5,
+            "over25": 5,
+            "btts": 5
+          }
+        },
+        "home_recent": [
+          {
+            "d": "2026-11-28",
+            "opp": "Lommel SK",
+            "v": "E",
+            "gf": 1,
+            "ga": 0,
+            "r": "V"
+          },
+          {
+            "d": "2026-11-21",
+            "opp": "Antwerp",
+            "v": "D",
+            "gf": 2,
+            "ga": 2,
+            "r": "N"
+          },
+          {
+            "d": "2026-11-08",
+            "opp": "St Truiden",
+            "v": "E",
+            "gf": 1,
+            "ga": 4,
+            "r": "D"
+          },
+          {
+            "d": "2026-10-30",
+            "opp": "Club Brugge",
+            "v": "D",
+            "gf": 2,
+            "ga": 4,
+            "r": "D"
+          },
+          {
+            "d": "2026-10-24",
+            "opp": "RAAL La Louviere",
+            "v": "E",
+            "gf": 0,
+            "ga": 3,
+            "r": "D"
+          }
+        ],
+        "away_recent": [
+          {
+            "d": "2026-11-29",
+            "opp": "Club Brugge",
+            "v": "D",
+            "gf": 3,
+            "ga": 1,
+            "r": "V"
+          },
+          {
+            "d": "2026-11-22",
+            "opp": "Lommel SK",
+            "v": "E",
+            "gf": 2,
+            "ga": 1,
+            "r": "V"
+          },
+          {
+            "d": "2026-11-06",
+            "opp": "Beveren",
+            "v": "D",
+            "gf": 3,
+            "ga": 0,
+            "r": "V"
+          },
+          {
+            "d": "2026-10-31",
+            "opp": "Kortrijk",
+            "v": "D",
+            "gf": 1,
+            "ga": 1,
+            "r": "N"
+          },
+          {
+            "d": "2026-10-25",
+            "opp": "Genk",
+            "v": "E",
+            "gf": 1,
+            "ga": 2,
+            "r": "D"
+          }
+        ],
+        "h2h": [
+          {
+            "d": "2026-03-08",
+            "h": "Waregem",
+            "a": "Standard",
+            "hg": 0,
+            "ag": 1
+          },
+          {
+            "d": "2025-11-21",
+            "h": "Standard",
+            "a": "Waregem",
+            "hg": 0,
+            "ag": 0
+          }
+        ],
+        "intel": {
+          "home_elo": 1637,
+          "away_elo": 1673,
+          "home_ppm": 0.8,
+          "away_ppm": 2.0
+        }
+      },
+      "history_quality": "full",
+      "data_quality": "full",
+      "overall_quality": "partial_or_missing"
+    },
+    {
+      "id": "espn-401876376",
+      "league": "Ligue 1",
+      "kickoff_utc": "2026-12-12T19:45:00Z",
+      "kickoff": "2026-12-12 19:45",
+      "status": "STATUS_SCHEDULED",
+      "home": "Angers",
+      "away": "Strasbourg",
+      "fixture_source": "ESPN Scoreboard",
+      "home_xg": null,
+      "home_xga": null,
+      "away_xg": null,
+      "away_xga": null,
+      "league_home": 1.59,
+      "league_away": 1.368,
+      "stats_mode": "missing",
+      "estimated_metrics": {
+        "home_shot_based_scoring_proxy": 1.344,
+        "home_sample_matches": 7,
+        "away_shot_based_scoring_proxy": 1.944,
+        "away_sample_matches": 7,
+        "metric_type": "shot_based_scoring_proxy_not_xg",
+        "source": "Football-Data.co.uk"
+      },
+      "data_provenance": {
+        "fixture": {
+          "source": "ESPN Scoreboard",
+          "source_id": "401876376"
+        },
+        "team_metrics": {
+          "metric": "observed_xg_per_match",
+          "home": {
+            "source": null,
+            "season": null,
+            "sample_matches": 0
+          },
+          "away": {
+            "source": null,
+            "season": null,
+            "sample_matches": 0
+          }
+        },
+        "league_baseline": {
+          "metric": "observed_goals_per_match",
+          "source": "Football-Data.co.uk",
+          "sample_matches": 117,
+          "invalid_rows": 0,
+          "division": "F1",
+          "seasons": [
+            "2627",
+            "2526"
+          ],
+          "url": "https://www.football-data.co.uk/mmz4281/2627/F1.csv"
+        },
+        "history": {
+          "source": "Football-Data.co.uk",
+          "division": "F1",
+          "urls_attempted": [
+            "https://www.football-data.co.uk/mmz4281/2627/F1.csv",
+            "https://www.football-data.co.uk/mmz4281/2526/F1.csv",
+            "https://www.football-data.co.uk/mmz4281/2425/F1.csv"
+          ],
+          "urls_succeeded": [
+            "https://www.football-data.co.uk/mmz4281/2627/F1.csv",
+            "https://www.football-data.co.uk/mmz4281/2526/F1.csv",
+            "https://www.football-data.co.uk/mmz4281/2425/F1.csv"
+          ],
+          "rows_received": 729,
+          "valid_matches": 729,
+          "invalid_dates": 0,
+          "invalid_scores": 0,
+          "status": "available"
+        }
+      },
+      "quality_flags": [
+        "away_observed_xg_missing",
+        "home_observed_xg_missing"
+      ],
+      "details": {
+        "home_form": [
+          "D",
+          "D",
+          "D",
+          "D",
+          "D"
+        ],
+        "away_form": [
+          "D",
+          "V",
+          "D",
+          "D",
+          "V"
+        ],
+        "home_goals": {
+          "played": 81,
+          "scored": 73,
+          "conceded": 131
+        },
+        "away_goals": {
+          "played": 81,
+          "scored": 135,
+          "conceded": 117
+        },
+        "home_trends": {
+          "n": 5,
+          "over25": 3,
+          "btts": 2
+        },
+        "away_trends": {
+          "n": 5,
+          "over25": 3,
+          "btts": 3
+        },
+        "home_split": {
+          "form": [
+            "D",
+            "D",
+            "N",
+            "D",
+            "V"
+          ],
+          "goals": {
+            "gf": 43,
+            "ga": 69,
+            "m": 41
+          },
+          "trends": {
+            "n": 5,
+            "over25": 2,
+            "btts": 2
+          }
+        },
+        "away_split": {
+          "form": [
+            "V",
+            "D",
+            "D",
+            "D",
+            "D"
+          ],
+          "goals": {
+            "gf": 63,
+            "ga": 69,
+            "m": 41
+          },
+          "trends": {
+            "n": 5,
+            "over25": 5,
+            "btts": 4
+          }
+        },
+        "home_recent": [
+          {
+            "d": "2026-12-05",
+            "opp": "Monaco",
+            "v": "E",
+            "gf": 1,
+            "ga": 2,
+            "r": "D"
+          },
+          {
+            "d": "2026-11-28",
+            "opp": "Lens",
+            "v": "D",
+            "gf": 2,
+            "ga": 5,
+            "r": "D"
+          },
+          {
+            "d": "2026-11-22",
+            "opp": "Paris FC",
+            "v": "E",
+            "gf": 0,
+            "ga": 4,
+            "r": "D"
+          },
+          {
+            "d": "2026-11-08",
+            "opp": "Nice",
+            "v": "D",
+            "gf": 0,
+            "ga": 2,
+            "r": "D"
+          },
+          {
+            "d": "2026-11-01",
+            "opp": "Lyon",
+            "v": "E",
+            "gf": 0,
+            "ga": 2,
+            "r": "D"
+          }
+        ],
+        "away_recent": [
+          {
+            "d": "2026-12-05",
+            "opp": "Lorient",
+            "v": "D",
+            "gf": 0,
+            "ga": 2,
+            "r": "D"
+          },
+          {
+            "d": "2026-11-28",
+            "opp": "Le Havre",
+            "v": "E",
+            "gf": 3,
+            "ga": 1,
+            "r": "V"
+          },
+          {
+            "d": "2026-11-21",
+            "opp": "Brest",
+            "v": "D",
+            "gf": 0,
+            "ga": 1,
+            "r": "D"
+          },
+          {
+            "d": "2026-11-06",
+            "opp": "Toulouse",
+            "v": "E",
+            "gf": 1,
+            "ga": 3,
+            "r": "D"
+          },
+          {
+            "d": "2026-11-01",
+            "opp": "Auxerre",
+            "v": "D",
+            "gf": 5,
+            "ga": 1,
+            "r": "V"
+          }
+        ],
+        "h2h": [
+          {
+            "d": "2026-05-10",
+            "h": "Angers",
+            "a": "Strasbourg",
+            "hg": 1,
+            "ag": 1
+          },
+          {
+            "d": "2025-10-05",
+            "h": "Strasbourg",
+            "a": "Angers",
+            "hg": 5,
+            "ag": 0
+          },
+          {
+            "d": "2025-05-10",
+            "h": "Angers",
+            "a": "Strasbourg",
+            "hg": 2,
+            "ag": 1
+          },
+          {
+            "d": "2024-09-15",
+            "h": "Strasbourg",
+            "a": "Angers",
+            "hg": 1,
+            "ag": 1
+          }
+        ],
+        "intel": {
+          "home_elo": 1550,
+          "away_elo": 1664,
+          "home_ppm": 0.0,
+          "away_ppm": 1.2
+        }
+      },
+      "history_quality": "full",
+      "data_quality": "full",
+      "overall_quality": "partial_or_missing"
+    },
+    {
       "id": "fd4-559597",
       "league": "Ligue 1",
       "kickoff_utc": "2026-12-12T19:45:00Z",
@@ -9303,6 +13932,253 @@
       "overall_quality": "partial_or_missing"
     },
     {
+      "id": "espn-401876374",
+      "league": "Ligue 1",
+      "kickoff_utc": "2026-12-12T19:45:00Z",
+      "kickoff": "2026-12-12 19:45",
+      "status": "STATUS_SCHEDULED",
+      "home": "Brest",
+      "away": "Troyes",
+      "fixture_source": "ESPN Scoreboard",
+      "home_xg": null,
+      "home_xga": null,
+      "away_xg": null,
+      "away_xga": null,
+      "league_home": 1.59,
+      "league_away": 1.368,
+      "stats_mode": "missing",
+      "estimated_metrics": {
+        "home_shot_based_scoring_proxy": 2.185,
+        "home_sample_matches": 6,
+        "away_shot_based_scoring_proxy": 0.812,
+        "away_sample_matches": 6,
+        "metric_type": "shot_based_scoring_proxy_not_xg",
+        "source": "Football-Data.co.uk"
+      },
+      "data_provenance": {
+        "fixture": {
+          "source": "ESPN Scoreboard",
+          "source_id": "401876374"
+        },
+        "team_metrics": {
+          "metric": "observed_xg_per_match",
+          "home": {
+            "source": null,
+            "season": null,
+            "sample_matches": 0
+          },
+          "away": {
+            "source": null,
+            "season": null,
+            "sample_matches": 0
+          }
+        },
+        "league_baseline": {
+          "metric": "observed_goals_per_match",
+          "source": "Football-Data.co.uk",
+          "sample_matches": 117,
+          "invalid_rows": 0,
+          "division": "F1",
+          "seasons": [
+            "2627",
+            "2526"
+          ],
+          "url": "https://www.football-data.co.uk/mmz4281/2627/F1.csv"
+        },
+        "history": {
+          "source": "Football-Data.co.uk",
+          "division": "F1",
+          "urls_attempted": [
+            "https://www.football-data.co.uk/mmz4281/2627/F1.csv",
+            "https://www.football-data.co.uk/mmz4281/2526/F1.csv",
+            "https://www.football-data.co.uk/mmz4281/2425/F1.csv"
+          ],
+          "urls_succeeded": [
+            "https://www.football-data.co.uk/mmz4281/2627/F1.csv",
+            "https://www.football-data.co.uk/mmz4281/2526/F1.csv",
+            "https://www.football-data.co.uk/mmz4281/2425/F1.csv"
+          ],
+          "rows_received": 729,
+          "valid_matches": 729,
+          "invalid_dates": 0,
+          "invalid_scores": 0,
+          "status": "available"
+        }
+      },
+      "quality_flags": [
+        "away_observed_xg_missing",
+        "home_observed_xg_missing"
+      ],
+      "details": {
+        "home_form": [
+          "D",
+          "V",
+          "V",
+          "V",
+          "V"
+        ],
+        "away_form": [
+          "D",
+          "D",
+          "V",
+          "D",
+          "V"
+        ],
+        "home_goals": {
+          "played": 81,
+          "scored": 118,
+          "conceded": 130
+        },
+        "away_goals": {
+          "played": 13,
+          "scored": 12,
+          "conceded": 24
+        },
+        "home_trends": {
+          "n": 5,
+          "over25": 1,
+          "btts": 1
+        },
+        "away_trends": {
+          "n": 5,
+          "over25": 3,
+          "btts": 3
+        },
+        "home_split": {
+          "form": [
+            "V",
+            "V",
+            "D",
+            "V",
+            "D"
+          ],
+          "goals": {
+            "gf": 70,
+            "ga": 50,
+            "m": 40
+          },
+          "trends": {
+            "n": 5,
+            "over25": 2,
+            "btts": 2
+          }
+        },
+        "away_split": {
+          "form": [
+            "D",
+            "D",
+            "N",
+            "D",
+            "D"
+          ],
+          "goals": {
+            "gf": 3,
+            "ga": 10,
+            "m": 6
+          },
+          "trends": {
+            "n": 5,
+            "over25": 1,
+            "btts": 1
+          }
+        },
+        "home_recent": [
+          {
+            "d": "2026-12-06",
+            "opp": "Rennes",
+            "v": "E",
+            "gf": 3,
+            "ga": 4,
+            "r": "D"
+          },
+          {
+            "d": "2026-11-27",
+            "opp": "Paris FC",
+            "v": "D",
+            "gf": 1,
+            "ga": 0,
+            "r": "V"
+          },
+          {
+            "d": "2026-11-21",
+            "opp": "Strasbourg",
+            "v": "E",
+            "gf": 1,
+            "ga": 0,
+            "r": "V"
+          },
+          {
+            "d": "2026-11-08",
+            "opp": "Lyon",
+            "v": "D",
+            "gf": 2,
+            "ga": 0,
+            "r": "V"
+          },
+          {
+            "d": "2026-11-02",
+            "opp": "Lorient",
+            "v": "E",
+            "gf": 2,
+            "ga": 0,
+            "r": "V"
+          }
+        ],
+        "away_recent": [
+          {
+            "d": "2026-12-06",
+            "opp": "Lyon",
+            "v": "D",
+            "gf": 1,
+            "ga": 2,
+            "r": "D"
+          },
+          {
+            "d": "2026-11-28",
+            "opp": "Nice",
+            "v": "E",
+            "gf": 1,
+            "ga": 4,
+            "r": "D"
+          },
+          {
+            "d": "2026-11-20",
+            "opp": "Le Havre",
+            "v": "D",
+            "gf": 3,
+            "ga": 1,
+            "r": "V"
+          },
+          {
+            "d": "2026-11-07",
+            "opp": "Paris SG",
+            "v": "E",
+            "gf": 0,
+            "ga": 1,
+            "r": "D"
+          },
+          {
+            "d": "2026-10-31",
+            "opp": "Le Mans",
+            "v": "D",
+            "gf": 2,
+            "ga": 0,
+            "r": "V"
+          }
+        ],
+        "h2h": [],
+        "intel": {
+          "home_elo": 1661,
+          "away_elo": 1614,
+          "home_ppm": 2.4,
+          "away_ppm": 1.2
+        }
+      },
+      "history_quality": "full",
+      "data_quality": "full",
+      "overall_quality": "partial_or_missing"
+    },
+    {
       "id": "fd4-559599",
       "league": "Ligue 1",
       "kickoff_utc": "2026-12-12T19:45:00Z",
@@ -9543,6 +14419,282 @@
           "away_elo": 1658,
           "home_ppm": 0.6,
           "away_ppm": 1.6
+        }
+      },
+      "history_quality": "full",
+      "data_quality": "full",
+      "overall_quality": "partial_or_missing"
+    },
+    {
+      "id": "espn-401876371",
+      "league": "Ligue 1",
+      "kickoff_utc": "2026-12-12T19:45:00Z",
+      "kickoff": "2026-12-12 19:45",
+      "status": "STATUS_SCHEDULED",
+      "home": "Nice",
+      "away": "Lens",
+      "fixture_source": "ESPN Scoreboard",
+      "home_xg": null,
+      "home_xga": null,
+      "away_xg": null,
+      "away_xga": null,
+      "league_home": 1.59,
+      "league_away": 1.368,
+      "stats_mode": "missing",
+      "estimated_metrics": {
+        "home_shot_based_scoring_proxy": 1.996,
+        "home_sample_matches": 7,
+        "away_shot_based_scoring_proxy": 2.048,
+        "away_sample_matches": 6,
+        "metric_type": "shot_based_scoring_proxy_not_xg",
+        "source": "Football-Data.co.uk"
+      },
+      "data_provenance": {
+        "fixture": {
+          "source": "ESPN Scoreboard",
+          "source_id": "401876371"
+        },
+        "team_metrics": {
+          "metric": "observed_xg_per_match",
+          "home": {
+            "source": null,
+            "season": null,
+            "sample_matches": 0
+          },
+          "away": {
+            "source": null,
+            "season": null,
+            "sample_matches": 0
+          }
+        },
+        "league_baseline": {
+          "metric": "observed_goals_per_match",
+          "source": "Football-Data.co.uk",
+          "sample_matches": 117,
+          "invalid_rows": 0,
+          "division": "F1",
+          "seasons": [
+            "2627",
+            "2526"
+          ],
+          "url": "https://www.football-data.co.uk/mmz4281/2627/F1.csv"
+        },
+        "history": {
+          "source": "Football-Data.co.uk",
+          "division": "F1",
+          "urls_attempted": [
+            "https://www.football-data.co.uk/mmz4281/2627/F1.csv",
+            "https://www.football-data.co.uk/mmz4281/2526/F1.csv",
+            "https://www.football-data.co.uk/mmz4281/2425/F1.csv"
+          ],
+          "urls_succeeded": [
+            "https://www.football-data.co.uk/mmz4281/2627/F1.csv",
+            "https://www.football-data.co.uk/mmz4281/2526/F1.csv",
+            "https://www.football-data.co.uk/mmz4281/2425/F1.csv"
+          ],
+          "rows_received": 729,
+          "valid_matches": 729,
+          "invalid_dates": 0,
+          "invalid_scores": 0,
+          "status": "available"
+        }
+      },
+      "quality_flags": [
+        "away_observed_xg_missing",
+        "home_observed_xg_missing"
+      ],
+      "details": {
+        "home_form": [
+          "D",
+          "V",
+          "D",
+          "V",
+          "V"
+        ],
+        "away_form": [
+          "D",
+          "V",
+          "N",
+          "D",
+          "D"
+        ],
+        "home_goals": {
+          "played": 81,
+          "scored": 124,
+          "conceded": 118
+        },
+        "away_goals": {
+          "played": 81,
+          "scored": 131,
+          "conceded": 93
+        },
+        "home_trends": {
+          "n": 5,
+          "over25": 3,
+          "btts": 3
+        },
+        "away_trends": {
+          "n": 5,
+          "over25": 2,
+          "btts": 3
+        },
+        "home_split": {
+          "form": [
+            "V",
+            "D",
+            "V",
+            "V",
+            "V"
+          ],
+          "goals": {
+            "gf": 73,
+            "ga": 51,
+            "m": 41
+          },
+          "trends": {
+            "n": 5,
+            "over25": 5,
+            "btts": 5
+          }
+        },
+        "away_split": {
+          "form": [
+            "V",
+            "D",
+            "V",
+            "D",
+            "N"
+          ],
+          "goals": {
+            "gf": 66,
+            "ga": 49,
+            "m": 40
+          },
+          "trends": {
+            "n": 5,
+            "over25": 4,
+            "btts": 4
+          }
+        },
+        "home_recent": [
+          {
+            "d": "2026-12-06",
+            "opp": "Marseille",
+            "v": "E",
+            "gf": 0,
+            "ga": 1,
+            "r": "D"
+          },
+          {
+            "d": "2026-11-28",
+            "opp": "Troyes",
+            "v": "D",
+            "gf": 4,
+            "ga": 1,
+            "r": "V"
+          },
+          {
+            "d": "2026-11-21",
+            "opp": "Paris SG",
+            "v": "D",
+            "gf": 2,
+            "ga": 3,
+            "r": "D"
+          },
+          {
+            "d": "2026-11-08",
+            "opp": "Angers",
+            "v": "E",
+            "gf": 2,
+            "ga": 0,
+            "r": "V"
+          },
+          {
+            "d": "2026-10-30",
+            "opp": "Rennes",
+            "v": "D",
+            "gf": 5,
+            "ga": 2,
+            "r": "V"
+          }
+        ],
+        "away_recent": [
+          {
+            "d": "2026-12-05",
+            "opp": "Le Havre",
+            "v": "D",
+            "gf": 0,
+            "ga": 1,
+            "r": "D"
+          },
+          {
+            "d": "2026-11-28",
+            "opp": "Angers",
+            "v": "E",
+            "gf": 5,
+            "ga": 2,
+            "r": "V"
+          },
+          {
+            "d": "2026-11-21",
+            "opp": "Toulouse",
+            "v": "D",
+            "gf": 1,
+            "ga": 1,
+            "r": "N"
+          },
+          {
+            "d": "2026-11-08",
+            "opp": "Marseille",
+            "v": "D",
+            "gf": 1,
+            "ga": 2,
+            "r": "D"
+          },
+          {
+            "d": "2026-10-30",
+            "opp": "Lille",
+            "v": "E",
+            "gf": 0,
+            "ga": 1,
+            "r": "D"
+          }
+        ],
+        "h2h": [
+          {
+            "d": "2026-05-02",
+            "h": "Nice",
+            "a": "Lens",
+            "hg": 1,
+            "ag": 1
+          },
+          {
+            "d": "2025-12-14",
+            "h": "Lens",
+            "a": "Nice",
+            "hg": 2,
+            "ag": 0
+          },
+          {
+            "d": "2025-02-08",
+            "h": "Nice",
+            "a": "Lens",
+            "hg": 2,
+            "ag": 0
+          },
+          {
+            "d": "2024-09-28",
+            "h": "Lens",
+            "a": "Nice",
+            "hg": 0,
+            "ag": 0
+          }
+        ],
+        "intel": {
+          "home_elo": 1650,
+          "away_elo": 1715,
+          "home_ppm": 1.8,
+          "away_ppm": 0.8
         }
       },
       "history_quality": "full",
@@ -10066,6 +15218,282 @@
           "away_elo": 1614,
           "home_ppm": 2.4,
           "away_ppm": 1.2
+        }
+      },
+      "history_quality": "full",
+      "data_quality": "full",
+      "overall_quality": "partial_or_missing"
+    },
+    {
+      "id": "espn-401874821",
+      "league": "Serie A",
+      "kickoff_utc": "2026-12-12T19:45:00Z",
+      "kickoff": "2026-12-12 19:45",
+      "status": "STATUS_SCHEDULED",
+      "home": "Como",
+      "away": "Bologna",
+      "fixture_source": "ESPN Scoreboard",
+      "home_xg": null,
+      "home_xga": null,
+      "away_xg": null,
+      "away_xga": null,
+      "league_home": 1.7,
+      "league_away": 1.393,
+      "stats_mode": "missing",
+      "estimated_metrics": {
+        "home_shot_based_scoring_proxy": 2.112,
+        "home_sample_matches": 6,
+        "away_shot_based_scoring_proxy": 1.77,
+        "away_sample_matches": 7,
+        "metric_type": "shot_based_scoring_proxy_not_xg",
+        "source": "Football-Data.co.uk"
+      },
+      "data_provenance": {
+        "fixture": {
+          "source": "ESPN Scoreboard",
+          "source_id": "401874821"
+        },
+        "team_metrics": {
+          "metric": "observed_xg_per_match",
+          "home": {
+            "source": null,
+            "season": null,
+            "sample_matches": 0
+          },
+          "away": {
+            "source": null,
+            "season": null,
+            "sample_matches": 0
+          }
+        },
+        "league_baseline": {
+          "metric": "observed_goals_per_match",
+          "source": "Football-Data.co.uk",
+          "sample_matches": 140,
+          "invalid_rows": 0,
+          "division": "I1",
+          "seasons": [
+            "2627",
+            "2526"
+          ],
+          "url": "https://www.football-data.co.uk/mmz4281/2627/I1.csv"
+        },
+        "history": {
+          "source": "Football-Data.co.uk",
+          "division": "I1",
+          "urls_attempted": [
+            "https://www.football-data.co.uk/mmz4281/2627/I1.csv",
+            "https://www.football-data.co.uk/mmz4281/2526/I1.csv",
+            "https://www.football-data.co.uk/mmz4281/2425/I1.csv"
+          ],
+          "urls_succeeded": [
+            "https://www.football-data.co.uk/mmz4281/2627/I1.csv",
+            "https://www.football-data.co.uk/mmz4281/2526/I1.csv",
+            "https://www.football-data.co.uk/mmz4281/2425/I1.csv"
+          ],
+          "rows_received": 900,
+          "valid_matches": 900,
+          "invalid_dates": 0,
+          "invalid_scores": 0,
+          "status": "available"
+        }
+      },
+      "quality_flags": [
+        "away_observed_xg_missing",
+        "home_observed_xg_missing"
+      ],
+      "details": {
+        "home_form": [
+          "D",
+          "V",
+          "V",
+          "D",
+          "V"
+        ],
+        "away_form": [
+          "V",
+          "N",
+          "N",
+          "V",
+          "V"
+        ],
+        "home_goals": {
+          "played": 90,
+          "scored": 137,
+          "conceded": 93
+        },
+        "away_goals": {
+          "played": 90,
+          "scored": 124,
+          "conceded": 108
+        },
+        "home_trends": {
+          "n": 5,
+          "over25": 1,
+          "btts": 0
+        },
+        "away_trends": {
+          "n": 5,
+          "over25": 2,
+          "btts": 3
+        },
+        "home_split": {
+          "form": [
+            "V",
+            "V",
+            "V",
+            "V",
+            "N"
+          ],
+          "goals": {
+            "gf": 73,
+            "ga": 42,
+            "m": 44
+          },
+          "trends": {
+            "n": 5,
+            "over25": 1,
+            "btts": 0
+          }
+        },
+        "away_split": {
+          "form": [
+            "N",
+            "V",
+            "V",
+            "V",
+            "V"
+          ],
+          "goals": {
+            "gf": 64,
+            "ga": 58,
+            "m": 45
+          },
+          "trends": {
+            "n": 5,
+            "over25": 3,
+            "btts": 3
+          }
+        },
+        "home_recent": [
+          {
+            "d": "2026-12-05",
+            "opp": "Monza",
+            "v": "E",
+            "gf": 0,
+            "ga": 2,
+            "r": "D"
+          },
+          {
+            "d": "2026-11-29",
+            "opp": "Juventus",
+            "v": "D",
+            "gf": 3,
+            "ga": 0,
+            "r": "V"
+          },
+          {
+            "d": "2026-11-21",
+            "opp": "Cagliari",
+            "v": "D",
+            "gf": 2,
+            "ga": 0,
+            "r": "V"
+          },
+          {
+            "d": "2026-11-08",
+            "opp": "Inter",
+            "v": "E",
+            "gf": 0,
+            "ga": 2,
+            "r": "D"
+          },
+          {
+            "d": "2026-11-01",
+            "opp": "Venezia",
+            "v": "D",
+            "gf": 1,
+            "ga": 0,
+            "r": "V"
+          }
+        ],
+        "away_recent": [
+          {
+            "d": "2026-12-04",
+            "opp": "Roma",
+            "v": "D",
+            "gf": 1,
+            "ga": 0,
+            "r": "V"
+          },
+          {
+            "d": "2026-11-27",
+            "opp": "Venezia",
+            "v": "E",
+            "gf": 0,
+            "ga": 0,
+            "r": "N"
+          },
+          {
+            "d": "2026-11-22",
+            "opp": "Udinese",
+            "v": "D",
+            "gf": 1,
+            "ga": 1,
+            "r": "N"
+          },
+          {
+            "d": "2026-11-07",
+            "opp": "Parma",
+            "v": "E",
+            "gf": 2,
+            "ga": 1,
+            "r": "V"
+          },
+          {
+            "d": "2026-10-31",
+            "opp": "Monza",
+            "v": "D",
+            "gf": 2,
+            "ga": 1,
+            "r": "V"
+          }
+        ],
+        "h2h": [
+          {
+            "d": "2026-01-10",
+            "h": "Como",
+            "a": "Bologna",
+            "hg": 1,
+            "ag": 1
+          },
+          {
+            "d": "2025-08-30",
+            "h": "Bologna",
+            "a": "Como",
+            "hg": 1,
+            "ag": 0
+          },
+          {
+            "d": "2025-02-01",
+            "h": "Bologna",
+            "a": "Como",
+            "hg": 2,
+            "ag": 0
+          },
+          {
+            "d": "2024-09-14",
+            "h": "Como",
+            "a": "Bologna",
+            "hg": 2,
+            "ag": 2
+          }
+        ],
+        "intel": {
+          "home_elo": 1773,
+          "away_elo": 1704,
+          "home_ppm": 1.8,
+          "away_ppm": 2.2
         }
       },
       "history_quality": "full",
@@ -10873,6 +16301,253 @@
       "overall_quality": "partial_or_missing"
     },
     {
+      "id": "espn-401882775",
+      "league": "La Liga",
+      "kickoff_utc": "2026-12-12T20:00:00Z",
+      "kickoff": "2026-12-12 20:00",
+      "status": "STATUS_SCHEDULED",
+      "home": "Real Betis",
+      "away": "Racing Santander",
+      "fixture_source": "ESPN Scoreboard",
+      "home_xg": null,
+      "home_xga": null,
+      "away_xg": null,
+      "away_xga": null,
+      "league_home": 1.618,
+      "league_away": 1.434,
+      "stats_mode": "missing",
+      "estimated_metrics": {
+        "home_shot_based_scoring_proxy": 2.12,
+        "home_sample_matches": 7,
+        "away_shot_based_scoring_proxy": 1.524,
+        "away_sample_matches": 7,
+        "metric_type": "shot_based_scoring_proxy_not_xg",
+        "source": "Football-Data.co.uk"
+      },
+      "data_provenance": {
+        "fixture": {
+          "source": "ESPN Scoreboard",
+          "source_id": "401882775"
+        },
+        "team_metrics": {
+          "metric": "observed_xg_per_match",
+          "home": {
+            "source": null,
+            "season": null,
+            "sample_matches": 0
+          },
+          "away": {
+            "source": null,
+            "season": null,
+            "sample_matches": 0
+          }
+        },
+        "league_baseline": {
+          "metric": "observed_goals_per_match",
+          "source": "Football-Data.co.uk",
+          "sample_matches": 152,
+          "invalid_rows": 0,
+          "division": "SP1",
+          "seasons": [
+            "2627",
+            "2526"
+          ],
+          "url": "https://www.football-data.co.uk/mmz4281/2627/SP1.csv"
+        },
+        "history": {
+          "source": "Football-Data.co.uk",
+          "division": "SP1",
+          "urls_attempted": [
+            "https://www.football-data.co.uk/mmz4281/2627/SP1.csv",
+            "https://www.football-data.co.uk/mmz4281/2526/SP1.csv",
+            "https://www.football-data.co.uk/mmz4281/2425/SP1.csv"
+          ],
+          "urls_succeeded": [
+            "https://www.football-data.co.uk/mmz4281/2627/SP1.csv",
+            "https://www.football-data.co.uk/mmz4281/2526/SP1.csv",
+            "https://www.football-data.co.uk/mmz4281/2425/SP1.csv"
+          ],
+          "rows_received": 912,
+          "valid_matches": 912,
+          "invalid_dates": 0,
+          "invalid_scores": 0,
+          "status": "available"
+        }
+      },
+      "quality_flags": [
+        "away_observed_xg_missing",
+        "home_observed_xg_missing"
+      ],
+      "details": {
+        "home_form": [
+          "V",
+          "D",
+          "N",
+          "V",
+          "V"
+        ],
+        "away_form": [
+          "D",
+          "V",
+          "V",
+          "V",
+          "D"
+        ],
+        "home_goals": {
+          "played": 91,
+          "scored": 143,
+          "conceded": 120
+        },
+        "away_goals": {
+          "played": 15,
+          "scored": 24,
+          "conceded": 35
+        },
+        "home_trends": {
+          "n": 5,
+          "over25": 2,
+          "btts": 3
+        },
+        "away_trends": {
+          "n": 5,
+          "over25": 5,
+          "btts": 4
+        },
+        "home_split": {
+          "form": [
+            "D",
+            "V",
+            "D",
+            "V",
+            "V"
+          ],
+          "goals": {
+            "gf": 78,
+            "ga": 49,
+            "m": 45
+          },
+          "trends": {
+            "n": 5,
+            "over25": 3,
+            "btts": 3
+          }
+        },
+        "away_split": {
+          "form": [
+            "V",
+            "V",
+            "D",
+            "D",
+            "D"
+          ],
+          "goals": {
+            "gf": 9,
+            "ga": 20,
+            "m": 7
+          },
+          "trends": {
+            "n": 5,
+            "over25": 4,
+            "btts": 3
+          }
+        },
+        "home_recent": [
+          {
+            "d": "2026-12-06",
+            "opp": "Ath Madrid",
+            "v": "E",
+            "gf": 6,
+            "ga": 5,
+            "r": "V"
+          },
+          {
+            "d": "2026-11-28",
+            "opp": "Vallecano",
+            "v": "D",
+            "gf": 0,
+            "ga": 1,
+            "r": "D"
+          },
+          {
+            "d": "2026-11-21",
+            "opp": "Sevilla",
+            "v": "E",
+            "gf": 1,
+            "ga": 1,
+            "r": "N"
+          },
+          {
+            "d": "2026-11-08",
+            "opp": "Elche",
+            "v": "E",
+            "gf": 2,
+            "ga": 0,
+            "r": "V"
+          },
+          {
+            "d": "2026-10-31",
+            "opp": "Malaga",
+            "v": "D",
+            "gf": 2,
+            "ga": 1,
+            "r": "V"
+          }
+        ],
+        "away_recent": [
+          {
+            "d": "2026-12-05",
+            "opp": "La Coruna",
+            "v": "D",
+            "gf": 1,
+            "ga": 2,
+            "r": "D"
+          },
+          {
+            "d": "2026-11-27",
+            "opp": "Levante",
+            "v": "E",
+            "gf": 3,
+            "ga": 1,
+            "r": "V"
+          },
+          {
+            "d": "2026-11-22",
+            "opp": "Sociedad",
+            "v": "D",
+            "gf": 3,
+            "ga": 2,
+            "r": "V"
+          },
+          {
+            "d": "2026-11-07",
+            "opp": "Malaga",
+            "v": "E",
+            "gf": 2,
+            "ga": 1,
+            "r": "V"
+          },
+          {
+            "d": "2026-11-01",
+            "opp": "Real Madrid",
+            "v": "D",
+            "gf": 0,
+            "ga": 3,
+            "r": "D"
+          }
+        ],
+        "h2h": [],
+        "intel": {
+          "home_elo": 1757,
+          "away_elo": 1649,
+          "home_ppm": 2.0,
+          "away_ppm": 1.8
+        }
+      },
+      "history_quality": "full",
+      "data_quality": "full",
+      "overall_quality": "partial_or_missing"
+    },
+    {
       "id": "fd4-564785",
       "league": "La Liga",
       "kickoff_utc": "2026-12-12T20:00:00Z",
@@ -11117,6 +16792,201 @@
       },
       "history_quality": "full",
       "data_quality": "full",
+      "overall_quality": "partial_or_missing"
+    },
+    {
+      "id": "espn-401885372",
+      "league": "Liga Portugal",
+      "kickoff_utc": "2026-12-12T20:30:00Z",
+      "kickoff": "2026-12-12 20:30",
+      "status": "STATUS_SCHEDULED",
+      "home": "Gil Vicente",
+      "away": "Sporting CP",
+      "fixture_source": "ESPN Scoreboard",
+      "home_xg": null,
+      "home_xga": null,
+      "away_xg": null,
+      "away_xga": null,
+      "league_home": 1.345,
+      "league_away": 1.362,
+      "stats_mode": "missing",
+      "estimated_metrics": {
+        "home_shot_based_scoring_proxy": 1.573,
+        "home_sample_matches": 7,
+        "away_shot_based_scoring_proxy": null,
+        "away_sample_matches": null,
+        "metric_type": "shot_based_scoring_proxy_not_xg",
+        "source": "Football-Data.co.uk"
+      },
+      "data_provenance": {
+        "fixture": {
+          "source": "ESPN Scoreboard",
+          "source_id": "401885372"
+        },
+        "team_metrics": {
+          "metric": "observed_xg_per_match",
+          "home": {
+            "source": null,
+            "season": null,
+            "sample_matches": 0
+          },
+          "away": {
+            "source": null,
+            "season": null,
+            "sample_matches": 0
+          }
+        },
+        "league_baseline": {
+          "metric": "observed_goals_per_match",
+          "source": "Football-Data.co.uk",
+          "sample_matches": 116,
+          "invalid_rows": 0,
+          "division": "P1",
+          "seasons": [
+            "2627",
+            "2526"
+          ],
+          "url": "https://www.football-data.co.uk/mmz4281/2627/P1.csv"
+        },
+        "history": {
+          "source": "Football-Data.co.uk",
+          "division": "P1",
+          "urls_attempted": [
+            "https://www.football-data.co.uk/mmz4281/2627/P1.csv",
+            "https://www.football-data.co.uk/mmz4281/2526/P1.csv",
+            "https://www.football-data.co.uk/mmz4281/2425/P1.csv"
+          ],
+          "urls_succeeded": [
+            "https://www.football-data.co.uk/mmz4281/2627/P1.csv",
+            "https://www.football-data.co.uk/mmz4281/2526/P1.csv",
+            "https://www.football-data.co.uk/mmz4281/2425/P1.csv"
+          ],
+          "rows_received": 728,
+          "valid_matches": 728,
+          "invalid_dates": 0,
+          "invalid_scores": 0,
+          "status": "available"
+        }
+      },
+      "quality_flags": [
+        "away_history_missing",
+        "away_observed_xg_missing",
+        "home_observed_xg_missing"
+      ],
+      "details": {
+        "home_form": [
+          "D",
+          "V",
+          "V",
+          "N",
+          "D"
+        ],
+        "away_form": [],
+        "home_goals": {
+          "played": 81,
+          "scored": 95,
+          "conceded": 95
+        },
+        "away_goals": {
+          "gf": 0,
+          "ga": 0,
+          "m": 0
+        },
+        "home_trends": {
+          "n": 5,
+          "over25": 2,
+          "btts": 2
+        },
+        "away_trends": {
+          "n": 0,
+          "over25": 0,
+          "btts": 0
+        },
+        "home_split": {
+          "form": [
+            "V",
+            "N",
+            "D",
+            "N",
+            "D"
+          ],
+          "goals": {
+            "gf": 54,
+            "ga": 40,
+            "m": 41
+          },
+          "trends": {
+            "n": 5,
+            "over25": 1,
+            "btts": 2
+          }
+        },
+        "away_split": {
+          "form": [],
+          "goals": {
+            "gf": 0,
+            "ga": 0,
+            "m": 0
+          },
+          "trends": {
+            "n": 0,
+            "over25": 0,
+            "btts": 0
+          }
+        },
+        "home_recent": [
+          {
+            "d": "2026-12-06",
+            "opp": "Estrela",
+            "v": "E",
+            "gf": 0,
+            "ga": 1,
+            "r": "D"
+          },
+          {
+            "d": "2026-11-29",
+            "opp": "Estoril",
+            "v": "D",
+            "gf": 4,
+            "ga": 1,
+            "r": "V"
+          },
+          {
+            "d": "2026-11-08",
+            "opp": "Santa Clara",
+            "v": "E",
+            "gf": 2,
+            "ga": 1,
+            "r": "V"
+          },
+          {
+            "d": "2026-11-02",
+            "opp": "Guimaraes",
+            "v": "D",
+            "gf": 0,
+            "ga": 0,
+            "r": "N"
+          },
+          {
+            "d": "2026-10-24",
+            "opp": "Porto",
+            "v": "D",
+            "gf": 0,
+            "ga": 1,
+            "r": "D"
+          }
+        ],
+        "away_recent": [],
+        "h2h": [],
+        "intel": {
+          "home_elo": 1660,
+          "away_elo": null,
+          "home_ppm": 1.4,
+          "away_ppm": null
+        }
+      },
+      "history_quality": "partial",
+      "data_quality": "partial",
       "overall_quality": "partial_or_missing"
     },
     {
