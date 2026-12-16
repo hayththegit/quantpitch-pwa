@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-16T03:30:35Z",
+  "updated_at": "2026-12-16T10:05:05Z",
   "data_provenance": {
     "standings_and_leaders": "ESPN public feeds",
     "elo_primary": "ClubElo",
@@ -8014,23 +8014,72 @@
       "league": "Scottish Premiership",
       "elo": 1661.9,
       "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
+      "form": [
+        "N",
+        "D",
+        "N",
+        "D",
+        "V"
+      ],
+      "played": 56,
+      "has_history": true,
+      "gf_pg": 1.32,
+      "ga_pg": 1.45,
+      "over25_pct": 40,
+      "btts_pct": 60,
+      "split_goals": {
+        "gf": 29,
+        "ga": 38,
+        "m": 27
+      },
+      "recent": [
+        {
+          "d": "2026-12-12",
+          "opp": "Aberdeen",
+          "v": "D",
+          "gf": 0,
+          "ga": 0,
+          "r": "N"
+        },
+        {
+          "d": "2026-12-05",
+          "opp": "Dundee",
+          "v": "E",
+          "gf": 0,
+          "ga": 1,
+          "r": "D"
+        },
+        {
+          "d": "2026-12-02",
+          "opp": "Motherwell",
+          "v": "D",
+          "gf": 1,
+          "ga": 1,
+          "r": "N"
+        },
+        {
+          "d": "2026-11-28",
+          "opp": "Rangers",
+          "v": "E",
+          "gf": 1,
+          "ga": 2,
+          "r": "D"
+        },
+        {
+          "d": "2026-11-21",
+          "opp": "St Johnstone",
+          "v": "D",
+          "gf": 2,
+          "ga": 1,
+          "r": "V"
+        }
+      ],
       "rank": 4,
       "table_played": 18,
       "points": 26,
       "gd": 5,
       "elo_source": "csv_history_estimate",
-      "quality_flags": [
-        "match_history_missing"
-      ],
+      "quality_flags": [],
       "data_provenance": {
         "elo": {
           "source": "csv_history_estimate",
@@ -8845,23 +8894,72 @@
       "league": "La Liga",
       "elo": 1653.0,
       "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
+      "form": [
+        "N",
+        "D",
+        "V",
+        "V",
+        "V"
+      ],
+      "played": 16,
+      "has_history": true,
+      "gf_pg": 1.56,
+      "ga_pg": 2.25,
+      "over25_pct": 80,
+      "btts_pct": 100,
+      "split_goals": {
+        "gf": 10,
+        "ga": 21,
+        "m": 8
+      },
+      "recent": [
+        {
+          "d": "2026-12-12",
+          "opp": "Betis",
+          "v": "E",
+          "gf": 1,
+          "ga": 1,
+          "r": "N"
+        },
+        {
+          "d": "2026-12-05",
+          "opp": "La Coruna",
+          "v": "D",
+          "gf": 1,
+          "ga": 2,
+          "r": "D"
+        },
+        {
+          "d": "2026-11-27",
+          "opp": "Levante",
+          "v": "E",
+          "gf": 3,
+          "ga": 1,
+          "r": "V"
+        },
+        {
+          "d": "2026-11-22",
+          "opp": "Sociedad",
+          "v": "D",
+          "gf": 3,
+          "ga": 2,
+          "r": "V"
+        },
+        {
+          "d": "2026-11-07",
+          "opp": "Malaga",
+          "v": "E",
+          "gf": 2,
+          "ga": 1,
+          "r": "V"
+        }
+      ],
       "rank": 10,
       "table_played": 16,
       "points": 21,
       "gd": -11,
       "elo_source": "csv_history_estimate",
-      "quality_flags": [
-        "match_history_missing"
-      ],
+      "quality_flags": [],
       "data_provenance": {
         "elo": {
           "source": "csv_history_estimate",
@@ -9547,23 +9645,72 @@
       "league": "Scottish Premiership",
       "elo": 1648.2,
       "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
+      "form": [
+        "D",
+        "V",
+        "D",
+        "V",
+        "D"
+      ],
+      "played": 93,
+      "has_history": true,
+      "gf_pg": 1.51,
+      "ga_pg": 1.31,
+      "over25_pct": 100,
+      "btts_pct": 60,
+      "split_goals": {
+        "gf": 79,
+        "ga": 60,
+        "m": 47
+      },
+      "recent": [
+        {
+          "d": "2026-12-07",
+          "opp": "Rangers",
+          "v": "D",
+          "gf": 1,
+          "ga": 2,
+          "r": "D"
+        },
+        {
+          "d": "2026-12-02",
+          "opp": "Kilmarnock",
+          "v": "E",
+          "gf": 2,
+          "ga": 1,
+          "r": "V"
+        },
+        {
+          "d": "2026-11-28",
+          "opp": "Motherwell",
+          "v": "E",
+          "gf": 0,
+          "ga": 3,
+          "r": "D"
+        },
+        {
+          "d": "2026-11-24",
+          "opp": "Dundee",
+          "v": "D",
+          "gf": 2,
+          "ga": 1,
+          "r": "V"
+        },
+        {
+          "d": "2026-11-21",
+          "opp": "Dundee United",
+          "v": "D",
+          "gf": 0,
+          "ga": 4,
+          "r": "D"
+        }
+      ],
       "rank": 12,
       "table_played": 17,
       "points": 17,
       "gd": -8,
       "elo_source": "csv_history_estimate",
-      "quality_flags": [
-        "match_history_missing"
-      ],
+      "quality_flags": [],
       "data_provenance": {
         "elo": {
           "source": "csv_history_estimate",
@@ -10106,23 +10253,72 @@
       "league": "Scottish Premiership",
       "elo": 1644.3,
       "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
+      "form": [
+        "D",
+        "D",
+        "N",
+        "V",
+        "D"
+      ],
+      "played": 94,
+      "has_history": true,
+      "gf_pg": 1.33,
+      "ga_pg": 1.35,
+      "over25_pct": 60,
+      "btts_pct": 40,
+      "split_goals": {
+        "gf": 67,
+        "ga": 51,
+        "m": 46
+      },
+      "recent": [
+        {
+          "d": "2026-12-13",
+          "opp": "Hearts",
+          "v": "E",
+          "gf": 0,
+          "ga": 3,
+          "r": "D"
+        },
+        {
+          "d": "2026-12-05",
+          "opp": "Kilmarnock",
+          "v": "D",
+          "gf": 0,
+          "ga": 1,
+          "r": "D"
+        },
+        {
+          "d": "2026-12-02",
+          "opp": "Falkirk",
+          "v": "E",
+          "gf": 1,
+          "ga": 1,
+          "r": "N"
+        },
+        {
+          "d": "2026-11-28",
+          "opp": "Hibernian",
+          "v": "D",
+          "gf": 3,
+          "ga": 0,
+          "r": "V"
+        },
+        {
+          "d": "2026-11-21",
+          "opp": "Rangers",
+          "v": "D",
+          "gf": 1,
+          "ga": 2,
+          "r": "D"
+        }
+      ],
       "rank": 11,
       "table_played": 18,
       "points": 17,
       "gd": -8,
       "elo_source": "csv_history_estimate",
-      "quality_flags": [
-        "match_history_missing"
-      ],
+      "quality_flags": [],
       "data_provenance": {
         "elo": {
           "source": "csv_history_estimate",
@@ -10872,23 +11068,72 @@
       "league": "Scottish Premiership",
       "elo": 1640.2,
       "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
+      "form": [
+        "D",
+        "V",
+        "D",
+        "D",
+        "V"
+      ],
+      "played": 93,
+      "has_history": true,
+      "gf_pg": 1.28,
+      "ga_pg": 1.55,
+      "over25_pct": 80,
+      "btts_pct": 40,
+      "split_goals": {
+        "gf": 56,
+        "ga": 65,
+        "m": 46
+      },
+      "recent": [
+        {
+          "d": "2026-12-12",
+          "opp": "St Mirren",
+          "v": "D",
+          "gf": 0,
+          "ga": 2,
+          "r": "D"
+        },
+        {
+          "d": "2026-12-05",
+          "opp": "Aberdeen",
+          "v": "E",
+          "gf": 2,
+          "ga": 1,
+          "r": "V"
+        },
+        {
+          "d": "2026-12-02",
+          "opp": "Rangers",
+          "v": "E",
+          "gf": 0,
+          "ga": 3,
+          "r": "D"
+        },
+        {
+          "d": "2026-11-28",
+          "opp": "St Johnstone",
+          "v": "D",
+          "gf": 2,
+          "ga": 7,
+          "r": "D"
+        },
+        {
+          "d": "2026-11-21",
+          "opp": "Hibernian",
+          "v": "E",
+          "gf": 4,
+          "ga": 0,
+          "r": "V"
+        }
+      ],
       "rank": 5,
       "table_played": 17,
       "points": 23,
       "gd": -5,
       "elo_source": "csv_history_estimate",
-      "quality_flags": [
-        "match_history_missing"
-      ],
+      "quality_flags": [],
       "data_provenance": {
         "elo": {
           "source": "csv_history_estimate",
@@ -14888,23 +15133,72 @@
       "league": "Scottish Premiership",
       "elo": 1592.3,
       "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
+      "form": [
+        "V",
+        "V",
+        "D",
+        "V",
+        "D"
+      ],
+      "played": 94,
+      "has_history": true,
+      "gf_pg": 1.27,
+      "ga_pg": 1.8,
+      "over25_pct": 80,
+      "btts_pct": 80,
+      "split_goals": {
+        "gf": 51,
+        "ga": 99,
+        "m": 47
+      },
+      "recent": [
+        {
+          "d": "2026-12-12",
+          "opp": "Dundee",
+          "v": "D",
+          "gf": 3,
+          "ga": 1,
+          "r": "V"
+        },
+        {
+          "d": "2026-12-05",
+          "opp": "Motherwell",
+          "v": "E",
+          "gf": 1,
+          "ga": 0,
+          "r": "V"
+        },
+        {
+          "d": "2026-12-02",
+          "opp": "Hibernian",
+          "v": "D",
+          "gf": 1,
+          "ga": 2,
+          "r": "D"
+        },
+        {
+          "d": "2026-11-28",
+          "opp": "St Mirren",
+          "v": "E",
+          "gf": 4,
+          "ga": 1,
+          "r": "V"
+        },
+        {
+          "d": "2026-11-21",
+          "opp": "Aberdeen",
+          "v": "D",
+          "gf": 2,
+          "ga": 4,
+          "r": "D"
+        }
+      ],
       "rank": 10,
       "table_played": 18,
       "points": 18,
       "gd": -13,
       "elo_source": "csv_history_estimate",
-      "quality_flags": [
-        "match_history_missing"
-      ],
+      "quality_flags": [],
       "data_provenance": {
         "elo": {
           "source": "csv_history_estimate",
@@ -14948,23 +15242,72 @@
       "league": "Scottish Premiership",
       "elo": 1591.0,
       "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
+      "form": [
+        "D",
+        "V",
+        "D",
+        "D",
+        "D"
+      ],
+      "played": 94,
+      "has_history": true,
+      "gf_pg": 1.29,
+      "ga_pg": 1.82,
+      "over25_pct": 60,
+      "btts_pct": 60,
+      "split_goals": {
+        "gf": 43,
+        "ga": 86,
+        "m": 47
+      },
+      "recent": [
+        {
+          "d": "2026-12-12",
+          "opp": "Kilmarnock",
+          "v": "E",
+          "gf": 1,
+          "ga": 3,
+          "r": "D"
+        },
+        {
+          "d": "2026-12-05",
+          "opp": "Falkirk",
+          "v": "D",
+          "gf": 1,
+          "ga": 0,
+          "r": "V"
+        },
+        {
+          "d": "2026-12-02",
+          "opp": "Celtic",
+          "v": "D",
+          "gf": 1,
+          "ga": 3,
+          "r": "D"
+        },
+        {
+          "d": "2026-11-28",
+          "opp": "Aberdeen",
+          "v": "E",
+          "gf": 0,
+          "ga": 2,
+          "r": "D"
+        },
+        {
+          "d": "2026-11-24",
+          "opp": "Hibernian",
+          "v": "E",
+          "gf": 1,
+          "ga": 2,
+          "r": "D"
+        }
+      ],
       "rank": 7,
       "table_played": 18,
       "points": 20,
       "gd": -11,
       "elo_source": "csv_history_estimate",
-      "quality_flags": [
-        "match_history_missing"
-      ],
+      "quality_flags": [],
       "data_provenance": {
         "elo": {
           "source": "csv_history_estimate",
@@ -15571,23 +15914,72 @@
       "league": "Scottish Premiership",
       "elo": 1580.0,
       "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
+      "form": [
+        "V",
+        "D",
+        "V",
+        "D",
+        "D"
+      ],
+      "played": 94,
+      "has_history": true,
+      "gf_pg": 1.1,
+      "ga_pg": 1.6,
+      "over25_pct": 80,
+      "btts_pct": 60,
+      "split_goals": {
+        "gf": 50,
+        "ga": 70,
+        "m": 48
+      },
+      "recent": [
+        {
+          "d": "2026-12-12",
+          "opp": "Dundee United",
+          "v": "E",
+          "gf": 2,
+          "ga": 0,
+          "r": "V"
+        },
+        {
+          "d": "2026-12-05",
+          "opp": "Hearts",
+          "v": "D",
+          "gf": 0,
+          "ga": 5,
+          "r": "D"
+        },
+        {
+          "d": "2026-12-02",
+          "opp": "St Johnstone",
+          "v": "E",
+          "gf": 4,
+          "ga": 1,
+          "r": "V"
+        },
+        {
+          "d": "2026-11-28",
+          "opp": "Kilmarnock",
+          "v": "D",
+          "gf": 1,
+          "ga": 4,
+          "r": "D"
+        },
+        {
+          "d": "2026-11-21",
+          "opp": "Celtic",
+          "v": "E",
+          "gf": 1,
+          "ga": 4,
+          "r": "D"
+        }
+      ],
       "rank": 8,
       "table_played": 18,
       "points": 20,
       "gd": -16,
       "elo_source": "csv_history_estimate",
-      "quality_flags": [
-        "match_history_missing"
-      ],
+      "quality_flags": [],
       "data_provenance": {
         "elo": {
           "source": "csv_history_estimate",
@@ -15710,23 +16102,72 @@
       "league": "Scottish Premiership",
       "elo": 1578.7,
       "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
+      "form": [
+        "D",
+        "D",
+        "V",
+        "D",
+        "V"
+      ],
+      "played": 55,
+      "has_history": true,
+      "gf_pg": 1.18,
+      "ga_pg": 1.84,
+      "over25_pct": 100,
+      "btts_pct": 100,
+      "split_goals": {
+        "gf": 33,
+        "ga": 57,
+        "m": 28
+      },
+      "recent": [
+        {
+          "d": "2026-12-05",
+          "opp": "Celtic",
+          "v": "E",
+          "gf": 1,
+          "ga": 5,
+          "r": "D"
+        },
+        {
+          "d": "2026-12-02",
+          "opp": "St Mirren",
+          "v": "D",
+          "gf": 1,
+          "ga": 4,
+          "r": "D"
+        },
+        {
+          "d": "2026-11-28",
+          "opp": "Dundee United",
+          "v": "E",
+          "gf": 7,
+          "ga": 2,
+          "r": "V"
+        },
+        {
+          "d": "2026-11-21",
+          "opp": "Falkirk",
+          "v": "E",
+          "gf": 1,
+          "ga": 2,
+          "r": "D"
+        },
+        {
+          "d": "2026-11-07",
+          "opp": "Dundee",
+          "v": "D",
+          "gf": 2,
+          "ga": 1,
+          "r": "V"
+        }
+      ],
       "rank": 6,
       "table_played": 17,
       "points": 20,
       "gd": -6,
       "elo_source": "csv_history_estimate",
-      "quality_flags": [
-        "match_history_missing"
-      ],
+      "quality_flags": [],
       "data_provenance": {
         "elo": {
           "source": "csv_history_estimate",
