@@ -50,7 +50,8 @@ class MatchDataProvenanceTests(unittest.TestCase):
             }
         }
         html = "teamsData = JSON.parse('" + json.dumps(teams, separators=(",", ":")) + "')"
-        with patch.object(fetch_xg, "http_get_text", return_value=html):
+        with patch.object(fetch_xg, "_understat_teams_from_api", return_value=(None, "api")), \
+                patch.object(fetch_xg, "http_get_text", return_value=html):
             pool = fetch_xg.fetch_understat_pool("Premier League")
 
         self.assertEqual(pool["alpha"]["home_xg"], 1.3)
