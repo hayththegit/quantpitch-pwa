@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-22T03:41:30Z",
+  "updated_at": "2026-12-22T15:35:47Z",
   "data_provenance": {
     "standings_and_leaders": "ESPN public feeds",
     "elo_primary": "ClubElo",
@@ -3585,23 +3585,72 @@
       "league": "Liga Portugal",
       "elo": 1728.9,
       "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
+      "form": [
+        "D",
+        "V",
+        "N",
+        "V",
+        "V"
+      ],
+      "played": 82,
+      "has_history": true,
+      "gf_pg": 1.68,
+      "ga_pg": 1.01,
+      "over25_pct": 60,
+      "btts_pct": 60,
+      "split_goals": {
+        "gf": 77,
+        "ga": 44,
+        "m": 40
+      },
+      "recent": [
+        {
+          "d": "2026-12-14",
+          "opp": "Benfica",
+          "v": "E",
+          "gf": 2,
+          "ga": 3,
+          "r": "D"
+        },
+        {
+          "d": "2026-12-05",
+          "opp": "Arouca",
+          "v": "D",
+          "gf": 3,
+          "ga": 2,
+          "r": "V"
+        },
+        {
+          "d": "2026-11-30",
+          "opp": "Casa Pia",
+          "v": "E",
+          "gf": 1,
+          "ga": 1,
+          "r": "N"
+        },
+        {
+          "d": "2026-11-08",
+          "opp": "Rio Ave",
+          "v": "E",
+          "gf": 1,
+          "ga": 0,
+          "r": "V"
+        },
+        {
+          "d": "2026-11-01",
+          "opp": "Famalicao",
+          "v": "D",
+          "gf": 3,
+          "ga": 0,
+          "r": "V"
+        }
+      ],
       "rank": 7,
       "table_played": 14,
       "points": 21,
       "gd": 2,
       "elo_source": "csv_history_estimate",
-      "quality_flags": [
-        "match_history_missing"
-      ],
+      "quality_flags": [],
       "data_provenance": {
         "elo": {
           "source": "csv_history_estimate",
@@ -15238,23 +15287,72 @@
       "league": "Liga Portugal",
       "elo": 1570.3,
       "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
+      "form": [
+        "V",
+        "N",
+        "D",
+        "D",
+        "D"
+      ],
+      "played": 81,
+      "has_history": true,
+      "gf_pg": 1.36,
+      "ga_pg": 1.64,
+      "over25_pct": 60,
+      "btts_pct": 40,
+      "split_goals": {
+        "gf": 53,
+        "ga": 76,
+        "m": 40
+      },
+      "recent": [
+        {
+          "d": "2026-12-12",
+          "opp": "Santa Clara",
+          "v": "D",
+          "gf": 2,
+          "ga": 0,
+          "r": "V"
+        },
+        {
+          "d": "2026-12-06",
+          "opp": "Guimaraes",
+          "v": "D",
+          "gf": 0,
+          "ga": 0,
+          "r": "N"
+        },
+        {
+          "d": "2026-11-29",
+          "opp": "Gil Vicente",
+          "v": "E",
+          "gf": 1,
+          "ga": 4,
+          "r": "D"
+        },
+        {
+          "d": "2026-10-31",
+          "opp": "Porto",
+          "v": "E",
+          "gf": 0,
+          "ga": 4,
+          "r": "D"
+        },
+        {
+          "d": "2026-10-25",
+          "opp": "Moreirense",
+          "v": "D",
+          "gf": 1,
+          "ga": 3,
+          "r": "D"
+        }
+      ],
       "rank": 18,
       "table_played": 13,
       "points": 6,
       "gd": -15,
       "elo_source": "csv_history_estimate",
-      "quality_flags": [
-        "match_history_missing"
-      ],
+      "quality_flags": [],
       "data_provenance": {
         "elo": {
           "source": "csv_history_estimate",
@@ -20308,7 +20406,11 @@
       "ga_pg": null,
       "over25_pct": null,
       "btts_pct": null,
-      "split_goals": {},
+      "split_goals": {
+        "gf": 0,
+        "ga": 0,
+        "m": 0
+      },
       "recent": [],
       "rank": 3,
       "table_played": 14,
@@ -20882,12 +20984,17 @@
         {
           "player": "Nicolas Jackson",
           "team": "Aston Villa",
-          "value": "Matches: 14, Goals: 9"
+          "value": "Matches: 15, Goals: 9"
         },
         {
           "player": "Harvey Barnes",
           "team": "Newcastle United",
           "value": "Matches: 16, Goals: 8"
+        },
+        {
+          "player": "Alysson",
+          "team": "Aston Villa",
+          "value": "Matches: 15, Goals: 8"
         },
         {
           "player": "Thierno Barry",
@@ -20903,14 +21010,14 @@
           "player": "Alexander Isak",
           "team": "Liverpool",
           "value": "Matches: 15, Goals: 7"
-        },
-        {
-          "player": "Oliver McBurnie",
-          "team": "Hull City",
-          "value": "Matches: 14, Goals: 7"
         }
       ],
       "top_assists": [
+        {
+          "player": "Johan Manzambi",
+          "team": "Aston Villa",
+          "value": "Matches: 13, Assists: 7"
+        },
         {
           "player": "Florian Wirtz",
           "team": "Liverpool",
@@ -20932,24 +21039,19 @@
           "value": "Matches: 16, Assists: 5"
         },
         {
-          "player": "Josko Gvardiol",
-          "team": "Manchester City",
-          "value": "Matches: 16, Assists: 5"
-        },
-        {
           "player": "John McGinn",
           "team": "Aston Villa",
-          "value": "Matches: 15, Assists: 5"
+          "value": "Matches: 16, Assists: 5"
         },
         {
           "player": "Pedro Neto",
           "team": "Chelsea",
-          "value": "Matches: 15, Assists: 5"
+          "value": "Matches: 16, Assists: 5"
         },
         {
-          "player": "Bradley Barcola",
-          "team": "Liverpool",
-          "value": "Matches: 13, Assists: 5"
+          "player": "Josko Gvardiol",
+          "team": "Manchester City",
+          "value": "Matches: 16, Assists: 5"
         }
       ],
       "data_provenance": {
@@ -22356,7 +22458,7 @@
         {
           "player": "Vangelis Pavlidis",
           "team": "Benfica",
-          "value": "Matches: 14, Goals: 16"
+          "value": "Matches: 15, Goals: 18"
         },
         {
           "player": "Luis Suárez",
@@ -22364,29 +22466,29 @@
           "value": "Matches: 14, Goals: 9"
         },
         {
+          "player": "Gianluca Prestianni",
+          "team": "Benfica",
+          "value": "Matches: 15, Goals: 8"
+        },
+        {
+          "player": "Georgios Koutsias",
+          "team": "FC Famalicao",
+          "value": "Matches: 15, Goals: 8"
+        },
+        {
           "player": "Barbero",
           "team": "Arouca",
           "value": "Matches: 15, Goals: 8"
         },
         {
-          "player": "Gianluca Prestianni",
-          "team": "Benfica",
-          "value": "Matches: 14, Goals: 8"
-        },
-        {
-          "player": "Georgios Koutsias",
-          "team": "FC Famalicao",
-          "value": "Matches: 14, Goals: 8"
+          "player": "Borja Sainz",
+          "team": "FC Porto",
+          "value": "Matches: 15, Goals: 8"
         },
         {
           "player": "Gabri Veiga",
           "team": "FC Porto",
-          "value": "Matches: 14, Goals: 7"
-        },
-        {
-          "player": "Borja Sainz",
-          "team": "FC Porto",
-          "value": "Matches: 14, Goals: 7"
+          "value": "Matches: 15, Goals: 7"
         },
         {
           "player": "Leandro Antonetti",
@@ -22398,7 +22500,7 @@
         {
           "player": "Pepê",
           "team": "FC Porto",
-          "value": "Matches: 14, Assists: 7"
+          "value": "Matches: 15, Assists: 8"
         },
         {
           "player": "Näis Djouahra",
@@ -22411,28 +22513,28 @@
           "value": "Matches: 12, Assists: 6"
         },
         {
+          "player": "Vangelis Pavlidis",
+          "team": "Benfica",
+          "value": "Matches: 15, Assists: 5"
+        },
+        {
+          "player": "Gabri Veiga",
+          "team": "FC Porto",
+          "value": "Matches: 15, Assists: 5"
+        },
+        {
           "player": "Andreas Schjelderup",
           "team": "Benfica",
-          "value": "Matches: 14, Assists: 5"
+          "value": "Matches: 15, Assists: 5"
         },
         {
           "player": "Gianluca Prestianni",
           "team": "Benfica",
-          "value": "Matches: 14, Assists: 4"
-        },
-        {
-          "player": "Vangelis Pavlidis",
-          "team": "Benfica",
-          "value": "Matches: 14, Assists: 4"
+          "value": "Matches: 15, Assists: 4"
         },
         {
           "player": "Murilo",
           "team": "Gil Vicente",
-          "value": "Matches: 14, Assists: 4"
-        },
-        {
-          "player": "Iván Fresneda",
-          "team": "Sporting CP",
           "value": "Matches: 14, Assists: 4"
         }
       ],
@@ -23334,7 +23436,7 @@
         {
           "player": "Mohamed Salah",
           "team": "Trabzonspor",
-          "value": "Matches: 15, Goals: 11"
+          "value": "Matches: 16, Goals: 11"
         },
         {
           "player": "Mason Greenwood",
@@ -23975,7 +24077,7 @@
           "value": "Matches: 16, Assists: 5"
         },
         {
-          "player": "Julián Palacios",
+          "player": "Julián Palacio",
           "team": "Unión (Santa Fe)",
           "value": "Matches: 15, Assists: 5"
         },
