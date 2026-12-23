@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-23T03:04:20Z",
+  "updated_at": "2026-12-23T15:32:19Z",
   "data_provenance": {
     "standings_and_leaders": "ESPN public feeds",
     "elo_primary": "ClubElo",
@@ -8,13 +8,13 @@
     "missing_values": "Null when no supported source or sufficient sample is available"
   },
   "quality_summary": {
-    "clubs_total": 454,
+    "clubs_total": 455,
     "clubs_with_elo": 336,
-    "clubs_without_elo": 118,
+    "clubs_without_elo": 119,
     "elo_sources": {
       "clubelo": 0,
       "csv_history_estimate": 336,
-      "missing": 118
+      "missing": 119
     },
     "leagues_with_standings": 18
   },
@@ -482,23 +482,72 @@
       "league": "Jupiler Pro League",
       "elo": 1881.8,
       "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
+      "form": [
+        "N",
+        "V",
+        "V",
+        "V",
+        "V"
+      ],
+      "played": 95,
+      "has_history": true,
+      "gf_pg": 1.86,
+      "ga_pg": 0.68,
+      "over25_pct": 60,
+      "btts_pct": 40,
+      "split_goals": {
+        "gf": 74,
+        "ga": 39,
+        "m": 47
+      },
+      "recent": [
+        {
+          "d": "2026-12-20",
+          "opp": "Club Brugge",
+          "v": "D",
+          "gf": 2,
+          "ga": 2,
+          "r": "N"
+        },
+        {
+          "d": "2026-12-13",
+          "opp": "Mechelen",
+          "v": "E",
+          "gf": 4,
+          "ga": 0,
+          "r": "V"
+        },
+        {
+          "d": "2026-11-29",
+          "opp": "Gent",
+          "v": "D",
+          "gf": 3,
+          "ga": 1,
+          "r": "V"
+        },
+        {
+          "d": "2026-11-22",
+          "opp": "Kortrijk",
+          "v": "E",
+          "gf": 1,
+          "ga": 0,
+          "r": "V"
+        },
+        {
+          "d": "2026-11-08",
+          "opp": "Genk",
+          "v": "D",
+          "gf": 1,
+          "ga": 0,
+          "r": "V"
+        }
+      ],
       "rank": 1,
       "table_played": 15,
       "points": 39,
       "gd": 30,
       "elo_source": "csv_history_estimate",
-      "quality_flags": [
-        "match_history_missing"
-      ],
+      "quality_flags": [],
       "data_provenance": {
         "elo": {
           "source": "csv_history_estimate",
@@ -809,23 +858,72 @@
       "league": "Jupiler Pro League",
       "elo": 1858.3,
       "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
+      "form": [
+        "N",
+        "V",
+        "D",
+        "V",
+        "N"
+      ],
+      "played": 95,
+      "has_history": true,
+      "gf_pg": 2.25,
+      "ga_pg": 1.08,
+      "over25_pct": 80,
+      "btts_pct": 100,
+      "split_goals": {
+        "gf": 118,
+        "ga": 48,
+        "m": 47
+      },
+      "recent": [
+        {
+          "d": "2026-12-20",
+          "opp": "St. Gilloise",
+          "v": "E",
+          "gf": 2,
+          "ga": 2,
+          "r": "N"
+        },
+        {
+          "d": "2026-12-13",
+          "opp": "Westerlo",
+          "v": "D",
+          "gf": 2,
+          "ga": 1,
+          "r": "V"
+        },
+        {
+          "d": "2026-11-29",
+          "opp": "Standard",
+          "v": "E",
+          "gf": 1,
+          "ga": 3,
+          "r": "D"
+        },
+        {
+          "d": "2026-11-21",
+          "opp": "Mechelen",
+          "v": "E",
+          "gf": 5,
+          "ga": 1,
+          "r": "V"
+        },
+        {
+          "d": "2026-11-08",
+          "opp": "Anderlecht",
+          "v": "D",
+          "gf": 1,
+          "ga": 1,
+          "r": "N"
+        }
+      ],
       "rank": 2,
       "table_played": 15,
       "points": 35,
       "gd": 21,
       "elo_source": "csv_history_estimate",
-      "quality_flags": [
-        "match_history_missing"
-      ],
+      "quality_flags": [],
       "data_provenance": {
         "elo": {
           "source": "csv_history_estimate",
@@ -839,23 +937,72 @@
       "league": "Scottish Premiership",
       "elo": 1852.7,
       "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
+      "form": [
+        "V",
+        "V",
+        "V",
+        "D",
+        "V"
+      ],
+      "played": 94,
+      "has_history": true,
+      "gf_pg": 2.44,
+      "ga_pg": 0.88,
+      "over25_pct": 100,
+      "btts_pct": 80,
+      "split_goals": {
+        "gf": 130,
+        "ga": 31,
+        "m": 47
+      },
+      "recent": [
+        {
+          "d": "2026-12-20",
+          "opp": "Aberdeen",
+          "v": "E",
+          "gf": 3,
+          "ga": 0,
+          "r": "V"
+        },
+        {
+          "d": "2026-12-05",
+          "opp": "St Johnstone",
+          "v": "D",
+          "gf": 5,
+          "ga": 1,
+          "r": "V"
+        },
+        {
+          "d": "2026-12-02",
+          "opp": "Dundee",
+          "v": "E",
+          "gf": 3,
+          "ga": 1,
+          "r": "V"
+        },
+        {
+          "d": "2026-11-29",
+          "opp": "Hearts",
+          "v": "E",
+          "gf": 1,
+          "ga": 3,
+          "r": "D"
+        },
+        {
+          "d": "2026-11-21",
+          "opp": "St Mirren",
+          "v": "D",
+          "gf": 4,
+          "ga": 1,
+          "r": "V"
+        }
+      ],
       "rank": 2,
       "table_played": 18,
       "points": 43,
       "gd": 28,
       "elo_source": "csv_history_estimate",
-      "quality_flags": [
-        "match_history_missing"
-      ],
+      "quality_flags": [],
       "data_provenance": {
         "elo": {
           "source": "csv_history_estimate",
@@ -869,23 +1016,72 @@
       "league": "Scottish Premiership",
       "elo": 1844.8,
       "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
+      "form": [
+        "V",
+        "V",
+        "V",
+        "V",
+        "V"
+      ],
+      "played": 94,
+      "has_history": true,
+      "gf_pg": 2.05,
+      "ga_pg": 1.05,
+      "over25_pct": 100,
+      "btts_pct": 80,
+      "split_goals": {
+        "gf": 88,
+        "ga": 59,
+        "m": 47
+      },
+      "recent": [
+        {
+          "d": "2026-12-20",
+          "opp": "Hearts",
+          "v": "D",
+          "gf": 4,
+          "ga": 1,
+          "r": "V"
+        },
+        {
+          "d": "2026-12-07",
+          "opp": "Hibernian",
+          "v": "E",
+          "gf": 2,
+          "ga": 1,
+          "r": "V"
+        },
+        {
+          "d": "2026-12-02",
+          "opp": "Dundee United",
+          "v": "D",
+          "gf": 3,
+          "ga": 0,
+          "r": "V"
+        },
+        {
+          "d": "2026-11-28",
+          "opp": "Falkirk",
+          "v": "D",
+          "gf": 2,
+          "ga": 1,
+          "r": "V"
+        },
+        {
+          "d": "2026-11-24",
+          "opp": "Aberdeen",
+          "v": "D",
+          "gf": 3,
+          "ga": 2,
+          "r": "V"
+        }
+      ],
       "rank": 1,
       "table_played": 18,
       "points": 45,
       "gd": 22,
       "elo_source": "csv_history_estimate",
-      "quality_flags": [
-        "match_history_missing"
-      ],
+      "quality_flags": [],
       "data_provenance": {
         "elo": {
           "source": "csv_history_estimate",
@@ -2593,23 +2789,72 @@
       "league": "Ligue 1",
       "elo": 1745.4,
       "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
+      "form": [
+        "V",
+        "V",
+        "V",
+        "D",
+        "V"
+      ],
+      "played": 82,
+      "has_history": true,
+      "gf_pg": 2.02,
+      "ga_pg": 1.34,
+      "over25_pct": 60,
+      "btts_pct": 60,
+      "split_goals": {
+        "gf": 68,
+        "ga": 56,
+        "m": 41
+      },
+      "recent": [
+        {
+          "d": "2026-12-13",
+          "opp": "Lyon",
+          "v": "E",
+          "gf": 2,
+          "ga": 1,
+          "r": "V"
+        },
+        {
+          "d": "2026-12-06",
+          "opp": "Nice",
+          "v": "D",
+          "gf": 1,
+          "ga": 0,
+          "r": "V"
+        },
+        {
+          "d": "2026-11-29",
+          "opp": "Auxerre",
+          "v": "E",
+          "gf": 2,
+          "ga": 0,
+          "r": "V"
+        },
+        {
+          "d": "2026-11-22",
+          "opp": "Le Mans",
+          "v": "D",
+          "gf": 2,
+          "ga": 3,
+          "r": "D"
+        },
+        {
+          "d": "2026-11-08",
+          "opp": "Lens",
+          "v": "E",
+          "gf": 2,
+          "ga": 1,
+          "r": "V"
+        }
+      ],
       "rank": 2,
       "table_played": 14,
       "points": 27,
       "gd": 11,
       "elo_source": "csv_history_estimate",
-      "quality_flags": [
-        "match_history_missing"
-      ],
+      "quality_flags": [],
       "data_provenance": {
         "elo": {
           "source": "csv_history_estimate",
@@ -6534,23 +6779,72 @@
       "league": "Jupiler Pro League",
       "elo": 1681.6,
       "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
+      "form": [
+        "D",
+        "D",
+        "N",
+        "N",
+        "V"
+      ],
+      "played": 95,
+      "has_history": true,
+      "gf_pg": 1.42,
+      "ga_pg": 1.23,
+      "over25_pct": 80,
+      "btts_pct": 60,
+      "split_goals": {
+        "gf": 58,
+        "ga": 61,
+        "m": 47
+      },
+      "recent": [
+        {
+          "d": "2026-12-19",
+          "opp": "Genk",
+          "v": "D",
+          "gf": 2,
+          "ga": 3,
+          "r": "D"
+        },
+        {
+          "d": "2026-12-13",
+          "opp": "Anderlecht",
+          "v": "E",
+          "gf": 0,
+          "ga": 3,
+          "r": "D"
+        },
+        {
+          "d": "2026-11-28",
+          "opp": "Beveren",
+          "v": "D",
+          "gf": 0,
+          "ga": 0,
+          "r": "N"
+        },
+        {
+          "d": "2026-11-21",
+          "opp": "St Truiden",
+          "v": "D",
+          "gf": 2,
+          "ga": 2,
+          "r": "N"
+        },
+        {
+          "d": "2026-11-07",
+          "opp": "Westerlo",
+          "v": "E",
+          "gf": 5,
+          "ga": 1,
+          "r": "V"
+        }
+      ],
       "rank": 5,
       "table_played": 15,
       "points": 29,
       "gd": 9,
       "elo_source": "csv_history_estimate",
-      "quality_flags": [
-        "match_history_missing"
-      ],
+      "quality_flags": [],
       "data_provenance": {
         "elo": {
           "source": "csv_history_estimate",
@@ -8244,23 +8538,72 @@
       "league": "Scottish Premiership",
       "elo": 1661.1,
       "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
+      "form": [
+        "N",
+        "N",
+        "D",
+        "N",
+        "D"
+      ],
+      "played": 57,
+      "has_history": true,
+      "gf_pg": 1.33,
+      "ga_pg": 1.46,
+      "over25_pct": 40,
+      "btts_pct": 60,
+      "split_goals": {
+        "gf": 45,
+        "ga": 43,
+        "m": 29
+      },
+      "recent": [
+        {
+          "d": "2026-12-19",
+          "opp": "St Mirren",
+          "v": "E",
+          "gf": 2,
+          "ga": 2,
+          "r": "N"
+        },
+        {
+          "d": "2026-12-12",
+          "opp": "Aberdeen",
+          "v": "D",
+          "gf": 0,
+          "ga": 0,
+          "r": "N"
+        },
+        {
+          "d": "2026-12-05",
+          "opp": "Dundee",
+          "v": "E",
+          "gf": 0,
+          "ga": 1,
+          "r": "D"
+        },
+        {
+          "d": "2026-12-02",
+          "opp": "Motherwell",
+          "v": "D",
+          "gf": 1,
+          "ga": 1,
+          "r": "N"
+        },
+        {
+          "d": "2026-11-28",
+          "opp": "Rangers",
+          "v": "E",
+          "gf": 1,
+          "ga": 2,
+          "r": "D"
+        }
+      ],
       "rank": 4,
       "table_played": 19,
       "points": 27,
       "gd": 5,
       "elo_source": "csv_history_estimate",
-      "quality_flags": [
-        "match_history_missing"
-      ],
+      "quality_flags": [],
       "data_provenance": {
         "elo": {
           "source": "csv_history_estimate",
@@ -8883,23 +9226,72 @@
       "league": "Jupiler Pro League",
       "elo": 1653.8,
       "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
+      "form": [
+        "D",
+        "D",
+        "V",
+        "V",
+        "V"
+      ],
+      "played": 95,
+      "has_history": true,
+      "gf_pg": 1.01,
+      "ga_pg": 1.19,
+      "over25_pct": 80,
+      "btts_pct": 60,
+      "split_goals": {
+        "gf": 45,
+        "ga": 47,
+        "m": 48
+      },
+      "recent": [
+        {
+          "d": "2026-12-20",
+          "opp": "Anderlecht",
+          "v": "D",
+          "gf": 0,
+          "ga": 2,
+          "r": "D"
+        },
+        {
+          "d": "2026-12-12",
+          "opp": "Waregem",
+          "v": "E",
+          "gf": 2,
+          "ga": 4,
+          "r": "D"
+        },
+        {
+          "d": "2026-11-29",
+          "opp": "Club Brugge",
+          "v": "D",
+          "gf": 3,
+          "ga": 1,
+          "r": "V"
+        },
+        {
+          "d": "2026-11-22",
+          "opp": "Lommel SK",
+          "v": "E",
+          "gf": 2,
+          "ga": 1,
+          "r": "V"
+        },
+        {
+          "d": "2026-11-06",
+          "opp": "Beveren",
+          "v": "D",
+          "gf": 3,
+          "ga": 0,
+          "r": "V"
+        }
+      ],
       "rank": 7,
       "table_played": 15,
       "points": 21,
       "gd": 1,
       "elo_source": "csv_history_estimate",
-      "quality_flags": [
-        "match_history_missing"
-      ],
+      "quality_flags": [],
       "data_provenance": {
         "elo": {
           "source": "csv_history_estimate",
@@ -9217,23 +9609,72 @@
       "league": "Scottish Premiership",
       "elo": 1651.3,
       "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
+      "form": [
+        "V",
+        "D",
+        "D",
+        "N",
+        "V"
+      ],
+      "played": 95,
+      "has_history": true,
+      "gf_pg": 1.34,
+      "ga_pg": 1.34,
+      "over25_pct": 40,
+      "btts_pct": 20,
+      "split_goals": {
+        "gf": 58,
+        "ga": 76,
+        "m": 48
+      },
+      "recent": [
+        {
+          "d": "2026-12-19",
+          "opp": "Dundee",
+          "v": "D",
+          "gf": 2,
+          "ga": 0,
+          "r": "V"
+        },
+        {
+          "d": "2026-12-13",
+          "opp": "Hearts",
+          "v": "E",
+          "gf": 0,
+          "ga": 3,
+          "r": "D"
+        },
+        {
+          "d": "2026-12-05",
+          "opp": "Kilmarnock",
+          "v": "D",
+          "gf": 0,
+          "ga": 1,
+          "r": "D"
+        },
+        {
+          "d": "2026-12-02",
+          "opp": "Falkirk",
+          "v": "E",
+          "gf": 1,
+          "ga": 1,
+          "r": "N"
+        },
+        {
+          "d": "2026-11-28",
+          "opp": "Hibernian",
+          "v": "D",
+          "gf": 3,
+          "ga": 0,
+          "r": "V"
+        }
+      ],
       "rank": 8,
       "table_played": 19,
       "points": 20,
       "gd": -6,
       "elo_source": "csv_history_estimate",
-      "quality_flags": [
-        "match_history_missing"
-      ],
+      "quality_flags": [],
       "data_provenance": {
         "elo": {
           "source": "csv_history_estimate",
@@ -9337,23 +9778,72 @@
       "league": "Ligue 1",
       "elo": 1648.1,
       "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
+      "form": [
+        "D",
+        "D",
+        "V",
+        "V",
+        "V"
+      ],
+      "played": 82,
+      "has_history": true,
+      "gf_pg": 1.44,
+      "ga_pg": 1.6,
+      "over25_pct": 20,
+      "btts_pct": 20,
+      "split_goals": {
+        "gf": 70,
+        "ga": 51,
+        "m": 41
+      },
+      "recent": [
+        {
+          "d": "2026-12-12",
+          "opp": "Troyes",
+          "v": "D",
+          "gf": 0,
+          "ga": 1,
+          "r": "D"
+        },
+        {
+          "d": "2026-12-06",
+          "opp": "Rennes",
+          "v": "E",
+          "gf": 3,
+          "ga": 4,
+          "r": "D"
+        },
+        {
+          "d": "2026-11-27",
+          "opp": "Paris FC",
+          "v": "D",
+          "gf": 1,
+          "ga": 0,
+          "r": "V"
+        },
+        {
+          "d": "2026-11-21",
+          "opp": "Strasbourg",
+          "v": "E",
+          "gf": 1,
+          "ga": 0,
+          "r": "V"
+        },
+        {
+          "d": "2026-11-08",
+          "opp": "Lyon",
+          "v": "D",
+          "gf": 2,
+          "ga": 0,
+          "r": "V"
+        }
+      ],
       "rank": 9,
       "table_played": 14,
       "points": 21,
       "gd": 6,
       "elo_source": "csv_history_estimate",
-      "quality_flags": [
-        "match_history_missing"
-      ],
+      "quality_flags": [],
       "data_provenance": {
         "elo": {
           "source": "csv_history_estimate",
@@ -9521,23 +10011,72 @@
       "league": "Scottish Premiership",
       "elo": 1647.3,
       "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
+      "form": [
+        "V",
+        "D",
+        "V",
+        "D",
+        "D"
+      ],
+      "played": 94,
+      "has_history": true,
+      "gf_pg": 1.28,
+      "ga_pg": 1.53,
+      "over25_pct": 60,
+      "btts_pct": 40,
+      "split_goals": {
+        "gf": 63,
+        "ga": 79,
+        "m": 47
+      },
+      "recent": [
+        {
+          "d": "2026-12-19",
+          "opp": "Kilmarnock",
+          "v": "D",
+          "gf": 1,
+          "ga": 0,
+          "r": "V"
+        },
+        {
+          "d": "2026-12-12",
+          "opp": "St Mirren",
+          "v": "D",
+          "gf": 0,
+          "ga": 2,
+          "r": "D"
+        },
+        {
+          "d": "2026-12-05",
+          "opp": "Aberdeen",
+          "v": "E",
+          "gf": 2,
+          "ga": 1,
+          "r": "V"
+        },
+        {
+          "d": "2026-12-02",
+          "opp": "Rangers",
+          "v": "E",
+          "gf": 0,
+          "ga": 3,
+          "r": "D"
+        },
+        {
+          "d": "2026-11-28",
+          "opp": "St Johnstone",
+          "v": "D",
+          "gf": 2,
+          "ga": 7,
+          "r": "D"
+        }
+      ],
       "rank": 5,
       "table_played": 18,
       "points": 26,
       "gd": -4,
       "elo_source": "csv_history_estimate",
-      "quality_flags": [
-        "match_history_missing"
-      ],
+      "quality_flags": [],
       "data_provenance": {
         "elo": {
           "source": "csv_history_estimate",
@@ -10651,23 +11190,72 @@
       "league": "Ligue 1",
       "elo": 1639.9,
       "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
+      "form": [
+        "D",
+        "D",
+        "V",
+        "D",
+        "V"
+      ],
+      "played": 82,
+      "has_history": true,
+      "gf_pg": 1.52,
+      "ga_pg": 1.46,
+      "over25_pct": 60,
+      "btts_pct": 60,
+      "split_goals": {
+        "gf": 51,
+        "ga": 67,
+        "m": 40
+      },
+      "recent": [
+        {
+          "d": "2026-12-12",
+          "opp": "Lens",
+          "v": "D",
+          "gf": 1,
+          "ga": 2,
+          "r": "D"
+        },
+        {
+          "d": "2026-12-06",
+          "opp": "Marseille",
+          "v": "E",
+          "gf": 0,
+          "ga": 1,
+          "r": "D"
+        },
+        {
+          "d": "2026-11-28",
+          "opp": "Troyes",
+          "v": "D",
+          "gf": 4,
+          "ga": 1,
+          "r": "V"
+        },
+        {
+          "d": "2026-11-21",
+          "opp": "Paris SG",
+          "v": "D",
+          "gf": 2,
+          "ga": 3,
+          "r": "D"
+        },
+        {
+          "d": "2026-11-08",
+          "opp": "Angers",
+          "v": "E",
+          "gf": 2,
+          "ga": 0,
+          "r": "V"
+        }
+      ],
       "rank": 11,
       "table_played": 14,
       "points": 20,
       "gd": 3,
       "elo_source": "csv_history_estimate",
-      "quality_flags": [
-        "match_history_missing"
-      ],
+      "quality_flags": [],
       "data_provenance": {
         "elo": {
           "source": "csv_history_estimate",
@@ -10835,23 +11423,72 @@
       "league": "Jupiler Pro League",
       "elo": 1638.2,
       "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
+      "form": [
+        "N",
+        "V",
+        "N",
+        "V",
+        "D"
+      ],
+      "played": 15,
+      "has_history": true,
+      "gf_pg": 1.2,
+      "ga_pg": 1.6,
+      "over25_pct": 40,
+      "btts_pct": 20,
+      "split_goals": {
+        "gf": 5,
+        "ga": 18,
+        "m": 7
+      },
+      "recent": [
+        {
+          "d": "2026-12-19",
+          "opp": "Mechelen",
+          "v": "D",
+          "gf": 1,
+          "ga": 1,
+          "r": "N"
+        },
+        {
+          "d": "2026-12-12",
+          "opp": "Cercle Brugge",
+          "v": "D",
+          "gf": 3,
+          "ga": 0,
+          "r": "V"
+        },
+        {
+          "d": "2026-11-28",
+          "opp": "Charleroi",
+          "v": "E",
+          "gf": 0,
+          "ga": 0,
+          "r": "N"
+        },
+        {
+          "d": "2026-11-22",
+          "opp": "Gent",
+          "v": "D",
+          "gf": 1,
+          "ga": 0,
+          "r": "V"
+        },
+        {
+          "d": "2026-11-06",
+          "opp": "Standard",
+          "v": "E",
+          "gf": 0,
+          "ga": 3,
+          "r": "D"
+        }
+      ],
       "rank": 9,
       "table_played": 15,
       "points": 18,
       "gd": -6,
       "elo_source": "csv_history_estimate",
-      "quality_flags": [
-        "match_history_missing"
-      ],
+      "quality_flags": [],
       "data_provenance": {
         "elo": {
           "source": "csv_history_estimate",
@@ -11668,23 +12305,72 @@
       "league": "Ligue 1",
       "elo": 1627.1,
       "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
+      "form": [
+        "V",
+        "D",
+        "D",
+        "V",
+        "D"
+      ],
+      "played": 14,
+      "has_history": true,
+      "gf_pg": 0.93,
+      "ga_pg": 1.71,
+      "over25_pct": 60,
+      "btts_pct": 60,
+      "split_goals": {
+        "gf": 9,
+        "ga": 14,
+        "m": 7
+      },
+      "recent": [
+        {
+          "d": "2026-12-12",
+          "opp": "Brest",
+          "v": "E",
+          "gf": 1,
+          "ga": 0,
+          "r": "V"
+        },
+        {
+          "d": "2026-12-06",
+          "opp": "Lyon",
+          "v": "D",
+          "gf": 1,
+          "ga": 2,
+          "r": "D"
+        },
+        {
+          "d": "2026-11-28",
+          "opp": "Nice",
+          "v": "E",
+          "gf": 1,
+          "ga": 4,
+          "r": "D"
+        },
+        {
+          "d": "2026-11-20",
+          "opp": "Le Havre",
+          "v": "D",
+          "gf": 3,
+          "ga": 1,
+          "r": "V"
+        },
+        {
+          "d": "2026-11-07",
+          "opp": "Paris SG",
+          "v": "E",
+          "gf": 0,
+          "ga": 1,
+          "r": "D"
+        }
+      ],
       "rank": 14,
       "table_played": 14,
       "points": 14,
       "gd": -11,
       "elo_source": "csv_history_estimate",
-      "quality_flags": [
-        "match_history_missing"
-      ],
+      "quality_flags": [],
       "data_provenance": {
         "elo": {
           "source": "csv_history_estimate",
@@ -12074,23 +12760,72 @@
       "league": "Jupiler Pro League",
       "elo": 1623.4,
       "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
+      "form": [
+        "V",
+        "D",
+        "D",
+        "D",
+        "D"
+      ],
+      "played": 95,
+      "has_history": true,
+      "gf_pg": 1.57,
+      "ga_pg": 1.67,
+      "over25_pct": 60,
+      "btts_pct": 60,
+      "split_goals": {
+        "gf": 63,
+        "ga": 79,
+        "m": 47
+      },
+      "recent": [
+        {
+          "d": "2026-12-20",
+          "opp": "Gent",
+          "v": "D",
+          "gf": 3,
+          "ga": 2,
+          "r": "V"
+        },
+        {
+          "d": "2026-12-13",
+          "opp": "Club Brugge",
+          "v": "E",
+          "gf": 1,
+          "ga": 2,
+          "r": "D"
+        },
+        {
+          "d": "2026-11-28",
+          "opp": "RAAL La Louviere",
+          "v": "D",
+          "gf": 0,
+          "ga": 2,
+          "r": "D"
+        },
+        {
+          "d": "2026-11-20",
+          "opp": "Cercle Brugge",
+          "v": "E",
+          "gf": 0,
+          "ga": 1,
+          "r": "D"
+        },
+        {
+          "d": "2026-11-07",
+          "opp": "Charleroi",
+          "v": "D",
+          "gf": 1,
+          "ga": 5,
+          "r": "D"
+        }
+      ],
       "rank": 11,
       "table_played": 15,
       "points": 17,
       "gd": -7,
       "elo_source": "csv_history_estimate",
-      "quality_flags": [
-        "match_history_missing"
-      ],
+      "quality_flags": [],
       "data_provenance": {
         "elo": {
           "source": "csv_history_estimate",
@@ -13956,23 +14691,72 @@
       "league": "Jupiler Pro League",
       "elo": 1602.8,
       "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
+      "form": [
+        "N",
+        "D",
+        "V",
+        "V",
+        "V"
+      ],
+      "played": 87,
+      "has_history": true,
+      "gf_pg": 1.3,
+      "ga_pg": 1.66,
+      "over25_pct": 60,
+      "btts_pct": 40,
+      "split_goals": {
+        "gf": 52,
+        "ga": 73,
+        "m": 43
+      },
+      "recent": [
+        {
+          "d": "2026-12-19",
+          "opp": "Waregem",
+          "v": "D",
+          "gf": 3,
+          "ga": 3,
+          "r": "N"
+        },
+        {
+          "d": "2026-12-12",
+          "opp": "Beveren",
+          "v": "E",
+          "gf": 0,
+          "ga": 3,
+          "r": "D"
+        },
+        {
+          "d": "2026-11-28",
+          "opp": "Mechelen",
+          "v": "D",
+          "gf": 3,
+          "ga": 1,
+          "r": "V"
+        },
+        {
+          "d": "2026-11-20",
+          "opp": "Westerlo",
+          "v": "D",
+          "gf": 1,
+          "ga": 0,
+          "r": "V"
+        },
+        {
+          "d": "2026-11-07",
+          "opp": "RAAL La Louviere",
+          "v": "E",
+          "gf": 1,
+          "ga": 0,
+          "r": "V"
+        }
+      ],
       "rank": 15,
       "table_played": 15,
       "points": 16,
       "gd": -8,
       "elo_source": "csv_history_estimate",
-      "quality_flags": [
-        "match_history_missing"
-      ],
+      "quality_flags": [],
       "data_provenance": {
         "elo": {
           "source": "csv_history_estimate",
@@ -15256,23 +16040,72 @@
       "league": "Scottish Premiership",
       "elo": 1585.2,
       "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
+      "form": [
+        "D",
+        "V",
+        "V",
+        "D",
+        "V"
+      ],
+      "played": 95,
+      "has_history": true,
+      "gf_pg": 1.25,
+      "ga_pg": 1.79,
+      "over25_pct": 60,
+      "btts_pct": 60,
+      "split_goals": {
+        "gf": 68,
+        "ga": 70,
+        "m": 47
+      },
+      "recent": [
+        {
+          "d": "2026-12-19",
+          "opp": "Dundee United",
+          "v": "E",
+          "gf": 0,
+          "ga": 1,
+          "r": "D"
+        },
+        {
+          "d": "2026-12-12",
+          "opp": "Dundee",
+          "v": "D",
+          "gf": 3,
+          "ga": 1,
+          "r": "V"
+        },
+        {
+          "d": "2026-12-05",
+          "opp": "Motherwell",
+          "v": "E",
+          "gf": 1,
+          "ga": 0,
+          "r": "V"
+        },
+        {
+          "d": "2026-12-02",
+          "opp": "Hibernian",
+          "v": "D",
+          "gf": 1,
+          "ga": 2,
+          "r": "D"
+        },
+        {
+          "d": "2026-11-28",
+          "opp": "St Mirren",
+          "v": "E",
+          "gf": 4,
+          "ga": 1,
+          "r": "V"
+        }
+      ],
       "rank": 12,
       "table_played": 19,
       "points": 18,
       "gd": -14,
       "elo_source": "csv_history_estimate",
-      "quality_flags": [
-        "match_history_missing"
-      ],
+      "quality_flags": [],
       "data_provenance": {
         "elo": {
           "source": "csv_history_estimate",
@@ -15316,23 +16149,72 @@
       "league": "Scottish Premiership",
       "elo": 1584.0,
       "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
+      "form": [
+        "D",
+        "D",
+        "V",
+        "D",
+        "D"
+      ],
+      "played": 95,
+      "has_history": true,
+      "gf_pg": 1.27,
+      "ga_pg": 1.82,
+      "over25_pct": 40,
+      "btts_pct": 40,
+      "split_goals": {
+        "gf": 78,
+        "ga": 85,
+        "m": 47
+      },
+      "recent": [
+        {
+          "d": "2026-12-19",
+          "opp": "Motherwell",
+          "v": "E",
+          "gf": 0,
+          "ga": 2,
+          "r": "D"
+        },
+        {
+          "d": "2026-12-12",
+          "opp": "Kilmarnock",
+          "v": "E",
+          "gf": 1,
+          "ga": 3,
+          "r": "D"
+        },
+        {
+          "d": "2026-12-05",
+          "opp": "Falkirk",
+          "v": "D",
+          "gf": 1,
+          "ga": 0,
+          "r": "V"
+        },
+        {
+          "d": "2026-12-02",
+          "opp": "Celtic",
+          "v": "D",
+          "gf": 1,
+          "ga": 3,
+          "r": "D"
+        },
+        {
+          "d": "2026-11-28",
+          "opp": "Aberdeen",
+          "v": "E",
+          "gf": 0,
+          "ga": 2,
+          "r": "D"
+        }
+      ],
       "rank": 9,
       "table_played": 19,
       "points": 20,
       "gd": -13,
       "elo_source": "csv_history_estimate",
-      "quality_flags": [
-        "match_history_missing"
-      ],
+      "quality_flags": [],
       "data_provenance": {
         "elo": {
           "source": "csv_history_estimate",
@@ -15406,23 +16288,72 @@
       "league": "Scottish Premiership",
       "elo": 1582.1,
       "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
+      "form": [
+        "N",
+        "D",
+        "D",
+        "V",
+        "D"
+      ],
+      "played": 56,
+      "has_history": true,
+      "gf_pg": 1.2,
+      "ga_pg": 1.84,
+      "over25_pct": 100,
+      "btts_pct": 100,
+      "split_goals": {
+        "gf": 32,
+        "ga": 44,
+        "m": 27
+      },
+      "recent": [
+        {
+          "d": "2026-12-19",
+          "opp": "Hibernian",
+          "v": "E",
+          "gf": 2,
+          "ga": 2,
+          "r": "N"
+        },
+        {
+          "d": "2026-12-05",
+          "opp": "Celtic",
+          "v": "E",
+          "gf": 1,
+          "ga": 5,
+          "r": "D"
+        },
+        {
+          "d": "2026-12-02",
+          "opp": "St Mirren",
+          "v": "D",
+          "gf": 1,
+          "ga": 4,
+          "r": "D"
+        },
+        {
+          "d": "2026-11-28",
+          "opp": "Dundee United",
+          "v": "E",
+          "gf": 7,
+          "ga": 2,
+          "r": "V"
+        },
+        {
+          "d": "2026-11-21",
+          "opp": "Falkirk",
+          "v": "E",
+          "gf": 1,
+          "ga": 2,
+          "r": "D"
+        }
+      ],
       "rank": 6,
       "table_played": 18,
       "points": 21,
       "gd": -6,
       "elo_source": "csv_history_estimate",
-      "quality_flags": [
-        "match_history_missing"
-      ],
+      "quality_flags": [],
       "data_provenance": {
         "elo": {
           "source": "csv_history_estimate",
@@ -15436,23 +16367,72 @@
       "league": "Scottish Premiership",
       "elo": 1580.8,
       "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
+      "form": [
+        "N",
+        "V",
+        "D",
+        "V",
+        "D"
+      ],
+      "played": 95,
+      "has_history": true,
+      "gf_pg": 1.11,
+      "ga_pg": 1.6,
+      "over25_pct": 80,
+      "btts_pct": 60,
+      "split_goals": {
+        "gf": 53,
+        "ga": 80,
+        "m": 46
+      },
+      "recent": [
+        {
+          "d": "2026-12-19",
+          "opp": "Falkirk",
+          "v": "D",
+          "gf": 2,
+          "ga": 2,
+          "r": "N"
+        },
+        {
+          "d": "2026-12-12",
+          "opp": "Dundee United",
+          "v": "E",
+          "gf": 2,
+          "ga": 0,
+          "r": "V"
+        },
+        {
+          "d": "2026-12-05",
+          "opp": "Hearts",
+          "v": "D",
+          "gf": 0,
+          "ga": 5,
+          "r": "D"
+        },
+        {
+          "d": "2026-12-02",
+          "opp": "St Johnstone",
+          "v": "E",
+          "gf": 4,
+          "ga": 1,
+          "r": "V"
+        },
+        {
+          "d": "2026-11-28",
+          "opp": "Kilmarnock",
+          "v": "D",
+          "gf": 1,
+          "ga": 4,
+          "r": "D"
+        }
+      ],
       "rank": 7,
       "table_played": 19,
       "points": 21,
       "gd": -16,
       "elo_source": "csv_history_estimate",
-      "quality_flags": [
-        "match_history_missing"
-      ],
+      "quality_flags": [],
       "data_provenance": {
         "elo": {
           "source": "csv_history_estimate",
@@ -15943,23 +16923,72 @@
       "league": "Scottish Premiership",
       "elo": 1572.0,
       "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
+      "form": [
+        "D",
+        "N",
+        "D",
+        "D",
+        "V"
+      ],
+      "played": 95,
+      "has_history": true,
+      "gf_pg": 1.16,
+      "ga_pg": 1.56,
+      "over25_pct": 60,
+      "btts_pct": 40,
+      "split_goals": {
+        "gf": 43,
+        "ga": 85,
+        "m": 47
+      },
+      "recent": [
+        {
+          "d": "2026-12-20",
+          "opp": "Celtic",
+          "v": "D",
+          "gf": 0,
+          "ga": 3,
+          "r": "D"
+        },
+        {
+          "d": "2026-12-12",
+          "opp": "Falkirk",
+          "v": "E",
+          "gf": 0,
+          "ga": 0,
+          "r": "N"
+        },
+        {
+          "d": "2026-12-05",
+          "opp": "Dundee United",
+          "v": "D",
+          "gf": 1,
+          "ga": 2,
+          "r": "D"
+        },
+        {
+          "d": "2026-12-02",
+          "opp": "Hearts",
+          "v": "E",
+          "gf": 1,
+          "ga": 4,
+          "r": "D"
+        },
+        {
+          "d": "2026-11-28",
+          "opp": "Dundee",
+          "v": "D",
+          "gf": 2,
+          "ga": 0,
+          "r": "V"
+        }
+      ],
       "rank": 11,
       "table_played": 19,
       "points": 18,
       "gd": -10,
       "elo_source": "csv_history_estimate",
-      "quality_flags": [
-        "match_history_missing"
-      ],
+      "quality_flags": [],
       "data_provenance": {
         "elo": {
           "source": "csv_history_estimate",
@@ -16236,23 +17265,72 @@
       "league": "Jupiler Pro League",
       "elo": 1566.0,
       "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
+      "form": [
+        "N",
+        "N",
+        "V",
+        "D",
+        "D"
+      ],
+      "played": 50,
+      "has_history": true,
+      "gf_pg": 1.08,
+      "ga_pg": 1.6,
+      "over25_pct": 60,
+      "btts_pct": 40,
+      "split_goals": {
+        "gf": 28,
+        "ga": 31,
+        "m": 25
+      },
+      "recent": [
+        {
+          "d": "2026-12-19",
+          "opp": "Lommel SK",
+          "v": "E",
+          "gf": 3,
+          "ga": 3,
+          "r": "N"
+        },
+        {
+          "d": "2026-12-12",
+          "opp": "Antwerp",
+          "v": "D",
+          "gf": 2,
+          "ga": 2,
+          "r": "N"
+        },
+        {
+          "d": "2026-11-28",
+          "opp": "Westerlo",
+          "v": "E",
+          "gf": 2,
+          "ga": 0,
+          "r": "V"
+        },
+        {
+          "d": "2026-11-21",
+          "opp": "Genk",
+          "v": "E",
+          "gf": 0,
+          "ga": 3,
+          "r": "D"
+        },
+        {
+          "d": "2026-11-07",
+          "opp": "Cercle Brugge",
+          "v": "D",
+          "gf": 0,
+          "ga": 1,
+          "r": "D"
+        }
+      ],
       "rank": 17,
       "table_played": 15,
       "points": 12,
       "gd": -12,
       "elo_source": "csv_history_estimate",
-      "quality_flags": [
-        "match_history_missing"
-      ],
+      "quality_flags": [],
       "data_provenance": {
         "elo": {
           "source": "csv_history_estimate",
@@ -16401,23 +17479,72 @@
       "league": "Ligue 1",
       "elo": 1561.4,
       "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
+      "form": [
+        "V",
+        "D",
+        "D",
+        "D",
+        "D"
+      ],
+      "played": 82,
+      "has_history": true,
+      "gf_pg": 0.9,
+      "ga_pg": 1.6,
+      "over25_pct": 60,
+      "btts_pct": 40,
+      "split_goals": {
+        "gf": 30,
+        "ga": 62,
+        "m": 40
+      },
+      "recent": [
+        {
+          "d": "2026-12-12",
+          "opp": "Strasbourg",
+          "v": "D",
+          "gf": 1,
+          "ga": 0,
+          "r": "V"
+        },
+        {
+          "d": "2026-12-05",
+          "opp": "Monaco",
+          "v": "E",
+          "gf": 1,
+          "ga": 2,
+          "r": "D"
+        },
+        {
+          "d": "2026-11-28",
+          "opp": "Lens",
+          "v": "D",
+          "gf": 2,
+          "ga": 5,
+          "r": "D"
+        },
+        {
+          "d": "2026-11-22",
+          "opp": "Paris FC",
+          "v": "E",
+          "gf": 0,
+          "ga": 4,
+          "r": "D"
+        },
+        {
+          "d": "2026-11-08",
+          "opp": "Nice",
+          "v": "D",
+          "gf": 0,
+          "ga": 2,
+          "r": "D"
+        }
+      ],
       "rank": 17,
       "table_played": 14,
       "points": 11,
       "gd": -17,
       "elo_source": "csv_history_estimate",
-      "quality_flags": [
-        "match_history_missing"
-      ],
+      "quality_flags": [],
       "data_provenance": {
         "elo": {
           "source": "csv_history_estimate",
@@ -17156,23 +18283,72 @@
       "league": "Jupiler Pro League",
       "elo": 1542.8,
       "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
+      "form": [
+        "D",
+        "N",
+        "N",
+        "D",
+        "D"
+      ],
+      "played": 51,
+      "has_history": true,
+      "gf_pg": 0.94,
+      "ga_pg": 1.86,
+      "over25_pct": 40,
+      "btts_pct": 60,
+      "split_goals": {
+        "gf": 25,
+        "ga": 39,
+        "m": 25
+      },
+      "recent": [
+        {
+          "d": "2026-12-20",
+          "opp": "St Truiden",
+          "v": "E",
+          "gf": 1,
+          "ga": 5,
+          "r": "D"
+        },
+        {
+          "d": "2026-12-12",
+          "opp": "Lommel SK",
+          "v": "D",
+          "gf": 1,
+          "ga": 1,
+          "r": "N"
+        },
+        {
+          "d": "2026-11-27",
+          "opp": "Oud-Heverlee Leuven",
+          "v": "E",
+          "gf": 2,
+          "ga": 2,
+          "r": "N"
+        },
+        {
+          "d": "2026-11-22",
+          "opp": "St. Gilloise",
+          "v": "D",
+          "gf": 0,
+          "ga": 1,
+          "r": "D"
+        },
+        {
+          "d": "2026-11-08",
+          "opp": "Gent",
+          "v": "E",
+          "gf": 0,
+          "ga": 1,
+          "r": "D"
+        }
+      ],
       "rank": 18,
       "table_played": 15,
       "points": 6,
       "gd": -24,
       "elo_source": "csv_history_estimate",
-      "quality_flags": [
-        "match_history_missing"
-      ],
+      "quality_flags": [],
       "data_provenance": {
         "elo": {
           "source": "csv_history_estimate",
@@ -20781,6 +21957,37 @@
       }
     },
     {
+      "team": "OH Leuven",
+      "league": "Jupiler Pro League",
+      "elo": null,
+      "adj_ppm": null,
+      "form": [],
+      "played": 0,
+      "has_history": false,
+      "gf_pg": null,
+      "ga_pg": null,
+      "over25_pct": null,
+      "btts_pct": null,
+      "split_goals": {
+        "gf": 0,
+        "ga": 0,
+        "m": 0
+      },
+      "recent": [],
+      "elo_source": "missing",
+      "quality_flags": [
+        "match_history_missing",
+        "elo_missing"
+      ],
+      "data_provenance": {
+        "elo": {
+          "source": "missing",
+          "metric": "club_elo_rating",
+          "initial_rating_prior": null
+        }
+      }
+    },
+    {
       "team": "Sint-Truidense",
       "league": "Jupiler Pro League",
       "elo": null,
@@ -21203,7 +22410,11 @@
       "ga_pg": null,
       "over25_pct": null,
       "btts_pct": null,
-      "split_goals": {},
+      "split_goals": {
+        "gf": 0,
+        "ga": 0,
+        "m": 0
+      },
       "recent": [],
       "rank": 6,
       "table_played": 14,
@@ -23101,7 +24312,7 @@
         {
           "player": "Luis Suárez",
           "team": "Sporting CP",
-          "value": "Matches: 14, Goals: 9"
+          "value": "Matches: 15, Goals: 9"
         },
         {
           "player": "Gianluca Prestianni",
@@ -23124,14 +24335,14 @@
           "value": "Matches: 15, Goals: 8"
         },
         {
-          "player": "Gabri Veiga",
-          "team": "FC Porto",
+          "player": "Pau Víctor",
+          "team": "Braga",
           "value": "Matches: 15, Goals: 7"
         },
         {
-          "player": "Leandro Antonetti",
-          "team": "Estrela",
-          "value": "Matches: 15, Goals: 6"
+          "player": "Gabri Veiga",
+          "team": "FC Porto",
+          "value": "Matches: 15, Goals: 7"
         }
       ],
       "top_assists": [
@@ -23156,6 +24367,11 @@
           "value": "Matches: 15, Assists: 5"
         },
         {
+          "player": "Cihan Kahraman",
+          "team": "Académico de Viseu",
+          "value": "Matches: 15, Assists: 5"
+        },
+        {
           "player": "Gabri Veiga",
           "team": "FC Porto",
           "value": "Matches: 15, Assists: 5"
@@ -23169,11 +24385,6 @@
           "player": "Gianluca Prestianni",
           "team": "Benfica",
           "value": "Matches: 15, Assists: 4"
-        },
-        {
-          "player": "Murilo",
-          "team": "Gil Vicente",
-          "value": "Matches: 14, Assists: 4"
         }
       ],
       "data_provenance": {
