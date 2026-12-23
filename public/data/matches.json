@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-22T15:33:09Z",
+  "updated_at": "2026-12-23T03:01:29Z",
   "source": "ESPN Scoreboard + football-data.org v4",
   "data_provenance": {
     "fixture_sources": [
@@ -19,7 +19,7 @@
     "Serie A": 220,
     "Ligue 1": 180,
     "Eredivisie": 155,
-    "Liga Portugal": 176,
+    "Liga Portugal": 172,
     "Jupiler Pro League": 0,
     "Champions League": 36,
     "Europa League": 0,
@@ -30,7 +30,7 @@
     "Liga Profesional": 1,
     "MLS": 0,
     "Eliteserien": 0,
-    "Allsvenskan": 0
+    "Allsvenskan": 8
   },
   "matches": [
     {
@@ -310,838 +310,6 @@
       },
       "history_quality": "full",
       "data_quality": "full",
-      "overall_quality": "partial_or_missing"
-    },
-    {
-      "id": "espn-401885363",
-      "league": "Liga Portugal",
-      "kickoff_utc": "2026-12-22T18:45:00Z",
-      "kickoff": "2026-12-22 18:45",
-      "status": "STATUS_SCHEDULED",
-      "home": "Braga",
-      "away": "Académico de Viseu",
-      "fixture_source": "ESPN Scoreboard",
-      "home_xg": null,
-      "home_xga": null,
-      "away_xg": null,
-      "away_xga": null,
-      "league_home": 1.356,
-      "league_away": 1.417,
-      "stats_mode": "missing",
-      "estimated_metrics": {
-        "home_shot_based_scoring_proxy": 1.943,
-        "home_sample_matches": 6,
-        "away_shot_based_scoring_proxy": null,
-        "away_sample_matches": null,
-        "metric_type": "shot_based_scoring_proxy_not_xg",
-        "source": "Football-Data.co.uk"
-      },
-      "data_provenance": {
-        "fixture": {
-          "source": "ESPN Scoreboard",
-          "source_id": "401885363"
-        },
-        "team_metrics": {
-          "metric": "observed_xg_per_match",
-          "home": {
-            "source": null,
-            "season": null,
-            "sample_matches": 0
-          },
-          "away": {
-            "source": null,
-            "season": null,
-            "sample_matches": 0
-          }
-        },
-        "league_baseline": {
-          "metric": "observed_goals_per_match",
-          "source": "Football-Data.co.uk",
-          "sample_matches": 132,
-          "invalid_rows": 0,
-          "division": "P1",
-          "seasons": [
-            "2627",
-            "2526"
-          ],
-          "url": "https://www.football-data.co.uk/mmz4281/2627/P1.csv"
-        },
-        "history": {
-          "source": "Football-Data.co.uk",
-          "division": "P1",
-          "urls_attempted": [
-            "https://www.football-data.co.uk/mmz4281/2627/P1.csv",
-            "https://www.football-data.co.uk/mmz4281/2526/P1.csv",
-            "https://www.football-data.co.uk/mmz4281/2425/P1.csv"
-          ],
-          "urls_succeeded": [
-            "https://www.football-data.co.uk/mmz4281/2627/P1.csv",
-            "https://www.football-data.co.uk/mmz4281/2526/P1.csv",
-            "https://www.football-data.co.uk/mmz4281/2425/P1.csv"
-          ],
-          "rows_received": 744,
-          "valid_matches": 744,
-          "invalid_dates": 0,
-          "invalid_scores": 0,
-          "status": "available"
-        }
-      },
-      "quality_flags": [
-        "away_observed_xg_missing",
-        "home_observed_xg_missing"
-      ],
-      "details": {
-        "home_form": [
-          "D",
-          "V",
-          "N",
-          "V",
-          "V"
-        ],
-        "away_form": [
-          "N",
-          "D",
-          "D",
-          "D",
-          "V"
-        ],
-        "home_goals": {
-          "played": 82,
-          "scored": 138,
-          "conceded": 83
-        },
-        "away_goals": {
-          "played": 14,
-          "scored": 18,
-          "conceded": 19
-        },
-        "home_trends": {
-          "n": 5,
-          "over25": 3,
-          "btts": 3
-        },
-        "away_trends": {
-          "n": 5,
-          "over25": 3,
-          "btts": 4
-        },
-        "home_split": {
-          "form": [
-            "V",
-            "V",
-            "D",
-            "D",
-            "V"
-          ],
-          "goals": {
-            "gf": 77,
-            "ga": 44,
-            "m": 40
-          },
-          "trends": {
-            "n": 5,
-            "over25": 4,
-            "btts": 3
-          }
-        },
-        "away_split": {
-          "form": [
-            "D",
-            "D",
-            "V",
-            "V",
-            "V"
-          ],
-          "goals": {
-            "gf": 10,
-            "ga": 9,
-            "m": 7
-          },
-          "trends": {
-            "n": 5,
-            "over25": 2,
-            "btts": 2
-          }
-        },
-        "home_recent": [
-          {
-            "d": "2026-12-14",
-            "opp": "Benfica",
-            "v": "E",
-            "gf": 2,
-            "ga": 3,
-            "r": "D"
-          },
-          {
-            "d": "2026-12-05",
-            "opp": "Arouca",
-            "v": "D",
-            "gf": 3,
-            "ga": 2,
-            "r": "V"
-          },
-          {
-            "d": "2026-11-30",
-            "opp": "Casa Pia",
-            "v": "E",
-            "gf": 1,
-            "ga": 1,
-            "r": "N"
-          },
-          {
-            "d": "2026-11-08",
-            "opp": "Rio Ave",
-            "v": "E",
-            "gf": 1,
-            "ga": 0,
-            "r": "V"
-          },
-          {
-            "d": "2026-11-01",
-            "opp": "Famalicao",
-            "v": "D",
-            "gf": 3,
-            "ga": 0,
-            "r": "V"
-          }
-        ],
-        "away_recent": [
-          {
-            "d": "2026-12-11",
-            "opp": "Arouca",
-            "v": "D",
-            "gf": 1,
-            "ga": 1,
-            "r": "N"
-          },
-          {
-            "d": "2026-12-06",
-            "opp": "Famalicao",
-            "v": "E",
-            "gf": 1,
-            "ga": 3,
-            "r": "D"
-          },
-          {
-            "d": "2026-11-28",
-            "opp": "Alverca",
-            "v": "D",
-            "gf": 1,
-            "ga": 2,
-            "r": "D"
-          },
-          {
-            "d": "2026-11-08",
-            "opp": "Nacional",
-            "v": "E",
-            "gf": 0,
-            "ga": 1,
-            "r": "D"
-          },
-          {
-            "d": "2026-11-01",
-            "opp": "Rio Ave",
-            "v": "D",
-            "gf": 2,
-            "ga": 1,
-            "r": "V"
-          }
-        ],
-        "h2h": [],
-        "intel": {
-          "home_elo": 1729,
-          "away_elo": 1662,
-          "home_ppm": 2.0,
-          "away_ppm": 0.8
-        }
-      },
-      "history_quality": "full",
-      "data_quality": "full",
-      "overall_quality": "partial_or_missing"
-    },
-    {
-      "id": "fd4-567384",
-      "league": "Liga Portugal",
-      "kickoff_utc": "2026-12-22T18:45:00Z",
-      "kickoff": "2026-12-22 18:45",
-      "status": "TIMED",
-      "home": "Sporting Clube de Braga",
-      "away": "Académico de Viseu FC",
-      "fixture_source": "football-data.org v4",
-      "home_xg": null,
-      "home_xga": null,
-      "away_xg": null,
-      "away_xga": null,
-      "league_home": 1.356,
-      "league_away": 1.417,
-      "stats_mode": "missing",
-      "estimated_metrics": {
-        "home_shot_based_scoring_proxy": null,
-        "home_sample_matches": null,
-        "away_shot_based_scoring_proxy": null,
-        "away_sample_matches": null,
-        "metric_type": "shot_based_scoring_proxy_not_xg",
-        "source": null
-      },
-      "data_provenance": {
-        "fixture": {
-          "source": "football-data.org v4",
-          "source_id": "567384"
-        },
-        "team_metrics": {
-          "metric": "observed_xg_per_match",
-          "home": {
-            "source": null,
-            "season": null,
-            "sample_matches": 0
-          },
-          "away": {
-            "source": null,
-            "season": null,
-            "sample_matches": 0
-          }
-        },
-        "league_baseline": {
-          "metric": "observed_goals_per_match",
-          "source": "Football-Data.co.uk",
-          "sample_matches": 132,
-          "invalid_rows": 0,
-          "division": "P1",
-          "seasons": [
-            "2627",
-            "2526"
-          ],
-          "url": "https://www.football-data.co.uk/mmz4281/2627/P1.csv"
-        },
-        "history": {
-          "source": "Football-Data.co.uk",
-          "division": "P1",
-          "urls_attempted": [
-            "https://www.football-data.co.uk/mmz4281/2627/P1.csv",
-            "https://www.football-data.co.uk/mmz4281/2526/P1.csv",
-            "https://www.football-data.co.uk/mmz4281/2425/P1.csv"
-          ],
-          "urls_succeeded": [
-            "https://www.football-data.co.uk/mmz4281/2627/P1.csv",
-            "https://www.football-data.co.uk/mmz4281/2526/P1.csv",
-            "https://www.football-data.co.uk/mmz4281/2425/P1.csv"
-          ],
-          "rows_received": 744,
-          "valid_matches": 744,
-          "invalid_dates": 0,
-          "invalid_scores": 0,
-          "status": "available"
-        }
-      },
-      "quality_flags": [
-        "away_observed_xg_missing",
-        "home_history_missing",
-        "home_observed_xg_missing"
-      ],
-      "details": {
-        "home_form": [],
-        "away_form": [
-          "N",
-          "D",
-          "D",
-          "D",
-          "V"
-        ],
-        "home_goals": {
-          "gf": 0,
-          "ga": 0,
-          "m": 0
-        },
-        "away_goals": {
-          "played": 14,
-          "scored": 18,
-          "conceded": 19
-        },
-        "home_trends": {
-          "n": 0,
-          "over25": 0,
-          "btts": 0
-        },
-        "away_trends": {
-          "n": 5,
-          "over25": 3,
-          "btts": 4
-        },
-        "home_split": {
-          "form": [],
-          "goals": {
-            "gf": 0,
-            "ga": 0,
-            "m": 0
-          },
-          "trends": {
-            "n": 0,
-            "over25": 0,
-            "btts": 0
-          }
-        },
-        "away_split": {
-          "form": [
-            "D",
-            "D",
-            "V",
-            "V",
-            "V"
-          ],
-          "goals": {
-            "gf": 10,
-            "ga": 9,
-            "m": 7
-          },
-          "trends": {
-            "n": 5,
-            "over25": 2,
-            "btts": 2
-          }
-        },
-        "home_recent": [],
-        "away_recent": [
-          {
-            "d": "2026-12-11",
-            "opp": "Arouca",
-            "v": "D",
-            "gf": 1,
-            "ga": 1,
-            "r": "N"
-          },
-          {
-            "d": "2026-12-06",
-            "opp": "Famalicao",
-            "v": "E",
-            "gf": 1,
-            "ga": 3,
-            "r": "D"
-          },
-          {
-            "d": "2026-11-28",
-            "opp": "Alverca",
-            "v": "D",
-            "gf": 1,
-            "ga": 2,
-            "r": "D"
-          },
-          {
-            "d": "2026-11-08",
-            "opp": "Nacional",
-            "v": "E",
-            "gf": 0,
-            "ga": 1,
-            "r": "D"
-          },
-          {
-            "d": "2026-11-01",
-            "opp": "Rio Ave",
-            "v": "D",
-            "gf": 2,
-            "ga": 1,
-            "r": "V"
-          }
-        ],
-        "h2h": [],
-        "intel": {
-          "home_elo": null,
-          "away_elo": 1662,
-          "home_ppm": null,
-          "away_ppm": 0.8
-        }
-      },
-      "history_quality": "partial",
-      "data_quality": "partial",
-      "overall_quality": "partial_or_missing"
-    },
-    {
-      "id": "espn-401885358",
-      "league": "Liga Portugal",
-      "kickoff_utc": "2026-12-22T20:45:00Z",
-      "kickoff": "2026-12-22 20:45",
-      "status": "STATUS_SCHEDULED",
-      "home": "Sporting CP",
-      "away": "Estoril",
-      "fixture_source": "ESPN Scoreboard",
-      "home_xg": null,
-      "home_xga": null,
-      "away_xg": null,
-      "away_xga": null,
-      "league_home": 1.356,
-      "league_away": 1.417,
-      "stats_mode": "missing",
-      "estimated_metrics": {
-        "home_shot_based_scoring_proxy": null,
-        "home_sample_matches": null,
-        "away_shot_based_scoring_proxy": 1.005,
-        "away_sample_matches": 6,
-        "metric_type": "shot_based_scoring_proxy_not_xg",
-        "source": "Football-Data.co.uk"
-      },
-      "data_provenance": {
-        "fixture": {
-          "source": "ESPN Scoreboard",
-          "source_id": "401885358"
-        },
-        "team_metrics": {
-          "metric": "observed_xg_per_match",
-          "home": {
-            "source": null,
-            "season": null,
-            "sample_matches": 0
-          },
-          "away": {
-            "source": null,
-            "season": null,
-            "sample_matches": 0
-          }
-        },
-        "league_baseline": {
-          "metric": "observed_goals_per_match",
-          "source": "Football-Data.co.uk",
-          "sample_matches": 132,
-          "invalid_rows": 0,
-          "division": "P1",
-          "seasons": [
-            "2627",
-            "2526"
-          ],
-          "url": "https://www.football-data.co.uk/mmz4281/2627/P1.csv"
-        },
-        "history": {
-          "source": "Football-Data.co.uk",
-          "division": "P1",
-          "urls_attempted": [
-            "https://www.football-data.co.uk/mmz4281/2627/P1.csv",
-            "https://www.football-data.co.uk/mmz4281/2526/P1.csv",
-            "https://www.football-data.co.uk/mmz4281/2425/P1.csv"
-          ],
-          "urls_succeeded": [
-            "https://www.football-data.co.uk/mmz4281/2627/P1.csv",
-            "https://www.football-data.co.uk/mmz4281/2526/P1.csv",
-            "https://www.football-data.co.uk/mmz4281/2425/P1.csv"
-          ],
-          "rows_received": 744,
-          "valid_matches": 744,
-          "invalid_dates": 0,
-          "invalid_scores": 0,
-          "status": "available"
-        }
-      },
-      "quality_flags": [
-        "away_observed_xg_missing",
-        "home_history_missing",
-        "home_observed_xg_missing"
-      ],
-      "details": {
-        "home_form": [],
-        "away_form": [
-          "V",
-          "N",
-          "D",
-          "D",
-          "D"
-        ],
-        "home_goals": {
-          "gf": 0,
-          "ga": 0,
-          "m": 0
-        },
-        "away_goals": {
-          "played": 81,
-          "scored": 110,
-          "conceded": 133
-        },
-        "home_trends": {
-          "n": 0,
-          "over25": 0,
-          "btts": 0
-        },
-        "away_trends": {
-          "n": 5,
-          "over25": 3,
-          "btts": 2
-        },
-        "home_split": {
-          "form": [],
-          "goals": {
-            "gf": 0,
-            "ga": 0,
-            "m": 0
-          },
-          "trends": {
-            "n": 0,
-            "over25": 0,
-            "btts": 0
-          }
-        },
-        "away_split": {
-          "form": [
-            "D",
-            "D",
-            "D",
-            "D",
-            "D"
-          ],
-          "goals": {
-            "gf": 53,
-            "ga": 76,
-            "m": 40
-          },
-          "trends": {
-            "n": 5,
-            "over25": 4,
-            "btts": 3
-          }
-        },
-        "home_recent": [],
-        "away_recent": [
-          {
-            "d": "2026-12-12",
-            "opp": "Santa Clara",
-            "v": "D",
-            "gf": 2,
-            "ga": 0,
-            "r": "V"
-          },
-          {
-            "d": "2026-12-06",
-            "opp": "Guimaraes",
-            "v": "D",
-            "gf": 0,
-            "ga": 0,
-            "r": "N"
-          },
-          {
-            "d": "2026-11-29",
-            "opp": "Gil Vicente",
-            "v": "E",
-            "gf": 1,
-            "ga": 4,
-            "r": "D"
-          },
-          {
-            "d": "2026-10-31",
-            "opp": "Porto",
-            "v": "E",
-            "gf": 0,
-            "ga": 4,
-            "r": "D"
-          },
-          {
-            "d": "2026-10-25",
-            "opp": "Moreirense",
-            "v": "D",
-            "gf": 1,
-            "ga": 3,
-            "r": "D"
-          }
-        ],
-        "h2h": [],
-        "intel": {
-          "home_elo": null,
-          "away_elo": 1570,
-          "home_ppm": null,
-          "away_ppm": 0.8
-        }
-      },
-      "history_quality": "partial",
-      "data_quality": "partial",
-      "overall_quality": "partial_or_missing"
-    },
-    {
-      "id": "fd4-567385",
-      "league": "Liga Portugal",
-      "kickoff_utc": "2026-12-22T20:45:00Z",
-      "kickoff": "2026-12-22 20:45",
-      "status": "TIMED",
-      "home": "Sporting Clube de Portugal",
-      "away": "GD Estoril Praia",
-      "fixture_source": "football-data.org v4",
-      "home_xg": null,
-      "home_xga": null,
-      "away_xg": null,
-      "away_xga": null,
-      "league_home": 1.356,
-      "league_away": 1.417,
-      "stats_mode": "missing",
-      "estimated_metrics": {
-        "home_shot_based_scoring_proxy": null,
-        "home_sample_matches": null,
-        "away_shot_based_scoring_proxy": 1.005,
-        "away_sample_matches": 6,
-        "metric_type": "shot_based_scoring_proxy_not_xg",
-        "source": "Football-Data.co.uk"
-      },
-      "data_provenance": {
-        "fixture": {
-          "source": "football-data.org v4",
-          "source_id": "567385"
-        },
-        "team_metrics": {
-          "metric": "observed_xg_per_match",
-          "home": {
-            "source": null,
-            "season": null,
-            "sample_matches": 0
-          },
-          "away": {
-            "source": null,
-            "season": null,
-            "sample_matches": 0
-          }
-        },
-        "league_baseline": {
-          "metric": "observed_goals_per_match",
-          "source": "Football-Data.co.uk",
-          "sample_matches": 132,
-          "invalid_rows": 0,
-          "division": "P1",
-          "seasons": [
-            "2627",
-            "2526"
-          ],
-          "url": "https://www.football-data.co.uk/mmz4281/2627/P1.csv"
-        },
-        "history": {
-          "source": "Football-Data.co.uk",
-          "division": "P1",
-          "urls_attempted": [
-            "https://www.football-data.co.uk/mmz4281/2627/P1.csv",
-            "https://www.football-data.co.uk/mmz4281/2526/P1.csv",
-            "https://www.football-data.co.uk/mmz4281/2425/P1.csv"
-          ],
-          "urls_succeeded": [
-            "https://www.football-data.co.uk/mmz4281/2627/P1.csv",
-            "https://www.football-data.co.uk/mmz4281/2526/P1.csv",
-            "https://www.football-data.co.uk/mmz4281/2425/P1.csv"
-          ],
-          "rows_received": 744,
-          "valid_matches": 744,
-          "invalid_dates": 0,
-          "invalid_scores": 0,
-          "status": "available"
-        }
-      },
-      "quality_flags": [
-        "away_observed_xg_missing",
-        "home_history_missing",
-        "home_observed_xg_missing"
-      ],
-      "details": {
-        "home_form": [],
-        "away_form": [
-          "V",
-          "N",
-          "D",
-          "D",
-          "D"
-        ],
-        "home_goals": {
-          "gf": 0,
-          "ga": 0,
-          "m": 0
-        },
-        "away_goals": {
-          "played": 81,
-          "scored": 110,
-          "conceded": 133
-        },
-        "home_trends": {
-          "n": 0,
-          "over25": 0,
-          "btts": 0
-        },
-        "away_trends": {
-          "n": 5,
-          "over25": 3,
-          "btts": 2
-        },
-        "home_split": {
-          "form": [],
-          "goals": {
-            "gf": 0,
-            "ga": 0,
-            "m": 0
-          },
-          "trends": {
-            "n": 0,
-            "over25": 0,
-            "btts": 0
-          }
-        },
-        "away_split": {
-          "form": [
-            "D",
-            "D",
-            "D",
-            "D",
-            "D"
-          ],
-          "goals": {
-            "gf": 53,
-            "ga": 76,
-            "m": 40
-          },
-          "trends": {
-            "n": 5,
-            "over25": 4,
-            "btts": 3
-          }
-        },
-        "home_recent": [],
-        "away_recent": [
-          {
-            "d": "2026-12-12",
-            "opp": "Santa Clara",
-            "v": "D",
-            "gf": 2,
-            "ga": 0,
-            "r": "V"
-          },
-          {
-            "d": "2026-12-06",
-            "opp": "Guimaraes",
-            "v": "D",
-            "gf": 0,
-            "ga": 0,
-            "r": "N"
-          },
-          {
-            "d": "2026-11-29",
-            "opp": "Gil Vicente",
-            "v": "E",
-            "gf": 1,
-            "ga": 4,
-            "r": "D"
-          },
-          {
-            "d": "2026-10-31",
-            "opp": "Porto",
-            "v": "E",
-            "gf": 0,
-            "ga": 4,
-            "r": "D"
-          },
-          {
-            "d": "2026-10-25",
-            "opp": "Moreirense",
-            "v": "D",
-            "gf": 1,
-            "ga": 3,
-            "r": "D"
-          }
-        ],
-        "h2h": [],
-        "intel": {
-          "home_elo": null,
-          "away_elo": 1570,
-          "home_ppm": null,
-          "away_ppm": 0.8
-        }
-      },
-      "history_quality": "partial",
-      "data_quality": "partial",
       "overall_quality": "partial_or_missing"
     },
     {
@@ -282227,6 +281395,2108 @@
           "away_elo": 1776,
           "home_ppm": 2.2,
           "away_ppm": 2.0
+        }
+      },
+      "history_quality": "full",
+      "data_quality": "full",
+      "overall_quality": "partial_or_missing"
+    },
+    {
+      "id": "espn-401949905",
+      "league": "Allsvenskan",
+      "kickoff_utc": "2027-04-04T18:00:00Z",
+      "kickoff": "2027-04-04 18:00",
+      "status": "STATUS_SCHEDULED",
+      "home": "AIK",
+      "away": "Falkenbergs FF",
+      "fixture_source": "ESPN Scoreboard",
+      "home_xg": null,
+      "home_xga": null,
+      "away_xg": null,
+      "away_xga": null,
+      "league_home": 1.558,
+      "league_away": 1.238,
+      "stats_mode": "missing",
+      "estimated_metrics": {
+        "home_shot_based_scoring_proxy": null,
+        "home_sample_matches": 0,
+        "away_shot_based_scoring_proxy": null,
+        "away_sample_matches": 0,
+        "metric_type": "shot_based_scoring_proxy_not_xg",
+        "source": null
+      },
+      "data_provenance": {
+        "fixture": {
+          "source": "ESPN Scoreboard",
+          "source_id": "401949905"
+        },
+        "team_metrics": {
+          "metric": "observed_xg_per_match",
+          "home": {
+            "source": null,
+            "season": null,
+            "sample_matches": 0
+          },
+          "away": {
+            "source": null,
+            "season": null,
+            "sample_matches": 0
+          }
+        },
+        "league_baseline": {
+          "metric": "observed_goals_per_match",
+          "source": "Football-Data.co.uk",
+          "sample_matches": 3624,
+          "invalid_rows": 0,
+          "division": "SWE",
+          "seasons": [
+            "2627",
+            "2526"
+          ],
+          "url": "https://www.football-data.co.uk/new/SWE.csv"
+        },
+        "history": {
+          "source": "Football-Data.co.uk",
+          "division": "SWE",
+          "urls_attempted": [
+            "https://www.football-data.co.uk/new/SWE.csv"
+          ],
+          "urls_succeeded": [
+            "https://www.football-data.co.uk/new/SWE.csv"
+          ],
+          "rows_received": 3624,
+          "valid_matches": 722,
+          "invalid_dates": 0,
+          "invalid_scores": 0,
+          "status": "available"
+        }
+      },
+      "quality_flags": [
+        "away_history_missing",
+        "away_observed_xg_missing",
+        "home_observed_xg_missing"
+      ],
+      "details": {
+        "home_form": [
+          "D",
+          "N",
+          "V",
+          "D",
+          "N"
+        ],
+        "away_form": [],
+        "home_goals": {
+          "played": 90,
+          "scored": 132,
+          "conceded": 128
+        },
+        "away_goals": {
+          "gf": 0,
+          "ga": 0,
+          "m": 0
+        },
+        "home_trends": {
+          "n": 5,
+          "over25": 4,
+          "btts": 3
+        },
+        "away_trends": {
+          "n": 0,
+          "over25": 0,
+          "btts": 0
+        },
+        "home_split": {
+          "form": [
+            "N",
+            "V",
+            "N",
+            "N",
+            "D"
+          ],
+          "goals": {
+            "gf": 76,
+            "ga": 60,
+            "m": 45
+          },
+          "trends": {
+            "n": 5,
+            "over25": 4,
+            "btts": 4
+          }
+        },
+        "away_split": {
+          "form": [],
+          "goals": {
+            "gf": 0,
+            "ga": 0,
+            "m": 0
+          },
+          "trends": {
+            "n": 0,
+            "over25": 0,
+            "btts": 0
+          }
+        },
+        "home_recent": [
+          {
+            "d": "2026-11-29",
+            "opp": "Kalmar",
+            "v": "E",
+            "gf": 0,
+            "ga": 5,
+            "r": "D"
+          },
+          {
+            "d": "2026-11-21",
+            "opp": "Degerfors",
+            "v": "D",
+            "gf": 0,
+            "ga": 0,
+            "r": "N"
+          },
+          {
+            "d": "2026-11-08",
+            "opp": "Hacken",
+            "v": "D",
+            "gf": 3,
+            "ga": 2,
+            "r": "V"
+          },
+          {
+            "d": "2026-11-02",
+            "opp": "GAIS",
+            "v": "E",
+            "gf": 1,
+            "ga": 2,
+            "r": "D"
+          },
+          {
+            "d": "2026-10-27",
+            "opp": "Elfsborg",
+            "v": "D",
+            "gf": 2,
+            "ga": 2,
+            "r": "N"
+          }
+        ],
+        "away_recent": [],
+        "h2h": [],
+        "intel": {
+          "home_elo": 1678,
+          "away_elo": null,
+          "home_ppm": 1.0,
+          "away_ppm": null
+        }
+      },
+      "history_quality": "partial",
+      "data_quality": "partial",
+      "overall_quality": "partial_or_missing"
+    },
+    {
+      "id": "espn-401949907",
+      "league": "Allsvenskan",
+      "kickoff_utc": "2027-04-04T18:00:00Z",
+      "kickoff": "2027-04-04 18:00",
+      "status": "STATUS_SCHEDULED",
+      "home": "Djurgården",
+      "away": "Västerås SK",
+      "fixture_source": "ESPN Scoreboard",
+      "home_xg": null,
+      "home_xga": null,
+      "away_xg": null,
+      "away_xga": null,
+      "league_home": 1.558,
+      "league_away": 1.238,
+      "stats_mode": "missing",
+      "estimated_metrics": {
+        "home_shot_based_scoring_proxy": null,
+        "home_sample_matches": 0,
+        "away_shot_based_scoring_proxy": null,
+        "away_sample_matches": 0,
+        "metric_type": "shot_based_scoring_proxy_not_xg",
+        "source": null
+      },
+      "data_provenance": {
+        "fixture": {
+          "source": "ESPN Scoreboard",
+          "source_id": "401949907"
+        },
+        "team_metrics": {
+          "metric": "observed_xg_per_match",
+          "home": {
+            "source": null,
+            "season": null,
+            "sample_matches": 0
+          },
+          "away": {
+            "source": null,
+            "season": null,
+            "sample_matches": 0
+          }
+        },
+        "league_baseline": {
+          "metric": "observed_goals_per_match",
+          "source": "Football-Data.co.uk",
+          "sample_matches": 3624,
+          "invalid_rows": 0,
+          "division": "SWE",
+          "seasons": [
+            "2627",
+            "2526"
+          ],
+          "url": "https://www.football-data.co.uk/new/SWE.csv"
+        },
+        "history": {
+          "source": "Football-Data.co.uk",
+          "division": "SWE",
+          "urls_attempted": [
+            "https://www.football-data.co.uk/new/SWE.csv"
+          ],
+          "urls_succeeded": [
+            "https://www.football-data.co.uk/new/SWE.csv"
+          ],
+          "rows_received": 3624,
+          "valid_matches": 722,
+          "invalid_dates": 0,
+          "invalid_scores": 0,
+          "status": "available"
+        }
+      },
+      "quality_flags": [
+        "away_observed_xg_missing",
+        "home_observed_xg_missing"
+      ],
+      "details": {
+        "home_form": [
+          "V",
+          "D",
+          "D",
+          "V",
+          "N"
+        ],
+        "away_form": [
+          "V",
+          "D",
+          "N",
+          "V",
+          "V"
+        ],
+        "home_goals": {
+          "played": 90,
+          "scored": 154,
+          "conceded": 95
+        },
+        "away_goals": {
+          "played": 60,
+          "scored": 68,
+          "conceded": 84
+        },
+        "home_trends": {
+          "n": 5,
+          "over25": 2,
+          "btts": 3
+        },
+        "away_trends": {
+          "n": 5,
+          "over25": 2,
+          "btts": 1
+        },
+        "home_split": {
+          "form": [
+            "V",
+            "V",
+            "N",
+            "D",
+            "V"
+          ],
+          "goals": {
+            "gf": 86,
+            "ga": 48,
+            "m": 45
+          },
+          "trends": {
+            "n": 5,
+            "over25": 3,
+            "btts": 3
+          }
+        },
+        "away_split": {
+          "form": [
+            "D",
+            "N",
+            "V",
+            "D",
+            "V"
+          ],
+          "goals": {
+            "gf": 32,
+            "ga": 48,
+            "m": 30
+          },
+          "trends": {
+            "n": 5,
+            "over25": 3,
+            "btts": 2
+          }
+        },
+        "home_recent": [
+          {
+            "d": "2026-11-29",
+            "opp": "Hacken",
+            "v": "D",
+            "gf": 1,
+            "ga": 0,
+            "r": "V"
+          },
+          {
+            "d": "2026-11-22",
+            "opp": "Sirius",
+            "v": "E",
+            "gf": 0,
+            "ga": 1,
+            "r": "D"
+          },
+          {
+            "d": "2026-11-08",
+            "opp": "Halmstad",
+            "v": "E",
+            "gf": 1,
+            "ga": 2,
+            "r": "D"
+          },
+          {
+            "d": "2026-11-01",
+            "opp": "Degerfors",
+            "v": "D",
+            "gf": 2,
+            "ga": 1,
+            "r": "V"
+          },
+          {
+            "d": "2026-10-28",
+            "opp": "Goteborg",
+            "v": "E",
+            "gf": 1,
+            "ga": 1,
+            "r": "N"
+          }
+        ],
+        "away_recent": [
+          {
+            "d": "2026-11-29",
+            "opp": "Hammarby",
+            "v": "D",
+            "gf": 1,
+            "ga": 0,
+            "r": "V"
+          },
+          {
+            "d": "2026-11-21",
+            "opp": "GAIS",
+            "v": "E",
+            "gf": 1,
+            "ga": 3,
+            "r": "D"
+          },
+          {
+            "d": "2026-11-07",
+            "opp": "Orgryte",
+            "v": "E",
+            "gf": 0,
+            "ga": 0,
+            "r": "N"
+          },
+          {
+            "d": "2026-11-01",
+            "opp": "Brommapojkarna",
+            "v": "D",
+            "gf": 1,
+            "ga": 0,
+            "r": "V"
+          },
+          {
+            "d": "2026-10-28",
+            "opp": "Degerfors",
+            "v": "E",
+            "gf": 3,
+            "ga": 0,
+            "r": "V"
+          }
+        ],
+        "h2h": [
+          {
+            "d": "2026-08-10",
+            "h": "Vasteras SK",
+            "a": "Djurgarden",
+            "hg": 1,
+            "ag": 0
+          },
+          {
+            "d": "2026-08-03",
+            "h": "Djurgarden",
+            "a": "Vasteras SK",
+            "hg": 6,
+            "ag": 0
+          },
+          {
+            "d": "2024-10-28",
+            "h": "Djurgarden",
+            "a": "Vasteras SK",
+            "hg": 2,
+            "ag": 1
+          },
+          {
+            "d": "2024-05-05",
+            "h": "Vasteras SK",
+            "a": "Djurgarden",
+            "hg": 0,
+            "ag": 2
+          }
+        ],
+        "intel": {
+          "home_elo": 1745,
+          "away_elo": 1654,
+          "home_ppm": 1.4,
+          "away_ppm": 2.0
+        }
+      },
+      "history_quality": "full",
+      "data_quality": "full",
+      "overall_quality": "partial_or_missing"
+    },
+    {
+      "id": "espn-401949904",
+      "league": "Allsvenskan",
+      "kickoff_utc": "2027-04-04T18:00:00Z",
+      "kickoff": "2027-04-04 18:00",
+      "status": "STATUS_SCHEDULED",
+      "home": "IF Brommapojkarna",
+      "away": "Kalmar FF",
+      "fixture_source": "ESPN Scoreboard",
+      "home_xg": null,
+      "home_xga": null,
+      "away_xg": null,
+      "away_xga": null,
+      "league_home": 1.558,
+      "league_away": 1.238,
+      "stats_mode": "missing",
+      "estimated_metrics": {
+        "home_shot_based_scoring_proxy": null,
+        "home_sample_matches": 0,
+        "away_shot_based_scoring_proxy": null,
+        "away_sample_matches": 0,
+        "metric_type": "shot_based_scoring_proxy_not_xg",
+        "source": null
+      },
+      "data_provenance": {
+        "fixture": {
+          "source": "ESPN Scoreboard",
+          "source_id": "401949904"
+        },
+        "team_metrics": {
+          "metric": "observed_xg_per_match",
+          "home": {
+            "source": null,
+            "season": null,
+            "sample_matches": 0
+          },
+          "away": {
+            "source": null,
+            "season": null,
+            "sample_matches": 0
+          }
+        },
+        "league_baseline": {
+          "metric": "observed_goals_per_match",
+          "source": "Football-Data.co.uk",
+          "sample_matches": 3624,
+          "invalid_rows": 0,
+          "division": "SWE",
+          "seasons": [
+            "2627",
+            "2526"
+          ],
+          "url": "https://www.football-data.co.uk/new/SWE.csv"
+        },
+        "history": {
+          "source": "Football-Data.co.uk",
+          "division": "SWE",
+          "urls_attempted": [
+            "https://www.football-data.co.uk/new/SWE.csv"
+          ],
+          "urls_succeeded": [
+            "https://www.football-data.co.uk/new/SWE.csv"
+          ],
+          "rows_received": 3624,
+          "valid_matches": 722,
+          "invalid_dates": 0,
+          "invalid_scores": 0,
+          "status": "available"
+        }
+      },
+      "quality_flags": [
+        "away_observed_xg_missing",
+        "home_observed_xg_missing"
+      ],
+      "details": {
+        "home_form": [
+          "N",
+          "D",
+          "N",
+          "D",
+          "N"
+        ],
+        "away_form": [
+          "V",
+          "D",
+          "V",
+          "N",
+          "D"
+        ],
+        "home_goals": {
+          "played": 90,
+          "scored": 126,
+          "conceded": 148
+        },
+        "away_goals": {
+          "played": 60,
+          "scored": 69,
+          "conceded": 103
+        },
+        "home_trends": {
+          "n": 5,
+          "over25": 1,
+          "btts": 1
+        },
+        "away_trends": {
+          "n": 5,
+          "over25": 2,
+          "btts": 1
+        },
+        "home_split": {
+          "form": [
+            "D",
+            "N",
+            "N",
+            "D",
+            "D"
+          ],
+          "goals": {
+            "gf": 56,
+            "ga": 75,
+            "m": 45
+          },
+          "trends": {
+            "n": 5,
+            "over25": 1,
+            "btts": 0
+          }
+        },
+        "away_split": {
+          "form": [
+            "D",
+            "N",
+            "V",
+            "D",
+            "D"
+          ],
+          "goals": {
+            "gf": 30,
+            "ga": 53,
+            "m": 30
+          },
+          "trends": {
+            "n": 5,
+            "over25": 2,
+            "btts": 2
+          }
+        },
+        "home_recent": [
+          {
+            "d": "2026-11-29",
+            "opp": "Malmo FF",
+            "v": "E",
+            "gf": 1,
+            "ga": 1,
+            "r": "N"
+          },
+          {
+            "d": "2026-11-22",
+            "opp": "Halmstad",
+            "v": "D",
+            "gf": 0,
+            "ga": 3,
+            "r": "D"
+          },
+          {
+            "d": "2026-11-08",
+            "opp": "Mjallby",
+            "v": "D",
+            "gf": 0,
+            "ga": 0,
+            "r": "N"
+          },
+          {
+            "d": "2026-11-01",
+            "opp": "Vasteras SK",
+            "v": "E",
+            "gf": 0,
+            "ga": 1,
+            "r": "D"
+          },
+          {
+            "d": "2026-10-28",
+            "opp": "Hacken",
+            "v": "D",
+            "gf": 0,
+            "ga": 0,
+            "r": "N"
+          }
+        ],
+        "away_recent": [
+          {
+            "d": "2026-11-29",
+            "opp": "AIK",
+            "v": "D",
+            "gf": 5,
+            "ga": 0,
+            "r": "V"
+          },
+          {
+            "d": "2026-11-23",
+            "opp": "Orgryte",
+            "v": "E",
+            "gf": 2,
+            "ga": 3,
+            "r": "D"
+          },
+          {
+            "d": "2026-11-08",
+            "opp": "Sirius",
+            "v": "D",
+            "gf": 1,
+            "ga": 0,
+            "r": "V"
+          },
+          {
+            "d": "2026-11-02",
+            "opp": "Mjallby",
+            "v": "E",
+            "gf": 0,
+            "ga": 0,
+            "r": "N"
+          },
+          {
+            "d": "2026-10-29",
+            "opp": "GAIS",
+            "v": "D",
+            "gf": 0,
+            "ga": 1,
+            "r": "D"
+          }
+        ],
+        "h2h": [
+          {
+            "d": "2026-10-24",
+            "h": "Kalmar",
+            "a": "Brommapojkarna",
+            "hg": 0,
+            "ag": 3
+          },
+          {
+            "d": "2026-05-17",
+            "h": "Brommapojkarna",
+            "a": "Kalmar",
+            "hg": 1,
+            "ag": 0
+          },
+          {
+            "d": "2024-10-26",
+            "h": "Brommapojkarna",
+            "a": "Kalmar",
+            "hg": 1,
+            "ag": 2
+          },
+          {
+            "d": "2024-07-14",
+            "h": "Kalmar",
+            "a": "Brommapojkarna",
+            "hg": 0,
+            "ag": 1
+          }
+        ],
+        "intel": {
+          "home_elo": 1606,
+          "away_elo": 1579,
+          "home_ppm": 0.6,
+          "away_ppm": 1.4
+        }
+      },
+      "history_quality": "full",
+      "data_quality": "full",
+      "overall_quality": "partial_or_missing"
+    },
+    {
+      "id": "espn-401950101",
+      "league": "Allsvenskan",
+      "kickoff_utc": "2027-04-04T18:00:00Z",
+      "kickoff": "2027-04-04 18:00",
+      "status": "STATUS_SCHEDULED",
+      "home": "IF Elfsborg",
+      "away": "GAIS",
+      "fixture_source": "ESPN Scoreboard",
+      "home_xg": null,
+      "home_xga": null,
+      "away_xg": null,
+      "away_xga": null,
+      "league_home": 1.558,
+      "league_away": 1.238,
+      "stats_mode": "missing",
+      "estimated_metrics": {
+        "home_shot_based_scoring_proxy": null,
+        "home_sample_matches": 0,
+        "away_shot_based_scoring_proxy": null,
+        "away_sample_matches": 0,
+        "metric_type": "shot_based_scoring_proxy_not_xg",
+        "source": null
+      },
+      "data_provenance": {
+        "fixture": {
+          "source": "ESPN Scoreboard",
+          "source_id": "401950101"
+        },
+        "team_metrics": {
+          "metric": "observed_xg_per_match",
+          "home": {
+            "source": null,
+            "season": null,
+            "sample_matches": 0
+          },
+          "away": {
+            "source": null,
+            "season": null,
+            "sample_matches": 0
+          }
+        },
+        "league_baseline": {
+          "metric": "observed_goals_per_match",
+          "source": "Football-Data.co.uk",
+          "sample_matches": 3624,
+          "invalid_rows": 0,
+          "division": "SWE",
+          "seasons": [
+            "2627",
+            "2526"
+          ],
+          "url": "https://www.football-data.co.uk/new/SWE.csv"
+        },
+        "history": {
+          "source": "Football-Data.co.uk",
+          "division": "SWE",
+          "urls_attempted": [
+            "https://www.football-data.co.uk/new/SWE.csv"
+          ],
+          "urls_succeeded": [
+            "https://www.football-data.co.uk/new/SWE.csv"
+          ],
+          "rows_received": 3624,
+          "valid_matches": 722,
+          "invalid_dates": 0,
+          "invalid_scores": 0,
+          "status": "available"
+        }
+      },
+      "quality_flags": [
+        "away_observed_xg_missing",
+        "home_observed_xg_missing"
+      ],
+      "details": {
+        "home_form": [
+          "N",
+          "D",
+          "D",
+          "V",
+          "N"
+        ],
+        "away_form": [
+          "N",
+          "V",
+          "V",
+          "V",
+          "V"
+        ],
+        "home_goals": {
+          "played": 90,
+          "scored": 141,
+          "conceded": 129
+        },
+        "away_goals": {
+          "played": 90,
+          "scored": 121,
+          "conceded": 94
+        },
+        "home_trends": {
+          "n": 5,
+          "over25": 4,
+          "btts": 5
+        },
+        "away_trends": {
+          "n": 5,
+          "over25": 3,
+          "btts": 4
+        },
+        "home_split": {
+          "form": [
+            "N",
+            "V",
+            "N",
+            "V",
+            "V"
+          ],
+          "goals": {
+            "gf": 89,
+            "ga": 54,
+            "m": 45
+          },
+          "trends": {
+            "n": 5,
+            "over25": 2,
+            "btts": 2
+          }
+        },
+        "away_split": {
+          "form": [
+            "N",
+            "V",
+            "V",
+            "D",
+            "V"
+          ],
+          "goals": {
+            "gf": 55,
+            "ga": 61,
+            "m": 45
+          },
+          "trends": {
+            "n": 5,
+            "over25": 3,
+            "btts": 3
+          }
+        },
+        "home_recent": [
+          {
+            "d": "2026-11-29",
+            "opp": "GAIS",
+            "v": "D",
+            "gf": 1,
+            "ga": 1,
+            "r": "N"
+          },
+          {
+            "d": "2026-11-22",
+            "opp": "Hacken",
+            "v": "E",
+            "gf": 1,
+            "ga": 2,
+            "r": "D"
+          },
+          {
+            "d": "2026-11-06",
+            "opp": "Hammarby",
+            "v": "E",
+            "gf": 1,
+            "ga": 4,
+            "r": "D"
+          },
+          {
+            "d": "2026-11-01",
+            "opp": "Orgryte",
+            "v": "D",
+            "gf": 2,
+            "ga": 1,
+            "r": "V"
+          },
+          {
+            "d": "2026-10-27",
+            "opp": "AIK",
+            "v": "E",
+            "gf": 2,
+            "ga": 2,
+            "r": "N"
+          }
+        ],
+        "away_recent": [
+          {
+            "d": "2026-11-29",
+            "opp": "Elfsborg",
+            "v": "E",
+            "gf": 1,
+            "ga": 1,
+            "r": "N"
+          },
+          {
+            "d": "2026-11-21",
+            "opp": "Vasteras SK",
+            "v": "D",
+            "gf": 3,
+            "ga": 1,
+            "r": "V"
+          },
+          {
+            "d": "2026-11-07",
+            "opp": "Degerfors",
+            "v": "E",
+            "gf": 2,
+            "ga": 1,
+            "r": "V"
+          },
+          {
+            "d": "2026-11-02",
+            "opp": "AIK",
+            "v": "D",
+            "gf": 2,
+            "ga": 1,
+            "r": "V"
+          },
+          {
+            "d": "2026-10-29",
+            "opp": "Kalmar",
+            "v": "E",
+            "gf": 1,
+            "ga": 0,
+            "r": "V"
+          }
+        ],
+        "h2h": [
+          {
+            "d": "2026-11-29",
+            "h": "Elfsborg",
+            "a": "GAIS",
+            "hg": 1,
+            "ag": 1
+          },
+          {
+            "d": "2026-07-12",
+            "h": "GAIS",
+            "a": "Elfsborg",
+            "hg": 1,
+            "ag": 0
+          },
+          {
+            "d": "2025-09-20",
+            "h": "GAIS",
+            "a": "Elfsborg",
+            "hg": 2,
+            "ag": 0
+          },
+          {
+            "d": "2025-05-05",
+            "h": "Elfsborg",
+            "a": "GAIS",
+            "hg": 2,
+            "ag": 0
+          },
+          {
+            "d": "2024-08-11",
+            "h": "Elfsborg",
+            "a": "GAIS",
+            "hg": 2,
+            "ag": 1
+          }
+        ],
+        "intel": {
+          "home_elo": 1682,
+          "away_elo": 1712,
+          "home_ppm": 1.0,
+          "away_ppm": 2.6
+        }
+      },
+      "history_quality": "full",
+      "data_quality": "full",
+      "overall_quality": "partial_or_missing"
+    },
+    {
+      "id": "espn-401950105",
+      "league": "Allsvenskan",
+      "kickoff_utc": "2027-04-04T18:00:00Z",
+      "kickoff": "2027-04-04 18:00",
+      "status": "STATUS_SCHEDULED",
+      "home": "IFK Göteborg",
+      "away": "IFK Norrköping",
+      "fixture_source": "ESPN Scoreboard",
+      "home_xg": null,
+      "home_xga": null,
+      "away_xg": null,
+      "away_xga": null,
+      "league_home": 1.558,
+      "league_away": 1.238,
+      "stats_mode": "missing",
+      "estimated_metrics": {
+        "home_shot_based_scoring_proxy": null,
+        "home_sample_matches": 0,
+        "away_shot_based_scoring_proxy": null,
+        "away_sample_matches": 0,
+        "metric_type": "shot_based_scoring_proxy_not_xg",
+        "source": null
+      },
+      "data_provenance": {
+        "fixture": {
+          "source": "ESPN Scoreboard",
+          "source_id": "401950105"
+        },
+        "team_metrics": {
+          "metric": "observed_xg_per_match",
+          "home": {
+            "source": null,
+            "season": null,
+            "sample_matches": 0
+          },
+          "away": {
+            "source": null,
+            "season": null,
+            "sample_matches": 0
+          }
+        },
+        "league_baseline": {
+          "metric": "observed_goals_per_match",
+          "source": "Football-Data.co.uk",
+          "sample_matches": 3624,
+          "invalid_rows": 0,
+          "division": "SWE",
+          "seasons": [
+            "2627",
+            "2526"
+          ],
+          "url": "https://www.football-data.co.uk/new/SWE.csv"
+        },
+        "history": {
+          "source": "Football-Data.co.uk",
+          "division": "SWE",
+          "urls_attempted": [
+            "https://www.football-data.co.uk/new/SWE.csv"
+          ],
+          "urls_succeeded": [
+            "https://www.football-data.co.uk/new/SWE.csv"
+          ],
+          "rows_received": 3624,
+          "valid_matches": 722,
+          "invalid_dates": 0,
+          "invalid_scores": 0,
+          "status": "available"
+        }
+      },
+      "quality_flags": [
+        "away_observed_xg_missing",
+        "home_observed_xg_missing"
+      ],
+      "details": {
+        "home_form": [
+          "D",
+          "D",
+          "N",
+          "D",
+          "N"
+        ],
+        "away_form": [
+          "D",
+          "D",
+          "D",
+          "D",
+          "D"
+        ],
+        "home_goals": {
+          "played": 90,
+          "scored": 111,
+          "conceded": 126
+        },
+        "away_goals": {
+          "played": 60,
+          "scored": 76,
+          "conceded": 114
+        },
+        "home_trends": {
+          "n": 5,
+          "over25": 1,
+          "btts": 2
+        },
+        "away_trends": {
+          "n": 5,
+          "over25": 3,
+          "btts": 3
+        },
+        "home_split": {
+          "form": [
+            "D",
+            "N",
+            "N",
+            "V",
+            "V"
+          ],
+          "goals": {
+            "gf": 50,
+            "ga": 51,
+            "m": 45
+          },
+          "trends": {
+            "n": 5,
+            "over25": 1,
+            "btts": 2
+          }
+        },
+        "away_split": {
+          "form": [
+            "D",
+            "D",
+            "D",
+            "D",
+            "N"
+          ],
+          "goals": {
+            "gf": 37,
+            "ga": 59,
+            "m": 30
+          },
+          "trends": {
+            "n": 5,
+            "over25": 2,
+            "btts": 3
+          }
+        },
+        "home_recent": [
+          {
+            "d": "2026-11-29",
+            "opp": "Sirius",
+            "v": "D",
+            "gf": 0,
+            "ga": 1,
+            "r": "D"
+          },
+          {
+            "d": "2026-11-23",
+            "opp": "Hammarby",
+            "v": "E",
+            "gf": 1,
+            "ga": 3,
+            "r": "D"
+          },
+          {
+            "d": "2026-11-08",
+            "opp": "Malmo FF",
+            "v": "D",
+            "gf": 0,
+            "ga": 0,
+            "r": "N"
+          },
+          {
+            "d": "2026-11-01",
+            "opp": "Hacken",
+            "v": "E",
+            "gf": 0,
+            "ga": 1,
+            "r": "D"
+          },
+          {
+            "d": "2026-10-28",
+            "opp": "Djurgarden",
+            "v": "D",
+            "gf": 1,
+            "ga": 1,
+            "r": "N"
+          }
+        ],
+        "away_recent": [
+          {
+            "d": "2025-11-09",
+            "opp": "Goteborg",
+            "v": "E",
+            "gf": 0,
+            "ga": 2,
+            "r": "D"
+          },
+          {
+            "d": "2025-11-01",
+            "opp": "Sirius",
+            "v": "D",
+            "gf": 1,
+            "ga": 2,
+            "r": "D"
+          },
+          {
+            "d": "2025-10-26",
+            "opp": "Mjallby",
+            "v": "E",
+            "gf": 1,
+            "ga": 2,
+            "r": "D"
+          },
+          {
+            "d": "2025-10-18",
+            "opp": "Malmo FF",
+            "v": "D",
+            "gf": 0,
+            "ga": 2,
+            "r": "D"
+          },
+          {
+            "d": "2025-10-04",
+            "opp": "GAIS",
+            "v": "E",
+            "gf": 1,
+            "ga": 2,
+            "r": "D"
+          }
+        ],
+        "h2h": [
+          {
+            "d": "2025-11-09",
+            "h": "Goteborg",
+            "a": "Norrkoping",
+            "hg": 2,
+            "ag": 0
+          },
+          {
+            "d": "2025-04-24",
+            "h": "Norrkoping",
+            "a": "Goteborg",
+            "hg": 2,
+            "ag": 3
+          },
+          {
+            "d": "2024-10-06",
+            "h": "Norrkoping",
+            "a": "Goteborg",
+            "hg": 0,
+            "ag": 2
+          },
+          {
+            "d": "2024-04-20",
+            "h": "Goteborg",
+            "a": "Norrkoping",
+            "hg": 1,
+            "ag": 1
+          }
+        ],
+        "intel": {
+          "home_elo": 1670,
+          "away_elo": 1574,
+          "home_ppm": 0.4,
+          "away_ppm": 0.0
+        }
+      },
+      "history_quality": "full",
+      "data_quality": "full",
+      "overall_quality": "partial_or_missing"
+    },
+    {
+      "id": "espn-401949916",
+      "league": "Allsvenskan",
+      "kickoff_utc": "2027-04-04T18:00:00Z",
+      "kickoff": "2027-04-04 18:00",
+      "status": "STATUS_SCHEDULED",
+      "home": "Malmö FF",
+      "away": "IK Sirius",
+      "fixture_source": "ESPN Scoreboard",
+      "home_xg": null,
+      "home_xga": null,
+      "away_xg": null,
+      "away_xga": null,
+      "league_home": 1.558,
+      "league_away": 1.238,
+      "stats_mode": "missing",
+      "estimated_metrics": {
+        "home_shot_based_scoring_proxy": null,
+        "home_sample_matches": 0,
+        "away_shot_based_scoring_proxy": null,
+        "away_sample_matches": 0,
+        "metric_type": "shot_based_scoring_proxy_not_xg",
+        "source": null
+      },
+      "data_provenance": {
+        "fixture": {
+          "source": "ESPN Scoreboard",
+          "source_id": "401949916"
+        },
+        "team_metrics": {
+          "metric": "observed_xg_per_match",
+          "home": {
+            "source": null,
+            "season": null,
+            "sample_matches": 0
+          },
+          "away": {
+            "source": null,
+            "season": null,
+            "sample_matches": 0
+          }
+        },
+        "league_baseline": {
+          "metric": "observed_goals_per_match",
+          "source": "Football-Data.co.uk",
+          "sample_matches": 3624,
+          "invalid_rows": 0,
+          "division": "SWE",
+          "seasons": [
+            "2627",
+            "2526"
+          ],
+          "url": "https://www.football-data.co.uk/new/SWE.csv"
+        },
+        "history": {
+          "source": "Football-Data.co.uk",
+          "division": "SWE",
+          "urls_attempted": [
+            "https://www.football-data.co.uk/new/SWE.csv"
+          ],
+          "urls_succeeded": [
+            "https://www.football-data.co.uk/new/SWE.csv"
+          ],
+          "rows_received": 3624,
+          "valid_matches": 722,
+          "invalid_dates": 0,
+          "invalid_scores": 0,
+          "status": "available"
+        }
+      },
+      "quality_flags": [
+        "away_observed_xg_missing",
+        "home_observed_xg_missing"
+      ],
+      "details": {
+        "home_form": [
+          "N",
+          "N",
+          "N",
+          "D",
+          "V"
+        ],
+        "away_form": [
+          "V",
+          "V",
+          "D",
+          "V",
+          "D"
+        ],
+        "home_goals": {
+          "played": 90,
+          "scored": 157,
+          "conceded": 96
+        },
+        "away_goals": {
+          "played": 90,
+          "scored": 160,
+          "conceded": 132
+        },
+        "home_trends": {
+          "n": 5,
+          "over25": 2,
+          "btts": 3
+        },
+        "away_trends": {
+          "n": 5,
+          "over25": 0,
+          "btts": 0
+        },
+        "home_split": {
+          "form": [
+            "N",
+            "D",
+            "D",
+            "V",
+            "V"
+          ],
+          "goals": {
+            "gf": 88,
+            "ga": 47,
+            "m": 45
+          },
+          "trends": {
+            "n": 5,
+            "over25": 2,
+            "btts": 3
+          }
+        },
+        "away_split": {
+          "form": [
+            "V",
+            "D",
+            "D",
+            "V",
+            "V"
+          ],
+          "goals": {
+            "gf": 74,
+            "ga": 73,
+            "m": 45
+          },
+          "trends": {
+            "n": 5,
+            "over25": 1,
+            "btts": 1
+          }
+        },
+        "home_recent": [
+          {
+            "d": "2026-11-29",
+            "opp": "Brommapojkarna",
+            "v": "D",
+            "gf": 1,
+            "ga": 1,
+            "r": "N"
+          },
+          {
+            "d": "2026-11-21",
+            "opp": "Mjallby",
+            "v": "E",
+            "gf": 1,
+            "ga": 1,
+            "r": "N"
+          },
+          {
+            "d": "2026-11-08",
+            "opp": "Goteborg",
+            "v": "E",
+            "gf": 0,
+            "ga": 0,
+            "r": "N"
+          },
+          {
+            "d": "2026-11-01",
+            "opp": "Hammarby",
+            "v": "D",
+            "gf": 1,
+            "ga": 2,
+            "r": "D"
+          },
+          {
+            "d": "2026-10-28",
+            "opp": "Halmstad",
+            "v": "E",
+            "gf": 3,
+            "ga": 0,
+            "r": "V"
+          }
+        ],
+        "away_recent": [
+          {
+            "d": "2026-11-29",
+            "opp": "Goteborg",
+            "v": "E",
+            "gf": 1,
+            "ga": 0,
+            "r": "V"
+          },
+          {
+            "d": "2026-11-22",
+            "opp": "Djurgarden",
+            "v": "D",
+            "gf": 1,
+            "ga": 0,
+            "r": "V"
+          },
+          {
+            "d": "2026-11-08",
+            "opp": "Kalmar",
+            "v": "E",
+            "gf": 0,
+            "ga": 1,
+            "r": "D"
+          },
+          {
+            "d": "2026-11-03",
+            "opp": "Halmstad",
+            "v": "D",
+            "gf": 2,
+            "ga": 0,
+            "r": "V"
+          },
+          {
+            "d": "2026-10-29",
+            "opp": "Hammarby",
+            "v": "E",
+            "gf": 0,
+            "ga": 2,
+            "r": "D"
+          }
+        ],
+        "h2h": [
+          {
+            "d": "2026-08-31",
+            "h": "Sirius",
+            "a": "Malmo FF",
+            "hg": 0,
+            "ag": 1
+          },
+          {
+            "d": "2026-04-23",
+            "h": "Malmo FF",
+            "a": "Sirius",
+            "hg": 2,
+            "ag": 3
+          },
+          {
+            "d": "2025-10-05",
+            "h": "Sirius",
+            "a": "Malmo FF",
+            "hg": 5,
+            "ag": 1
+          },
+          {
+            "d": "2025-04-18",
+            "h": "Malmo FF",
+            "a": "Sirius",
+            "hg": 1,
+            "ag": 1
+          },
+          {
+            "d": "2024-07-27",
+            "h": "Malmo FF",
+            "a": "Sirius",
+            "hg": 0,
+            "ag": 1
+          }
+        ],
+        "intel": {
+          "home_elo": 1699,
+          "away_elo": 1742,
+          "home_ppm": 1.2,
+          "away_ppm": 1.8
+        }
+      },
+      "history_quality": "full",
+      "data_quality": "full",
+      "overall_quality": "partial_or_missing"
+    },
+    {
+      "id": "espn-401949909",
+      "league": "Allsvenskan",
+      "kickoff_utc": "2027-04-04T18:00:00Z",
+      "kickoff": "2027-04-04 18:00",
+      "status": "STATUS_SCHEDULED",
+      "home": "Mjällby AIF",
+      "away": "BK Häcken",
+      "fixture_source": "ESPN Scoreboard",
+      "home_xg": null,
+      "home_xga": null,
+      "away_xg": null,
+      "away_xga": null,
+      "league_home": 1.558,
+      "league_away": 1.238,
+      "stats_mode": "missing",
+      "estimated_metrics": {
+        "home_shot_based_scoring_proxy": null,
+        "home_sample_matches": 0,
+        "away_shot_based_scoring_proxy": null,
+        "away_sample_matches": 0,
+        "metric_type": "shot_based_scoring_proxy_not_xg",
+        "source": null
+      },
+      "data_provenance": {
+        "fixture": {
+          "source": "ESPN Scoreboard",
+          "source_id": "401949909"
+        },
+        "team_metrics": {
+          "metric": "observed_xg_per_match",
+          "home": {
+            "source": null,
+            "season": null,
+            "sample_matches": 0
+          },
+          "away": {
+            "source": null,
+            "season": null,
+            "sample_matches": 0
+          }
+        },
+        "league_baseline": {
+          "metric": "observed_goals_per_match",
+          "source": "Football-Data.co.uk",
+          "sample_matches": 3624,
+          "invalid_rows": 0,
+          "division": "SWE",
+          "seasons": [
+            "2627",
+            "2526"
+          ],
+          "url": "https://www.football-data.co.uk/new/SWE.csv"
+        },
+        "history": {
+          "source": "Football-Data.co.uk",
+          "division": "SWE",
+          "urls_attempted": [
+            "https://www.football-data.co.uk/new/SWE.csv"
+          ],
+          "urls_succeeded": [
+            "https://www.football-data.co.uk/new/SWE.csv"
+          ],
+          "rows_received": 3624,
+          "valid_matches": 722,
+          "invalid_dates": 0,
+          "invalid_scores": 0,
+          "status": "available"
+        }
+      },
+      "quality_flags": [
+        "away_observed_xg_missing",
+        "home_observed_xg_missing"
+      ],
+      "details": {
+        "home_form": [
+          "D",
+          "N",
+          "N",
+          "N",
+          "V"
+        ],
+        "away_form": [
+          "D",
+          "V",
+          "D",
+          "V",
+          "N"
+        ],
+        "home_goals": {
+          "played": 90,
+          "scored": 133,
+          "conceded": 99
+        },
+        "away_goals": {
+          "played": 90,
+          "scored": 148,
+          "conceded": 136
+        },
+        "home_trends": {
+          "n": 5,
+          "over25": 2,
+          "btts": 3
+        },
+        "away_trends": {
+          "n": 5,
+          "over25": 2,
+          "btts": 2
+        },
+        "home_split": {
+          "form": [
+            "N",
+            "N",
+            "D",
+            "N",
+            "D"
+          ],
+          "goals": {
+            "gf": 66,
+            "ga": 46,
+            "m": 45
+          },
+          "trends": {
+            "n": 5,
+            "over25": 1,
+            "btts": 2
+          }
+        },
+        "away_split": {
+          "form": [
+            "D",
+            "D",
+            "N",
+            "V",
+            "V"
+          ],
+          "goals": {
+            "gf": 66,
+            "ga": 63,
+            "m": 45
+          },
+          "trends": {
+            "n": 5,
+            "over25": 2,
+            "btts": 1
+          }
+        },
+        "home_recent": [
+          {
+            "d": "2026-11-29",
+            "opp": "Halmstad",
+            "v": "E",
+            "gf": 1,
+            "ga": 2,
+            "r": "D"
+          },
+          {
+            "d": "2026-11-21",
+            "opp": "Malmo FF",
+            "v": "D",
+            "gf": 1,
+            "ga": 1,
+            "r": "N"
+          },
+          {
+            "d": "2026-11-08",
+            "opp": "Brommapojkarna",
+            "v": "E",
+            "gf": 0,
+            "ga": 0,
+            "r": "N"
+          },
+          {
+            "d": "2026-11-02",
+            "opp": "Kalmar",
+            "v": "D",
+            "gf": 0,
+            "ga": 0,
+            "r": "N"
+          },
+          {
+            "d": "2026-10-29",
+            "opp": "Orgryte",
+            "v": "E",
+            "gf": 2,
+            "ga": 1,
+            "r": "V"
+          }
+        ],
+        "away_recent": [
+          {
+            "d": "2026-11-29",
+            "opp": "Djurgarden",
+            "v": "E",
+            "gf": 0,
+            "ga": 1,
+            "r": "D"
+          },
+          {
+            "d": "2026-11-22",
+            "opp": "Elfsborg",
+            "v": "D",
+            "gf": 2,
+            "ga": 1,
+            "r": "V"
+          },
+          {
+            "d": "2026-11-08",
+            "opp": "AIK",
+            "v": "E",
+            "gf": 2,
+            "ga": 3,
+            "r": "D"
+          },
+          {
+            "d": "2026-11-01",
+            "opp": "Goteborg",
+            "v": "D",
+            "gf": 1,
+            "ga": 0,
+            "r": "V"
+          },
+          {
+            "d": "2026-10-28",
+            "opp": "Brommapojkarna",
+            "v": "E",
+            "gf": 0,
+            "ga": 0,
+            "r": "N"
+          }
+        ],
+        "h2h": [
+          {
+            "d": "2026-09-11",
+            "h": "Hacken",
+            "a": "Mjallby",
+            "hg": 1,
+            "ag": 1
+          },
+          {
+            "d": "2026-05-17",
+            "h": "Mjallby",
+            "a": "Hacken",
+            "hg": 0,
+            "ag": 1
+          },
+          {
+            "d": "2025-11-09",
+            "h": "Mjallby",
+            "a": "Hacken",
+            "hg": 1,
+            "ag": 0
+          },
+          {
+            "d": "2025-04-12",
+            "h": "Hacken",
+            "a": "Mjallby",
+            "hg": 0,
+            "ag": 3
+          },
+          {
+            "d": "2024-05-29",
+            "h": "Mjallby",
+            "a": "Hacken",
+            "hg": 2,
+            "ag": 1
+          }
+        ],
+        "intel": {
+          "home_elo": 1679,
+          "away_elo": 1701,
+          "home_ppm": 1.2,
+          "away_ppm": 1.4
+        }
+      },
+      "history_quality": "full",
+      "data_quality": "full",
+      "overall_quality": "partial_or_missing"
+    },
+    {
+      "id": "espn-401949939",
+      "league": "Allsvenskan",
+      "kickoff_utc": "2027-04-04T18:00:00Z",
+      "kickoff": "2027-04-04 18:00",
+      "status": "STATUS_SCHEDULED",
+      "home": "Örgryte IS",
+      "away": "Hammarby IF",
+      "fixture_source": "ESPN Scoreboard",
+      "home_xg": null,
+      "home_xga": null,
+      "away_xg": null,
+      "away_xga": null,
+      "league_home": 1.558,
+      "league_away": 1.238,
+      "stats_mode": "missing",
+      "estimated_metrics": {
+        "home_shot_based_scoring_proxy": null,
+        "home_sample_matches": 0,
+        "away_shot_based_scoring_proxy": null,
+        "away_sample_matches": 0,
+        "metric_type": "shot_based_scoring_proxy_not_xg",
+        "source": null
+      },
+      "data_provenance": {
+        "fixture": {
+          "source": "ESPN Scoreboard",
+          "source_id": "401949939"
+        },
+        "team_metrics": {
+          "metric": "observed_xg_per_match",
+          "home": {
+            "source": null,
+            "season": null,
+            "sample_matches": 0
+          },
+          "away": {
+            "source": null,
+            "season": null,
+            "sample_matches": 0
+          }
+        },
+        "league_baseline": {
+          "metric": "observed_goals_per_match",
+          "source": "Football-Data.co.uk",
+          "sample_matches": 3624,
+          "invalid_rows": 0,
+          "division": "SWE",
+          "seasons": [
+            "2627",
+            "2526"
+          ],
+          "url": "https://www.football-data.co.uk/new/SWE.csv"
+        },
+        "history": {
+          "source": "Football-Data.co.uk",
+          "division": "SWE",
+          "urls_attempted": [
+            "https://www.football-data.co.uk/new/SWE.csv"
+          ],
+          "urls_succeeded": [
+            "https://www.football-data.co.uk/new/SWE.csv"
+          ],
+          "rows_received": 3624,
+          "valid_matches": 722,
+          "invalid_dates": 0,
+          "invalid_scores": 0,
+          "status": "available"
+        }
+      },
+      "quality_flags": [
+        "away_observed_xg_missing",
+        "home_observed_xg_missing"
+      ],
+      "details": {
+        "home_form": [
+          "V",
+          "V",
+          "N",
+          "D",
+          "D"
+        ],
+        "away_form": [
+          "D",
+          "V",
+          "V",
+          "V",
+          "V"
+        ],
+        "home_goals": {
+          "played": 30,
+          "scored": 38,
+          "conceded": 62
+        },
+        "away_goals": {
+          "played": 90,
+          "scored": 171,
+          "conceded": 79
+        },
+        "home_trends": {
+          "n": 5,
+          "over25": 3,
+          "btts": 3
+        },
+        "away_trends": {
+          "n": 5,
+          "over25": 3,
+          "btts": 3
+        },
+        "home_split": {
+          "form": [
+            "V",
+            "N",
+            "D",
+            "V",
+            "D"
+          ],
+          "goals": {
+            "gf": 25,
+            "ga": 26,
+            "m": 15
+          },
+          "trends": {
+            "n": 5,
+            "over25": 4,
+            "btts": 4
+          }
+        },
+        "away_split": {
+          "form": [
+            "D",
+            "V",
+            "V",
+            "V",
+            "V"
+          ],
+          "goals": {
+            "gf": 66,
+            "ga": 48,
+            "m": 45
+          },
+          "trends": {
+            "n": 5,
+            "over25": 1,
+            "btts": 1
+          }
+        },
+        "home_recent": [
+          {
+            "d": "2026-11-29",
+            "opp": "Degerfors",
+            "v": "E",
+            "gf": 2,
+            "ga": 0,
+            "r": "V"
+          },
+          {
+            "d": "2026-11-23",
+            "opp": "Kalmar",
+            "v": "D",
+            "gf": 3,
+            "ga": 2,
+            "r": "V"
+          },
+          {
+            "d": "2026-11-07",
+            "opp": "Vasteras SK",
+            "v": "D",
+            "gf": 0,
+            "ga": 0,
+            "r": "N"
+          },
+          {
+            "d": "2026-11-01",
+            "opp": "Elfsborg",
+            "v": "E",
+            "gf": 1,
+            "ga": 2,
+            "r": "D"
+          },
+          {
+            "d": "2026-10-29",
+            "opp": "Mjallby",
+            "v": "D",
+            "gf": 1,
+            "ga": 2,
+            "r": "D"
+          }
+        ],
+        "away_recent": [
+          {
+            "d": "2026-11-29",
+            "opp": "Vasteras SK",
+            "v": "E",
+            "gf": 0,
+            "ga": 1,
+            "r": "D"
+          },
+          {
+            "d": "2026-11-23",
+            "opp": "Goteborg",
+            "v": "D",
+            "gf": 3,
+            "ga": 1,
+            "r": "V"
+          },
+          {
+            "d": "2026-11-06",
+            "opp": "Elfsborg",
+            "v": "D",
+            "gf": 4,
+            "ga": 1,
+            "r": "V"
+          },
+          {
+            "d": "2026-11-01",
+            "opp": "Malmo FF",
+            "v": "E",
+            "gf": 2,
+            "ga": 1,
+            "r": "V"
+          },
+          {
+            "d": "2026-10-29",
+            "opp": "Sirius",
+            "v": "D",
+            "gf": 2,
+            "ga": 0,
+            "r": "V"
+          }
+        ],
+        "h2h": [
+          {
+            "d": "2026-09-06",
+            "h": "Orgryte",
+            "a": "Hammarby",
+            "hg": 1,
+            "ag": 1
+          },
+          {
+            "d": "2026-04-18",
+            "h": "Hammarby",
+            "a": "Orgryte",
+            "hg": 8,
+            "ag": 1
+          }
+        ],
+        "intel": {
+          "home_elo": 1597,
+          "away_elo": 1796,
+          "home_ppm": 1.4,
+          "away_ppm": 2.4
         }
       },
       "history_quality": "full",

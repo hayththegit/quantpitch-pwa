@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-22T15:35:47Z",
+  "updated_at": "2026-12-23T03:04:20Z",
   "data_provenance": {
     "standings_and_leaders": "ESPN public feeds",
     "elo_primary": "ClubElo",
@@ -9,12 +9,12 @@
   },
   "quality_summary": {
     "clubs_total": 454,
-    "clubs_with_elo": 337,
-    "clubs_without_elo": 117,
+    "clubs_with_elo": 336,
+    "clubs_without_elo": 118,
     "elo_sources": {
       "clubelo": 0,
-      "csv_history_estimate": 337,
-      "missing": 117
+      "csv_history_estimate": 336,
+      "missing": 118
     },
     "leagues_with_standings": 18
   },
@@ -1143,23 +1143,72 @@
       "league": "Allsvenskan",
       "elo": 1796.3,
       "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
-      "rank": 2,
-      "table_played": 30,
-      "points": 61,
-      "gd": 38,
-      "elo_source": "csv_history_estimate",
-      "quality_flags": [
-        "match_history_missing"
+      "form": [
+        "D",
+        "V",
+        "V",
+        "V",
+        "V"
       ],
+      "played": 90,
+      "has_history": true,
+      "gf_pg": 1.9,
+      "ga_pg": 0.88,
+      "over25_pct": 60,
+      "btts_pct": 60,
+      "split_goals": {
+        "gf": 66,
+        "ga": 48,
+        "m": 45
+      },
+      "recent": [
+        {
+          "d": "2026-11-29",
+          "opp": "Vasteras SK",
+          "v": "E",
+          "gf": 0,
+          "ga": 1,
+          "r": "D"
+        },
+        {
+          "d": "2026-11-23",
+          "opp": "Goteborg",
+          "v": "D",
+          "gf": 3,
+          "ga": 1,
+          "r": "V"
+        },
+        {
+          "d": "2026-11-06",
+          "opp": "Elfsborg",
+          "v": "D",
+          "gf": 4,
+          "ga": 1,
+          "r": "V"
+        },
+        {
+          "d": "2026-11-01",
+          "opp": "Malmo FF",
+          "v": "E",
+          "gf": 2,
+          "ga": 1,
+          "r": "V"
+        },
+        {
+          "d": "2026-10-29",
+          "opp": "Sirius",
+          "v": "D",
+          "gf": 2,
+          "ga": 0,
+          "r": "V"
+        }
+      ],
+      "rank": 7,
+      "table_played": 0,
+      "points": 0,
+      "gd": 0,
+      "elo_source": "csv_history_estimate",
+      "quality_flags": [],
       "data_provenance": {
         "elo": {
           "source": "csv_history_estimate",
@@ -2649,23 +2698,72 @@
       "league": "Allsvenskan",
       "elo": 1744.9,
       "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
-      "rank": 3,
-      "table_played": 30,
-      "points": 55,
-      "gd": 29,
-      "elo_source": "csv_history_estimate",
-      "quality_flags": [
-        "match_history_missing"
+      "form": [
+        "V",
+        "D",
+        "D",
+        "V",
+        "N"
       ],
+      "played": 90,
+      "has_history": true,
+      "gf_pg": 1.71,
+      "ga_pg": 1.06,
+      "over25_pct": 40,
+      "btts_pct": 60,
+      "split_goals": {
+        "gf": 86,
+        "ga": 48,
+        "m": 45
+      },
+      "recent": [
+        {
+          "d": "2026-11-29",
+          "opp": "Hacken",
+          "v": "D",
+          "gf": 1,
+          "ga": 0,
+          "r": "V"
+        },
+        {
+          "d": "2026-11-22",
+          "opp": "Sirius",
+          "v": "E",
+          "gf": 0,
+          "ga": 1,
+          "r": "D"
+        },
+        {
+          "d": "2026-11-08",
+          "opp": "Halmstad",
+          "v": "E",
+          "gf": 1,
+          "ga": 2,
+          "r": "D"
+        },
+        {
+          "d": "2026-11-01",
+          "opp": "Degerfors",
+          "v": "D",
+          "gf": 2,
+          "ga": 1,
+          "r": "V"
+        },
+        {
+          "d": "2026-10-28",
+          "opp": "Goteborg",
+          "v": "E",
+          "gf": 1,
+          "ga": 1,
+          "r": "N"
+        }
+      ],
+      "rank": 3,
+      "table_played": 0,
+      "points": 0,
+      "gd": 0,
+      "elo_source": "csv_history_estimate",
+      "quality_flags": [],
       "data_provenance": {
         "elo": {
           "source": "csv_history_estimate",
@@ -2679,23 +2777,72 @@
       "league": "Allsvenskan",
       "elo": 1742.0,
       "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
-      "rank": 1,
-      "table_played": 30,
-      "points": 64,
-      "gd": 25,
-      "elo_source": "csv_history_estimate",
-      "quality_flags": [
-        "match_history_missing"
+      "form": [
+        "V",
+        "V",
+        "D",
+        "V",
+        "D"
       ],
+      "played": 90,
+      "has_history": true,
+      "gf_pg": 1.78,
+      "ga_pg": 1.47,
+      "over25_pct": 0,
+      "btts_pct": 0,
+      "split_goals": {
+        "gf": 74,
+        "ga": 73,
+        "m": 45
+      },
+      "recent": [
+        {
+          "d": "2026-11-29",
+          "opp": "Goteborg",
+          "v": "E",
+          "gf": 1,
+          "ga": 0,
+          "r": "V"
+        },
+        {
+          "d": "2026-11-22",
+          "opp": "Djurgarden",
+          "v": "D",
+          "gf": 1,
+          "ga": 0,
+          "r": "V"
+        },
+        {
+          "d": "2026-11-08",
+          "opp": "Kalmar",
+          "v": "E",
+          "gf": 0,
+          "ga": 1,
+          "r": "D"
+        },
+        {
+          "d": "2026-11-03",
+          "opp": "Halmstad",
+          "v": "D",
+          "gf": 2,
+          "ga": 0,
+          "r": "V"
+        },
+        {
+          "d": "2026-10-29",
+          "opp": "Hammarby",
+          "v": "E",
+          "gf": 0,
+          "ga": 2,
+          "r": "D"
+        }
+      ],
+      "rank": 14,
+      "table_played": 0,
+      "points": 0,
+      "gd": 0,
+      "elo_source": "csv_history_estimate",
+      "quality_flags": [],
       "data_provenance": {
         "elo": {
           "source": "csv_history_estimate",
@@ -3585,72 +3732,23 @@
       "league": "Liga Portugal",
       "elo": 1728.9,
       "adj_ppm": null,
-      "form": [
-        "D",
-        "V",
-        "N",
-        "V",
-        "V"
-      ],
-      "played": 82,
-      "has_history": true,
-      "gf_pg": 1.68,
-      "ga_pg": 1.01,
-      "over25_pct": 60,
-      "btts_pct": 60,
-      "split_goals": {
-        "gf": 77,
-        "ga": 44,
-        "m": 40
-      },
-      "recent": [
-        {
-          "d": "2026-12-14",
-          "opp": "Benfica",
-          "v": "E",
-          "gf": 2,
-          "ga": 3,
-          "r": "D"
-        },
-        {
-          "d": "2026-12-05",
-          "opp": "Arouca",
-          "v": "D",
-          "gf": 3,
-          "ga": 2,
-          "r": "V"
-        },
-        {
-          "d": "2026-11-30",
-          "opp": "Casa Pia",
-          "v": "E",
-          "gf": 1,
-          "ga": 1,
-          "r": "N"
-        },
-        {
-          "d": "2026-11-08",
-          "opp": "Rio Ave",
-          "v": "E",
-          "gf": 1,
-          "ga": 0,
-          "r": "V"
-        },
-        {
-          "d": "2026-11-01",
-          "opp": "Famalicao",
-          "v": "D",
-          "gf": 3,
-          "ga": 0,
-          "r": "V"
-        }
-      ],
-      "rank": 7,
-      "table_played": 14,
-      "points": 21,
-      "gd": 2,
+      "form": [],
+      "played": 0,
+      "has_history": false,
+      "gf_pg": null,
+      "ga_pg": null,
+      "over25_pct": null,
+      "btts_pct": null,
+      "split_goals": {},
+      "recent": [],
+      "rank": 6,
+      "table_played": 15,
+      "points": 24,
+      "gd": 3,
       "elo_source": "csv_history_estimate",
-      "quality_flags": [],
+      "quality_flags": [
+        "match_history_missing"
+      ],
       "data_provenance": {
         "elo": {
           "source": "csv_history_estimate",
@@ -4501,23 +4599,72 @@
       "league": "Allsvenskan",
       "elo": 1711.7,
       "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
-      "rank": 7,
-      "table_played": 30,
-      "points": 44,
-      "gd": 10,
-      "elo_source": "csv_history_estimate",
-      "quality_flags": [
-        "match_history_missing"
+      "form": [
+        "N",
+        "V",
+        "V",
+        "V",
+        "V"
       ],
+      "played": 90,
+      "has_history": true,
+      "gf_pg": 1.34,
+      "ga_pg": 1.04,
+      "over25_pct": 60,
+      "btts_pct": 80,
+      "split_goals": {
+        "gf": 55,
+        "ga": 61,
+        "m": 45
+      },
+      "recent": [
+        {
+          "d": "2026-11-29",
+          "opp": "Elfsborg",
+          "v": "E",
+          "gf": 1,
+          "ga": 1,
+          "r": "N"
+        },
+        {
+          "d": "2026-11-21",
+          "opp": "Vasteras SK",
+          "v": "D",
+          "gf": 3,
+          "ga": 1,
+          "r": "V"
+        },
+        {
+          "d": "2026-11-07",
+          "opp": "Degerfors",
+          "v": "E",
+          "gf": 2,
+          "ga": 1,
+          "r": "V"
+        },
+        {
+          "d": "2026-11-02",
+          "opp": "AIK",
+          "v": "D",
+          "gf": 2,
+          "ga": 1,
+          "r": "V"
+        },
+        {
+          "d": "2026-10-29",
+          "opp": "Kalmar",
+          "v": "E",
+          "gf": 1,
+          "ga": 0,
+          "r": "V"
+        }
+      ],
+      "rank": 6,
+      "table_played": 0,
+      "points": 0,
+      "gd": 0,
+      "elo_source": "csv_history_estimate",
+      "quality_flags": [],
       "data_provenance": {
         "elo": {
           "source": "csv_history_estimate",
@@ -4884,23 +5031,72 @@
       "league": "Allsvenskan",
       "elo": 1701.4,
       "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
-      "rank": 4,
-      "table_played": 30,
-      "points": 52,
-      "gd": 17,
-      "elo_source": "csv_history_estimate",
-      "quality_flags": [
-        "match_history_missing"
+      "form": [
+        "D",
+        "V",
+        "D",
+        "V",
+        "N"
       ],
+      "played": 90,
+      "has_history": true,
+      "gf_pg": 1.64,
+      "ga_pg": 1.51,
+      "over25_pct": 40,
+      "btts_pct": 40,
+      "split_goals": {
+        "gf": 66,
+        "ga": 63,
+        "m": 45
+      },
+      "recent": [
+        {
+          "d": "2026-11-29",
+          "opp": "Djurgarden",
+          "v": "E",
+          "gf": 0,
+          "ga": 1,
+          "r": "D"
+        },
+        {
+          "d": "2026-11-22",
+          "opp": "Elfsborg",
+          "v": "D",
+          "gf": 2,
+          "ga": 1,
+          "r": "V"
+        },
+        {
+          "d": "2026-11-08",
+          "opp": "AIK",
+          "v": "E",
+          "gf": 2,
+          "ga": 3,
+          "r": "D"
+        },
+        {
+          "d": "2026-11-01",
+          "opp": "Goteborg",
+          "v": "D",
+          "gf": 1,
+          "ga": 0,
+          "r": "V"
+        },
+        {
+          "d": "2026-10-28",
+          "opp": "Brommapojkarna",
+          "v": "E",
+          "gf": 0,
+          "ga": 0,
+          "r": "N"
+        }
+      ],
+      "rank": 8,
+      "table_played": 0,
+      "points": 0,
+      "gd": 0,
+      "elo_source": "csv_history_estimate",
+      "quality_flags": [],
       "data_provenance": {
         "elo": {
           "source": "csv_history_estimate",
@@ -5064,23 +5260,72 @@
       "league": "Allsvenskan",
       "elo": 1698.9,
       "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
-      "rank": 8,
-      "table_played": 30,
-      "points": 43,
-      "gd": 6,
-      "elo_source": "csv_history_estimate",
-      "quality_flags": [
-        "match_history_missing"
+      "form": [
+        "N",
+        "N",
+        "N",
+        "D",
+        "V"
       ],
+      "played": 90,
+      "has_history": true,
+      "gf_pg": 1.74,
+      "ga_pg": 1.07,
+      "over25_pct": 40,
+      "btts_pct": 60,
+      "split_goals": {
+        "gf": 88,
+        "ga": 47,
+        "m": 45
+      },
+      "recent": [
+        {
+          "d": "2026-11-29",
+          "opp": "Brommapojkarna",
+          "v": "D",
+          "gf": 1,
+          "ga": 1,
+          "r": "N"
+        },
+        {
+          "d": "2026-11-21",
+          "opp": "Mjallby",
+          "v": "E",
+          "gf": 1,
+          "ga": 1,
+          "r": "N"
+        },
+        {
+          "d": "2026-11-08",
+          "opp": "Goteborg",
+          "v": "E",
+          "gf": 0,
+          "ga": 0,
+          "r": "N"
+        },
+        {
+          "d": "2026-11-01",
+          "opp": "Hammarby",
+          "v": "D",
+          "gf": 1,
+          "ga": 2,
+          "r": "D"
+        },
+        {
+          "d": "2026-10-28",
+          "opp": "Halmstad",
+          "v": "E",
+          "gf": 3,
+          "ga": 0,
+          "r": "V"
+        }
+      ],
+      "rank": 11,
+      "table_played": 0,
+      "points": 0,
+      "gd": 0,
+      "elo_source": "csv_history_estimate",
+      "quality_flags": [],
       "data_provenance": {
         "elo": {
           "source": "csv_history_estimate",
@@ -6045,23 +6290,72 @@
       "league": "Allsvenskan",
       "elo": 1682.5,
       "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
-      "rank": 6,
-      "table_played": 30,
-      "points": 47,
-      "gd": 10,
-      "elo_source": "csv_history_estimate",
-      "quality_flags": [
-        "match_history_missing"
+      "form": [
+        "N",
+        "D",
+        "D",
+        "V",
+        "N"
       ],
+      "played": 90,
+      "has_history": true,
+      "gf_pg": 1.57,
+      "ga_pg": 1.43,
+      "over25_pct": 80,
+      "btts_pct": 100,
+      "split_goals": {
+        "gf": 89,
+        "ga": 54,
+        "m": 45
+      },
+      "recent": [
+        {
+          "d": "2026-11-29",
+          "opp": "GAIS",
+          "v": "D",
+          "gf": 1,
+          "ga": 1,
+          "r": "N"
+        },
+        {
+          "d": "2026-11-22",
+          "opp": "Hacken",
+          "v": "E",
+          "gf": 1,
+          "ga": 2,
+          "r": "D"
+        },
+        {
+          "d": "2026-11-06",
+          "opp": "Hammarby",
+          "v": "E",
+          "gf": 1,
+          "ga": 4,
+          "r": "D"
+        },
+        {
+          "d": "2026-11-01",
+          "opp": "Orgryte",
+          "v": "D",
+          "gf": 2,
+          "ga": 1,
+          "r": "V"
+        },
+        {
+          "d": "2026-10-27",
+          "opp": "AIK",
+          "v": "E",
+          "gf": 2,
+          "ga": 2,
+          "r": "N"
+        }
+      ],
+      "rank": 4,
+      "table_played": 0,
+      "points": 0,
+      "gd": 0,
+      "elo_source": "csv_history_estimate",
+      "quality_flags": [],
       "data_provenance": {
         "elo": {
           "source": "csv_history_estimate",
@@ -6409,23 +6703,72 @@
       "league": "Allsvenskan",
       "elo": 1678.8,
       "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
-      "rank": 12,
-      "table_played": 30,
-      "points": 29,
-      "gd": -14,
-      "elo_source": "csv_history_estimate",
-      "quality_flags": [
-        "match_history_missing"
+      "form": [
+        "D",
+        "N",
+        "N",
+        "N",
+        "V"
       ],
+      "played": 90,
+      "has_history": true,
+      "gf_pg": 1.48,
+      "ga_pg": 1.1,
+      "over25_pct": 40,
+      "btts_pct": 60,
+      "split_goals": {
+        "gf": 66,
+        "ga": 46,
+        "m": 45
+      },
+      "recent": [
+        {
+          "d": "2026-11-29",
+          "opp": "Halmstad",
+          "v": "E",
+          "gf": 1,
+          "ga": 2,
+          "r": "D"
+        },
+        {
+          "d": "2026-11-21",
+          "opp": "Malmo FF",
+          "v": "D",
+          "gf": 1,
+          "ga": 1,
+          "r": "N"
+        },
+        {
+          "d": "2026-11-08",
+          "opp": "Brommapojkarna",
+          "v": "E",
+          "gf": 0,
+          "ga": 0,
+          "r": "N"
+        },
+        {
+          "d": "2026-11-02",
+          "opp": "Kalmar",
+          "v": "D",
+          "gf": 0,
+          "ga": 0,
+          "r": "N"
+        },
+        {
+          "d": "2026-10-29",
+          "opp": "Orgryte",
+          "v": "E",
+          "gf": 2,
+          "ga": 1,
+          "r": "V"
+        }
+      ],
+      "rank": 12,
+      "table_played": 0,
+      "points": 0,
+      "gd": 0,
+      "elo_source": "csv_history_estimate",
+      "quality_flags": [],
       "data_provenance": {
         "elo": {
           "source": "csv_history_estimate",
@@ -6544,23 +6887,72 @@
       "league": "Allsvenskan",
       "elo": 1677.8,
       "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
-      "rank": 9,
-      "table_played": 30,
-      "points": 42,
-      "gd": -8,
-      "elo_source": "csv_history_estimate",
-      "quality_flags": [
-        "match_history_missing"
+      "form": [
+        "D",
+        "N",
+        "V",
+        "D",
+        "N"
       ],
+      "played": 90,
+      "has_history": true,
+      "gf_pg": 1.47,
+      "ga_pg": 1.42,
+      "over25_pct": 80,
+      "btts_pct": 60,
+      "split_goals": {
+        "gf": 76,
+        "ga": 60,
+        "m": 45
+      },
+      "recent": [
+        {
+          "d": "2026-11-29",
+          "opp": "Kalmar",
+          "v": "E",
+          "gf": 0,
+          "ga": 5,
+          "r": "D"
+        },
+        {
+          "d": "2026-11-21",
+          "opp": "Degerfors",
+          "v": "D",
+          "gf": 0,
+          "ga": 0,
+          "r": "N"
+        },
+        {
+          "d": "2026-11-08",
+          "opp": "Hacken",
+          "v": "D",
+          "gf": 3,
+          "ga": 2,
+          "r": "V"
+        },
+        {
+          "d": "2026-11-02",
+          "opp": "GAIS",
+          "v": "E",
+          "gf": 1,
+          "ga": 2,
+          "r": "D"
+        },
+        {
+          "d": "2026-10-27",
+          "opp": "Elfsborg",
+          "v": "D",
+          "gf": 2,
+          "ga": 2,
+          "r": "N"
+        }
+      ],
+      "rank": 1,
+      "table_played": 0,
+      "points": 0,
+      "gd": 0,
+      "elo_source": "csv_history_estimate",
+      "quality_flags": [],
       "data_provenance": {
         "elo": {
           "source": "csv_history_estimate",
@@ -6901,23 +7293,72 @@
       "league": "Allsvenskan",
       "elo": 1670.4,
       "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
-      "rank": 10,
-      "table_played": 30,
-      "points": 39,
-      "gd": -13,
-      "elo_source": "csv_history_estimate",
-      "quality_flags": [
-        "match_history_missing"
+      "form": [
+        "D",
+        "D",
+        "N",
+        "D",
+        "N"
       ],
+      "played": 90,
+      "has_history": true,
+      "gf_pg": 1.23,
+      "ga_pg": 1.4,
+      "over25_pct": 20,
+      "btts_pct": 40,
+      "split_goals": {
+        "gf": 50,
+        "ga": 51,
+        "m": 45
+      },
+      "recent": [
+        {
+          "d": "2026-11-29",
+          "opp": "Sirius",
+          "v": "D",
+          "gf": 0,
+          "ga": 1,
+          "r": "D"
+        },
+        {
+          "d": "2026-11-23",
+          "opp": "Hammarby",
+          "v": "E",
+          "gf": 1,
+          "ga": 3,
+          "r": "D"
+        },
+        {
+          "d": "2026-11-08",
+          "opp": "Malmo FF",
+          "v": "D",
+          "gf": 0,
+          "ga": 0,
+          "r": "N"
+        },
+        {
+          "d": "2026-11-01",
+          "opp": "Hacken",
+          "v": "E",
+          "gf": 0,
+          "ga": 1,
+          "r": "D"
+        },
+        {
+          "d": "2026-10-28",
+          "opp": "Djurgarden",
+          "v": "D",
+          "gf": 1,
+          "ga": 1,
+          "r": "N"
+        }
+      ],
+      "rank": 9,
+      "table_played": 0,
+      "points": 0,
+      "gd": 0,
+      "elo_source": "csv_history_estimate",
+      "quality_flags": [],
       "data_provenance": {
         "elo": {
           "source": "csv_history_estimate",
@@ -7706,9 +8147,9 @@
         }
       ],
       "rank": 8,
-      "table_played": 14,
+      "table_played": 15,
       "points": 21,
-      "gd": -1,
+      "gd": -2,
       "elo_source": "csv_history_estimate",
       "quality_flags": [],
       "data_provenance": {
@@ -8423,7 +8864,7 @@
           "r": "D"
         }
       ],
-      "rank": 6,
+      "rank": 7,
       "table_played": 15,
       "points": 23,
       "gd": 4,
@@ -8472,23 +8913,72 @@
       "league": "Allsvenskan",
       "elo": 1653.5,
       "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
-      "rank": 5,
-      "table_played": 30,
-      "points": 48,
-      "gd": 1,
-      "elo_source": "csv_history_estimate",
-      "quality_flags": [
-        "match_history_missing"
+      "form": [
+        "V",
+        "D",
+        "N",
+        "V",
+        "V"
       ],
+      "played": 60,
+      "has_history": true,
+      "gf_pg": 1.13,
+      "ga_pg": 1.4,
+      "over25_pct": 40,
+      "btts_pct": 20,
+      "split_goals": {
+        "gf": 32,
+        "ga": 48,
+        "m": 30
+      },
+      "recent": [
+        {
+          "d": "2026-11-29",
+          "opp": "Hammarby",
+          "v": "D",
+          "gf": 1,
+          "ga": 0,
+          "r": "V"
+        },
+        {
+          "d": "2026-11-21",
+          "opp": "GAIS",
+          "v": "E",
+          "gf": 1,
+          "ga": 3,
+          "r": "D"
+        },
+        {
+          "d": "2026-11-07",
+          "opp": "Orgryte",
+          "v": "E",
+          "gf": 0,
+          "ga": 0,
+          "r": "N"
+        },
+        {
+          "d": "2026-11-01",
+          "opp": "Brommapojkarna",
+          "v": "D",
+          "gf": 1,
+          "ga": 0,
+          "r": "V"
+        },
+        {
+          "d": "2026-10-28",
+          "opp": "Degerfors",
+          "v": "E",
+          "gf": 3,
+          "ga": 0,
+          "r": "V"
+        }
+      ],
+      "rank": 15,
+      "table_played": 0,
+      "points": 0,
+      "gd": 0,
+      "elo_source": "csv_history_estimate",
+      "quality_flags": [],
       "data_provenance": {
         "elo": {
           "source": "csv_history_estimate",
@@ -13060,23 +13550,72 @@
       "league": "Allsvenskan",
       "elo": 1606.2,
       "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
-      "rank": 11,
-      "table_played": 30,
-      "points": 36,
-      "gd": -8,
-      "elo_source": "csv_history_estimate",
-      "quality_flags": [
-        "match_history_missing"
+      "form": [
+        "N",
+        "D",
+        "N",
+        "D",
+        "N"
       ],
+      "played": 90,
+      "has_history": true,
+      "gf_pg": 1.4,
+      "ga_pg": 1.64,
+      "over25_pct": 20,
+      "btts_pct": 20,
+      "split_goals": {
+        "gf": 56,
+        "ga": 75,
+        "m": 45
+      },
+      "recent": [
+        {
+          "d": "2026-11-29",
+          "opp": "Malmo FF",
+          "v": "E",
+          "gf": 1,
+          "ga": 1,
+          "r": "N"
+        },
+        {
+          "d": "2026-11-22",
+          "opp": "Halmstad",
+          "v": "D",
+          "gf": 0,
+          "ga": 3,
+          "r": "D"
+        },
+        {
+          "d": "2026-11-08",
+          "opp": "Mjallby",
+          "v": "D",
+          "gf": 0,
+          "ga": 0,
+          "r": "N"
+        },
+        {
+          "d": "2026-11-01",
+          "opp": "Vasteras SK",
+          "v": "E",
+          "gf": 0,
+          "ga": 1,
+          "r": "D"
+        },
+        {
+          "d": "2026-10-28",
+          "opp": "Hacken",
+          "v": "D",
+          "gf": 0,
+          "ga": 0,
+          "r": "N"
+        }
+      ],
+      "rank": 2,
+      "table_played": 0,
+      "points": 0,
+      "gd": 0,
+      "elo_source": "csv_history_estimate",
+      "quality_flags": [],
       "data_provenance": {
         "elo": {
           "source": "csv_history_estimate",
@@ -13898,23 +14437,72 @@
       "league": "Allsvenskan",
       "elo": 1597.3,
       "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
-      "rank": 14,
-      "table_played": 30,
-      "points": 26,
-      "gd": -24,
-      "elo_source": "csv_history_estimate",
-      "quality_flags": [
-        "match_history_missing"
+      "form": [
+        "V",
+        "V",
+        "N",
+        "D",
+        "D"
       ],
+      "played": 30,
+      "has_history": true,
+      "gf_pg": 1.27,
+      "ga_pg": 2.07,
+      "over25_pct": 60,
+      "btts_pct": 60,
+      "split_goals": {
+        "gf": 25,
+        "ga": 26,
+        "m": 15
+      },
+      "recent": [
+        {
+          "d": "2026-11-29",
+          "opp": "Degerfors",
+          "v": "E",
+          "gf": 2,
+          "ga": 0,
+          "r": "V"
+        },
+        {
+          "d": "2026-11-23",
+          "opp": "Kalmar",
+          "v": "D",
+          "gf": 3,
+          "ga": 2,
+          "r": "V"
+        },
+        {
+          "d": "2026-11-07",
+          "opp": "Vasteras SK",
+          "v": "D",
+          "gf": 0,
+          "ga": 0,
+          "r": "N"
+        },
+        {
+          "d": "2026-11-01",
+          "opp": "Elfsborg",
+          "v": "E",
+          "gf": 1,
+          "ga": 2,
+          "r": "D"
+        },
+        {
+          "d": "2026-10-29",
+          "opp": "Mjallby",
+          "v": "D",
+          "gf": 1,
+          "ga": 2,
+          "r": "D"
+        }
+      ],
+      "rank": 16,
+      "table_played": 0,
+      "points": 0,
+      "gd": 0,
+      "elo_source": "csv_history_estimate",
+      "quality_flags": [],
       "data_provenance": {
         "elo": {
           "source": "csv_history_estimate",
@@ -14664,36 +15252,6 @@
       }
     },
     {
-      "team": "Halmstads BK",
-      "league": "Allsvenskan",
-      "elo": 1586.5,
-      "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
-      "rank": 15,
-      "table_played": 30,
-      "points": 26,
-      "gd": -28,
-      "elo_source": "csv_history_estimate",
-      "quality_flags": [
-        "match_history_missing"
-      ],
-      "data_provenance": {
-        "elo": {
-          "source": "csv_history_estimate",
-          "metric": "club_elo_rating",
-          "initial_rating_prior": 1650
-        }
-      }
-    },
-    {
       "team": "Kilmarnock",
       "league": "Scottish Premiership",
       "elo": 1585.2,
@@ -15118,23 +15676,72 @@
       "league": "Allsvenskan",
       "elo": 1579.3,
       "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
-      "rank": 13,
-      "table_played": 30,
-      "points": 29,
-      "gd": -14,
-      "elo_source": "csv_history_estimate",
-      "quality_flags": [
-        "match_history_missing"
+      "form": [
+        "V",
+        "D",
+        "V",
+        "N",
+        "D"
       ],
+      "played": 60,
+      "has_history": true,
+      "gf_pg": 1.15,
+      "ga_pg": 1.72,
+      "over25_pct": 40,
+      "btts_pct": 20,
+      "split_goals": {
+        "gf": 30,
+        "ga": 53,
+        "m": 30
+      },
+      "recent": [
+        {
+          "d": "2026-11-29",
+          "opp": "AIK",
+          "v": "D",
+          "gf": 5,
+          "ga": 0,
+          "r": "V"
+        },
+        {
+          "d": "2026-11-23",
+          "opp": "Orgryte",
+          "v": "E",
+          "gf": 2,
+          "ga": 3,
+          "r": "D"
+        },
+        {
+          "d": "2026-11-08",
+          "opp": "Sirius",
+          "v": "D",
+          "gf": 1,
+          "ga": 0,
+          "r": "V"
+        },
+        {
+          "d": "2026-11-02",
+          "opp": "Mjallby",
+          "v": "E",
+          "gf": 0,
+          "ga": 0,
+          "r": "N"
+        },
+        {
+          "d": "2026-10-29",
+          "opp": "GAIS",
+          "v": "D",
+          "gf": 0,
+          "ga": 1,
+          "r": "D"
+        }
+      ],
+      "rank": 10,
+      "table_played": 0,
+      "points": 0,
+      "gd": 0,
+      "elo_source": "csv_history_estimate",
+      "quality_flags": [],
       "data_provenance": {
         "elo": {
           "source": "csv_history_estimate",
@@ -15253,6 +15860,85 @@
       }
     },
     {
+      "team": "IFK Norrköping",
+      "league": "Allsvenskan",
+      "elo": 1574.3,
+      "adj_ppm": null,
+      "form": [
+        "D",
+        "D",
+        "D",
+        "D",
+        "D"
+      ],
+      "played": 60,
+      "has_history": true,
+      "gf_pg": 1.27,
+      "ga_pg": 1.9,
+      "over25_pct": 60,
+      "btts_pct": 60,
+      "split_goals": {
+        "gf": 37,
+        "ga": 59,
+        "m": 30
+      },
+      "recent": [
+        {
+          "d": "2025-11-09",
+          "opp": "Goteborg",
+          "v": "E",
+          "gf": 0,
+          "ga": 2,
+          "r": "D"
+        },
+        {
+          "d": "2025-11-01",
+          "opp": "Sirius",
+          "v": "D",
+          "gf": 1,
+          "ga": 2,
+          "r": "D"
+        },
+        {
+          "d": "2025-10-26",
+          "opp": "Mjallby",
+          "v": "E",
+          "gf": 1,
+          "ga": 2,
+          "r": "D"
+        },
+        {
+          "d": "2025-10-18",
+          "opp": "Malmo FF",
+          "v": "D",
+          "gf": 0,
+          "ga": 2,
+          "r": "D"
+        },
+        {
+          "d": "2025-10-04",
+          "opp": "GAIS",
+          "v": "E",
+          "gf": 1,
+          "ga": 2,
+          "r": "D"
+        }
+      ],
+      "rank": 13,
+      "table_played": 0,
+      "points": 0,
+      "gd": 0,
+      "elo_source": "csv_history_estimate",
+      "quality_flags": [],
+      "data_provenance": {
+        "elo": {
+          "source": "csv_history_estimate",
+          "metric": "club_elo_rating",
+          "initial_rating_prior": 1650
+        }
+      }
+    },
+    {
       "team": "Aberdeen",
       "league": "Scottish Premiership",
       "elo": 1572.0,
@@ -15287,72 +15973,23 @@
       "league": "Liga Portugal",
       "elo": 1570.3,
       "adj_ppm": null,
-      "form": [
-        "V",
-        "N",
-        "D",
-        "D",
-        "D"
-      ],
-      "played": 81,
-      "has_history": true,
-      "gf_pg": 1.36,
-      "ga_pg": 1.64,
-      "over25_pct": 60,
-      "btts_pct": 40,
-      "split_goals": {
-        "gf": 53,
-        "ga": 76,
-        "m": 40
-      },
-      "recent": [
-        {
-          "d": "2026-12-12",
-          "opp": "Santa Clara",
-          "v": "D",
-          "gf": 2,
-          "ga": 0,
-          "r": "V"
-        },
-        {
-          "d": "2026-12-06",
-          "opp": "Guimaraes",
-          "v": "D",
-          "gf": 0,
-          "ga": 0,
-          "r": "N"
-        },
-        {
-          "d": "2026-11-29",
-          "opp": "Gil Vicente",
-          "v": "E",
-          "gf": 1,
-          "ga": 4,
-          "r": "D"
-        },
-        {
-          "d": "2026-10-31",
-          "opp": "Porto",
-          "v": "E",
-          "gf": 0,
-          "ga": 4,
-          "r": "D"
-        },
-        {
-          "d": "2026-10-25",
-          "opp": "Moreirense",
-          "v": "D",
-          "gf": 1,
-          "ga": 3,
-          "r": "D"
-        }
-      ],
+      "form": [],
+      "played": 0,
+      "has_history": false,
+      "gf_pg": null,
+      "ga_pg": null,
+      "over25_pct": null,
+      "btts_pct": null,
+      "split_goals": {},
+      "recent": [],
       "rank": 18,
-      "table_played": 13,
+      "table_played": 14,
       "points": 6,
-      "gd": -15,
+      "gd": -17,
       "elo_source": "csv_history_estimate",
-      "quality_flags": [],
+      "quality_flags": [
+        "match_history_missing"
+      ],
       "data_provenance": {
         "elo": {
           "source": "csv_history_estimate",
@@ -16733,36 +17370,6 @@
       }
     },
     {
-      "team": "Degerfors IF",
-      "league": "Allsvenskan",
-      "elo": 1536.4,
-      "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
-      "rank": 16,
-      "table_played": 30,
-      "points": 21,
-      "gd": -27,
-      "elo_source": "csv_history_estimate",
-      "quality_flags": [
-        "match_history_missing"
-      ],
-      "data_provenance": {
-        "elo": {
-          "source": "csv_history_estimate",
-          "metric": "club_elo_rating",
-          "initial_rating_prior": 1650
-        }
-      }
-    },
-    {
       "team": "Eyupspor",
       "league": "Super Lig",
       "elo": 1529.8,
@@ -17063,6 +17670,41 @@
           "source": "csv_history_estimate",
           "metric": "club_elo_rating",
           "initial_rating_prior": 1650
+        }
+      }
+    },
+    {
+      "team": "Falkenbergs FF",
+      "league": "Allsvenskan",
+      "elo": null,
+      "adj_ppm": null,
+      "form": [],
+      "played": 0,
+      "has_history": false,
+      "gf_pg": null,
+      "ga_pg": null,
+      "over25_pct": null,
+      "btts_pct": null,
+      "split_goals": {
+        "gf": 0,
+        "ga": 0,
+        "m": 0
+      },
+      "recent": [],
+      "rank": 5,
+      "table_played": 0,
+      "points": 0,
+      "gd": 0,
+      "elo_source": "missing",
+      "quality_flags": [
+        "match_history_missing",
+        "elo_missing"
+      ],
+      "data_provenance": {
+        "elo": {
+          "source": "missing",
+          "metric": "club_elo_rating",
+          "initial_rating_prior": null
         }
       }
     },
@@ -20406,16 +21048,12 @@
       "ga_pg": null,
       "over25_pct": null,
       "btts_pct": null,
-      "split_goals": {
-        "gf": 0,
-        "ga": 0,
-        "m": 0
-      },
+      "split_goals": {},
       "recent": [],
       "rank": 3,
-      "table_played": 14,
-      "points": 30,
-      "gd": 16,
+      "table_played": 15,
+      "points": 33,
+      "gd": 18,
       "elo_source": "missing",
       "quality_flags": [
         "match_history_missing",
@@ -22328,9 +22966,9 @@
         {
           "rank": 3,
           "team": "Sporting CP",
-          "played": 14,
-          "points": 30,
-          "gd": 16,
+          "played": 15,
+          "points": 33,
+          "gd": 18,
           "source": "ESPN"
         },
         {
@@ -22351,6 +22989,14 @@
         },
         {
           "rank": 6,
+          "team": "Braga",
+          "played": 15,
+          "points": 24,
+          "gd": 3,
+          "source": "ESPN"
+        },
+        {
+          "rank": 7,
           "team": "Arouca",
           "played": 15,
           "points": 23,
@@ -22358,19 +23004,11 @@
           "source": "ESPN"
         },
         {
-          "rank": 7,
-          "team": "Braga",
-          "played": 14,
-          "points": 21,
-          "gd": 2,
-          "source": "ESPN"
-        },
-        {
           "rank": 8,
           "team": "Académico de Viseu",
-          "played": 14,
+          "played": 15,
           "points": 21,
-          "gd": -1,
+          "gd": -2,
           "source": "ESPN"
         },
         {
@@ -22448,9 +23086,9 @@
         {
           "rank": 18,
           "team": "Estoril",
-          "played": 13,
+          "played": 14,
           "points": 6,
-          "gd": -15,
+          "gd": -17,
           "source": "ESPN"
         }
       ],
@@ -24077,7 +24715,7 @@
           "value": "Matches: 16, Assists: 5"
         },
         {
-          "player": "Julián Palacio",
+          "player": "Julián Palacios",
           "team": "Unión (Santa Fe)",
           "value": "Matches: 15, Assists: 5"
         },
@@ -24681,217 +25319,135 @@
       "standings": [
         {
           "rank": 1,
-          "team": "IK Sirius",
-          "played": 30,
-          "points": 64,
-          "gd": 25,
+          "team": "AIK",
+          "played": 0,
+          "points": 0,
+          "gd": 0,
           "source": "ESPN"
         },
         {
           "rank": 2,
-          "team": "Hammarby IF",
-          "played": 30,
-          "points": 61,
-          "gd": 38,
+          "team": "IF Brommapojkarna",
+          "played": 0,
+          "points": 0,
+          "gd": 0,
           "source": "ESPN"
         },
         {
           "rank": 3,
           "team": "Djurgården",
-          "played": 30,
-          "points": 55,
-          "gd": 29,
+          "played": 0,
+          "points": 0,
+          "gd": 0,
           "source": "ESPN"
         },
         {
           "rank": 4,
-          "team": "BK Häcken",
-          "played": 30,
-          "points": 52,
-          "gd": 17,
+          "team": "IF Elfsborg",
+          "played": 0,
+          "points": 0,
+          "gd": 0,
           "source": "ESPN"
         },
         {
           "rank": 5,
-          "team": "Västerås SK",
-          "played": 30,
-          "points": 48,
-          "gd": 1,
+          "team": "Falkenbergs FF",
+          "played": 0,
+          "points": 0,
+          "gd": 0,
           "source": "ESPN"
         },
         {
           "rank": 6,
-          "team": "IF Elfsborg",
-          "played": 30,
-          "points": 47,
-          "gd": 10,
+          "team": "GAIS",
+          "played": 0,
+          "points": 0,
+          "gd": 0,
           "source": "ESPN"
         },
         {
           "rank": 7,
-          "team": "GAIS",
-          "played": 30,
-          "points": 44,
-          "gd": 10,
+          "team": "Hammarby IF",
+          "played": 0,
+          "points": 0,
+          "gd": 0,
           "source": "ESPN"
         },
         {
           "rank": 8,
-          "team": "Malmö FF",
-          "played": 30,
-          "points": 43,
-          "gd": 6,
+          "team": "BK Häcken",
+          "played": 0,
+          "points": 0,
+          "gd": 0,
           "source": "ESPN"
         },
         {
           "rank": 9,
-          "team": "AIK",
-          "played": 30,
-          "points": 42,
-          "gd": -8,
+          "team": "IFK Göteborg",
+          "played": 0,
+          "points": 0,
+          "gd": 0,
           "source": "ESPN"
         },
         {
           "rank": 10,
-          "team": "IFK Göteborg",
-          "played": 30,
-          "points": 39,
-          "gd": -13,
+          "team": "Kalmar FF",
+          "played": 0,
+          "points": 0,
+          "gd": 0,
           "source": "ESPN"
         },
         {
           "rank": 11,
-          "team": "IF Brommapojkarna",
-          "played": 30,
-          "points": 36,
-          "gd": -8,
+          "team": "Malmö FF",
+          "played": 0,
+          "points": 0,
+          "gd": 0,
           "source": "ESPN"
         },
         {
           "rank": 12,
           "team": "Mjällby AIF",
-          "played": 30,
-          "points": 29,
-          "gd": -14,
+          "played": 0,
+          "points": 0,
+          "gd": 0,
           "source": "ESPN"
         },
         {
           "rank": 13,
-          "team": "Kalmar FF",
-          "played": 30,
-          "points": 29,
-          "gd": -14,
+          "team": "IFK Norrköping",
+          "played": 0,
+          "points": 0,
+          "gd": 0,
           "source": "ESPN"
         },
         {
           "rank": 14,
-          "team": "Örgryte IS",
-          "played": 30,
-          "points": 26,
-          "gd": -24,
+          "team": "IK Sirius",
+          "played": 0,
+          "points": 0,
+          "gd": 0,
           "source": "ESPN"
         },
         {
           "rank": 15,
-          "team": "Halmstads BK",
-          "played": 30,
-          "points": 26,
-          "gd": -28,
+          "team": "Västerås SK",
+          "played": 0,
+          "points": 0,
+          "gd": 0,
           "source": "ESPN"
         },
         {
           "rank": 16,
-          "team": "Degerfors IF",
-          "played": 30,
-          "points": 21,
-          "gd": -27,
+          "team": "Örgryte IS",
+          "played": 0,
+          "points": 0,
+          "gd": 0,
           "source": "ESPN"
         }
       ],
-      "top_scorers": [
-        {
-          "player": "Paulos Abraham",
-          "team": "Hammarby IF",
-          "value": "Matches: 30, Goals: 18"
-        },
-        {
-          "player": "Kristian Stromland Lien",
-          "team": "Djurgården",
-          "value": "Matches: 30, Goals: 16"
-        },
-        {
-          "player": "Isak Bjerkebo",
-          "team": "IK Sirius",
-          "value": "Matches: 30, Goals: 15"
-        },
-        {
-          "player": "Robbie Ure",
-          "team": "IK Sirius",
-          "value": "Matches: 15, Goals: 15"
-        },
-        {
-          "player": "Gustav Lindgren",
-          "team": "BK Häcken",
-          "value": "Matches: 29, Goals: 14"
-        },
-        {
-          "player": "Bo Hegland",
-          "team": "Djurgården",
-          "value": "Matches: 30, Goals: 11"
-        },
-        {
-          "player": "Victor Lind",
-          "team": "Hammarby IF",
-          "value": "Matches: 30, Goals: 11"
-        },
-        {
-          "player": "Leo Östman",
-          "team": "IF Elfsborg",
-          "value": "Matches: 30, Goals: 11"
-        }
-      ],
-      "top_assists": [
-        {
-          "player": "Bo Hegland",
-          "team": "Djurgården",
-          "value": "Matches: 30, Assists: 16"
-        },
-        {
-          "player": "Victor Lind",
-          "team": "Hammarby IF",
-          "value": "Matches: 30, Assists: 13"
-        },
-        {
-          "player": "Charles Sagoe Junior",
-          "team": "Kalmar FF",
-          "value": "Matches: 30, Assists: 9"
-        },
-        {
-          "player": "Adrian Svanbäck",
-          "team": "BK Häcken",
-          "value": "Matches: 30, Assists: 8"
-        },
-        {
-          "player": "Tobias Sana",
-          "team": "Örgryte IS",
-          "value": "Matches: 29, Assists: 8"
-        },
-        {
-          "player": "Julius Lindberg",
-          "team": "BK Häcken",
-          "value": "Matches: 28, Assists: 8"
-        },
-        {
-          "player": "Isak Bjerkebo",
-          "team": "IK Sirius",
-          "value": "Matches: 30, Assists: 7"
-        },
-        {
-          "player": "Kristian Stromland Lien",
-          "team": "Djurgården",
-          "value": "Matches: 30, Assists: 7"
-        }
-      ],
+      "top_scorers": [],
+      "top_assists": [],
       "data_provenance": {
         "standings": {
           "source": "ESPN",
@@ -24899,7 +25455,7 @@
         },
         "leaders": {
           "source": "ESPN",
-          "available": true
+          "available": false
         }
       }
     },
