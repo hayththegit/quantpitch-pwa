@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-24T03:02:22Z",
+  "updated_at": "2026-12-24T15:27:42Z",
   "data_provenance": {
     "standings_and_leaders": "ESPN public feeds",
     "elo_primary": "ClubElo",
@@ -3601,6 +3601,36 @@
       }
     },
     {
+      "team": "Braga",
+      "league": "Liga Portugal",
+      "elo": 1735.5,
+      "adj_ppm": null,
+      "form": [],
+      "played": 0,
+      "has_history": false,
+      "gf_pg": null,
+      "ga_pg": null,
+      "over25_pct": null,
+      "btts_pct": null,
+      "split_goals": {},
+      "recent": [],
+      "rank": 6,
+      "table_played": 15,
+      "points": 24,
+      "gd": 3,
+      "elo_source": "csv_history_estimate",
+      "quality_flags": [
+        "match_history_missing"
+      ],
+      "data_provenance": {
+        "elo": {
+          "source": "csv_history_estimate",
+          "metric": "club_elo_rating",
+          "initial_rating_prior": 1650
+        }
+      }
+    },
+    {
       "team": "Manchester City",
       "league": "Premier League",
       "elo": 1733.0,
@@ -3964,36 +3994,6 @@
       "gd": 15,
       "elo_source": "csv_history_estimate",
       "quality_flags": [],
-      "data_provenance": {
-        "elo": {
-          "source": "csv_history_estimate",
-          "metric": "club_elo_rating",
-          "initial_rating_prior": 1650
-        }
-      }
-    },
-    {
-      "team": "Braga",
-      "league": "Liga Portugal",
-      "elo": 1728.9,
-      "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
-      "rank": 6,
-      "table_played": 15,
-      "points": 24,
-      "gd": 3,
-      "elo_source": "csv_history_estimate",
-      "quality_flags": [
-        "match_history_missing"
-      ],
       "data_provenance": {
         "elo": {
           "source": "csv_history_estimate",
@@ -8376,85 +8376,6 @@
       }
     },
     {
-      "team": "Académico de Viseu",
-      "league": "Liga Portugal",
-      "elo": 1662.1,
-      "adj_ppm": null,
-      "form": [
-        "N",
-        "D",
-        "D",
-        "D",
-        "V"
-      ],
-      "played": 14,
-      "has_history": true,
-      "gf_pg": 1.29,
-      "ga_pg": 1.36,
-      "over25_pct": 60,
-      "btts_pct": 80,
-      "split_goals": {
-        "gf": 10,
-        "ga": 9,
-        "m": 7
-      },
-      "recent": [
-        {
-          "d": "2026-12-11",
-          "opp": "Arouca",
-          "v": "D",
-          "gf": 1,
-          "ga": 1,
-          "r": "N"
-        },
-        {
-          "d": "2026-12-06",
-          "opp": "Famalicao",
-          "v": "E",
-          "gf": 1,
-          "ga": 3,
-          "r": "D"
-        },
-        {
-          "d": "2026-11-28",
-          "opp": "Alverca",
-          "v": "D",
-          "gf": 1,
-          "ga": 2,
-          "r": "D"
-        },
-        {
-          "d": "2026-11-08",
-          "opp": "Nacional",
-          "v": "E",
-          "gf": 0,
-          "ga": 1,
-          "r": "D"
-        },
-        {
-          "d": "2026-11-01",
-          "opp": "Rio Ave",
-          "v": "D",
-          "gf": 2,
-          "ga": 1,
-          "r": "V"
-        }
-      ],
-      "rank": 8,
-      "table_played": 15,
-      "points": 21,
-      "gd": -2,
-      "elo_source": "csv_history_estimate",
-      "quality_flags": [],
-      "data_provenance": {
-        "elo": {
-          "source": "csv_history_estimate",
-          "metric": "club_elo_rating",
-          "initial_rating_prior": 1650
-        }
-      }
-    },
-    {
       "team": "FC Augsburg",
       "league": "Bundesliga",
       "elo": 1661.9,
@@ -9023,6 +8944,85 @@
       "table_played": 17,
       "points": 21,
       "gd": -11,
+      "elo_source": "csv_history_estimate",
+      "quality_flags": [],
+      "data_provenance": {
+        "elo": {
+          "source": "csv_history_estimate",
+          "metric": "club_elo_rating",
+          "initial_rating_prior": 1650
+        }
+      }
+    },
+    {
+      "team": "Académico de Viseu",
+      "league": "Liga Portugal",
+      "elo": 1655.5,
+      "adj_ppm": null,
+      "form": [
+        "D",
+        "N",
+        "D",
+        "D",
+        "D"
+      ],
+      "played": 15,
+      "has_history": true,
+      "gf_pg": 1.33,
+      "ga_pg": 1.47,
+      "over25_pct": 60,
+      "btts_pct": 80,
+      "split_goals": {
+        "gf": 12,
+        "ga": 12,
+        "m": 8
+      },
+      "recent": [
+        {
+          "d": "2026-12-22",
+          "opp": "Sp Braga",
+          "v": "E",
+          "gf": 2,
+          "ga": 3,
+          "r": "D"
+        },
+        {
+          "d": "2026-12-11",
+          "opp": "Arouca",
+          "v": "D",
+          "gf": 1,
+          "ga": 1,
+          "r": "N"
+        },
+        {
+          "d": "2026-12-06",
+          "opp": "Famalicao",
+          "v": "E",
+          "gf": 1,
+          "ga": 3,
+          "r": "D"
+        },
+        {
+          "d": "2026-11-28",
+          "opp": "Alverca",
+          "v": "D",
+          "gf": 1,
+          "ga": 2,
+          "r": "D"
+        },
+        {
+          "d": "2026-11-08",
+          "opp": "Nacional",
+          "v": "E",
+          "gf": 0,
+          "ga": 1,
+          "r": "D"
+        }
+      ],
+      "rank": 8,
+      "table_played": 15,
+      "points": 21,
+      "gd": -2,
       "elo_source": "csv_history_estimate",
       "quality_flags": [],
       "data_provenance": {
@@ -16998,111 +16998,6 @@
       }
     },
     {
-      "team": "Estoril",
-      "league": "Liga Portugal",
-      "elo": 1570.3,
-      "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
-      "rank": 18,
-      "table_played": 14,
-      "points": 6,
-      "gd": -17,
-      "elo_source": "csv_history_estimate",
-      "quality_flags": [
-        "match_history_missing"
-      ],
-      "data_provenance": {
-        "elo": {
-          "source": "csv_history_estimate",
-          "metric": "club_elo_rating",
-          "initial_rating_prior": 1650
-        }
-      }
-    },
-    {
-      "team": "GD Estoril Praia",
-      "league": "Liga Portugal",
-      "elo": 1570.3,
-      "adj_ppm": null,
-      "form": [
-        "V",
-        "N",
-        "D",
-        "D",
-        "D"
-      ],
-      "played": 81,
-      "has_history": true,
-      "gf_pg": 1.36,
-      "ga_pg": 1.64,
-      "over25_pct": 60,
-      "btts_pct": 40,
-      "split_goals": {
-        "gf": 57,
-        "ga": 57,
-        "m": 41
-      },
-      "recent": [
-        {
-          "d": "2026-12-12",
-          "opp": "Santa Clara",
-          "v": "D",
-          "gf": 2,
-          "ga": 0,
-          "r": "V"
-        },
-        {
-          "d": "2026-12-06",
-          "opp": "Guimaraes",
-          "v": "D",
-          "gf": 0,
-          "ga": 0,
-          "r": "N"
-        },
-        {
-          "d": "2026-11-29",
-          "opp": "Gil Vicente",
-          "v": "E",
-          "gf": 1,
-          "ga": 4,
-          "r": "D"
-        },
-        {
-          "d": "2026-10-31",
-          "opp": "Porto",
-          "v": "E",
-          "gf": 0,
-          "ga": 4,
-          "r": "D"
-        },
-        {
-          "d": "2026-10-25",
-          "opp": "Moreirense",
-          "v": "D",
-          "gf": 1,
-          "ga": 3,
-          "r": "D"
-        }
-      ],
-      "elo_source": "csv_history_estimate",
-      "quality_flags": [],
-      "data_provenance": {
-        "elo": {
-          "source": "csv_history_estimate",
-          "metric": "club_elo_rating",
-          "initial_rating_prior": 1650
-        }
-      }
-    },
-    {
       "team": "Bristol City",
       "league": "Championship",
       "elo": 1568.1,
@@ -17171,6 +17066,111 @@
       "table_played": 22,
       "points": 19,
       "gd": -21,
+      "elo_source": "csv_history_estimate",
+      "quality_flags": [],
+      "data_provenance": {
+        "elo": {
+          "source": "csv_history_estimate",
+          "metric": "club_elo_rating",
+          "initial_rating_prior": 1650
+        }
+      }
+    },
+    {
+      "team": "Estoril",
+      "league": "Liga Portugal",
+      "elo": 1567.9,
+      "adj_ppm": null,
+      "form": [],
+      "played": 0,
+      "has_history": false,
+      "gf_pg": null,
+      "ga_pg": null,
+      "over25_pct": null,
+      "btts_pct": null,
+      "split_goals": {},
+      "recent": [],
+      "rank": 18,
+      "table_played": 14,
+      "points": 6,
+      "gd": -17,
+      "elo_source": "csv_history_estimate",
+      "quality_flags": [
+        "match_history_missing"
+      ],
+      "data_provenance": {
+        "elo": {
+          "source": "csv_history_estimate",
+          "metric": "club_elo_rating",
+          "initial_rating_prior": 1650
+        }
+      }
+    },
+    {
+      "team": "GD Estoril Praia",
+      "league": "Liga Portugal",
+      "elo": 1567.9,
+      "adj_ppm": null,
+      "form": [
+        "D",
+        "V",
+        "N",
+        "D",
+        "D"
+      ],
+      "played": 82,
+      "has_history": true,
+      "gf_pg": 1.35,
+      "ga_pg": 1.66,
+      "over25_pct": 60,
+      "btts_pct": 40,
+      "split_goals": {
+        "gf": 57,
+        "ga": 57,
+        "m": 41
+      },
+      "recent": [
+        {
+          "d": "2026-12-22",
+          "opp": "Sp Lisbon",
+          "v": "E",
+          "gf": 1,
+          "ga": 3,
+          "r": "D"
+        },
+        {
+          "d": "2026-12-12",
+          "opp": "Santa Clara",
+          "v": "D",
+          "gf": 2,
+          "ga": 0,
+          "r": "V"
+        },
+        {
+          "d": "2026-12-06",
+          "opp": "Guimaraes",
+          "v": "D",
+          "gf": 0,
+          "ga": 0,
+          "r": "N"
+        },
+        {
+          "d": "2026-11-29",
+          "opp": "Gil Vicente",
+          "v": "E",
+          "gf": 1,
+          "ga": 4,
+          "r": "D"
+        },
+        {
+          "d": "2026-10-31",
+          "opp": "Porto",
+          "v": "E",
+          "gf": 0,
+          "ga": 4,
+          "r": "D"
+        }
+      ],
       "elo_source": "csv_history_estimate",
       "quality_flags": [],
       "data_provenance": {
@@ -17449,23 +17449,72 @@
       "league": "Liga Portugal",
       "elo": 1564.6,
       "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
+      "form": [
+        "N",
+        "D",
+        "V",
+        "N",
+        "D"
+      ],
+      "played": 83,
+      "has_history": true,
+      "gf_pg": 1.01,
+      "ga_pg": 1.6,
+      "over25_pct": 40,
+      "btts_pct": 80,
+      "split_goals": {
+        "gf": 35,
+        "ga": 72,
+        "m": 41
+      },
+      "recent": [
+        {
+          "d": "2026-12-20",
+          "opp": "Maritimo",
+          "v": "D",
+          "gf": 1,
+          "ga": 1,
+          "r": "N"
+        },
+        {
+          "d": "2026-12-13",
+          "opp": "Porto",
+          "v": "E",
+          "gf": 2,
+          "ga": 3,
+          "r": "D"
+        },
+        {
+          "d": "2026-12-06",
+          "opp": "Gil Vicente",
+          "v": "D",
+          "gf": 1,
+          "ga": 0,
+          "r": "V"
+        },
+        {
+          "d": "2026-11-28",
+          "opp": "Guimaraes",
+          "v": "E",
+          "gf": 1,
+          "ga": 1,
+          "r": "N"
+        },
+        {
+          "d": "2026-11-08",
+          "opp": "Benfica",
+          "v": "D",
+          "gf": 2,
+          "ga": 3,
+          "r": "D"
+        }
+      ],
       "rank": 14,
       "table_played": 15,
       "points": 15,
       "gd": -5,
       "elo_source": "csv_history_estimate",
-      "quality_flags": [
-        "match_history_missing"
-      ],
+      "quality_flags": [],
       "data_provenance": {
         "elo": {
           "source": "csv_history_estimate",
