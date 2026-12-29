@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-29T04:35:19Z",
+  "updated_at": "2026-12-29T16:14:29Z",
   "data_provenance": {
     "standings_and_leaders": "ESPN public feeds",
     "elo_primary": "ClubElo",
@@ -182,23 +182,72 @@
       "league": "Liga Portugal",
       "elo": 1905.3,
       "adj_ppm": null,
-      "form": [],
-      "played": 0,
-      "has_history": false,
-      "gf_pg": null,
-      "ga_pg": null,
-      "over25_pct": null,
-      "btts_pct": null,
-      "split_goals": {},
-      "recent": [],
+      "form": [
+        "V",
+        "V",
+        "V",
+        "V",
+        "V"
+      ],
+      "played": 83,
+      "has_history": true,
+      "gf_pg": 2.46,
+      "ga_pg": 0.81,
+      "over25_pct": 100,
+      "btts_pct": 60,
+      "split_goals": {
+        "gf": 110,
+        "ga": 31,
+        "m": 41
+      },
+      "recent": [
+        {
+          "d": "2026-12-21",
+          "opp": "Rio Ave",
+          "v": "E",
+          "gf": 5,
+          "ga": 2,
+          "r": "V"
+        },
+        {
+          "d": "2026-12-14",
+          "opp": "Sp Braga",
+          "v": "D",
+          "gf": 3,
+          "ga": 2,
+          "r": "V"
+        },
+        {
+          "d": "2026-12-05",
+          "opp": "Nacional",
+          "v": "E",
+          "gf": 4,
+          "ga": 0,
+          "r": "V"
+        },
+        {
+          "d": "2026-11-30",
+          "opp": "Famalicao",
+          "v": "D",
+          "gf": 4,
+          "ga": 0,
+          "r": "V"
+        },
+        {
+          "d": "2026-11-08",
+          "opp": "Estrela",
+          "v": "E",
+          "gf": 3,
+          "ga": 2,
+          "r": "V"
+        }
+      ],
       "rank": 2,
       "table_played": 15,
       "points": 40,
       "gd": 32,
       "elo_source": "csv_history_estimate",
-      "quality_flags": [
-        "match_history_missing"
-      ],
+      "quality_flags": [],
       "data_provenance": {
         "elo": {
           "source": "csv_history_estimate",
@@ -21983,7 +22032,11 @@
       "ga_pg": null,
       "over25_pct": null,
       "btts_pct": null,
-      "split_goals": {},
+      "split_goals": {
+        "gf": 0,
+        "ga": 0,
+        "m": 0
+      },
       "recent": [],
       "rank": 3,
       "table_played": 15,
@@ -24042,9 +24095,19 @@
           "value": "Matches: 15, Goals: 18"
         },
         {
+          "player": "Borja Sainz",
+          "team": "FC Porto",
+          "value": "Matches: 16, Goals: 9"
+        },
+        {
           "player": "Luis Suárez",
           "team": "Sporting CP",
           "value": "Matches: 15, Goals: 9"
+        },
+        {
+          "player": "Barbero",
+          "team": "Arouca",
+          "value": "Matches: 16, Goals: 8"
         },
         {
           "player": "Gianluca Prestianni",
@@ -24057,36 +24120,31 @@
           "value": "Matches: 15, Goals: 8"
         },
         {
-          "player": "Barbero",
-          "team": "Arouca",
-          "value": "Matches: 15, Goals: 8"
-        },
-        {
-          "player": "Borja Sainz",
-          "team": "FC Porto",
-          "value": "Matches: 15, Goals: 8"
-        },
-        {
           "player": "Pau Víctor",
           "team": "Braga",
-          "value": "Matches: 15, Goals: 7"
+          "value": "Matches: 16, Goals: 7"
         },
         {
           "player": "Gabri Veiga",
           "team": "FC Porto",
-          "value": "Matches: 15, Goals: 7"
+          "value": "Matches: 16, Goals: 7"
         }
       ],
       "top_assists": [
         {
           "player": "Pepê",
           "team": "FC Porto",
-          "value": "Matches: 15, Assists: 8"
+          "value": "Matches: 16, Assists: 8"
+        },
+        {
+          "player": "Gabri Veiga",
+          "team": "FC Porto",
+          "value": "Matches: 16, Assists: 7"
         },
         {
           "player": "Näis Djouahra",
           "team": "Arouca",
-          "value": "Matches: 15, Assists: 6"
+          "value": "Matches: 16, Assists: 6"
         },
         {
           "player": "Chiquinho",
@@ -24101,11 +24159,6 @@
         {
           "player": "Cihan Kahraman",
           "team": "Académico de Viseu",
-          "value": "Matches: 15, Assists: 5"
-        },
-        {
-          "player": "Gabri Veiga",
-          "team": "FC Porto",
           "value": "Matches: 15, Assists: 5"
         },
         {
