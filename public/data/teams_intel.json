@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-29T16:14:29Z",
+  "updated_at": "2026-12-30T03:13:42Z",
   "data_provenance": {
     "standings_and_leaders": "ESPN public feeds",
     "elo_primary": "ClubElo",
@@ -182,72 +182,23 @@
       "league": "Liga Portugal",
       "elo": 1905.3,
       "adj_ppm": null,
-      "form": [
-        "V",
-        "V",
-        "V",
-        "V",
-        "V"
-      ],
-      "played": 83,
-      "has_history": true,
-      "gf_pg": 2.46,
-      "ga_pg": 0.81,
-      "over25_pct": 100,
-      "btts_pct": 60,
-      "split_goals": {
-        "gf": 110,
-        "ga": 31,
-        "m": 41
-      },
-      "recent": [
-        {
-          "d": "2026-12-21",
-          "opp": "Rio Ave",
-          "v": "E",
-          "gf": 5,
-          "ga": 2,
-          "r": "V"
-        },
-        {
-          "d": "2026-12-14",
-          "opp": "Sp Braga",
-          "v": "D",
-          "gf": 3,
-          "ga": 2,
-          "r": "V"
-        },
-        {
-          "d": "2026-12-05",
-          "opp": "Nacional",
-          "v": "E",
-          "gf": 4,
-          "ga": 0,
-          "r": "V"
-        },
-        {
-          "d": "2026-11-30",
-          "opp": "Famalicao",
-          "v": "D",
-          "gf": 4,
-          "ga": 0,
-          "r": "V"
-        },
-        {
-          "d": "2026-11-08",
-          "opp": "Estrela",
-          "v": "E",
-          "gf": 3,
-          "ga": 2,
-          "r": "V"
-        }
-      ],
+      "form": [],
+      "played": 0,
+      "has_history": false,
+      "gf_pg": null,
+      "ga_pg": null,
+      "over25_pct": null,
+      "btts_pct": null,
+      "split_goals": {},
+      "recent": [],
       "rank": 2,
-      "table_played": 15,
-      "points": 40,
-      "gd": 32,
+      "table_played": 16,
+      "points": 43,
+      "gd": 34,
       "elo_source": "csv_history_estimate",
-      "quality_flags": [],
+      "quality_flags": [
+        "match_history_missing"
+      ],
       "data_provenance": {
         "elo": {
           "source": "csv_history_estimate",
@@ -2424,7 +2375,7 @@
           "r": "V"
         }
       ],
-      "rank": 4,
+      "rank": 5,
       "table_played": 17,
       "points": 30,
       "gd": 7,
@@ -2504,8 +2455,8 @@
         }
       ],
       "rank": 2,
-      "table_played": 17,
-      "points": 34,
+      "table_played": 18,
+      "points": 35,
       "gd": 12,
       "elo_source": "csv_history_estimate",
       "quality_flags": [],
@@ -2740,7 +2691,7 @@
           "r": "V"
         }
       ],
-      "rank": 5,
+      "rank": 6,
       "table_played": 17,
       "points": 28,
       "gd": 8,
@@ -3696,8 +3647,8 @@
         }
       ],
       "rank": 3,
-      "table_played": 17,
-      "points": 33,
+      "table_played": 18,
+      "points": 34,
       "gd": 25,
       "elo_source": "csv_history_estimate",
       "quality_flags": [],
@@ -3775,9 +3726,9 @@
         }
       ],
       "rank": 1,
-      "table_played": 23,
-      "points": 45,
-      "gd": 16,
+      "table_played": 24,
+      "points": 48,
+      "gd": 17,
       "elo_source": "csv_history_estimate",
       "quality_flags": [],
       "data_provenance": {
@@ -4281,10 +4232,10 @@
           "r": "D"
         }
       ],
-      "rank": 8,
-      "table_played": 23,
+      "rank": 10,
+      "table_played": 24,
       "points": 35,
-      "gd": 12,
+      "gd": 9,
       "elo_source": "csv_history_estimate",
       "quality_flags": [],
       "data_provenance": {
@@ -5306,10 +5257,10 @@
           "r": "D"
         }
       ],
-      "rank": 6,
-      "table_played": 17,
-      "points": 27,
-      "gd": 8,
+      "rank": 4,
+      "table_played": 18,
+      "points": 30,
+      "gd": 13,
       "elo_source": "csv_history_estimate",
       "quality_flags": [],
       "data_provenance": {
@@ -5832,10 +5783,10 @@
           "r": "N"
         }
       ],
-      "rank": 10,
-      "table_played": 23,
+      "rank": 11,
+      "table_played": 24,
       "points": 35,
-      "gd": 3,
+      "gd": 2,
       "elo_source": "csv_history_estimate",
       "quality_flags": [],
       "data_provenance": {
@@ -6031,10 +5982,10 @@
           "r": "V"
         }
       ],
-      "rank": 3,
-      "table_played": 23,
+      "rank": 4,
+      "table_played": 24,
       "points": 43,
-      "gd": 14,
+      "gd": 8,
       "elo_source": "csv_history_estimate",
       "quality_flags": [],
       "data_provenance": {
@@ -6141,8 +6092,8 @@
         }
       ],
       "rank": 10,
-      "table_played": 15,
-      "points": 17,
+      "table_played": 16,
+      "points": 18,
       "gd": -2,
       "elo_source": "csv_history_estimate",
       "quality_flags": [],
@@ -6899,10 +6850,10 @@
           "r": "N"
         }
       ],
-      "rank": 9,
-      "table_played": 17,
+      "rank": 10,
+      "table_played": 18,
       "points": 25,
-      "gd": 6,
+      "gd": 1,
       "elo_source": "csv_history_estimate",
       "quality_flags": [],
       "data_provenance": {
@@ -6978,7 +6929,7 @@
           "r": "V"
         }
       ],
-      "rank": 10,
+      "rank": 9,
       "table_played": 17,
       "points": 25,
       "gd": 3,
@@ -7321,9 +7272,9 @@
         }
       ],
       "rank": 5,
-      "table_played": 23,
+      "table_played": 24,
       "points": 39,
-      "gd": 13,
+      "gd": 12,
       "elo_source": "csv_history_estimate",
       "quality_flags": [],
       "data_provenance": {
@@ -7478,10 +7429,10 @@
           "r": "N"
         }
       ],
-      "rank": 23,
-      "table_played": 23,
-      "points": 17,
-      "gd": -14,
+      "rank": 22,
+      "table_played": 24,
+      "points": 20,
+      "gd": -13,
       "elo_source": "csv_history_estimate",
       "quality_flags": [],
       "data_provenance": {
@@ -7805,10 +7756,10 @@
           "r": "N"
         }
       ],
-      "rank": 11,
-      "table_played": 23,
-      "points": 33,
-      "gd": 11,
+      "rank": 8,
+      "table_played": 24,
+      "points": 36,
+      "gd": 12,
       "elo_source": "csv_history_estimate",
       "quality_flags": [],
       "data_provenance": {
@@ -7884,9 +7835,9 @@
           "r": "V"
         }
       ],
-      "rank": 6,
-      "table_played": 23,
-      "points": 36,
+      "rank": 7,
+      "table_played": 24,
+      "points": 37,
       "gd": 7,
       "elo_source": "csv_history_estimate",
       "quality_flags": [],
@@ -7993,10 +7944,10 @@
           "r": "N"
         }
       ],
-      "rank": 7,
-      "table_played": 23,
-      "points": 35,
-      "gd": 16,
+      "rank": 6,
+      "table_played": 24,
+      "points": 38,
+      "gd": 19,
       "elo_source": "csv_history_estimate",
       "quality_flags": [],
       "data_provenance": {
@@ -8102,10 +8053,10 @@
           "r": "V"
         }
       ],
-      "rank": 18,
-      "table_played": 23,
-      "points": 27,
-      "gd": -5,
+      "rank": 16,
+      "table_played": 24,
+      "points": 30,
+      "gd": -3,
       "elo_source": "csv_history_estimate",
       "quality_flags": [],
       "data_provenance": {
@@ -9366,9 +9317,9 @@
         }
       ],
       "rank": 13,
-      "table_played": 23,
+      "table_played": 24,
       "points": 33,
-      "gd": -5,
+      "gd": -6,
       "elo_source": "csv_history_estimate",
       "quality_flags": [],
       "data_provenance": {
@@ -9778,10 +9729,10 @@
           "r": "V"
         }
       ],
-      "rank": 4,
-      "table_played": 23,
-      "points": 42,
-      "gd": 6,
+      "rank": 2,
+      "table_played": 24,
+      "points": 45,
+      "gd": 9,
       "elo_source": "csv_history_estimate",
       "quality_flags": [],
       "data_provenance": {
@@ -11843,9 +11794,9 @@
           "r": "D"
         }
       ],
-      "rank": 14,
-      "table_played": 17,
-      "points": 18,
+      "rank": 13,
+      "table_played": 18,
+      "points": 19,
       "gd": -7,
       "elo_source": "csv_history_estimate",
       "quality_flags": [],
@@ -12396,8 +12347,8 @@
         }
       ],
       "rank": 11,
-      "table_played": 17,
-      "points": 23,
+      "table_played": 18,
+      "points": 24,
       "gd": 1,
       "elo_source": "csv_history_estimate",
       "quality_flags": [],
@@ -12940,10 +12891,10 @@
           "r": "D"
         }
       ],
-      "rank": 14,
-      "table_played": 23,
+      "rank": 17,
+      "table_played": 24,
       "points": 30,
-      "gd": -1,
+      "gd": -3,
       "elo_source": "csv_history_estimate",
       "quality_flags": [],
       "data_provenance": {
@@ -13594,8 +13545,8 @@
         }
       ],
       "rank": 9,
-      "table_played": 23,
-      "points": 35,
+      "table_played": 24,
+      "points": 36,
       "gd": 8,
       "elo_source": "csv_history_estimate",
       "quality_flags": [],
@@ -14762,10 +14713,10 @@
           "r": "D"
         }
       ],
-      "rank": 15,
-      "table_played": 23,
-      "points": 29,
-      "gd": -5,
+      "rank": 14,
+      "table_played": 24,
+      "points": 32,
+      "gd": -4,
       "elo_source": "csv_history_estimate",
       "quality_flags": [],
       "data_provenance": {
@@ -14946,10 +14897,10 @@
           "r": "V"
         }
       ],
-      "rank": 17,
-      "table_played": 23,
+      "rank": 18,
+      "table_played": 24,
       "points": 28,
-      "gd": -8,
+      "gd": -9,
       "elo_source": "csv_history_estimate",
       "quality_flags": [],
       "data_provenance": {
@@ -15026,8 +14977,8 @@
         }
       ],
       "rank": 21,
-      "table_played": 23,
-      "points": 20,
+      "table_played": 24,
+      "points": 21,
       "gd": -17,
       "elo_source": "csv_history_estimate",
       "quality_flags": [],
@@ -15104,10 +15055,10 @@
           "r": "D"
         }
       ],
-      "rank": 19,
-      "table_played": 23,
+      "rank": 20,
+      "table_played": 24,
       "points": 22,
-      "gd": -15,
+      "gd": -16,
       "elo_source": "csv_history_estimate",
       "quality_flags": [],
       "data_provenance": {
@@ -15213,10 +15164,10 @@
           "r": "V"
         }
       ],
-      "rank": 16,
-      "table_played": 23,
-      "points": 28,
-      "gd": -2,
+      "rank": 15,
+      "table_played": 24,
+      "points": 31,
+      "gd": -1,
       "elo_source": "csv_history_estimate",
       "quality_flags": [],
       "data_provenance": {
@@ -16618,7 +16569,7 @@
           "r": "D"
         }
       ],
-      "rank": 15,
+      "rank": 16,
       "table_played": 15,
       "points": 12,
       "gd": -17,
@@ -16885,10 +16836,10 @@
           "r": "D"
         }
       ],
-      "rank": 22,
-      "table_played": 23,
+      "rank": 23,
+      "table_played": 24,
       "points": 20,
-      "gd": -21,
+      "gd": -24,
       "elo_source": "csv_history_estimate",
       "quality_flags": [],
       "data_provenance": {
@@ -17148,9 +17099,9 @@
           "r": "N"
         }
       ],
-      "rank": 16,
-      "table_played": 15,
-      "points": 11,
+      "rank": 15,
+      "table_played": 16,
+      "points": 12,
       "gd": -15,
       "elo_source": "csv_history_estimate",
       "quality_flags": [],
@@ -17257,9 +17208,9 @@
           "r": "D"
         }
       ],
-      "rank": 20,
-      "table_played": 23,
-      "points": 21,
+      "rank": 19,
+      "table_played": 24,
+      "points": 22,
       "gd": -16,
       "elo_source": "csv_history_estimate",
       "quality_flags": [],
@@ -17863,9 +17814,9 @@
         }
       ],
       "rank": 24,
-      "table_played": 23,
-      "points": 16,
-      "gd": -16,
+      "table_played": 24,
+      "points": 19,
+      "gd": -10,
       "elo_source": "csv_history_estimate",
       "quality_flags": [],
       "data_provenance": {
@@ -20496,8 +20447,8 @@
       },
       "recent": [],
       "rank": 12,
-      "table_played": 23,
-      "points": 33,
+      "table_played": 24,
+      "points": 34,
       "gd": 5,
       "elo_source": "missing",
       "quality_flags": [
@@ -20530,9 +20481,9 @@
         "m": 0
       },
       "recent": [],
-      "rank": 2,
-      "table_played": 23,
-      "points": 43,
+      "rank": 3,
+      "table_played": 24,
+      "points": 44,
       "gd": 14,
       "elo_source": "missing",
       "quality_flags": [
@@ -22032,16 +21983,12 @@
       "ga_pg": null,
       "over25_pct": null,
       "btts_pct": null,
-      "split_goals": {
-        "gf": 0,
-        "ga": 0,
-        "m": 0
-      },
+      "split_goals": {},
       "recent": [],
       "rank": 3,
-      "table_played": 15,
+      "table_played": 16,
       "points": 33,
-      "gd": 18,
+      "gd": 16,
       "elo_source": "missing",
       "quality_flags": [
         "match_history_missing",
@@ -22294,7 +22241,7 @@
         "m": 0
       },
       "recent": [],
-      "rank": 13,
+      "rank": 14,
       "table_played": 17,
       "points": 18,
       "gd": -6,
@@ -22454,21 +22401,29 @@
         {
           "rank": 2,
           "team": "Manchester City",
-          "played": 17,
-          "points": 34,
+          "played": 18,
+          "points": 35,
           "gd": 12,
           "source": "ESPN"
         },
         {
           "rank": 3,
           "team": "Brighton & Hove Albion",
-          "played": 17,
-          "points": 33,
+          "played": 18,
+          "points": 34,
           "gd": 25,
           "source": "ESPN"
         },
         {
           "rank": 4,
+          "team": "Leeds United",
+          "played": 18,
+          "points": 30,
+          "gd": 13,
+          "source": "ESPN"
+        },
+        {
+          "rank": 5,
           "team": "Liverpool",
           "played": 17,
           "points": 30,
@@ -22476,18 +22431,10 @@
           "source": "ESPN"
         },
         {
-          "rank": 5,
+          "rank": 6,
           "team": "Aston Villa",
           "played": 17,
           "points": 28,
-          "gd": 8,
-          "source": "ESPN"
-        },
-        {
-          "rank": 6,
-          "team": "Leeds United",
-          "played": 17,
-          "points": 27,
           "gd": 8,
           "source": "ESPN"
         },
@@ -22509,14 +22456,6 @@
         },
         {
           "rank": 9,
-          "team": "Hull City",
-          "played": 17,
-          "points": 25,
-          "gd": 6,
-          "source": "ESPN"
-        },
-        {
-          "rank": 10,
           "team": "Newcastle United",
           "played": 17,
           "points": 25,
@@ -22524,10 +22463,18 @@
           "source": "ESPN"
         },
         {
+          "rank": 10,
+          "team": "Hull City",
+          "played": 18,
+          "points": 25,
+          "gd": 1,
+          "source": "ESPN"
+        },
+        {
           "rank": 11,
           "team": "Tottenham Hotspur",
-          "played": 17,
-          "points": 23,
+          "played": 18,
+          "points": 24,
           "gd": 1,
           "source": "ESPN"
         },
@@ -22541,18 +22488,18 @@
         },
         {
           "rank": 13,
-          "team": "Nottingham Forest",
-          "played": 17,
-          "points": 18,
-          "gd": -6,
+          "team": "Everton",
+          "played": 18,
+          "points": 19,
+          "gd": -7,
           "source": "ESPN"
         },
         {
           "rank": 14,
-          "team": "Everton",
+          "team": "Nottingham Forest",
           "played": 17,
           "points": 18,
-          "gd": -7,
+          "gd": -6,
           "source": "ESPN"
         },
         {
@@ -23954,17 +23901,17 @@
         {
           "rank": 2,
           "team": "Benfica",
-          "played": 15,
-          "points": 40,
-          "gd": 32,
+          "played": 16,
+          "points": 43,
+          "gd": 34,
           "source": "ESPN"
         },
         {
           "rank": 3,
           "team": "Sporting CP",
-          "played": 15,
+          "played": 16,
           "points": 33,
-          "gd": 18,
+          "gd": 16,
           "source": "ESPN"
         },
         {
@@ -24018,8 +23965,8 @@
         {
           "rank": 10,
           "team": "FC Famalicao",
-          "played": 15,
-          "points": 17,
+          "played": 16,
+          "points": 18,
           "gd": -2,
           "source": "ESPN"
         },
@@ -24057,18 +24004,18 @@
         },
         {
           "rank": 15,
-          "team": "Rio Ave",
-          "played": 15,
+          "team": "Casa Pia",
+          "played": 16,
           "points": 12,
-          "gd": -17,
+          "gd": -15,
           "source": "ESPN"
         },
         {
           "rank": 16,
-          "team": "Casa Pia",
+          "team": "Rio Ave",
           "played": 15,
-          "points": 11,
-          "gd": -15,
+          "points": 12,
+          "gd": -17,
           "source": "ESPN"
         },
         {
@@ -24430,193 +24377,193 @@
         {
           "rank": 1,
           "team": "Middlesbrough",
-          "played": 23,
-          "points": 45,
-          "gd": 16,
+          "played": 24,
+          "points": 48,
+          "gd": 17,
           "source": "ESPN"
         },
         {
           "rank": 2,
-          "team": "Wolverhampton Wanderers",
-          "played": 23,
-          "points": 43,
-          "gd": 14,
+          "team": "Stoke City",
+          "played": 24,
+          "points": 45,
+          "gd": 9,
           "source": "ESPN"
         },
         {
           "rank": 3,
-          "team": "West Bromwich Albion",
-          "played": 23,
-          "points": 43,
+          "team": "Wolverhampton Wanderers",
+          "played": 24,
+          "points": 44,
           "gd": 14,
           "source": "ESPN"
         },
         {
           "rank": 4,
-          "team": "Stoke City",
-          "played": 23,
-          "points": 42,
-          "gd": 6,
+          "team": "West Bromwich Albion",
+          "played": 24,
+          "points": 43,
+          "gd": 8,
           "source": "ESPN"
         },
         {
           "rank": 5,
           "team": "Birmingham City",
-          "played": 23,
+          "played": 24,
           "points": 39,
-          "gd": 13,
+          "gd": 12,
           "source": "ESPN"
         },
         {
           "rank": 6,
-          "team": "Swansea City",
-          "played": 23,
-          "points": 36,
-          "gd": 7,
+          "team": "West Ham United",
+          "played": 24,
+          "points": 38,
+          "gd": 19,
           "source": "ESPN"
         },
         {
           "rank": 7,
-          "team": "West Ham United",
-          "played": 23,
-          "points": 35,
-          "gd": 16,
+          "team": "Swansea City",
+          "played": 24,
+          "points": 37,
+          "gd": 7,
           "source": "ESPN"
         },
         {
           "rank": 8,
-          "team": "Southampton",
-          "played": 23,
-          "points": 35,
+          "team": "Norwich City",
+          "played": 24,
+          "points": 36,
           "gd": 12,
           "source": "ESPN"
         },
         {
           "rank": 9,
           "team": "Sheffield United",
-          "played": 23,
-          "points": 35,
+          "played": 24,
+          "points": 36,
           "gd": 8,
           "source": "ESPN"
         },
         {
           "rank": 10,
-          "team": "Wrexham",
-          "played": 23,
+          "team": "Southampton",
+          "played": 24,
           "points": 35,
-          "gd": 3,
+          "gd": 9,
           "source": "ESPN"
         },
         {
           "rank": 11,
-          "team": "Norwich City",
-          "played": 23,
-          "points": 33,
-          "gd": 11,
+          "team": "Wrexham",
+          "played": 24,
+          "points": 35,
+          "gd": 2,
           "source": "ESPN"
         },
         {
           "rank": 12,
           "team": "Queens Park Rangers",
-          "played": 23,
-          "points": 33,
+          "played": 24,
+          "points": 34,
           "gd": 5,
           "source": "ESPN"
         },
         {
           "rank": 13,
           "team": "Bolton Wanderers",
-          "played": 23,
+          "played": 24,
           "points": 33,
-          "gd": -5,
+          "gd": -6,
           "source": "ESPN"
         },
         {
           "rank": 14,
-          "team": "Portsmouth",
-          "played": 23,
-          "points": 30,
-          "gd": -1,
+          "team": "Blackburn Rovers",
+          "played": 24,
+          "points": 32,
+          "gd": -4,
           "source": "ESPN"
         },
         {
           "rank": 15,
-          "team": "Blackburn Rovers",
-          "played": 23,
-          "points": 29,
-          "gd": -5,
+          "team": "Cardiff City",
+          "played": 24,
+          "points": 31,
+          "gd": -1,
           "source": "ESPN"
         },
         {
           "rank": 16,
-          "team": "Cardiff City",
-          "played": 23,
-          "points": 28,
-          "gd": -2,
+          "team": "Millwall",
+          "played": 24,
+          "points": 30,
+          "gd": -3,
           "source": "ESPN"
         },
         {
           "rank": 17,
-          "team": "Charlton Athletic",
-          "played": 23,
-          "points": 28,
-          "gd": -8,
+          "team": "Portsmouth",
+          "played": 24,
+          "points": 30,
+          "gd": -3,
           "source": "ESPN"
         },
         {
           "rank": 18,
-          "team": "Millwall",
-          "played": 23,
-          "points": 27,
-          "gd": -5,
+          "team": "Charlton Athletic",
+          "played": 24,
+          "points": 28,
+          "gd": -9,
           "source": "ESPN"
         },
         {
           "rank": 19,
-          "team": "Lincoln City",
-          "played": 23,
+          "team": "Watford",
+          "played": 24,
           "points": 22,
-          "gd": -15,
+          "gd": -16,
           "source": "ESPN"
         },
         {
           "rank": 20,
-          "team": "Watford",
-          "played": 23,
-          "points": 21,
+          "team": "Lincoln City",
+          "played": 24,
+          "points": 22,
           "gd": -16,
           "source": "ESPN"
         },
         {
           "rank": 21,
           "team": "Derby County",
-          "played": 23,
-          "points": 20,
+          "played": 24,
+          "points": 21,
           "gd": -17,
           "source": "ESPN"
         },
         {
           "rank": 22,
-          "team": "Bristol City",
-          "played": 23,
+          "team": "Burnley",
+          "played": 24,
           "points": 20,
-          "gd": -21,
+          "gd": -13,
           "source": "ESPN"
         },
         {
           "rank": 23,
-          "team": "Burnley",
-          "played": 23,
-          "points": 17,
-          "gd": -14,
+          "team": "Bristol City",
+          "played": 24,
+          "points": 20,
+          "gd": -24,
           "source": "ESPN"
         },
         {
           "rank": 24,
           "team": "Preston North End",
-          "played": 23,
-          "points": 16,
-          "gd": -16,
+          "played": 24,
+          "points": 19,
+          "gd": -10,
           "source": "ESPN"
         }
       ],
