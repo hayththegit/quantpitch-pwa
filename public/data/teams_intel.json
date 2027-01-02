@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_at": "2027-01-01T16:24:45Z",
+  "updated_at": "2027-01-02T03:04:03Z",
   "data_provenance": {
     "standings_and_leaders": "ESPN public feeds",
     "elo_primary": "ClubElo",
@@ -8,13 +8,13 @@
     "missing_values": "Null when no supported source or sufficient sample is available"
   },
   "quality_summary": {
-    "clubs_total": 454,
-    "clubs_with_elo": 333,
-    "clubs_without_elo": 121,
+    "clubs_total": 458,
+    "clubs_with_elo": 335,
+    "clubs_without_elo": 123,
     "elo_sources": {
       "clubelo": 0,
-      "csv_history_estimate": 333,
-      "missing": 121
+      "csv_history_estimate": 335,
+      "missing": 123
     },
     "leagues_with_standings": 18
   },
@@ -1011,8 +1011,8 @@
       "over25_pct": 60,
       "btts_pct": 80,
       "split_goals": {
-        "gf": 102,
-        "ga": 59,
+        "gf": 113,
+        "ga": 43,
         "m": 57
       },
       "recent": [
@@ -1383,8 +1383,8 @@
       "over25_pct": 80,
       "btts_pct": 80,
       "split_goals": {
-        "gf": 62,
-        "ga": 73,
+        "gf": 99,
+        "ga": 51,
         "m": 57
       },
       "recent": [
@@ -1620,8 +1620,8 @@
       "over25_pct": 60,
       "btts_pct": 80,
       "split_goals": {
-        "gf": 107,
-        "ga": 40,
+        "gf": 84,
+        "ga": 56,
         "m": 57
       },
       "recent": [
@@ -2511,7 +2511,7 @@
           "r": "D"
         }
       ],
-      "rank": 4,
+      "rank": 5,
       "table_played": 18,
       "points": 33,
       "gd": 10,
@@ -3704,9 +3704,9 @@
         }
       ],
       "rank": 1,
-      "table_played": 24,
-      "points": 48,
-      "gd": 17,
+      "table_played": 25,
+      "points": 51,
+      "gd": 23,
       "elo_source": "csv_history_estimate",
       "quality_flags": [],
       "data_provenance": {
@@ -4608,8 +4608,8 @@
       "over25_pct": 40,
       "btts_pct": 20,
       "split_goals": {
-        "gf": 83,
-        "ga": 45,
+        "gf": 58,
+        "ga": 78,
         "m": 57
       },
       "recent": [
@@ -5473,10 +5473,10 @@
           "r": "V"
         }
       ],
-      "rank": 5,
-      "table_played": 18,
-      "points": 30,
-      "gd": 13,
+      "rank": 4,
+      "table_played": 19,
+      "points": 33,
+      "gd": 15,
       "elo_source": "csv_history_estimate",
       "quality_flags": [],
       "data_provenance": {
@@ -5552,10 +5552,10 @@
           "r": "N"
         }
       ],
-      "rank": 10,
-      "table_played": 24,
-      "points": 35,
-      "gd": 9,
+      "rank": 9,
+      "table_played": 25,
+      "points": 38,
+      "gd": 10,
       "elo_source": "csv_history_estimate",
       "quality_flags": [],
       "data_provenance": {
@@ -5720,8 +5720,8 @@
       "over25_pct": 60,
       "btts_pct": 60,
       "split_goals": {
-        "gf": 67,
-        "ga": 93,
+        "gf": 86,
+        "ga": 50,
         "m": 57
       },
       "recent": [
@@ -5878,8 +5878,8 @@
       "over25_pct": 60,
       "btts_pct": 40,
       "split_goals": {
-        "gf": 52,
-        "ga": 61,
+        "gf": 51,
+        "ga": 42,
         "m": 38
       },
       "recent": [
@@ -7255,10 +7255,10 @@
           "r": "N"
         }
       ],
-      "rank": 22,
-      "table_played": 24,
-      "points": 20,
-      "gd": -13,
+      "rank": 19,
+      "table_played": 25,
+      "points": 23,
+      "gd": -11,
       "elo_source": "csv_history_estimate",
       "quality_flags": [],
       "data_provenance": {
@@ -7444,9 +7444,9 @@
         }
       ],
       "rank": 6,
-      "table_played": 24,
-      "points": 38,
-      "gd": 19,
+      "table_played": 25,
+      "points": 41,
+      "gd": 20,
       "elo_source": "csv_history_estimate",
       "quality_flags": [],
       "data_provenance": {
@@ -7785,10 +7785,10 @@
           "r": "V"
         }
       ],
-      "rank": 11,
-      "table_played": 24,
+      "rank": 13,
+      "table_played": 25,
       "points": 35,
-      "gd": 2,
+      "gd": 1,
       "elo_source": "csv_history_estimate",
       "quality_flags": [],
       "data_provenance": {
@@ -8286,9 +8286,9 @@
         }
       ],
       "rank": 8,
-      "table_played": 24,
-      "points": 36,
-      "gd": 12,
+      "table_played": 25,
+      "points": 39,
+      "gd": 15,
       "elo_source": "csv_history_estimate",
       "quality_flags": [],
       "data_provenance": {
@@ -8443,10 +8443,10 @@
           "r": "N"
         }
       ],
-      "rank": 4,
-      "table_played": 24,
-      "points": 43,
-      "gd": 8,
+      "rank": 2,
+      "table_played": 25,
+      "points": 46,
+      "gd": 9,
       "elo_source": "csv_history_estimate",
       "quality_flags": [],
       "data_provenance": {
@@ -8522,7 +8522,7 @@
           "r": "N"
         }
       ],
-      "rank": 13,
+      "rank": 14,
       "table_played": 25,
       "points": 33,
       "gd": -1,
@@ -8912,8 +8912,8 @@
       "over25_pct": 40,
       "btts_pct": 20,
       "split_goals": {
-        "gf": 90,
-        "ga": 75,
+        "gf": 60,
+        "ga": 93,
         "m": 57
       },
       "recent": [
@@ -9038,9 +9038,9 @@
         }
       ],
       "rank": 7,
-      "table_played": 24,
-      "points": 37,
-      "gd": 7,
+      "table_played": 25,
+      "points": 40,
+      "gd": 9,
       "elo_source": "csv_history_estimate",
       "quality_flags": [],
       "data_provenance": {
@@ -9226,9 +9226,9 @@
         }
       ],
       "rank": 5,
-      "table_played": 24,
-      "points": 39,
-      "gd": 12,
+      "table_played": 25,
+      "points": 42,
+      "gd": 13,
       "elo_source": "csv_history_estimate",
       "quality_flags": [],
       "data_provenance": {
@@ -9337,8 +9337,8 @@
       "over25_pct": 40,
       "btts_pct": 20,
       "split_goals": {
-        "gf": 36,
-        "ga": 50,
+        "gf": 69,
+        "ga": 39,
         "m": 38
       },
       "recent": [
@@ -9739,8 +9739,8 @@
       "over25_pct": 60,
       "btts_pct": 60,
       "split_goals": {
-        "gf": 41,
-        "ga": 66,
+        "gf": 55,
+        "ga": 31,
         "m": 38
       },
       "recent": [
@@ -9864,10 +9864,10 @@
           "r": "D"
         }
       ],
-      "rank": 2,
-      "table_played": 24,
+      "rank": 3,
+      "table_played": 25,
       "points": 45,
-      "gd": 9,
+      "gd": 8,
       "elo_source": "csv_history_estimate",
       "quality_flags": [],
       "data_provenance": {
@@ -10559,8 +10559,8 @@
       "over25_pct": 60,
       "btts_pct": 60,
       "split_goals": {
-        "gf": 51,
-        "ga": 86,
+        "gf": 86,
+        "ga": 62,
         "m": 57
       },
       "recent": [
@@ -11582,6 +11582,81 @@
       }
     },
     {
+      "team": "SC Corinthians Paulista",
+      "league": "Brasileirao Serie A",
+      "elo": 1647.1,
+      "adj_ppm": null,
+      "form": [
+        "V",
+        "V",
+        "N",
+        "V",
+        "N"
+      ],
+      "played": 114,
+      "has_history": true,
+      "gf_pg": 1.25,
+      "ga_pg": 1.19,
+      "over25_pct": 60,
+      "btts_pct": 40,
+      "split_goals": {
+        "gf": 89,
+        "ga": 54,
+        "m": 57
+      },
+      "recent": [
+        {
+          "d": "2026-12-03",
+          "opp": "Remo",
+          "v": "E",
+          "gf": 3,
+          "ga": 0,
+          "r": "V"
+        },
+        {
+          "d": "2026-11-29",
+          "opp": "Gremio",
+          "v": "D",
+          "gf": 3,
+          "ga": 1,
+          "r": "V"
+        },
+        {
+          "d": "2026-11-25",
+          "opp": "Atletico-MG",
+          "v": "E",
+          "gf": 1,
+          "ga": 1,
+          "r": "N"
+        },
+        {
+          "d": "2026-11-19",
+          "opp": "Botafogo RJ",
+          "v": "D",
+          "gf": 4,
+          "ga": 0,
+          "r": "V"
+        },
+        {
+          "d": "2026-11-05",
+          "opp": "Sao Paulo",
+          "v": "E",
+          "gf": 0,
+          "ga": 0,
+          "r": "N"
+        }
+      ],
+      "elo_source": "csv_history_estimate",
+      "quality_flags": [],
+      "data_provenance": {
+        "elo": {
+          "source": "csv_history_estimate",
+          "metric": "club_elo_rating",
+          "initial_rating_prior": 1650
+        }
+      }
+    },
+    {
       "team": "Bolton Wanderers",
       "league": "Championship",
       "elo": 1647.0,
@@ -11646,10 +11721,10 @@
           "r": "V"
         }
       ],
-      "rank": 14,
-      "table_played": 24,
-      "points": 33,
-      "gd": -6,
+      "rank": 12,
+      "table_played": 25,
+      "points": 36,
+      "gd": -5,
       "elo_source": "csv_history_estimate",
       "quality_flags": [],
       "data_provenance": {
@@ -12299,8 +12374,8 @@
       "over25_pct": 20,
       "btts_pct": 60,
       "split_goals": {
-        "gf": 86,
-        "ga": 50,
+        "gf": 54,
+        "ga": 83,
         "m": 57
       },
       "recent": [
@@ -12592,8 +12667,8 @@
       "over25_pct": 20,
       "btts_pct": 40,
       "split_goals": {
-        "gf": 20,
-        "ga": 31,
+        "gf": 24,
+        "ga": 24,
         "m": 19
       },
       "recent": [
@@ -13351,8 +13426,8 @@
       "over25_pct": 40,
       "btts_pct": 40,
       "split_goals": {
-        "gf": 78,
-        "ga": 64,
+        "gf": 55,
+        "ga": 86,
         "m": 57
       },
       "recent": [
@@ -13401,6 +13476,81 @@
       "table_played": 0,
       "points": 0,
       "gd": 0,
+      "elo_source": "csv_history_estimate",
+      "quality_flags": [],
+      "data_provenance": {
+        "elo": {
+          "source": "csv_history_estimate",
+          "metric": "club_elo_rating",
+          "initial_rating_prior": 1650
+        }
+      }
+    },
+    {
+      "team": "Grêmio Novorizontino",
+      "league": "Brasileirao Serie A",
+      "elo": 1634.3,
+      "adj_ppm": null,
+      "form": [
+        "V",
+        "D",
+        "V",
+        "N",
+        "D"
+      ],
+      "played": 114,
+      "has_history": true,
+      "gf_pg": 1.17,
+      "ga_pg": 1.32,
+      "over25_pct": 40,
+      "btts_pct": 40,
+      "split_goals": {
+        "gf": 55,
+        "ga": 86,
+        "m": 57
+      },
+      "recent": [
+        {
+          "d": "2026-12-03",
+          "opp": "Mirassol",
+          "v": "D",
+          "gf": 1,
+          "ga": 0,
+          "r": "V"
+        },
+        {
+          "d": "2026-11-29",
+          "opp": "Corinthians",
+          "v": "E",
+          "gf": 1,
+          "ga": 3,
+          "r": "D"
+        },
+        {
+          "d": "2026-11-24",
+          "opp": "Santos",
+          "v": "E",
+          "gf": 2,
+          "ga": 0,
+          "r": "V"
+        },
+        {
+          "d": "2026-11-19",
+          "opp": "Bahia",
+          "v": "D",
+          "gf": 0,
+          "ga": 0,
+          "r": "N"
+        },
+        {
+          "d": "2026-11-04",
+          "opp": "Flamengo RJ",
+          "v": "E",
+          "gf": 1,
+          "ga": 3,
+          "r": "D"
+        }
+      ],
       "elo_source": "csv_history_estimate",
       "quality_flags": [],
       "data_provenance": {
@@ -13582,9 +13732,9 @@
         }
       ],
       "rank": 14,
-      "table_played": 18,
+      "table_played": 19,
       "points": 19,
-      "gd": -7,
+      "gd": -9,
       "elo_source": "csv_history_estimate",
       "quality_flags": [],
       "data_provenance": {
@@ -15173,8 +15323,8 @@
       "over25_pct": 100,
       "btts_pct": 60,
       "split_goals": {
-        "gf": 71,
-        "ga": 58,
+        "gf": 53,
+        "ga": 106,
         "m": 57
       },
       "recent": [
@@ -15329,8 +15479,8 @@
         }
       ],
       "rank": 15,
-      "table_played": 24,
-      "points": 32,
+      "table_played": 25,
+      "points": 33,
       "gd": -4,
       "elo_source": "csv_history_estimate",
       "quality_flags": [],
@@ -15408,9 +15558,9 @@
         }
       ],
       "rank": 17,
-      "table_played": 24,
+      "table_played": 25,
       "points": 30,
-      "gd": -3,
+      "gd": -4,
       "elo_source": "csv_history_estimate",
       "quality_flags": [],
       "data_provenance": {
@@ -15566,9 +15716,9 @@
         }
       ],
       "rank": 16,
-      "table_played": 24,
+      "table_played": 25,
       "points": 31,
-      "gd": -1,
+      "gd": -2,
       "elo_source": "csv_history_estimate",
       "quality_flags": [],
       "data_provenance": {
@@ -15674,10 +15824,10 @@
           "r": "N"
         }
       ],
-      "rank": 9,
-      "table_played": 24,
+      "rank": 11,
+      "table_played": 25,
       "points": 36,
-      "gd": 8,
+      "gd": 6,
       "elo_source": "csv_history_estimate",
       "quality_flags": [],
       "data_provenance": {
@@ -17077,8 +17227,8 @@
         }
       ],
       "rank": 21,
-      "table_played": 24,
-      "points": 21,
+      "table_played": 25,
+      "points": 22,
       "gd": -17,
       "elo_source": "csv_history_estimate",
       "quality_flags": [],
@@ -17656,9 +17806,9 @@
         }
       ],
       "rank": 18,
-      "table_played": 24,
+      "table_played": 25,
       "points": 28,
-      "gd": -9,
+      "gd": -11,
       "elo_source": "csv_history_estimate",
       "quality_flags": [],
       "data_provenance": {
@@ -17734,10 +17884,10 @@
           "r": "V"
         }
       ],
-      "rank": 20,
-      "table_played": 24,
+      "rank": 22,
+      "table_played": 25,
       "points": 22,
-      "gd": -16,
+      "gd": -19,
       "elo_source": "csv_history_estimate",
       "quality_flags": [],
       "data_provenance": {
@@ -18567,8 +18717,8 @@
       "over25_pct": 60,
       "btts_pct": 80,
       "split_goals": {
-        "gf": 35,
-        "ga": 78,
+        "gf": 48,
+        "ga": 50,
         "m": 38
       },
       "recent": [
@@ -19035,9 +19185,9 @@
         }
       ],
       "rank": 24,
-      "table_played": 24,
+      "table_played": 25,
       "points": 19,
-      "gd": -10,
+      "gd": -16,
       "elo_source": "csv_history_estimate",
       "quality_flags": [],
       "data_provenance": {
@@ -19406,10 +19556,10 @@
           "r": "N"
         }
       ],
-      "rank": 19,
-      "table_played": 24,
+      "rank": 20,
+      "table_played": 25,
       "points": 22,
-      "gd": -16,
+      "gd": -17,
       "elo_source": "csv_history_estimate",
       "quality_flags": [],
       "data_provenance": {
@@ -19486,9 +19636,9 @@
         }
       ],
       "rank": 23,
-      "table_played": 24,
+      "table_played": 25,
       "points": 20,
-      "gd": -24,
+      "gd": -25,
       "elo_source": "csv_history_estimate",
       "quality_flags": [],
       "data_provenance": {
@@ -20798,6 +20948,68 @@
       "table_played": 0,
       "points": 0,
       "gd": 0,
+      "elo_source": "missing",
+      "quality_flags": [
+        "match_history_missing",
+        "elo_missing"
+      ],
+      "data_provenance": {
+        "elo": {
+          "source": "missing",
+          "metric": "club_elo_rating",
+          "initial_rating_prior": null
+        }
+      }
+    },
+    {
+      "team": "CA Mineiro",
+      "league": "Brasileirao Serie A",
+      "elo": null,
+      "adj_ppm": null,
+      "form": [],
+      "played": 0,
+      "has_history": false,
+      "gf_pg": null,
+      "ga_pg": null,
+      "over25_pct": null,
+      "btts_pct": null,
+      "split_goals": {
+        "gf": 0,
+        "ga": 0,
+        "m": 0
+      },
+      "recent": [],
+      "elo_source": "missing",
+      "quality_flags": [
+        "match_history_missing",
+        "elo_missing"
+      ],
+      "data_provenance": {
+        "elo": {
+          "source": "missing",
+          "metric": "club_elo_rating",
+          "initial_rating_prior": null
+        }
+      }
+    },
+    {
+      "team": "CA Paranaense",
+      "league": "Brasileirao Serie A",
+      "elo": null,
+      "adj_ppm": null,
+      "form": [],
+      "played": 0,
+      "has_history": false,
+      "gf_pg": null,
+      "ga_pg": null,
+      "over25_pct": null,
+      "btts_pct": null,
+      "split_goals": {
+        "gf": 0,
+        "ga": 0,
+        "m": 0
+      },
+      "recent": [],
       "elo_source": "missing",
       "quality_flags": [
         "match_history_missing",
@@ -22724,10 +22936,10 @@
         "m": 0
       },
       "recent": [],
-      "rank": 12,
-      "table_played": 24,
-      "points": 34,
-      "gd": 5,
+      "rank": 10,
+      "table_played": 25,
+      "points": 37,
+      "gd": 6,
       "elo_source": "missing",
       "quality_flags": [
         "match_history_missing",
@@ -22759,7 +22971,7 @@
         "m": 0
       },
       "recent": [],
-      "rank": 3,
+      "rank": 4,
       "table_played": 25,
       "points": 44,
       "gd": 12,
@@ -24889,18 +25101,18 @@
         },
         {
           "rank": 4,
-          "team": "Liverpool",
-          "played": 18,
+          "team": "Leeds United",
+          "played": 19,
           "points": 33,
-          "gd": 10,
+          "gd": 15,
           "source": "ESPN"
         },
         {
           "rank": 5,
-          "team": "Leeds United",
+          "team": "Liverpool",
           "played": 18,
-          "points": 30,
-          "gd": 13,
+          "points": 33,
+          "gd": 10,
           "source": "ESPN"
         },
         {
@@ -24970,9 +25182,9 @@
         {
           "rank": 14,
           "team": "Everton",
-          "played": 18,
+          "played": 19,
           "points": 19,
-          "gd": -7,
+          "gd": -9,
           "source": "ESPN"
         },
         {
@@ -26850,21 +27062,29 @@
         {
           "rank": 1,
           "team": "Middlesbrough",
-          "played": 24,
-          "points": 48,
-          "gd": 17,
+          "played": 25,
+          "points": 51,
+          "gd": 23,
           "source": "ESPN"
         },
         {
           "rank": 2,
-          "team": "Stoke City",
-          "played": 24,
-          "points": 45,
+          "team": "West Bromwich Albion",
+          "played": 25,
+          "points": 46,
           "gd": 9,
           "source": "ESPN"
         },
         {
           "rank": 3,
+          "team": "Stoke City",
+          "played": 25,
+          "points": 45,
+          "gd": 8,
+          "source": "ESPN"
+        },
+        {
+          "rank": 4,
           "team": "Wolverhampton Wanderers",
           "played": 25,
           "points": 44,
@@ -26872,79 +27092,79 @@
           "source": "ESPN"
         },
         {
-          "rank": 4,
-          "team": "West Bromwich Albion",
-          "played": 24,
-          "points": 43,
-          "gd": 8,
-          "source": "ESPN"
-        },
-        {
           "rank": 5,
           "team": "Birmingham City",
-          "played": 24,
-          "points": 39,
-          "gd": 12,
+          "played": 25,
+          "points": 42,
+          "gd": 13,
           "source": "ESPN"
         },
         {
           "rank": 6,
           "team": "West Ham United",
-          "played": 24,
-          "points": 38,
-          "gd": 19,
+          "played": 25,
+          "points": 41,
+          "gd": 20,
           "source": "ESPN"
         },
         {
           "rank": 7,
           "team": "Swansea City",
-          "played": 24,
-          "points": 37,
-          "gd": 7,
+          "played": 25,
+          "points": 40,
+          "gd": 9,
           "source": "ESPN"
         },
         {
           "rank": 8,
           "team": "Norwich City",
-          "played": 24,
-          "points": 36,
-          "gd": 12,
+          "played": 25,
+          "points": 39,
+          "gd": 15,
           "source": "ESPN"
         },
         {
           "rank": 9,
-          "team": "Sheffield United",
-          "played": 24,
-          "points": 36,
-          "gd": 8,
+          "team": "Southampton",
+          "played": 25,
+          "points": 38,
+          "gd": 10,
           "source": "ESPN"
         },
         {
           "rank": 10,
-          "team": "Southampton",
-          "played": 24,
-          "points": 35,
-          "gd": 9,
+          "team": "Queens Park Rangers",
+          "played": 25,
+          "points": 37,
+          "gd": 6,
           "source": "ESPN"
         },
         {
           "rank": 11,
-          "team": "Wrexham",
-          "played": 24,
-          "points": 35,
-          "gd": 2,
+          "team": "Sheffield United",
+          "played": 25,
+          "points": 36,
+          "gd": 6,
           "source": "ESPN"
         },
         {
           "rank": 12,
-          "team": "Queens Park Rangers",
-          "played": 24,
-          "points": 34,
-          "gd": 5,
+          "team": "Bolton Wanderers",
+          "played": 25,
+          "points": 36,
+          "gd": -5,
           "source": "ESPN"
         },
         {
           "rank": 13,
+          "team": "Wrexham",
+          "played": 25,
+          "points": 35,
+          "gd": 1,
+          "source": "ESPN"
+        },
+        {
+          "rank": 14,
           "team": "Millwall",
           "played": 25,
           "points": 33,
@@ -26952,91 +27172,83 @@
           "source": "ESPN"
         },
         {
-          "rank": 14,
-          "team": "Bolton Wanderers",
-          "played": 24,
-          "points": 33,
-          "gd": -6,
-          "source": "ESPN"
-        },
-        {
           "rank": 15,
           "team": "Blackburn Rovers",
-          "played": 24,
-          "points": 32,
+          "played": 25,
+          "points": 33,
           "gd": -4,
           "source": "ESPN"
         },
         {
           "rank": 16,
           "team": "Cardiff City",
-          "played": 24,
+          "played": 25,
           "points": 31,
-          "gd": -1,
+          "gd": -2,
           "source": "ESPN"
         },
         {
           "rank": 17,
           "team": "Portsmouth",
-          "played": 24,
+          "played": 25,
           "points": 30,
-          "gd": -3,
+          "gd": -4,
           "source": "ESPN"
         },
         {
           "rank": 18,
           "team": "Charlton Athletic",
-          "played": 24,
+          "played": 25,
           "points": 28,
-          "gd": -9,
+          "gd": -11,
           "source": "ESPN"
         },
         {
           "rank": 19,
-          "team": "Watford",
-          "played": 24,
-          "points": 22,
-          "gd": -16,
+          "team": "Burnley",
+          "played": 25,
+          "points": 23,
+          "gd": -11,
           "source": "ESPN"
         },
         {
           "rank": 20,
-          "team": "Lincoln City",
-          "played": 24,
+          "team": "Watford",
+          "played": 25,
           "points": 22,
-          "gd": -16,
+          "gd": -17,
           "source": "ESPN"
         },
         {
           "rank": 21,
           "team": "Derby County",
-          "played": 24,
-          "points": 21,
+          "played": 25,
+          "points": 22,
           "gd": -17,
           "source": "ESPN"
         },
         {
           "rank": 22,
-          "team": "Burnley",
-          "played": 24,
-          "points": 20,
-          "gd": -13,
+          "team": "Lincoln City",
+          "played": 25,
+          "points": 22,
+          "gd": -19,
           "source": "ESPN"
         },
         {
           "rank": 23,
           "team": "Bristol City",
-          "played": 24,
+          "played": 25,
           "points": 20,
-          "gd": -24,
+          "gd": -25,
           "source": "ESPN"
         },
         {
           "rank": 24,
           "team": "Preston North End",
-          "played": 24,
+          "played": 25,
           "points": 19,
-          "gd": -10,
+          "gd": -16,
           "source": "ESPN"
         }
       ],
